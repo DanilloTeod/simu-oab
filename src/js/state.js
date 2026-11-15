@@ -7,6 +7,7 @@ export let userState = {
 export const state = {
     screen: 'HOME',
     resetToken: null,
+    accountSection: 'stats',
     simulationMode: 'full',
     subject: null,
     test: null,

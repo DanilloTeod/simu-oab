@@ -198,6 +198,22 @@ export async function atualizarPerfil(conta) {
 }
 
 
+export async function carregarEstatisticas() {
+    const token = localStorage.getItem('token_oab');
+    if (!token) throw new Error('Faça login para ver suas estatísticas.');
+
+    const resposta = await fetch(`${API_BASE_URL}/api/estatisticas`, {
+        headers: { 'Authorization': `Bearer ${token}` },
+    });
+    const dados = await resposta.json();
+    if (resposta.status === 401 || resposta.status === 422) {
+        limparDadosSessao();
+    }
+    if (!resposta.ok) throw new Error(dados.erro || 'Não foi possível carregar suas estatísticas.');
+    return dados;
+}
+
+
 export async function enviarSimulado(arrayAnswers, correctAnswers, editionSelected, totalQuestions) {
     const token = localStorage.getItem('token_oab'); // verifica se o usuário está logado
 
@@ -250,12 +266,16 @@ export async function enviarSimulado(arrayAnswers, correctAnswers, editionSelect
     }
 };
 
-export async function historico() {
+export async function historico(page = 1, perPage = 20) {
     const token = localStorage.getItem('token_oab');
     if (!token) {
         throw new Error('Você precisa estar logado para consultar seu histórico.');
     }
-    const resposta = await fetch(`${API_BASE_URL}/api/simulados/historico`, {
+    const parametros = new URLSearchParams({
+        page: String(page),
+        per_page: String(perPage),
+    });
+    const resposta = await fetch(`${API_BASE_URL}/api/simulados/historico?${parametros}`, {
         headers: {
             'Authorization': `Bearer ${token}`
         }
@@ -275,7 +295,33 @@ export async function historico() {
         throw new Error('O servidor retornou um histórico em formato inválido.');
     }
 
-    return dados;
+    const nomesHeaders = [
+        'X-Total-Count',
+        'X-Page',
+        'X-Per-Page',
+        'X-Total-Pages',
+    ];
+    const valoresHeaders = nomesHeaders.map(nome => resposta.headers.get(nome));
+    const valoresNumericos = valoresHeaders.map(Number);
+    const temPaginacao = valoresHeaders.every(valor => valor !== null)
+        && valoresNumericos.every(Number.isFinite);
+
+    return {
+        items: dados,
+        pagination: temPaginacao
+            ? {
+                total: valoresNumericos[0],
+                page: valoresNumericos[1],
+                perPage: valoresNumericos[2],
+                totalPages: valoresNumericos[3],
+            }
+            : {
+                total: dados.length,
+                page: 1,
+                perPage: dados.length,
+                totalPages: 1,
+            },
+    };
 }
 
 function obterIdSessao() {

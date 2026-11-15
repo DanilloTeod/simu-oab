@@ -50,6 +50,12 @@ npm run preview
 
 ## Integração com o backend
 
+O histórico é carregado em páginas de 20 resultados. `vercel.json` configura
+CSP e headers de segurança para o frontend; o backend adiciona headers próprios
+às respostas da API. Como o JWT permanece no `localStorage`, uma CSP restritiva
+reduz o impacto de injeções, mas não elimina o risco de XSS nem substitui
+práticas seguras de renderização.
+
 O cliente HTTP do frontend está em [`src/js/api.js`](src/js/api.js). Ele usa `http://127.0.0.1:5000` durante o desenvolvimento e `https://danilloteod.pythonanywhere.com` no build de produção:
 
 | Ação | Endpoint | Autenticação |

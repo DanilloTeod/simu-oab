@@ -8,6 +8,7 @@ import {
     solicitarRecuperacaoSenha,
     redefinirSenha,
     carregarPerfil,
+    carregarEstatisticas,
     atualizarPerfil,
     historico,
     carregarPainelAdmin,
@@ -30,6 +31,13 @@ import {
     pararCronometro,
     segundosRestantes,
 } from "./timer.js";
+import {
+    PASSING_PERCENTAGE,
+    accuracyLevel,
+    buildEvolutionChart,
+    formatPercentage,
+    mergeSubjects,
+} from "./stats.js";
 import { getExamSubjects, getSubjectLabel, getTimerOptions } from "./exam.js";
 import { applySavedTheme, canUsePersonalTheme, setSiteTheme } from "./themes.js";
 import {
@@ -113,12 +121,14 @@ function mostrarErroDeFormulario(form, message) {
         return;
     }
 
-    const campo = /email/i.test(texto)
-        ? form.querySelector('[name="email"], #login-email')
+    const campo = /senha atual/i.test(texto)
+        ? form.querySelector('#account-current-password, #password-current')
+        : /email/i.test(texto)
+        ? form.querySelector('[name="email"], #login-email, #account-email')
         : /senha/i.test(texto)
-            ? form.querySelector('[name="senha"], #login-password, #register-password')
+            ? form.querySelector('#password-new, [name="senha"], #login-password, #register-password')
             : /nome/i.test(texto)
-                ? form.querySelector('[name="nome"], #register-name')
+                ? form.querySelector('[name="nome"], #register-name, #account-name')
                 : null;
 
     if (campo) {
@@ -257,25 +267,18 @@ function renderSimuladoHistorico(simulado, questoes) {
     `;
 }
 
-async function renderTelaHistorico(app, headerHTML) {
-    app.innerHTML = `
-        ${headerHTML}
-        <section class="card history-card">
-            <div class="history-heading">
-                <div>
-                    <h1>Histórico de simulados</h1>
-                    <p class="card-subtitle">Acompanhe seus resultados e revise as questões respondidas.</p>
-                </div>
-                <button id="btn-history-home" class="btn-nav-outline">← Início</button>
-            </div>
-            <p class="history-loading" role="status">Carregando seu histórico...</p>
-        </section>
-    `;
-    bindHeaderEvents(app);
+function contaSecaoAtiva(container, secao) {
+    return state.screen === 'ACCOUNT'
+        && state.accountSection === secao
+        && container.isConnected;
+}
+
+async function renderSecaoHistorico(container, pagina = 1) {
+    container.innerHTML = '<p class="history-loading" role="status">Carregando seu histórico...</p>';
 
     try {
-        const simulados = await historico();
-        if (state.screen !== 'HISTORY') return;
+        const { items: simulados, pagination } = await historico(pagina);
+        if (!contaSecaoAtiva(container, 'history')) return;
 
         const edicoes = [...new Set(simulados.map(simulado => String(simulado.edition)))];
         const bancos = await Promise.all(edicoes.map(async edicao => {
@@ -286,57 +289,144 @@ async function renderTelaHistorico(app, headerHTML) {
                 return [edicao, []];
             }
         }));
+        if (!contaSecaoAtiva(container, 'history')) return;
         const questoesPorEdicao = new Map(bancos);
 
-        app.innerHTML = `
-            ${headerHTML}
-            <section class="card card-result history-card">
-                <div class="history-heading">
-                    <div>
-                        <h1>Histórico de simulados</h1>
-                        <p class="card-subtitle">Seus resultados e a revisão das questões respondidas.</p>
-                    </div>
-                    <div class="history-heading-actions">
-                        <button id="btn-history-home" class="btn-nav-outline">← Início</button>
-                        <span class="history-count">${simulados.length} ${simulados.length === 1 ? 'simulado' : 'simulados'}</span>
-                    </div>
+        container.innerHTML = `
+            <div class="account-panel-heading">
+                <div>
+                    <h2>Histórico de simulados</h2>
+                    <p class="card-subtitle">Seus resultados e a revisão das questões respondidas.</p>
                 </div>
-                ${simulados.length
-                    ? `<div class="history-runs">
-                           ${simulados.map(simulado => renderSimuladoHistorico(
-                               simulado,
-                               questoesPorEdicao.get(String(simulado.edition)) || []
-                           )).join('')}
-                       </div>`
-                    : '<div class="history-empty"><strong>Nenhum simulado salvo ainda.</strong><p>Quando você concluir um simulado conectado à sua conta, ele aparecerá aqui.</p></div>'
-                }
-            </section>
+                <span class="history-count">${pagination.total} ${pagination.total === 1 ? 'simulado' : 'simulados'}</span>
+            </div>
+            ${simulados.length
+                ? `<div class="history-runs">
+                       ${simulados.map(simulado => renderSimuladoHistorico(
+                           simulado,
+                           questoesPorEdicao.get(String(simulado.edition)) || []
+                       )).join('')}
+                   </div>`
+                : '<div class="history-empty"><strong>Nenhum simulado salvo ainda.</strong><p>Quando você concluir um simulado conectado à sua conta, ele aparecerá aqui.</p></div>'
+            }
+            ${pagination.totalPages > 1
+                ? `<nav class="history-pagination" aria-label="Paginação do histórico">
+                       <button class="btn-nav-outline" data-history-page="${pagina - 1}" ${pagina <= 1 ? 'disabled' : ''}>← Anterior</button>
+                       <span>Página ${pagination.page} de ${pagination.totalPages}</span>
+                       <button class="btn-nav-outline" data-history-page="${pagina + 1}" ${pagina >= pagination.totalPages ? 'disabled' : ''}>Próxima →</button>
+                   </nav>`
+                : ''
+            }
         `;
-        bindHeaderEvents(app);
-        scrollTop();
+        container.querySelectorAll('[data-history-page]').forEach(botao => {
+            botao.addEventListener('click', () => {
+                renderSecaoHistorico(container, Number(botao.dataset.historyPage));
+                container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
     } catch (erro) {
-        if (state.screen !== 'HISTORY') return;
+        if (!contaSecaoAtiva(container, 'history')) return;
+        renderErroSecaoConta(container, erro, () => renderSecaoHistorico(container, pagina));
+    }
+}
 
-        if (!localStorage.getItem('token_oab')) {
-            state.screen = 'LOGIN';
-            render();
-            return;
-        }
+function renderErroSecaoConta(container, erro, tentarNovamente) {
+    if (!localStorage.getItem('token_oab')) {
+        state.screen = 'LOGIN';
+        render();
+        return;
+    }
 
-        console.error('Erro ao carregar o histórico:', erro);
-        app.innerHTML = `
-            ${headerHTML}
-            <section class="card history-card history-error">
-                <div class="history-heading">
-                    <h1>Não foi possível carregar o histórico</h1>
-                    <button id="btn-history-home" class="btn-nav-outline">← Início</button>
+    console.error('Erro ao carregar a seção da conta:', erro);
+    container.innerHTML = `
+        <div class="history-error">
+            <h2>Não foi possível carregar esta seção</h2>
+            <p role="alert">${escaparHTML(erro.message || 'Tente novamente em alguns instantes.')}</p>
+            <button type="button" class="btn-primary" data-retry>Tentar novamente</button>
+        </div>
+    `;
+    container.querySelector('[data-retry]').addEventListener('click', tentarNovamente);
+}
+
+async function renderSecaoEstatisticas(container) {
+    container.innerHTML = '<p class="history-loading" role="status">Calculando suas estatísticas...</p>';
+
+    try {
+        const dados = await carregarEstatisticas();
+        if (!contaSecaoAtiva(container, 'stats')) return;
+
+        const materias = mergeSubjects(dados.subjects);
+        const pontos = (Array.isArray(dados.evolution) ? dados.evolution : []).map((item, indice) => ({
+            percentage: Number(item.percentage) || 0,
+            label: `Simulado ${indice + 1} · ${item.edition}º Exame · ${formatarDataHistorico(item.submitted_at)}`,
+        }));
+        const numero = valor => Number(valor || 0).toLocaleString('pt-BR');
+        const vazio = !dados.completed_simulations;
+        const confiaveis = materias.filter(item => item.answered >= 3);
+        const melhor = confiaveis[0];
+        const pior = confiaveis[confiaveis.length - 1];
+
+        container.innerHTML = `
+            <div class="account-panel-heading">
+                <div>
+                    <h2>Suas estatísticas</h2>
+                    <p class="card-subtitle">Acompanhe seu volume de estudo, seus pontos fortes e sua evolução.</p>
                 </div>
-                <p>${escaparHTML(erro.message || 'Tente novamente em alguns instantes.')}</p>
-                <button id="btn-retry-history" class="btn-primary">Tentar novamente</button>
-            </section>
+            </div>
+            <div class="stats-summary">
+                <div class="stat-tile">
+                    <span class="stat-value">${numero(dados.completed_simulations)}</span>
+                    <span class="stat-label">${dados.completed_simulations === 1 ? 'simulado concluído' : 'simulados concluídos'}</span>
+                </div>
+                <div class="stat-tile">
+                    <span class="stat-value">${numero(dados.questions_answered)}</span>
+                    <span class="stat-label">${dados.questions_answered === 1 ? 'questão resolvida' : 'questões resolvidas'}</span>
+                </div>
+                <div class="stat-tile stat-tile-accent">
+                    <span class="stat-value">${escaparHTML(formatPercentage(dados.overall_accuracy))}</span>
+                    <span class="stat-label">taxa de acerto geral</span>
+                </div>
+            </div>
+            ${vazio
+                ? '<div class="history-empty"><strong>Você ainda não concluiu nenhum simulado.</strong><p>Faça um simulado logado na sua conta e suas estatísticas aparecem aqui.</p></div>'
+                : `
+                ${dados.questions_answered >= 10
+                    ? `<p class="stats-motivation">Você já resolveu ${numero(dados.questions_answered)} questões — continue assim!</p>`
+                    : ''}
+                <section class="stats-block" aria-labelledby="stats-subjects-title">
+                    <h3 id="stats-subjects-title">Taxa de acerto por disciplina</h3>
+                    ${melhor && pior && melhor.key !== pior.key
+                        ? `<p class="stats-insight">Ponto forte: <strong>${escaparHTML(melhor.label)}</strong> (${escaparHTML(formatPercentage(melhor.accuracy))}). A reforçar: <strong>${escaparHTML(pior.label)}</strong> (${escaparHTML(formatPercentage(pior.accuracy))}).</p>`
+                        : ''}
+                    <ul class="subject-bars">
+                        ${materias.map(item => `
+                            <li>
+                                <div class="subject-bar-header">
+                                    <span>${escaparHTML(item.label)}</span>
+                                    <strong>${escaparHTML(formatPercentage(item.accuracy))} <small>(${item.correct}/${item.answered})</small></strong>
+                                </div>
+                                <div class="subject-bar" role="img" aria-label="${escaparHTML(item.label)}: ${escaparHTML(formatPercentage(item.accuracy))} de acertos">
+                                    <span class="subject-bar-fill level-${accuracyLevel(item.accuracy)}" data-width="${item.accuracy}"></span>
+                                </div>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </section>
+                <section class="stats-block" aria-labelledby="stats-evolution-title">
+                    <h3 id="stats-evolution-title">Evolução nos últimos simulados</h3>
+                    ${pontos.length
+                        ? `${buildEvolutionChart(pontos)}
+                           <p class="chart-legend"><span class="legend-line"></span> % de acertos <span class="legend-pass"></span> aprovação (${PASSING_PERCENTAGE}%) · eixo horizontal: ordem dos simulados</p>`
+                        : '<p class="history-unavailable">Sem dados suficientes.</p>'}
+                </section>`
+            }
         `;
-        bindHeaderEvents(app);
-        app.querySelector('#btn-retry-history').addEventListener('click', render);
+        container.querySelectorAll('[data-width]').forEach(barra => {
+            barra.style.width = `${Math.min(100, Math.max(0, Number(barra.dataset.width) || 0))}%`;
+        });
+    } catch (erro) {
+        if (!contaSecaoAtiva(container, 'stats')) return;
+        renderErroSecaoConta(container, erro, () => renderSecaoEstatisticas(container));
     }
 }
 
@@ -734,7 +824,6 @@ function getHeaderUsuarioHTML() {
                 <span class="user-badge"><strong>${escaparHTML(nomeUsuario)}</strong></span>
                 <div class="auth-buttons-header">
                     ${estaLogado ? `
-                        <button id="btn-dashboard" class="btn-nav-filled ${state.screen === 'HISTORY' ? 'is-active' : ''}" title="Histórico de Simulados" ${state.screen === 'HISTORY' ? 'aria-current="page"' : ''}>Histórico</button>
                         <button id="btn-account-nav" class="btn-nav-outline ${state.screen === 'ACCOUNT' ? 'is-active' : ''}" ${state.screen === 'ACCOUNT' ? 'aria-current="page"' : ''}>Minha conta</button>
                         ${localStorage.getItem('is_admin') === 'true'
                             ? `<button id="btn-admin-nav" class="btn-nav-outline ${state.screen === 'ADMIN' ? 'is-active' : ''}" ${state.screen === 'ADMIN' ? 'aria-current="page"' : ''}>Admin</button>`
@@ -771,12 +860,10 @@ function bindHeaderEvents(container) {
     const btnLogout = container.querySelector('#btn-logout');
     const btnLogin = container.querySelector('#btn-login-nav');
     const btnRegister = container.querySelector('#btn-register-nav');
-    const btnDashboard = container.querySelector('#btn-dashboard');
     const btnAccount = container.querySelector('#btn-account-nav');
     const btnAccountHome = container.querySelector('#btn-account-home');
     const btnAdmin = container.querySelector('#btn-admin-nav');
     const btnAdminHome = container.querySelector('#btn-admin-home');
-    const btnHistoryHome = container.querySelector('#btn-history-home');
 
     if (btnSettings && settingsPanel && settingsBackdrop) {
         btnSettings.addEventListener('click', () => {
@@ -819,16 +906,10 @@ function bindHeaderEvents(container) {
         });
     }
 
-    if (btnDashboard){
-        btnDashboard.addEventListener('click', () => {
-            state.screen = 'HISTORY';
-            render();
-        });
-    }
-
     if (btnAccount) {
         btnAccount.addEventListener('click', () => {
             state.screen = 'ACCOUNT';
+            state.accountSection = 'stats';
             render();
         });
     }
@@ -854,13 +935,6 @@ function bindHeaderEvents(container) {
         });
     }
 
-    if (btnHistoryHome) {
-        btnHistoryHome.addEventListener('click', () => {
-            state.screen = 'HOME';
-            render();
-        });
-    }
-
     if (btnLogin) {
         btnLogin.addEventListener('click', () => {
             state.screen = 'LOGIN';
@@ -876,81 +950,66 @@ function bindHeaderEvents(container) {
     }
 }
 
-async function renderTelaConta(app, headerHTML) {
-    app.innerHTML = `
-        ${headerHTML}
-        <section class="card">
-            <div class="history-heading">
-                <h1>Minha conta</h1>
-                <button id="btn-account-home" class="btn-nav-outline">← Início</button>
-            </div>
-            <p class="card-subtitle">Atualize seus dados ou altere sua senha.</p>
-            <p role="status">Carregando seus dados...</p>
-        </section>
-    `;
-    bindHeaderEvents(app);
+const SECOES_CONTA = [
+    ['stats', 'Estatísticas', 'Desempenho e evolução'],
+    ['history', 'Histórico', 'Simulados e revisão das questões'],
+    ['profile', 'Dados da conta', 'Nome e e-mail'],
+    ['password', 'Alterar senha', 'Troque sua senha de acesso'],
+];
+
+function alternarVisibilidadeSenhas(form) {
+    const alternador = form.querySelector('[data-toggle-passwords]');
+    if (!alternador) return;
+    alternador.addEventListener('change', () => {
+        form.querySelectorAll('input[data-secret]').forEach(campo => {
+            campo.type = alternador.checked ? 'text' : 'password';
+        });
+    });
+}
+
+async function renderSecaoPerfil(container) {
+    container.innerHTML = '<p role="status">Carregando seus dados...</p>';
 
     try {
         const perfil = await carregarPerfil();
-        if (state.screen !== 'ACCOUNT') return;
+        if (!contaSecaoAtiva(container, 'profile')) return;
         const estudante = perfil.estudante || perfil;
 
-        app.innerHTML = `
-            ${headerHTML}
-            <section class="card">
-                <div class="history-heading">
-                    <h1>Minha conta</h1>
-                    <button id="btn-account-home" class="btn-nav-outline">← Início</button>
+        container.innerHTML = `
+            <div class="account-panel-heading">
+                <div>
+                    <h2>Dados da conta</h2>
+                    <p class="card-subtitle">Para salvar alterações, confirme sua senha atual.</p>
                 </div>
-                <p class="card-subtitle">Para salvar alterações, confirme sua senha atual.</p>
-                <form id="account-form" class="auth-form">
-                    <div class="form-group">
-                        <label for="account-name">Nome</label>
-                        <input type="text" id="account-name" class="input-edicao" maxlength="120" value="${escaparHTML(estudante.nome)}" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="account-email">E-mail</label>
-                        <input type="email" id="account-email" class="input-edicao" maxlength="150" value="${escaparHTML(estudante.email)}" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="account-current-password">Senha atual</label>
-                        <input type="password" id="account-current-password" class="input-edicao" autocomplete="current-password" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="account-new-password">Nova senha <span>(opcional)</span></label>
-                        <input type="password" id="account-new-password" class="input-edicao" minlength="8" autocomplete="new-password">
-                    </div>
-                    <div class="form-group">
-                        <label for="account-confirm-password">Confirme a nova senha</label>
-                        <input type="password" id="account-confirm-password" class="input-edicao" minlength="8" autocomplete="new-password">
-                    </div>
-                    <button class="btn-primary btn-full" type="submit">Salvar alterações</button>
-                </form>
-            </section>
+            </div>
+            <form id="account-form" class="auth-form account-form">
+                <div class="form-group">
+                    <label for="account-name">Nome</label>
+                    <input type="text" id="account-name" class="input-edicao" maxlength="120" autocomplete="name" value="${escaparHTML(estudante.nome)}" required>
+                </div>
+                <div class="form-group">
+                    <label for="account-email">E-mail</label>
+                    <input type="email" id="account-email" class="input-edicao" maxlength="150" autocomplete="email" value="${escaparHTML(estudante.email)}" required>
+                </div>
+                <div class="form-group">
+                    <label for="account-current-password">Senha atual</label>
+                    <input type="password" id="account-current-password" class="input-edicao" autocomplete="current-password" data-secret required>
+                </div>
+                <label class="show-password"><input type="checkbox" data-toggle-passwords> Mostrar senha</label>
+                <button class="btn-primary btn-full" type="submit">Salvar alterações</button>
+            </form>
         `;
-        bindHeaderEvents(app);
 
-        const form = app.querySelector('#account-form');
+        const form = container.querySelector('#account-form');
+        alternarVisibilidadeSenhas(form);
         form.addEventListener('input', () => clearFieldErrors(form));
         form.addEventListener('submit', async event => {
             event.preventDefault();
-            const novaSenha = app.querySelector('#account-new-password').value;
-            const confirmaSenha = app.querySelector('#account-confirm-password').value;
-            if (novaSenha && novaSenha !== confirmaSenha) {
-                mostrarErroDeFormulario(form, 'As novas senhas não conferem.');
-                return;
-            }
-            if (!novaSenha && confirmaSenha) {
-                mostrarErroDeFormulario(form, 'Informe uma nova senha ou deixe os dois campos em branco.');
-                return;
-            }
-
             const payload = {
-                nome: app.querySelector('#account-name').value.trim(),
-                email: app.querySelector('#account-email').value.trim(),
-                senha_atual: app.querySelector('#account-current-password').value,
+                nome: form.querySelector('#account-name').value.trim(),
+                email: form.querySelector('#account-email').value.trim(),
+                senha_atual: form.querySelector('#account-current-password').value,
             };
-            if (novaSenha) payload.nova_senha = novaSenha;
 
             await withButtonLoading(form.querySelector('[type="submit"]'), async () => {
                 try {
@@ -958,32 +1017,122 @@ async function renderTelaConta(app, headerHTML) {
                     notify('Seus dados foram atualizados.', 'success');
                     render();
                 } catch (erro) {
-                    notify(erro.message || 'Não foi possível atualizar sua conta.', 'error');
+                    mostrarErroDeFormulario(form, erro.message || 'Não foi possível atualizar sua conta.');
                 }
             }, 'Salvando...');
         });
     } catch (erro) {
-        if (state.screen !== 'ACCOUNT') return;
-        if (!localStorage.getItem('token_oab')) {
-            state.screen = 'LOGIN';
-            render();
+        if (!contaSecaoAtiva(container, 'profile')) return;
+        renderErroSecaoConta(container, erro, () => renderSecaoPerfil(container));
+    }
+}
+
+function renderSecaoSenha(container) {
+    container.innerHTML = `
+        <div class="account-panel-heading">
+            <div>
+                <h2>Alterar senha</h2>
+                <p class="card-subtitle">Use pelo menos 8 caracteres e evite senhas óbvias. Ao trocar, os outros dispositivos precisarão entrar novamente.</p>
+            </div>
+        </div>
+        <form id="password-form" class="auth-form account-form">
+            <div class="form-group">
+                <label for="password-current">Senha atual</label>
+                <input type="password" id="password-current" class="input-edicao" autocomplete="current-password" data-secret required>
+            </div>
+            <div class="form-group">
+                <label for="password-new">Nova senha</label>
+                <input type="password" id="password-new" class="input-edicao" minlength="8" maxlength="128" autocomplete="new-password" data-secret required>
+            </div>
+            <div class="form-group">
+                <label for="password-confirm">Confirme a nova senha</label>
+                <input type="password" id="password-confirm" class="input-edicao" minlength="8" maxlength="128" autocomplete="new-password" data-secret required>
+            </div>
+            <label class="show-password"><input type="checkbox" data-toggle-passwords> Mostrar senhas</label>
+            <button class="btn-primary btn-full" type="submit">Alterar senha</button>
+        </form>
+    `;
+
+    const form = container.querySelector('#password-form');
+    alternarVisibilidadeSenhas(form);
+    form.addEventListener('input', () => clearFieldErrors(form));
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const atual = form.querySelector('#password-current').value;
+        const nova = form.querySelector('#password-new').value;
+        const confirmacao = form.querySelector('#password-confirm').value;
+        if (nova !== confirmacao) {
+            mostrarErroDeFormulario(form, 'As novas senhas não conferem.');
             return;
         }
-        console.error('Erro ao carregar os dados da conta:', erro);
-        app.innerHTML = `
-            ${headerHTML}
-            <section class="card history-error">
-                <div class="history-heading">
-                    <h1>Não foi possível carregar sua conta</h1>
-                    <button id="btn-account-home" class="btn-nav-outline">← Início</button>
-                </div>
-                <p>${escaparHTML(erro.message || 'Tente novamente em alguns instantes.')}</p>
-                <button class="btn-primary" id="btn-retry-account">Tentar novamente</button>
-            </section>
-        `;
-        bindHeaderEvents(app);
-        app.querySelector('#btn-retry-account').addEventListener('click', render);
+        if (nova === atual) {
+            mostrarErroDeFormulario(form, 'A nova senha deve ser diferente da senha atual.');
+            return;
+        }
+
+        await withButtonLoading(form.querySelector('[type="submit"]'), async () => {
+            try {
+                await atualizarPerfil({ senha_atual: atual, nova_senha: nova });
+                notify('Senha alterada com sucesso.', 'success');
+                form.reset();
+            } catch (erro) {
+                mostrarErroDeFormulario(form, erro.message || 'Não foi possível alterar a senha.');
+            }
+        }, 'Salvando...');
+    });
+}
+
+function renderTelaConta(app, headerHTML) {
+    if (!SECOES_CONTA.some(([id]) => id === state.accountSection)) {
+        state.accountSection = 'stats';
     }
+
+    app.innerHTML = `
+        ${headerHTML}
+        <section class="card account-card">
+            <div class="history-heading">
+                <div>
+                    <h1>Minha conta</h1>
+                    <p class="card-subtitle">Estatísticas, histórico e configurações em um só lugar.</p>
+                </div>
+                <button id="btn-account-home" class="btn-nav-outline">← Início</button>
+            </div>
+            <div class="account-layout">
+                <nav class="account-nav" aria-label="Seções da conta">
+                    ${SECOES_CONTA.map(([id, titulo, descricao]) => `
+                        <button type="button" class="account-nav-item" data-account-section="${id}">
+                            <strong>${titulo}</strong>
+                            <span>${descricao}</span>
+                        </button>
+                    `).join('')}
+                </nav>
+                <div id="account-panel" class="account-panel" tabindex="-1"></div>
+            </div>
+        </section>
+    `;
+    bindHeaderEvents(app);
+
+    const painel = app.querySelector('#account-panel');
+    const botoes = app.querySelectorAll('[data-account-section]');
+    const abrirSecao = (secao, moverFoco = false) => {
+        state.accountSection = secao;
+        botoes.forEach(botao => {
+            const ativo = botao.dataset.accountSection === secao;
+            botao.classList.toggle('is-active', ativo);
+            if (ativo) botao.setAttribute('aria-current', 'page');
+            else botao.removeAttribute('aria-current');
+        });
+        if (secao === 'stats') renderSecaoEstatisticas(painel);
+        else if (secao === 'history') renderSecaoHistorico(painel);
+        else if (secao === 'profile') renderSecaoPerfil(painel);
+        else renderSecaoSenha(painel);
+        if (moverFoco) painel.focus({ preventScroll: true });
+    };
+
+    botoes.forEach(botao => {
+        botao.addEventListener('click', () => abrirSecao(botao.dataset.accountSection, true));
+    });
+    abrirSecao(state.accountSection);
 }
 
 export function render() {
@@ -993,7 +1142,12 @@ export function render() {
         adminRefreshTimer = null;
     }
     const app = document.getElementById('app');
-    app.classList.toggle('history-screen', state.screen === 'HISTORY' || state.screen === 'ADMIN');
+    // O antigo histórico agora vive dentro de "Minha conta".
+    if (state.screen === 'HISTORY') {
+        state.screen = 'ACCOUNT';
+        state.accountSection = 'history';
+    }
+    app.classList.toggle('history-screen', state.screen === 'ACCOUNT' || state.screen === 'ADMIN');
     const headerHTML = getHeaderUsuarioHTML();
 
     // --- TELA: HOME ---
@@ -1443,14 +1597,6 @@ export function render() {
                 }
             }, 'Redefinindo...');
         });
-    }
-    else if (state.screen === 'HISTORY') {
-        if (!localStorage.getItem('token_oab')) {
-            state.screen = 'LOGIN';
-            render();
-            return;
-        }
-        renderTelaHistorico(app, headerHTML);
     }
     else if (state.screen === 'ADMIN') {
         if (localStorage.getItem('is_admin') !== 'true') {
