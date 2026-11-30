@@ -93,6 +93,14 @@ As questões não são obtidas pela API. Os arquivos ficam em `public/data/` e s
 
 O formato esperado é um objeto JSON com a propriedade `questoes` contendo uma lista de questões. O frontend filtra essa lista pela matéria selecionada. Para adicionar ou atualizar uma edição, basta colocar o arquivo correspondente nessa pasta: a lista de edições da tela inicial é gerada a partir desses arquivos pelo plugin em [`vite.config.js`](vite.config.js), e a edição mais recente vem selecionada por padrão. Com `npm run dev` rodando, a página recarrega sozinha ao adicionar ou remover um arquivo.
 
+Ao adicionar uma edição nova (ou corrigir um gabarito), atualize também o gabarito do backend, senão a API recusa salvar simulados dessa edição. Na pasta do [simu-oab-backend](https://github.com/DanilloTeod/simu-oab-backend), com os dois repositórios lado a lado:
+
+```bash
+python scripts/gerar_gabaritos.py ../simu-oab/public/data
+```
+
+Depois faça commit do arquivo gerado, `app/data/gabaritos.json`, no backend.
+
 ## Testes
 
 Execute os testes de lógica do frontend e a compilação:
