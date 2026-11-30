@@ -2,6 +2,7 @@
 import { state } from "./state.js";
 import { notify } from "./notifications.js";
 import { getQuestionsForSimulation } from "./exam.js";
+import { resolveReviewQuestions } from "./review.js";
 
 const API_BASE_URL = import.meta.env.DEV
     ? 'http://127.0.0.1:5000'
@@ -17,12 +18,26 @@ function limparDadosSessao() {
 }
 
 export async function loadQuestions(edicao){
+    if (state.simulationMode === 'review') {
+        return loadReviewQuestions(state.reviewQueue);
+    }
     const questions = await loadEditionQuestions(edicao);
     return getQuestionsForSimulation(
         questions,
         state.simulationMode,
         state.subject,
     );
+}
+
+
+// Carrega as questões da fila de revisão, que podem vir de várias edições.
+export async function loadReviewQuestions(queue) {
+    const editions = [...new Set((queue || []).map(item => String(item.edition)))];
+    const loaded = await Promise.all(editions.map(async edition => [
+        edition,
+        await loadEditionQuestions(edition),
+    ]));
+    return resolveReviewQuestions(queue, new Map(loaded));
 }
 
 
@@ -211,6 +226,60 @@ export async function carregarEstatisticas() {
     }
     if (!resposta.ok) throw new Error(dados.erro || 'Não foi possível carregar suas estatísticas.');
     return dados;
+}
+
+
+export async function carregarErrosPendentes() {
+    const token = localStorage.getItem('token_oab');
+    if (!token) throw new Error('Entre na sua conta para revisar seus erros.');
+
+    const resposta = await fetch(`${API_BASE_URL}/api/revisao/erros`, {
+        headers: { 'Authorization': `Bearer ${token}` },
+    });
+    const dados = await resposta.json();
+    if (resposta.status === 401 || resposta.status === 422) {
+        limparDadosSessao();
+    }
+    if (!resposta.ok) throw new Error(dados.erro || 'Não foi possível carregar suas questões erradas.');
+    return dados;
+}
+
+
+export async function enviarRevisao(arrayAnswers) {
+    const token = localStorage.getItem('token_oab');
+    if (!token) {
+        notify('Entre na sua conta para salvar sua revisão.', 'info');
+        return false;
+    }
+    if (!arrayAnswers.length) return false;
+
+    try {
+        const resposta = await fetch(`${API_BASE_URL}/api/revisao/salvar`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
+            },
+            body: JSON.stringify({ answers: arrayAnswers }),
+        });
+        const dados = await resposta.json();
+
+        if (resposta.status === 401 || resposta.status === 422) {
+            limparDadosSessao();
+            notify('Sua sessão expirou. Entre novamente para continuar.', 'error');
+            return false;
+        }
+        if (!resposta.ok) {
+            notify(dados.erro || 'Não foi possível salvar a revisão. Tente novamente.', 'error');
+            return false;
+        }
+        notify('Revisão salva. Questões acertadas saíram da sua lista de erros.', 'success');
+        return true;
+    } catch (erro) {
+        console.error('Erro ao enviar revisão:', erro);
+        notify('Não foi possível conectar ao servidor. Tente novamente mais tarde.', 'error');
+        return false;
+    }
 }
 
 
