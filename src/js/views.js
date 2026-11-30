@@ -40,7 +40,14 @@ import {
     formatPercentage,
     mergeSubjects,
 } from "./stats.js";
-import { getExamSubjects, getSubjectLabel, getTimerOptions } from "./exam.js";
+import {
+    getCorrectOption,
+    getExamSubjects,
+    getSubjectLabel,
+    getTimerOptions,
+    isAnswerCorrect,
+    isQuestionAnnulled,
+} from "./exam.js";
 import {
     REVIEW_SIZE_OPTIONS,
     buildReviewQueue,
@@ -104,6 +111,8 @@ function finalizarSimulado(tempoEsgotado = false) {
     render();
 }
 
+const COR_ANULADA = '#f59e0b';
+const TEXTO_QUESTAO_ANULADA = 'Esta questão foi anulada pela banca. No Exame da OAB, questões anuladas são pontuadas para todos os candidatos, por isso ela conta como acerto qualquer que seja a alternativa marcada.';
 // Questão respondida na posição `index`. Na revisão as questões vêm de
 // edições diferentes, então o número sozinho não basta para identificá-la.
 function questaoRespondida(questoes, index) {
@@ -190,16 +199,20 @@ function renderQuestaoHistorico(resposta, questoes, numeroQuestao, edicao) {
         (!resposta.subject || item.materia === resposta.subject)
     );
     const alternativaMarcada = String(resposta.selected_option || '').toLowerCase();
-    const gabarito = String(questao?.correta || '').toLowerCase();
+    const anulada = Boolean(questao) && isQuestionAnnulled(questao);
+    const gabarito = getCorrectOption(questao);
     const acertou = gabarito
         ? alternativaMarcada === gabarito
         : Boolean(resposta.is_correct);
-    const status = gabarito
-        ? (acertou ? 'history-status-correct' : 'history-status-incorrect')
-        : 'history-status-unknown';
-    const textoStatus = gabarito
-        ? (acertou ? 'Acertou' : 'Errou')
-        : 'Gabarito indisponível';
+    let status = 'history-status-unknown';
+    let textoStatus = 'Gabarito indisponível';
+    if (anulada) {
+        status = 'history-status-annulled';
+        textoStatus = 'Anulada';
+    } else if (gabarito) {
+        status = acertou ? 'history-status-correct' : 'history-status-incorrect';
+        textoStatus = acertou ? 'Acertou' : 'Errou';
+    }
 
     let alternativasHTML = '';
     if (questao?.alternativas) {
@@ -1853,9 +1866,16 @@ export function render() {
             state.totalQuestions = questoes.length;
             const questao = questoes[state.currentIndex];
             const letters = ['a', 'b', 'c', 'd'];
-            const correta = String(questao.correta || '').toLowerCase();
+            const anulada = isQuestionAnnulled(questao);
+            const correta = getCorrectOption(questao);
             const alternativaCorreta = questao.alternativas?.[correta];
-            const respostaHTML = `
+            const respostaHTML = anulada
+                ? `
+                <strong>Questão anulada.</strong>
+                <p>${escaparHTML(TEXTO_QUESTAO_ANULADA)}</p>
+                ${questao.comentario ? `<div>${formatarComentario(questao.comentario)}</div>` : ''}
+            `
+                : `
                 <strong>Resposta correta: ${escaparHTML(correta.toUpperCase())}.</strong>
                 ${alternativaCorreta ? `<p>${escaparHTML(alternativaCorreta)}</p>` : ''}
                 <div>${formatarComentario(questao.comentario)}</div>
@@ -1871,6 +1891,7 @@ export function render() {
             });
 
             container.innerHTML = `
+            ${anulada ? `<p class="question-annulled-badge" role="note">Questão anulada pela banca: vale ponto para todos.</p>` : ''}
             <p class="enunciado"><strong> Questão ${questao.id} (${edicaoDaQuestao(questao)}º Exame OAB 1ª Fase). </strong>${questao.enunciado}</p>
             <div class="container-alternativas">
                 ${buttonsHTML}
@@ -1907,7 +1928,7 @@ export function render() {
                 userState.questionId.push(questao.id);
                 
                 let acertou = false;
-                if (userState.answers[state.currentIndex].toLowerCase() === questao.correta.toLowerCase()){
+                if (isAnswerCorrect(questao, state.selectedAnswer)){
                     state.correctAnswers++;
                     userState.correctAnswers++;
                     acertou = true;
@@ -1994,12 +2015,13 @@ export function render() {
             userState.answers.forEach((answer, index) => {
                 const qOriginal = questaoRespondida(questoes, index);
 
-                const acertou = answer.toLowerCase() == qOriginal.correta.toLowerCase();
-                const corBorda = acertou ? '#22c55e' : '#ef4444';
+                const anulada = isQuestionAnnulled(qOriginal);
+                const acertou = isAnswerCorrect(qOriginal, answer);
+                const corBorda = anulada ? COR_ANULADA : (acertou ? '#22c55e' : '#ef4444');
                 const classeAtiva = index === state.currentResultIndex ? 'ativo' : '';
 
                 gridBotoesHTML += `
-                    <button class="btn-grid-questao ${classeAtiva}" data-index="${index}" style="border-bottom: 3px solid ${corBorda};">
+                    <button class="btn-grid-questao ${classeAtiva}" data-index="${index}" style="border-bottom: 3px solid ${corBorda};"${anulada ? ' title="Questão anulada"' : ''}>
                         ${index + 1}
                     </button>
                 `;
@@ -2009,9 +2031,13 @@ export function render() {
             const qOriginalAtual = questaoRespondida(questoes, indexAtual);
             const respostaUsuario = userState.answers[indexAtual];
 
-            const acertouAtual = respostaUsuario.toLowerCase() === qOriginalAtual.correta.toLowerCase();
-            const corBordaDetalhe = acertouAtual ? '#22c55e' : '#ef4444';
-            const corFundoDetalhe = acertouAtual ? 'rgba(34, 197, 94, 0.05)' : 'rgba(239, 68, 68, 0.07)';
+            const anuladaAtual = isQuestionAnnulled(qOriginalAtual);
+            const corretaAtual = getCorrectOption(qOriginalAtual);
+            const acertouAtual = isAnswerCorrect(qOriginalAtual, respostaUsuario);
+            const corBordaDetalhe = anuladaAtual ? COR_ANULADA : (acertouAtual ? '#22c55e' : '#ef4444');
+            const corFundoDetalhe = anuladaAtual
+                ? 'rgba(245, 158, 11, 0.07)'
+                : (acertouAtual ? 'rgba(34, 197, 94, 0.05)' : 'rgba(239, 68, 68, 0.07)');
 
             let alternativasHTML = '';
             ['a', 'b', 'c', 'd'].forEach(letra => {
@@ -2057,9 +2083,13 @@ export function render() {
 
                             <div class="gabarito-rodape">
                                 <span>Sua resposta: <strong style="color: ${corBordaDetalhe}; font-size: 1.1rem;">${respostaUsuario.toUpperCase()}</strong></span>
-                                <span class="gabarito-badge">Correta: <strong style="color: #4ade80; font-size: 1.1rem;">${qOriginalAtual.correta.toUpperCase()}</strong></span>
+                                ${anuladaAtual
+                                    ? `<span class="gabarito-badge">Gabarito: <strong style="color: ${COR_ANULADA}; font-size: 1.1rem;">Anulada</strong></span>`
+                                    : `<span class="gabarito-badge">Correta: <strong style="color: #4ade80; font-size: 1.1rem;">${corretaAtual.toUpperCase()}</strong></span>`
+                                }
                             </div>
 
+                            ${anuladaAtual ? `<p class="question-annulled-badge" role="note">${escaparHTML(TEXTO_QUESTAO_ANULADA)}</p>` : ''}
                             <div class="gabarito-comentario">
                                 <strong>Gabarito Detalhado:</strong>
                                 <p>${formatarComentario(qOriginalAtual.comentario)}</p>

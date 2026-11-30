@@ -76,3 +76,41 @@ test('prova completa exibe horas, minutos e segundos no cronômetro', () => {
     assert.equal(formatarTempo(3_599, true), '00:59:59');
     assert.equal(formatarTempo(3_599), '59:59');
 });
+
+test('questão anulada (correta: null) não quebra e conta como acerto', async () => {
+    const { isQuestionAnnulled, getCorrectOption, isAnswerCorrect } = await import('../src/js/exam.js');
+    const questions = await loadExam(47);
+    const anulada = questions.find(question => question.id === 47);
+
+    assert.equal(anulada.correta, null);
+    assert.equal(isQuestionAnnulled(anulada), true);
+    assert.equal(getCorrectOption(anulada), '');
+    for (const letra of ['a', 'b', 'c', 'd']) {
+        assert.equal(isAnswerCorrect(anulada, letra), true);
+    }
+
+    const normal = { correta: 'C' };
+    assert.equal(isQuestionAnnulled(normal), false);
+    assert.equal(getCorrectOption(normal), 'c');
+    assert.equal(isAnswerCorrect(normal, 'c'), true);
+    assert.equal(isAnswerCorrect(normal, 'a'), false);
+    assert.equal(isQuestionAnnulled(null), false);
+
+    for (const [edition, id] of [[40, 5], [42, 43]]) {
+        const marcada = (await loadExam(edition)).find(question => question.id === id);
+        assert.equal(isQuestionAnnulled(marcada), true, `edição ${edition}, questão ${id}`);
+        assert.equal(isAnswerCorrect(marcada, 'b'), true, `edição ${edition}, questão ${id}`);
+    }
+    assert.equal(isQuestionAnnulled({ correta: '*' }), true);
+    assert.equal(isQuestionAnnulled({ correta: 'anulada' }), true);
+    assert.equal(isAnswerCorrect(undefined, 'a'), false);
+});
+
+test('todas as questões da edição 47 têm comentário', async () => {
+    const questions = await loadExam(47);
+    const semComentario = questions
+        .filter(question => !String(question.comentario ?? '').trim())
+        .map(question => question.id);
+
+    assert.deepEqual(semComentario, []);
+});

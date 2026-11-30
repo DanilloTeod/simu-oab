@@ -10,7 +10,8 @@
         "c": "Fabrício não pode ser responsabilizado pelos danos causados ao Banco Alfa, pois a sua sociedade individual de advocacia limita a sua responsabilidade pessoal pelas ações no exercício da advocacia.",
         "d": "A responsabilidade de Fabrício pelos danos causados ao Banco Alfa é limitada, devendo ser assumida apenas pela sociedade individual de advocacia, uma vez que a sociedade detém a personalidade jurídica."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da responsabilidade civil do advogado titular de sociedade individual de advocacia. Nos termos do art. 17 do EAOAB, “além da sociedade, o sócio e o titular da sociedade individual de advocacia respondem subsidiária e ilimitadamente pelos danos causados aos clientes por ação ou omissão no exercício da advocacia, sem prejuízo da responsabilidade disciplinar em que possam incorrer”. A alternativa A está correta. Reproduz exatamente a regra do art. 17 do EAOAB: a responsabilidade de Fabrício é subsidiária e ilimitada, e a perda dos prazos ainda pode gerar apuração disciplinar (art. 34, IX, do EAOAB). A alternativa B está incorreta. A responsabilidade do titular não é solidária, mas subsidiária: primeiro responde o patrimônio da sociedade. A alternativa C está incorreta. A constituição de sociedade individual de advocacia não afasta a responsabilidade pessoal do titular pelos danos causados ao cliente. A alternativa D está incorreta. A responsabilidade do titular não é limitada; o art. 17 do EAOAB prevê expressamente que ela é ilimitada, ainda que subsidiária."
     },
     {
       "id": 2,
@@ -22,7 +23,8 @@
         "c": "Johannes pode atuar livremente como advogado no processo judicial, por já possuir inscrição válida na Finlândia, desde que comprove a sua habilitação perante o Juízo brasileiro.",
         "d": "Johannes poderá ajuizar a ação como parte autora sem necessidade de advogado, visto que os danos materiais e hospitalares são direitos disponíveis que dispensam a assistência jurídica em juízo comum."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata dos requisitos para o exercício da advocacia no Brasil. Segundo o art. 3º do EAOAB, “o exercício da atividade de advocacia no território brasileiro e a denominação de advogado são privativos dos inscritos na Ordem dos Advogados do Brasil”. O estrangeiro graduado no exterior precisa revalidar o diploma e cumprir os requisitos do art. 8º do EAOAB para se inscrever; sem inscrição, pode no máximo atuar como consultor em direito estrangeiro (Provimento 91/2000 do CFOAB), sem postular em juízo. A alternativa A está incorreta. A inscrição suplementar pressupõe inscrição principal em alguma Seccional da OAB, que Johannes não possui. A alternativa B está correta. A habilitação na Finlândia não autoriza a advocacia no Brasil sem inscrição na OAB. A alternativa C está incorreta. Não basta comprovar a habilitação estrangeira perante o juízo; a capacidade postulatória decorre da inscrição na OAB. A alternativa D está incorreta. Fora dos Juizados Especiais e das demais exceções legais, a parte precisa ser representada por advogado (art. 103 do CPC), e a natureza disponível do direito não dispensa essa exigência."
     },
     {
       "id": 3,
@@ -34,7 +36,8 @@
         "c": "Pedro não poderá atuar judicialmente sem a apresentação da procuração assinada por Benício, pois a outorga do mandato é imprescindível para a validade de qualquer petição inicial.",
         "d": "Pedro poderá atuar imediatamente sem a procuração, devendo apresentar o documento no prazo máximo de 15 dias, prorrogável por igual período, conforme previsto no Estatuto da OAB."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da atuação do advogado sem procuração em caso de urgência. O art. 5º, § 1º, do EAOAB dispõe: “O advogado, afirmando urgência, pode atuar sem procuração, obrigando-se a apresentá-la no prazo de quinze dias, prorrogável por igual período”. No mesmo sentido, o art. 104 do CPC. A alternativa A está incorreta. A ausência de procuração não impede a postulação em caso de urgência, justamente por força do art. 5º, § 1º, do EAOAB. A alternativa B está incorreta. A dispensa é temporária: a procuração deve ser juntada em 15 dias, prorrogáveis por mais 15. A alternativa C está incorreta. A lei admite a prática de atos urgentes sem o mandato escrito, com juntada posterior. A alternativa D está correta. Pedro pode ajuizar imediatamente a ação com pedido de tutela de urgência e deverá apresentar a procuração no prazo de 15 dias, prorrogável por igual período."
     },
     {
       "id": 4,
@@ -46,7 +49,8 @@
         "c": "Tiago pode recusar-se a depor sobre os fatos relacionados ao caso, independentemente de autorização de Otávio, pois tal depoimento estaria acobertado pelo sigilo profissional.",
         "d": "Tiago está obrigado a prestar depoimento como testemunha, pois a prestação de serviços para a empresa de Otávio não se confunde com o sigilo profissional mantido em relação à defesa pessoal do acusado."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata do sigilo profissional e do direito de recusa a depor. O art. 7º, XIX, do EAOAB garante ao advogado o direito de “recusar-se a depor como testemunha em processo no qual funcionou ou deva funcionar, ou sobre fato relacionado com pessoa de quem seja ou foi advogado, mesmo quando autorizado ou solicitado pelo constituinte, bem como sobre fato que constitua sigilo profissional”. O art. 38 do Código de Ética reforça essa regra. A alternativa A está incorreta. A autorização do cliente não obriga o advogado a depor; a recusa é possível mesmo quando o constituinte autoriza ou solicita. A alternativa B está incorreta. A recusa não depende de autorização prévia do Tribunal de Ética e Disciplina. A alternativa C está correta. Tiago funcionou no processo e conhece os fatos em razão da advocacia exercida para Otávio e sua empresa, de modo que pode recusar-se a depor. A alternativa D está incorreta. O sigilo alcança fatos relacionados a pessoa de quem o advogado seja ou tenha sido advogado, inclusive os conhecidos na prestação de serviços à empresa do cliente."
     },
     {
       "id": 5,
@@ -58,7 +62,8 @@
         "c": "Arnaldo não incorrerá em qualquer irregularidade no exercício da advocacia, desde que não postule contra ou a favor das pessoas jurídicas de direito público, empresas públicas, sociedades de economia mista, fundações públicas, entidades paraestatais ou empresas concessionárias ou permissionárias de serviço público, vinculadas a qualquer das esferas de governo (municipal, estadual ou federal).",
         "d": "Arnaldo somente incorrerá em irregularidade no exercício da advocacia se postular contra ou a favor das pessoas jurídicas de direito público, empresas públicas, sociedades de economia mista, fundações públicas, entidades paraestatais ou empresas concessionárias ou permissionárias de serviço público, vinculadas à União, não existindo vedação de atuação em face de entidades estaduais ou municipais."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata das incompatibilidades e dos impedimentos para o exercício da advocacia. Somente os membros das Mesas do Poder Legislativo e seus substitutos legais exercem atividade incompatível com a advocacia (art. 28, I, do EAOAB). Os demais parlamentares estão apenas impedidos, nos termos do art. 30, II, do EAOAB: “os membros do Poder Legislativo, em seus diferentes níveis, contra ou a favor das pessoas jurídicas de direito público, empresas públicas, sociedades de economia mista, fundações públicas, entidades paraestatais ou empresas concessionárias ou permissionárias de serviço público”. A alternativa A está incorreta. Arnaldo não integra a Mesa, logo não há incompatibilidade e não é caso de cancelamento da inscrição. A alternativa B está incorreta. Também não é caso de licença, que se aplica a quem passa a exercer atividade incompatível em caráter temporário (art. 12, II, do EAOAB). A alternativa C está correta. Arnaldo pode advogar, observando o impedimento do art. 30, II, que alcança entidades de qualquer esfera de governo. A alternativa D está incorreta. O impedimento do art. 30, II, abrange os entes de todos os níveis, e não apenas os vinculados à União."
     },
     {
       "id": 6,
@@ -70,7 +75,8 @@
         "c": "Pode ser mantida, se o advogado João concordar expressamente com a publicidade e a infração praticada não for infamante, tornando desnecessária a manutenção do sigilo legal.",
         "d": "Está incorreta, porque o processo disciplinar deve tramitar em sigilo até o seu término, e somente as partes, seus defensores e a autoridade judiciária competente têm acesso às suas informações."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata do sigilo do processo disciplinar. O art. 72, § 2º, do EAOAB determina que “o processo disciplinar tramita em sigilo, até o seu término, só tendo acesso às suas informações as partes, seus defensores e a autoridade judiciária competente”. A alternativa A está incorreta. A lei impõe o sigilo, que não pode ser afastado com base no princípio da publicidade. A alternativa B está incorreta. Nem o relator nem a presidência do Tribunal de Ética têm competência para afastar o sigilo legal. A alternativa C está incorreta. A concordância do representado não autoriza a publicidade do processo antes do seu término. A alternativa D está correta. A decisão de Paulo contraria o art. 72, § 2º, do EAOAB."
     },
     {
       "id": 7,
@@ -82,7 +88,8 @@
         "c": "José está incorreto, pois a aposentadoria compulsória não é sanção disciplinar prevista no Estatuto da OAB, enquanto Antônio está totalmente correto ao afirmar que as sanções disciplinares são censura pública, suspensão, exclusão e multa.",
         "d": "José está correto ao afirmar que a aposentadoria compulsória pode ser aplicada como sanção disciplinar a advogados empregados, enquanto Antônio erra ao afirmar que a multa está entre as sanções disciplinares previstas no Estatuto da OAB."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata das sanções disciplinares previstas no EAOAB. Segundo o art. 35 do EAOAB, as sanções disciplinares consistem em censura, suspensão, exclusão e multa. O parágrafo único do mesmo artigo determina que as sanções constem dos assentamentos do inscrito após o trânsito em julgado, “não podendo ser objeto de publicidade a de censura”. A alternativa A está incorreta. A aposentadoria compulsória não é sanção prevista para advogados (é sanção típica da magistratura). A alternativa B está correta. José erra ao mencionar a aposentadoria compulsória, e Antônio erra ao falar em censura “pública”, pois a censura não pode ser divulgada. A alternativa C está incorreta. Antônio não está totalmente correto, já que a censura não é pública. A alternativa D está incorreta. A aposentadoria compulsória não existe como sanção ao advogado, e a multa está expressamente prevista no art. 35, IV, do EAOAB."
     },
     {
       "id": 8,
@@ -94,7 +101,8 @@
         "c": "Rogério deverá promover a inscrição suplementar apenas no Conselho Seccional de Pernambuco, pois a atuação em dois processos nessa unidade federativa já caracteriza exercício habitual da advocacia naquele território.",
         "d": "Rogério deverá promover a inscrição suplementar tanto no Conselho Seccional de Pernambuco quanto no do Rio Grande do Norte, pois qualquer atuação profissional fora do território da inscrição principal exige a inscrição suplementar."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da inscrição suplementar. Conforme o art. 10, § 2º, do EAOAB, “além da principal, o advogado deve promover a inscrição suplementar nos Conselhos Seccionais em cujos territórios passar a exercer habitualmente a profissão, considerando-se habitualidade a intervenção judicial que exceder de cinco causas por ano”. A alternativa A está incorreta. O limite legal é de cinco causas por ano, e não de três; quatro causas em Natal não caracterizam habitualidade. A alternativa B está correta. Duas causas em Pernambuco e quatro no Rio Grande do Norte não excedem cinco por ano em cada Seccional, então a inscrição suplementar é dispensada. A alternativa C está incorreta. Dois processos não caracterizam exercício habitual. A alternativa D está incorreta. Não é qualquer atuação fora da Seccional principal que exige inscrição suplementar, mas apenas a habitual."
     },
     {
       "id": 9,
@@ -106,7 +114,8 @@
         "c": "O positivismo jurídico sustenta que a validade da lei depende de sua conformidade com os princípios morais universais, razão pela qual a norma deve ser invalidada.",
         "d": "O jusnaturalismo sustenta que existem direitos anteriores e superiores ao direito positivo, que podem fundamentar a contestação de leis injustas, enquanto o positivismo jurídico, em sua forma clássica, separa a validade da lei de seu conteúdo moral."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata das correntes do jusnaturalismo e do positivismo jurídico. O jusnaturalismo sustenta a existência de um direito natural, anterior e superior ao direito posto, que serve de parâmetro para avaliar a justiça das leis e pode fundamentar a resistência a leis injustas. O positivismo jurídico clássico (Kelsen, Hart, Bobbio) separa direito e moral: a validade da norma decorre da sua produção conforme as regras do ordenamento, e não da justiça do seu conteúdo. A alternativa A está incorreta. A obediência a toda lei regularmente aprovada, independentemente do conteúdo moral, é tese associada ao positivismo, não ao jusnaturalismo. A alternativa B está incorreta. As correntes divergem justamente nesse ponto; o jusnaturalismo condiciona a validade ou legitimidade da lei à sua conformidade com o direito natural. A alternativa C está incorreta. Atrelar a validade da lei a princípios morais universais é próprio do jusnaturalismo, não do positivismo. A alternativa D está correta. Descreve com precisão as duas correntes e explica o argumento dos cidadãos do enunciado, de matriz jusnaturalista."
     },
     {
       "id": 10,
@@ -118,7 +127,8 @@
         "c": "A vontade geral, por visar ao interesse comum, impõe a generalidade e a abstração das leis, sendo incompatível com a produção normativa voltada aos destinatários determinados ou interesses setoriais.",
         "d": "A vontade geral coincide com a vontade da maioria, desde que formalmente expressa por meio do procedimento legislativo, sendo irrelevante a distinção entre interesse comum e interesses particulares."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata do conceito de vontade geral em Rousseau. Para Rousseau, a vontade geral tende sempre ao bem comum e não se confunde com a vontade de todos, que é a soma das vontades particulares. Por isso, a lei, expressão da vontade geral, deve ser geral quanto à origem e quanto ao objeto: o povo estatui sobre todo o povo, considerando os súditos em conjunto e as ações em abstrato, nunca um homem ou uma ação particular (O Contrato Social, Livro II, cap. VI). A alternativa A está incorreta. A vontade geral não pode legitimar leis de conteúdo particularizado; quando o objeto é particular, já não há vontade geral. A alternativa B está incorreta. A vontade geral não é mero consenso majoritário e não legitima interesses que contrariem o bem comum. A alternativa C está correta. Por visar ao interesse comum, a vontade geral exige leis gerais e abstratas, incompatíveis com destinatários determinados ou interesses setoriais. A alternativa D está incorreta. Rousseau distingue expressamente vontade geral e vontade de todos, de modo que a distinção entre interesse comum e interesses particulares é central."
     },
     {
       "id": 11,
@@ -130,7 +140,8 @@
         "c": "Não observa a disciplina constitucional aplicável ao tema, pois a iniciativa para a criação das novas Varas Judiciárias, nas circunstâncias apresentadas, compete privativamente ao Tribunal de Justiça do Estado Alfa, não ao Governador.",
         "d": "É dissonante do sistema constitucional brasileiro, pois a criação de novas Varas Judiciárias deve ser promovida por iniciativa de parlamentares ou do próprio Poder Judiciário, cabendo ao Poder Legislativo a análise da respectiva proposição."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata da iniciativa legislativa reservada ao Poder Judiciário. O art. 96, II, “d”, da CRFB/88 atribui ao Supremo Tribunal Federal, aos Tribunais Superiores e aos Tribunais de Justiça propor ao Poder Legislativo respectivo “a alteração da organização e da divisão judiciárias”, o que inclui a criação de novas varas. A matéria também se relaciona com a autonomia administrativa do Judiciário (art. 99 da CRFB/88). Lei de iniciativa do Governador sobre o tema padece de vício formal de iniciativa, e a sanção não convalida o vício. A alternativa A está incorreta. O Governador não tem iniciativa para criar varas judiciárias. A alternativa B está incorreta. A concordância prévia do Tribunal não supre o vício; a iniciativa é privativa do próprio Tribunal de Justiça. A alternativa C está correta. A lei é formalmente inconstitucional por vício de iniciativa. A alternativa D está incorreta. Os parlamentares também não têm iniciativa para essa matéria, que é reservada ao Tribunal de Justiça."
     },
     {
       "id": 12,
@@ -142,7 +153,8 @@
         "c": "A intervenção é constitucional, desde que previamente autorizada pelo Tribunal de Justiça do Estado Beta, pois interfere na autonomia política do ente municipal (Município Alfa) e exige controle jurisdicional.",
         "d": "Trata-se de hipótese de inconstitucionalidade formal, uma vez que qualquer intervenção estadual deve ser previamente submetida ao crivo do Poder Legislativo estadual para assegurar o princípio da separação de Poderes."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da intervenção estadual nos Municípios. O art. 35, III, da CRFB/88 autoriza o Estado a intervir em seus Municípios quando “não tiver sido aplicado o mínimo exigido da receita municipal na manutenção e desenvolvimento do ensino e nas ações e serviços públicos de saúde”. Nessa hipótese, a intervenção é espontânea: é decretada pelo Governador, sem requisição judicial. O decreto é submetido à apreciação da Assembleia Legislativa em 24 horas (art. 36, § 1º, da CRFB/88), controle que é posterior e não prévio. A alternativa A está correta. O Governador pode decretar a intervenção de ofício. A alternativa B está incorreta. A hipótese do art. 35, III, não depende de ação judicial prévia. A alternativa C está incorreta. A representação ao Tribunal de Justiça só é exigida na hipótese do art. 35, IV, da CRFB/88 (observância de princípios da Constituição Estadual, execução de lei, ordem ou decisão judicial). A alternativa D está incorreta. O controle político pela Assembleia Legislativa ocorre depois da decretação, e não como condição prévia."
     },
     {
       "id": 13,
@@ -154,7 +166,8 @@
         "c": "É necessária e automática, já que a compatibilidade formal (inclusive procedimental) e a material somente devem ser aferidas em relação à Constituição anterior.",
         "d": "Deve ser analisada na perspectiva da compatibilidade material, mas não da compatibilidade formal (inclusive procedimental), com a Constituição da República de 1988."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da recepção das normas pré-constitucionais. Pelo fenômeno da recepção, as normas anteriores à nova Constituição que forem materialmente compatíveis com ela continuam válidas, ainda que a forma ou o procedimento de sua edição não exista mais ou seja diferente. Basta a compatibilidade material; a compatibilidade formal não é exigida. Um exemplo clássico é o Código Tributário Nacional, editado como lei ordinária e recepcionado com status de lei complementar. Normas materialmente incompatíveis são consideradas não recepcionadas (revogadas), segundo a jurisprudência do STF. A alternativa A está incorreta. A recepção não depende da compatibilidade formal. A alternativa B está incorreta. Não se exige compatibilidade simultânea formal e material, apenas material. A alternativa C está incorreta. A recepção não é automática; depende da compatibilidade material com a Constituição nova, e não com a anterior. A alternativa D está correta."
     },
     {
       "id": 14,
@@ -166,7 +179,8 @@
         "c": "O instrumento adotado revela-se formalmente inadequado, pois a Constituição impede a utilização dessa espécie normativa para disciplinar certas matérias, entre as quais aquela indicada na narrativa.",
         "d": "O diploma mencionado não poderá subsistir no ordenamento jurídico, ainda que seja posteriormente aprovado pelo Poder Legislativo, pois as hipóteses de inelegibilidade estão previstas de maneira exauriente na ordem constitucional."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata dos limites materiais à edição de medidas provisórias. O art. 62, § 1º, I, “a”, da CRFB/88 veda a edição de medida provisória sobre “nacionalidade, cidadania, direitos políticos, partidos políticos e direito eleitoral”. Além disso, novas hipóteses de inelegibilidade só podem ser criadas por lei complementar (art. 14, § 9º, da CRFB/88), e o art. 62, § 1º, III, proíbe MP sobre matéria reservada a lei complementar. A alternativa A está incorreta. A natureza do instrumento normativo é decisiva, e não apenas o momento da edição. A alternativa B está incorreta. A presença de relevância e urgência não supera a vedação material do art. 62, § 1º. A alternativa C está correta. A medida provisória é instrumento formalmente inadequado para tratar de inelegibilidade. A alternativa D está incorreta. As hipóteses de inelegibilidade não são exaustivas na Constituição; o art. 14, § 9º, admite que lei complementar estabeleça outros casos."
     },
     {
       "id": 15,
@@ -178,7 +192,8 @@
         "c": "A Lei nº X não se harmoniza com a Constituição da República, pois a matéria tratada insere-se na competência legislativa privativa da União, e o regime indenizatório previsto é incompatível com as garantias constitucionais da desapropriação.",
         "d": "A Lei nº X está em harmonia com a Constituição da República, pois a proteção dos direitos humanos e o enfrentamento da violência urbana autorizam um tratamento jurídico diferenciado para os imóveis utilizados na prática dos ilícitos descritos no enunciado."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata da competência legislativa sobre desapropriação e da garantia da indenização prévia. Compete privativamente à União legislar sobre desapropriação (art. 22, II, da CRFB/88). Além disso, a desapropriação por necessidade ou utilidade pública exige “justa e prévia indenização em dinheiro” (art. 5º, XXIV, da CRFB/88). A Constituição só admite expropriação sem indenização nos casos do art. 243 (culturas ilegais de plantas psicotrópicas e exploração de trabalho escravo), o que não inclui imóveis onde foram praticados atos ilícitos com violência. A alternativa A está incorreta. O Município não tem competência para legislar sobre desapropriação, ainda que invoque interesse local. A alternativa B está incorreta. A lei é inválida em abstrato, independentemente das circunstâncias do caso concreto. A alternativa C está correta. Há vício de competência e violação do regime de indenização prévia. A alternativa D está incorreta. A finalidade de proteger direitos humanos não autoriza o Município a afastar regras constitucionais de competência e de indenização."
     },
     {
       "id": 16,
@@ -190,7 +205,8 @@
         "c": "A extradição somente poderá ser admitida se ficar demonstrado que o fato imputado corresponde ao tráfico ilícito de substâncias entorpecentes ou drogas afins.",
         "d": "A extradição dependerá da demonstração da gravidade da infração penal atribuída ao naturalizado, sendo irrelevante o momento em que ocorreu a sua naturalização."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da extradição de brasileiro naturalizado. Segundo o art. 5º, LI, da CRFB/88, “nenhum brasileiro será extraditado, salvo o naturalizado, em caso de crime comum, praticado antes da naturalização, ou de comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins, na forma da lei”. A alternativa A está correta. Antônio é naturalizado e o crime comum foi praticado antes da naturalização, o que autoriza a extradição. A alternativa B está incorreta. A Constituição admite expressamente a extradição do naturalizado por crime comum anterior à naturalização. A alternativa C está incorreta. O tráfico de drogas é outra hipótese autônoma, que permite a extradição mesmo por fato posterior à naturalização; não é condição para o caso de crime comum anterior. A alternativa D está incorreta. O momento da prática do crime em relação à naturalização é justamente o critério constitucional relevante."
     },
     {
       "id": 17,
@@ -202,7 +218,8 @@
         "c": "A Convenção Interamericana para Prevenir, Punir e Erradicar a Violência contra a Mulher (Convenção de Belém do Pará).",
         "d": "O Tratado de Marraqueche para Facilitar o Acesso a Obras Publicadas às Pessoas Cegas, às com Deficiência Visual ou com outras dificuldades para ter acesso ao texto impresso."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata dos tratados internacionais de direitos humanos com status de emenda constitucional. Somente os tratados aprovados pelo rito do art. 5º, § 3º, da CRFB/88 (dois turnos, em cada Casa, por três quintos dos votos) equivalem a emendas constitucionais. Até hoje seguiram esse rito a Convenção sobre os Direitos das Pessoas com Deficiência e seu Protocolo Facultativo (Decreto 6.949/2009), o Tratado de Marraqueche (Decreto 9.522/2018) e a Convenção Interamericana contra o Racismo e Formas Correlatas de Intolerância (Decreto 10.932/2022). A alternativa A está incorreta. A Declaração Universal dos Direitos Humanos é uma resolução da Assembleia Geral da ONU, e não um tratado incorporado pelo rito do art. 5º, § 3º. A alternativa B está incorreta. O Pacto de São José da Costa Rica foi incorporado antes da EC 45/2004 e tem status supralegal, segundo o STF (RE 466.343). A alternativa C está incorreta. A Convenção de Belém do Pará não foi aprovada pelo rito especial. A alternativa D está correta. O Tratado de Marraqueche foi aprovado com quórum qualificado e tem equivalência de emenda constitucional."
     },
     {
       "id": 18,
@@ -214,7 +231,8 @@
         "c": "O procurador do Tribunal, a quem cabe as atribuições de promotoria, não pode agir de ofício, por sua própria iniciativa, instaurando inquérito com base em informações a que tenha tido acesso de forma espontânea, sobre a prática de crimes da competência do Tribunal.",
         "d": "O Tribunal Penal Internacional é competente para julgar individualmente autoridades públicas que ocupem ou tenham ocupado cargo de elevado grau de comando, com vistas a promover a sua responsabilização penal nos casos em que os próprios Estados não logrem êxito em promovê-la. O Tribunal, porém, não é competente para julgar indivíduos que não ocupem ou não tenham ocupado cargos públicos, sem qualquer tipo de participação na estrutura burocrática oficial do Estado-nação."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata do Tribunal Penal Internacional e do Estatuto de Roma (Decreto 4.388/2002). A alternativa A está correta. Pelo art. 11 do Estatuto, o Tribunal só tem competência relativamente aos crimes cometidos após a entrada em vigor do Estatuto (competência ratione temporis). A alternativa B está incorreta. O art. 58 do Estatuto permite ao Juízo de Instrução emitir mandado de detenção contra a pessoa investigada. A alternativa C está incorreta. O art. 15 do Estatuto autoriza o Procurador a abrir inquérito por iniciativa própria (proprio motu), com base em informações sobre crimes da competência do Tribunal, sujeito à autorização do Juízo de Instrução. A alternativa D está incorreta. O Tribunal julga pessoas físicas em geral (art. 25), e a qualidade oficial é irrelevante (art. 27); não há restrição a autoridades públicas."
     },
     {
       "id": 19,
@@ -226,7 +244,8 @@
         "c": "A inelegibilidade na qual João incorre, de natureza infraconstitucional, pode ser invocada no prazo de impugnação do registro, tendo Maria, apenas por ser candidata, legitimidade para fazê-lo.",
         "d": "Maria, como qualquer do povo, tem legitimidade para impugnar o registro de candidatura de João, único momento em que podem ser suscitadas as inelegibilidades, constitucionais ou infraconstitucionais."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata da impugnação ao registro de candidatura. O art. 3º da LC 64/1990 dispõe que “caberá a qualquer candidato, a partido político, coligação ou ao Ministério Público, no prazo de 5 (cinco) dias, contados da publicação do pedido de registro do candidato, impugná-lo em petição fundamentada”. As inelegibilidades infraconstitucionais preexistentes devem ser arguidas nesse momento, sob pena de preclusão (art. 259 do Código Eleitoral); as constitucionais e as supervenientes podem ser alegadas depois, no recurso contra a expedição de diploma. A alternativa A está incorreta. No registro são analisadas tanto as condições de elegibilidade quanto as causas de inelegibilidade. A alternativa B está incorreta. Qualquer candidato também é legitimado, e as inelegibilidades constitucionais e supervenientes podem ser suscitadas posteriormente. A alternativa C está correta. Maria, como candidata, tem legitimidade própria para impugnar o registro de João no prazo legal. A alternativa D está incorreta. O eleitor não tem legitimidade para impugnar (pode apenas apresentar notícia de inelegibilidade), e a impugnação não é o único momento para suscitar inelegibilidades."
     },
     {
       "id": 20,
@@ -238,7 +257,8 @@
         "c": "Desde que seja demonstrado que Pedro aceitou a oferta de João, está caracterizada a captação ilícita de sufrágio, que observará a mesma sistemática afeta à investigação judicial eleitoral.",
         "d": "Como a solicitação de João foi direcionada a um único eleitor, a conduta não apresenta potencialidade para comprometer a normalidade da eleição, logo não está configurada a captação ilícita de sufrágio."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da captação ilícita de sufrágio (art. 41-A da Lei 9.504/1997). Constitui captação ilícita de sufrágio o candidato doar, oferecer, prometer ou entregar ao eleitor bem ou vantagem pessoal de qualquer natureza, com o fim de obter o voto, desde o registro da candidatura até o dia da eleição. Conforme o § 1º, para a caracterização da conduta ilícita “é desnecessário o pedido explícito de votos, bastando a evidência do dolo”. Pelo § 3º, a representação pode ser ajuizada até a data da diplomação. A alternativa A está incorreta. O pedido explícito de voto é dispensado; basta a evidência do dolo. A alternativa B está correta. A representação é cabível até a diplomação. A alternativa C está incorreta. A mera oferta ou promessa já configura o ilícito, sem necessidade de aceitação pelo eleitor. A alternativa D está incorreta. A captação ilícita de sufrágio protege a liberdade de voto do eleitor e não exige potencialidade para alterar o resultado; basta a conduta dirigida a um único eleitor."
     },
     {
       "id": 21,
@@ -250,7 +270,8 @@
         "c": "Os tratados internacionais que tratam de matéria tributária precisam ser aprovados no Congresso Nacional com quórum de lei complementar.",
         "d": "No caso de tratados de Direitos Humanos submetidos ao processo de ratificação previsto no Art. 5º, §3º, da Constituição Federal, dotados de status de emenda constitucional, cabe ao Presidente do Congresso Nacional promulgar e publicar o decreto correspondente."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata do processo de incorporação de tratados internacionais no Brasil. O procedimento envolve a assinatura pelo Presidente da República (art. 84, VIII, da CRFB/88), a aprovação pelo Congresso Nacional por decreto legislativo (art. 49, I), a ratificação no plano internacional e, por fim, a promulgação e publicação de decreto presidencial, que dá executoriedade ao tratado no plano interno. A alternativa A está correta. No plano doméstico, o processo se encerra com o decreto presidencial de promulgação. A alternativa B está incorreta. A mensagem presidencial que encaminha o tratado é apreciada primeiro pela Câmara dos Deputados e depois pelo Senado Federal. A alternativa C está incorreta. Não há exigência de quórum de lei complementar para tratados sobre matéria tributária; a aprovação se dá por decreto legislativo, por maioria simples. A alternativa D está incorreta. Mesmo os tratados aprovados pelo rito do art. 5º, § 3º, são promulgados por decreto do Presidente da República, como ocorreu com a Convenção sobre os Direitos das Pessoas com Deficiência (Decreto 6.949/2009)."
     },
     {
       "id": 22,
@@ -262,7 +283,8 @@
         "c": "O regime de bens, legal ou convencional, obedece à lei do país em que os nubentes tiverem domicílio, e, se este for diverso, à do primeiro domicílio conjugal.",
         "d": "A autoridade judiciária brasileira é competente para conhecer as ações relativas a imóveis situados no Brasil, salvo se um dos proprietários for estrangeiro."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata das regras de conexão da Lei de Introdução às Normas do Direito Brasileiro (LINDB). A alternativa A está incorreta. Segundo o art. 13 da LINDB, “a prova dos fatos ocorridos em país estrangeiro rege-se pela lei que nele vigorar, quanto ao ônus e aos meios de produzir-se”, e não sempre pela lei brasileira. A alternativa B está incorreta. O art. 10 da LINDB determina que a sucessão obedece à lei do país em que era domiciliado o defunto, e não à lei da sua nacionalidade. A alternativa C está correta. Reproduz o art. 7º, § 4º, da LINDB: “O regime de bens, legal ou convencional, obedece à lei do país em que tiverem os nubentes domicílio, e, se este for diverso, à do primeiro domicílio conjugal”. A alternativa D está incorreta. A competência para ações relativas a imóveis situados no Brasil é exclusiva da autoridade judiciária brasileira (art. 12, § 1º, da LINDB e art. 23, I, do CPC), pouco importando a nacionalidade dos proprietários."
     },
     {
       "id": 23,
@@ -274,7 +296,8 @@
         "c": "O TCU deveria ter computado o excesso remuneratório acima do teto efetivamente pago aos dirigentes do Banco XYZ S.A. para a apuração da despesa total com pessoal prevista na LRF.",
         "d": "A LRF veda, expressamente, o pagamento de remuneração a dirigentes de instituições financeiras estatais não dependentes que suplantem o teto remuneratório constitucional."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da sujeição das empresas estatais à Lei de Responsabilidade Fiscal. A LRF alcança as empresas estatais dependentes, assim entendidas as controladas que recebem do ente controlador recursos financeiros para pagamento de despesas com pessoal ou de custeio em geral ou de capital (art. 1º, § 3º, I, “b”, e art. 2º, III, da LC 101/2000). A empresa estatal não dependente não se submete aos limites de despesa total com pessoal. Além disso, o teto remuneratório do art. 37, XI, só se aplica às empresas públicas e sociedades de economia mista que recebam recursos do ente para pagamento de pessoal ou custeio (art. 37, § 9º, da CRFB/88). A alternativa A está correta. O Banco XYZ, não dependente, está fora dos limites de pessoal da LRF. A alternativa B está incorreta. A LRF não prevê a responsabilização pessoal dos dirigentes pelo excesso nesse caso. A alternativa C está incorreta. Sendo a estatal não dependente, suas despesas não entram no cálculo da despesa total com pessoal da LRF. A alternativa D está incorreta. A LRF não contém vedação expressa nesse sentido."
     },
     {
       "id": 24,
@@ -286,7 +309,8 @@
         "c": "O TRT deverá restituir esse saldo ao caixa único do Tesouro da União ou esse valor de saldo será deduzido das primeiras parcelas duodecimais do exercício seguinte.",
         "d": "A existência de saldo financeiro desse TRT ao final do ano configura má gestão do erário, devendo aquele que lhe deu causa ser punido criminal e administrativamente."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata do saldo financeiro dos duodécimos repassados aos Poderes e órgãos autônomos. O art. 168, § 2º, da CRFB/88, incluído pela EC 109/2021, dispõe: “O saldo financeiro decorrente dos recursos entregues na forma do caput deste artigo deve ser restituído ao caixa único do Tesouro do ente federativo, ou terá seu valor deduzido das primeiras parcelas duodecimais do exercício seguinte”. A alternativa A está incorreta. Se o saldo não for restituído, será deduzido das primeiras parcelas duodecimais do exercício seguinte. A alternativa B está incorreta. A restituição é feita ao caixa único do Tesouro do ente federativo (no caso, a União), e não ao STF. A alternativa C está correta. Reproduz a regra do art. 168, § 2º, da CRFB/88. A alternativa D está incorreta. A existência de saldo ao final do exercício não configura, por si só, má gestão nem gera punição criminal ou administrativa; a Constituição apenas disciplina o destino do saldo."
     },
     {
       "id": 25,
@@ -298,7 +322,8 @@
         "c": "O Estado de Minas Gerais, por competir ao Estado em que José, o doador, é residente e domiciliado.",
         "d": "O Município de Salvador, por ser um tributo de competência do Município onde se localiza o imóvel."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da competência para cobrar o ITCMD. Segundo o art. 155, § 1º, I, da CRFB/88, o imposto “relativamente a bens imóveis e respectivos direitos, compete ao Estado da situação do bem, ou ao Distrito Federal”. O domicílio do doador ou do donatário só é relevante para bens móveis, títulos e créditos (art. 155, § 1º, II). A alternativa A está incorreta. O domicílio do donatário não define a competência para a doação de imóveis. A alternativa B está correta. Como o imóvel está em Salvador, o ITCMD é devido ao Estado da Bahia. A alternativa C está incorreta. O domicílio do doador só define a competência na doação de bens móveis, títulos e créditos. A alternativa D está incorreta. O ITCMD é tributo estadual; o Município cobra o ITBI, que incide sobre transmissões onerosas, e não sobre doações."
     },
     {
       "id": 26,
@@ -310,7 +335,8 @@
         "c": "A integralização de capital social por meio de um bem imóvel equipara-se a uma doação e deverá incidir o Imposto sobre Transmissão Causa Mortis e Doações de Bens e Direitos (ITCMD).",
         "d": "O Imposto sobre a Transmissão de Bens Imóveis (ITBI), incidente na transferência de propriedade do imóvel entre Marcelo e a sociedade empresária XYZ S.A., em troca das novas ações, é devido ao município do domicílio de Marcelo."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da imunidade do ITBI na integralização de capital. O art. 156, § 2º, I, da CRFB/88 dispõe que o ITBI “não incide sobre a transmissão de bens ou direitos incorporados ao patrimônio de pessoa jurídica em realização de capital”, salvo se a atividade preponderante do adquirente for a compra e venda desses bens ou direitos, a locação de bens imóveis ou o arrendamento mercantil. Como a XYZ atua no comércio de roupas e o valor do imóvel corresponde exatamente ao das ações subscritas, a imunidade se aplica integralmente (o STF, no Tema 796, afastou a imunidade apenas sobre o valor que exceder o capital a integralizar). A alternativa A está incorreta. A subscrição de ações em aumento de capital, paga com bem imóvel, não é fato gerador de IOF. A alternativa B está correta. A operação está abrangida pela imunidade do ITBI. A alternativa C está incorreta. Não há doação, pois Marcelo recebe ações em contrapartida; trata-se de operação onerosa. A alternativa D está incorreta. Ainda que fosse devido, o ITBI compete ao Município da situação do bem (art. 156, § 2º, II, da CRFB/88)."
     },
     {
       "id": 27,
@@ -322,7 +348,8 @@
         "c": "Tal lei, embora constitucional, não poderá produzir seus efeitos em 1º de janeiro de 2025, sob pena de violação à anterioridade tributária nonagesimal.",
         "d": "Tratando-se de estado de calamidade pública, existe autorização constitucional para que o Congresso Nacional, com sanção do Presidente da República, conceda esse tipo de isenção."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da vedação às isenções heterônomas. O art. 151, III, da CRFB/88 proíbe a União de “instituir isenções de tributos da competência dos Estados, do Distrito Federal ou dos Municípios”. O IPTU é tributo municipal (art. 156, I), de modo que só o próprio Município pode conceder a isenção. As exceções admitidas pela Constituição (como a do ISS sobre exportação de serviços, por lei complementar, art. 156, § 3º, II) não alcançam a situação de calamidade pública. A alternativa A está correta. A isenção concedida pela União viola a autonomia tributária municipal. A alternativa B está incorreta. A questão não é de anterioridade, mas de incompetência da União para conceder a isenção. A alternativa C está incorreta. A lei não é constitucional, por violar o art. 151, III. Além disso, a anterioridade protege o contribuinte contra aumento de tributo, e não se aplica à isenção. A alternativa D está incorreta. Não há autorização constitucional para que o Congresso Nacional conceda isenção de IPTU em situação de calamidade."
     },
     {
       "id": 28,
@@ -334,7 +361,8 @@
         "c": "A fiscalização e cobrança de tal tributo não é legal por ausência de previsão em lei complementar de caráter nacional, que autorize a delegação, não sendo suficiente a mera lei ordinária estadual.",
         "d": "A fiscalização realizada pelo Estado Beta é ilegal, pois a competência tributária para instituir e fiscalizar tal tributo é exclusiva do Município Alfa, não podendo ser delegada a qualquer outro ente federativo."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da distinção entre competência tributária e capacidade tributária ativa. O art. 7º do CTN estabelece que “a competência tributária é indelegável, salvo atribuição das funções de arrecadar ou fiscalizar tributos, ou de executar leis, serviços, atos ou decisões administrativas em matéria tributária, conferida por uma pessoa jurídica de direito público a outra”. A atribuição compreende as garantias e os privilégios processuais do ente que a confere (art. 7º, § 1º). Assim, o Município pode delegar ao Estado, via convênio, as funções de fiscalizar, arrecadar e cobrar o IPTU, inclusive judicialmente, mantendo para si a competência para instituí-lo. A alternativa A está incorreta. A capacidade tributária ativa abrange também a cobrança judicial do tributo. A alternativa B está correta. A delegação das funções de fiscalização e cobrança é admitida pelo art. 7º do CTN. A alternativa C está incorreta. A autorização para a delegação já consta do CTN, que tem status de lei complementar nacional. A alternativa D está incorreta. O que é indelegável é a competência para instituir o tributo, e não a de fiscalizar e cobrar."
     },
     {
       "id": 29,
@@ -346,7 +374,8 @@
         "c": "A sociedade empresária poderá obter certidão negativa apenas em relação ao débito com exigibilidade suspensa, mas o débito de IPTU não vencido impede a emissão de certidão negativa.",
         "d": "A sociedade empresária não faz jus a uma certidão negativa, pois existem débitos tributários relacionados a ela, mas poderá obter uma certidão positiva com efeitos de negativa."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da certidão positiva com efeitos de negativa. Segundo o art. 206 do CTN, “tem os mesmos efeitos previstos no artigo anterior a certidão de que conste a existência de créditos não vencidos, em curso de cobrança executiva em que tenha sido efetivada a penhora, ou cuja exigibilidade esteja suspensa”. A liminar em mandado de segurança suspende a exigibilidade do crédito (art. 151, IV, do CTN). A alternativa A está incorreta. Havendo débitos, não cabe certidão negativa; e o débito com exigibilidade suspensa também autoriza a certidão positiva com efeitos de negativa. A alternativa B está incorreta. O art. 206 do CTN não exige a quitação dos tributos para a emissão da certidão positiva com efeitos de negativa. A alternativa C está incorreta. Nenhum dos débitos permite a emissão de certidão negativa, mas ambos autorizam a positiva com efeitos de negativa. A alternativa D está correta. A sociedade tem direito à certidão positiva com efeitos de negativa, que lhe permite participar da licitação."
     },
     {
       "id": 30,
@@ -358,7 +387,8 @@
         "c": "Deve ser ajuizada ação para obter o reconhecimento da omissão administrativa, com a determinação para que haja o pronunciamento da autoridade competente, no que concerne ao ato discricionário, e para o reconhecimento do direito subjetivo à obtenção do ato vinculado, providência, nesse último caso, que não viola o princípio da separação de Poderes.",
         "d": "Nas duas situações, deve ser ajuizada ação para obter o deferimento do ato, pois o preenchimento dos requisitos previstos em lei para o ato vinculado e a apresentação da documentação pertinente para o ato discricionário ensejam o direito subjetivo à obtenção de ambas as providências pelo Judiciário, sem que haja a violação ao princípio da separação de Poderes."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata do controle judicial do silêncio administrativo. Diante da omissão da Administração, a solução judicial depende da natureza do ato pretendido. No ato vinculado, preenchidos os requisitos legais, o particular tem direito subjetivo ao ato, e o Judiciário pode reconhecê-lo diretamente, sem violar a separação de Poderes. No ato discricionário, o juízo de conveniência e oportunidade cabe à Administração, de modo que o Judiciário pode apenas reconhecer a omissão e determinar que a autoridade se manifeste, fixando prazo. A alternativa A está incorreta. No ato vinculado, o Judiciário pode reconhecer o direito subjetivo ao ato. A alternativa B está incorreta. Os atos discricionários também se submetem a controle judicial, ao menos quanto à legalidade e à omissão. A alternativa C está correta. Aplica a solução adequada a cada tipo de ato. A alternativa D está incorreta. No ato discricionário, o Judiciário não pode substituir a Administração e deferir o ato, sob pena de invadir o mérito administrativo."
     },
     {
       "id": 31,
@@ -370,7 +400,8 @@
         "c": "Como Guilherme tem mais expertise na matéria discutida nos autos, seria cabível a avocação de competência, e não o ato de delegação.",
         "d": "João da Silva poderia ter delegado a decisão do recurso administrativo a Guilherme, que dispõe de mais expertise na matéria discutida, de forma a prestigiar o princípio da eficiência na Administração Pública."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da delegação de competência na Lei 9.784/1999. O art. 13 da lei estabelece que não podem ser objeto de delegação: “I – a edição de atos de caráter normativo; II – a decisão de recursos administrativos; III – as matérias de competência exclusiva do órgão ou autoridade”. A alternativa A está incorreta. A anuência do delegado não afasta a vedação legal. A alternativa B está correta. A decisão de recurso administrativo é indelegável, de modo que João da Silva agiu contra a lei. A alternativa C está incorreta. A avocação é o chamamento, pela autoridade superior, de competência atribuída a órgão hierarquicamente inferior (art. 15 da Lei 9.784/1999), o que não corresponde à situação. A alternativa D está incorreta. Embora a delegação possa ocorrer mesmo sem subordinação hierárquica (art. 12), a decisão de recursos é vedada pelo art. 13, II, e o princípio da eficiência não supera essa regra."
     },
     {
       "id": 32,
@@ -382,7 +413,8 @@
         "c": "João da Silva tem direito à indenização pelas benfeitorias necessárias que foram realizadas no imóvel, mas não pelas benfeitorias úteis e voluptuárias.",
         "d": "Como as benfeitorias foram realizadas por João da Silva, após a declaração formal de utilidade pública do imóvel, o Estado Alfa não será obrigado a indenizá-las."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata da indenização das benfeitorias realizadas após a declaração de utilidade pública. O art. 26, § 1º, do Decreto-Lei 3.365/1941 dispõe: “Serão atendidas as benfeitorias necessárias feitas após a desapropriação; as úteis, quando feitas com autorização do expropriante”. A Súmula 23 do STF segue a mesma linha. Assim, após a declaração, são indenizáveis as benfeitorias necessárias; as úteis apenas se autorizadas; e as voluptuárias não são indenizadas. A alternativa A está incorreta. As benfeitorias úteis só são indenizadas com autorização do expropriante, que não houve. A alternativa B está incorreta. Não há dever de indenizar todas as benfeitorias. A alternativa C está correta. João só terá direito à indenização das benfeitorias necessárias. A alternativa D está incorreta. As benfeitorias necessárias são indenizáveis mesmo quando realizadas após a declaração de utilidade pública."
     },
     {
       "id": 33,
@@ -394,7 +426,8 @@
         "c": "A contratação de Lúcia caracteriza hipótese de inexigibilidade de licitação, em decorrência da inviabilidade de competição em tais circunstâncias.",
         "d": "O Município Alfa apenas poderia realizar a contratação direta de Lúcia, mediante dispensa de licitação, após a apresentação de três orçamentos de artistas de mesma envergadura."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata da contratação direta de artista. O art. 74, II, da Lei 14.133/2021 prevê a inexigibilidade de licitação para a “contratação de profissional do setor artístico, diretamente ou mediante empresário exclusivo, desde que consagrado pela crítica especializada ou pela opinião pública”. O § 2º do mesmo artigo define empresário exclusivo. A alternativa A está incorreta. Não se trata de dispensa por valor, até porque R$ 200.000,00 supera os limites do art. 75, II. A alternativa B está incorreta. O diálogo competitivo destina-se a contratações de inovação técnica ou tecnológica (art. 32), e não a artistas. A alternativa C está correta. A contratação de Lúcia, consagrada e representada por empresário exclusivo, é caso de inexigibilidade, pela inviabilidade de competição. A alternativa D está incorreta. A hipótese não é de dispensa, e a lei não exige a apresentação de três orçamentos de outros artistas."
     },
     {
       "id": 34,
@@ -406,7 +439,8 @@
         "c": "Inexistindo inadimplemento contratual imputado à sociedade empresária Beta, é vedado ao poder público retomar o serviço durante o prazo da concessão, ainda que se alegue a existência de motivo de interesse público.",
         "d": "Para que o Estado Alfa possa, legitimamente, invocar o instituto da encampação, é necessário que esteja presente motivo de interesse público, sem o prejuízo da edição de lei autorizativa específica e de prévio pagamento de indenização à sociedade empresária Beta."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da encampação na Lei 8.987/1995. O art. 37 da lei define a encampação como “a retomada do serviço pelo poder concedente durante o prazo da concessão, por motivo de interesse público, mediante lei autorizativa específica e após prévio pagamento da indenização, na forma do artigo anterior”. A alternativa A está incorreta. A encampação exige o prévio pagamento da indenização. A alternativa B está incorreta. A caducidade decorre da inexecução total ou parcial do contrato pela concessionária (art. 38), e não de motivo de interesse público. A alternativa C está incorreta. A encampação permite justamente a retomada do serviço sem inadimplemento da concessionária, desde que presente o interesse público e cumpridos os requisitos legais. A alternativa D está correta. Reúne os três requisitos da encampação: interesse público, lei autorizativa específica e prévia indenização."
     },
     {
       "id": 35,
@@ -418,7 +452,8 @@
         "c": "É inconstitucional, pois os estados não têm competência para dispensar a realização de estudo de impacto ambiental na situação descrita.",
         "d": "É constitucional, considerando que a lei estadual deve prevalecer sobre os atos normativos editados por órgãos administrativos, tais como o Conama."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata da competência estadual em matéria ambiental e da exigência de estudo prévio de impacto ambiental. O art. 225, § 1º, IV, da CRFB/88 exige estudo prévio de impacto ambiental para a instalação de obra ou atividade potencialmente causadora de significativa degradação do meio ambiente. A proteção ambiental é matéria de competência legislativa concorrente (art. 24, VI), na qual os Estados não podem reduzir o nível de proteção fixado pelas normas gerais. O STF tem declarado inconstitucionais leis estaduais que dispensam o EIA nessas hipóteses. A alternativa A está incorreta. A competência não é privativa dos Estados, mas concorrente. A alternativa B está incorreta. O fundamento não é a hierarquia das resoluções do Conama sobre leis estaduais, mas a violação ao art. 225, § 1º, IV, e às normas gerais. A alternativa C está correta. O Estado não pode dispensar o estudo de impacto ambiental para atividade potencialmente lesiva. A alternativa D está incorreta. A lei estadual não pode reduzir a proteção imposta pela Constituição e pelas normas gerais."
     },
     {
       "id": 36,
@@ -430,7 +465,8 @@
         "c": "A sociedade empresária XYZ não poderá ser responsabilizada na esfera penal, por ausência de previsão constitucional e legal, mas nada impede que João, na qualidade de representante legal da entidade, responda, criminalmente, pela conduta perpetrada.",
         "d": "A responsabilização penal da sociedade empresária XYZ é, juridicamente, cabível, pois a infração penal foi cometida por decisão de João, seu representante legal, em benefício desta, o que não exclui a responsabilidade da pessoa natural, autora ou partícipe do mesmo fato."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da responsabilidade penal da pessoa jurídica por crime ambiental. O art. 225, § 3º, da CRFB/88 prevê que as condutas lesivas ao meio ambiente sujeitam pessoas físicas ou jurídicas a sanções penais e administrativas. O art. 3º da Lei 9.605/1998 dispõe que as pessoas jurídicas serão responsabilizadas “nos casos em que a infração seja cometida por decisão de seu representante legal ou contratual, ou de seu órgão colegiado, no interesse ou benefício da sua entidade”, e o parágrafo único acrescenta que essa responsabilidade “não exclui a das pessoas físicas, autoras, coautoras ou partícipes do mesmo fato”. A alternativa A está incorreta. Não há responsabilidade penal objetiva; exige-se dolo ou culpa. A alternativa B está incorreta. A responsabilidade da pessoa jurídica não é subsidiária; ela pode responder ainda que a pessoa física seja identificada, e o STF já afastou a exigência de dupla imputação (RE 548.181). A alternativa C está incorreta. Há previsão constitucional e legal da responsabilidade penal da pessoa jurídica. A alternativa D está correta."
     },
     {
       "id": 37,
@@ -442,7 +478,8 @@
         "c": "Os avós paternos têm a obrigação de prestar alimentos à Joana, sendo a responsabilidade subsidiária à do pai, que está em local desconhecido e sem possibilidade de ser localizado.",
         "d": "Como a obrigação dos avós é subsidiária e excepcional, eventual dever de prestar alimentos à neta só será devido após sentença judicial transitada em julgado determinando essa obrigação."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata da obrigação alimentar avoenga. O art. 1.696 do CC estende a obrigação alimentar a todos os ascendentes, recaindo nos mais próximos em grau. O art. 1.698 dispõe que, se o parente que deve alimentos em primeiro lugar não estiver em condições de suportar totalmente o encargo, serão chamados a concorrer os de grau imediato. A Súmula 596 do STJ estabelece que “a obrigação alimentar dos avós tem natureza complementar e subsidiária, somente se configurando no caso de impossibilidade total ou parcial de seu cumprimento pelos pais”. A alternativa A está incorreta. Não se exige suspensão do poder familiar do pai. A alternativa B está incorreta. Não é necessária sentença declaratória de ausência; basta demonstrar a impossibilidade de o genitor prestar alimentos. A alternativa C está correta. Os avós paternos respondem de forma subsidiária e complementar, diante da impossibilidade do pai. A alternativa D está incorreta. A obrigação pode ser fixada no próprio processo, inclusive provisoriamente; não depende de sentença anterior transitada em julgado."
     },
     {
       "id": 38,
@@ -454,7 +491,8 @@
         "c": "A responsabilidade do condomínio é excluída diante da culpa exclusiva do porteiro, visto que sua conduta não guarda nexo funcional com a atividade desempenhada.",
         "d": "A responsabilidade recai exclusivamente sobre o porteiro, pois agiu dolosamente, contrariando normas internas expressas e ordens do síndico."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da responsabilidade civil por ato de empregado. Segundo o art. 932, III, do CC, são responsáveis pela reparação civil “o empregador ou comitente, por seus empregados, serviçais e prepostos, no exercício do trabalho que lhes competir, ou em razão dele”. O art. 933 acrescenta que essa responsabilidade independe de culpa do empregador. A alternativa A está correta. O condomínio responde objetivamente pelos atos do porteiro no exercício da função, ainda que ele tenha desobedecido às normas internas, cabendo eventual ação regressiva contra o empregado (art. 934 do CC). A alternativa B está incorreta. A responsabilidade do empregador é objetiva, e não subjetiva. A alternativa C está incorreta. A falha ocorreu justamente durante a jornada e em razão da função de vigilância, de modo que há nexo funcional. A alternativa D está incorreta. O descumprimento de ordens internas não transfere a responsabilidade exclusivamente ao empregado perante a vítima."
     },
     {
       "id": 39,
@@ -466,7 +504,8 @@
         "c": "A perda da propriedade com fundamento na função social depende de prévia desapropriação pelo Poder Executivo, não podendo ser declarada em ação reivindicatória.",
         "d": "O Juiz poderá privar a sociedade empresária XYZ da propriedade do bem, mediante justa indenização, valendo a sentença, após o pagamento, como título para registro em nome dos possuidores."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da chamada desapropriação judicial privada por posse-trabalho. O art. 1.228, § 4º, do CC prevê que o proprietário pode ser privado da coisa “se o imóvel reivindicado consistir em extensa área, na posse ininterrupta e de boa-fé, por mais de cinco anos, de considerável número de pessoas, e estas nela houverem realizado, em conjunto ou separadamente, obras e serviços considerados pelo juiz de interesse social e econômico relevante”. O § 5º completa: “o juiz fixará a justa indenização devida ao proprietário; pago o preço, valerá a sentença como título para o registro do imóvel em nome dos possuidores”. A alternativa A está incorreta. Presentes os requisitos do § 4º, o pedido reivindicatório não deve ser simplesmente julgado procedente. A alternativa B está incorreta. A consolidação fática da posse com função social é relevante e pode levar à perda da propriedade. A alternativa C está incorreta. A perda da propriedade é declarada pelo juiz na própria ação reivindicatória, sem desapropriação pelo Executivo. A alternativa D está correta."
     },
     {
       "id": 40,
@@ -478,7 +517,8 @@
         "c": "A empresa somente poderia tratar os dados para finalidades estatísticas ou de segurança se obtivesse um novo consentimento específico dos titulares, não havendo outra base legal aplicável.",
         "d": "O compartilhamento de dados pessoais com autoridades públicas depende sempre de consentimento prévio do titular."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata das bases legais para o tratamento de dados pessoais na Lei Geral de Proteção de Dados (Lei 13.709/2018). O art. 7º da LGPD prevê diversas hipóteses que autorizam o tratamento, entre elas o consentimento do titular (inciso I), o cumprimento de obrigação legal ou regulatória pelo controlador (inciso II), o exercício regular de direitos em processo judicial (inciso VI) e o atendimento aos interesses legítimos do controlador ou de terceiro (inciso IX). A alternativa A está correta. O consentimento é apenas uma das bases legais; o uso para análise interna e segurança pode se apoiar no interesse legítimo, e o compartilhamento por ordem judicial, no cumprimento de obrigação legal. A alternativa B está incorreta. A LGPD não exige consentimento para todo tratamento. A alternativa C está incorreta. As finalidades estatísticas internas e de segurança podem se fundamentar em outras bases legais, como o interesse legítimo, observados os arts. 6º e 10 da LGPD. A alternativa D está incorreta. O compartilhamento com autoridades públicas para cumprir ordem judicial dispensa o consentimento do titular."
     },
     {
       "id": 41,
@@ -490,7 +530,8 @@
         "c": "A utilização da imagem após o prazo autorizado não configura ilícito, pois a empresa possui direito de exploração econômica da campanha publicitária produzida.",
         "d": "A utilização da imagem de Carla após o término da autorização constitui violação a direito da personalidade, sendo cabível a cessação da divulgação e eventual indenização por danos."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da proteção ao direito de imagem. O art. 20 do CC dispõe que, salvo se autorizadas, a exposição ou a utilização da imagem de uma pessoa poderão ser proibidas, a seu requerimento e sem prejuízo da indenização que couber, se se destinarem a fins comerciais. A autorização de uso de imagem deve ser interpretada restritivamente, valendo apenas para o prazo e a finalidade ajustados. A Súmula 403 do STJ estabelece que “independe de prova do prejuízo a indenização pela publicação não autorizada de imagem de pessoa com fins econômicos ou comerciais”. A alternativa A está incorreta. A autorização era limitada a seis meses e não é irretratável nem ilimitada. A alternativa B está incorreta. O dano decorre do próprio uso indevido da imagem para fins comerciais, sem necessidade de prova de prejuízo (Súmula 403 do STJ). A alternativa C está incorreta. O direito da empresa de explorar a campanha está limitado aos termos da autorização. A alternativa D está correta. Carla pode exigir a cessação do uso e a reparação dos danos."
     },
     {
       "id": 42,
@@ -502,7 +543,8 @@
         "c": "O reconhecimento da paternidade biológica somente poderá coexistir com a paternidade socioafetiva se houver concordância expressa dos dois pais, por se tratar de situação excepcional que depende da manifestação de vontade de todos os envolvidos.",
         "d": "O reconhecimento da paternidade biológica torna incompatível a manutenção da paternidade socioafetiva anteriormente estabelecida, devendo prevalecer o vínculo biológico, por constituir a verdadeira origem da filiação."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da multiparentalidade. No julgamento do RE 898.060 (Tema 622 da repercussão geral), o STF fixou a tese de que “a paternidade socioafetiva, declarada ou não em registro público, não impede o reconhecimento do vínculo de filiação concomitante baseado na origem biológica, com os efeitos jurídicos próprios”. A decisão se apoia na dignidade da pessoa humana e na igualdade entre os filhos (art. 227, § 6º, da CRFB/88), e o art. 1.593 do CC admite parentesco de “outra origem”. A alternativa A está correta. As duas paternidades podem coexistir, com todos os efeitos pessoais e patrimoniais, inclusive sucessórios. A alternativa B está incorreta. Não há restrição dos efeitos sucessórios em relação ao pai socioafetivo. A alternativa C está incorreta. A coexistência não depende da concordância dos dois pais; prevalece o melhor interesse e a vontade do filho. A alternativa D está incorreta. O vínculo biológico não prevalece automaticamente sobre o socioafetivo."
     },
     {
       "id": 43,
@@ -514,7 +556,8 @@
         "c": "É preciso ingressar com pedido de alvará judicial ao Juízo da Infância para que a entidade responsável pelo acolhimento institucional promova a visita de Gabriel à sua mãe, que está privada de liberdade.",
         "d": "É garantida a convivência da criança com a mãe privada de liberdade, por meio de visitas periódicas promovidas pela entidade responsável pelo acolhimento institucional, independentemente de autorização judicial."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da convivência da criança acolhida com o genitor privado de liberdade. O art. 19, § 4º, do ECA dispõe: “Será garantida a convivência da criança e do adolescente com a mãe ou o pai privado de liberdade, por meio de visitas periódicas promovidas pelo responsável ou, nas hipóteses de acolhimento institucional, pela entidade responsável, independentemente de autorização judicial”. A alternativa A está incorreta. A gravidade do crime e a prisão preventiva não afastam o direito de convivência. A alternativa B está incorreta. Não é necessária autorização do Juízo Criminal. A alternativa C está incorreta. Também não é necessário alvará do Juízo da Infância, pois a lei dispensa autorização judicial. A alternativa D está correta. A entidade de acolhimento pode promover as visitas de Gabriel à mãe, independentemente de autorização judicial."
     },
     {
       "id": 44,
@@ -526,7 +569,8 @@
         "c": "A impossibilidade de pagamento, devidamente comprovada, leva à extinção do processo, já que a medida é educativa e não punitiva.",
         "d": "A impossibilidade de pagamento acarreta a suspensão do processo até os 21 anos de Ricardo, mas, caso haja melhora na condição financeira, o valor deve ser honrado."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da medida socioeducativa de obrigação de reparar o dano. O art. 116 do ECA prevê que, em se tratando de ato infracional com reflexos patrimoniais, a autoridade poderá determinar que o adolescente restitua a coisa, promova o ressarcimento do dano ou, por outra forma, compense o prejuízo da vítima. O parágrafo único dispõe: “Havendo manifesta impossibilidade, a medida poderá ser substituída por outra adequada”. A alternativa A está incorreta. A impossibilidade de pagamento não converte a medida em internação, cujas hipóteses são taxativas (art. 122 do ECA) e não incluem ato praticado sem violência ou grave ameaça, como o furto. A alternativa B está correta. A medida pode ser substituída por outra adequada. A alternativa C está incorreta. A impossibilidade não gera a extinção do processo. A alternativa D está incorreta. Não há previsão de suspensão do processo até os 21 anos."
     },
     {
       "id": 45,
@@ -538,7 +582,8 @@
         "c": "Com base no princípio da informação e na vedação do enriquecimento sem causa, resta a Marina apenas pedir que a regra passe a ser divulgada com mais clareza.",
         "d": "Com base no princípio da informação e na vedação do enriquecimento sem causa, resta a Marina pedir que a regra passe a ser divulgada com mais clareza, bem como pedir o reembolso das parcelas pagas."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da teoria do adimplemento substancial nas relações de consumo. Pela teoria do adimplemento substancial, derivada da boa-fé objetiva (art. 4º, III, do CDC e art. 422 do CC), quando o devedor cumpre parte significativa da obrigação, o credor não pode pedir a resolução do contrato, cabendo-lhe apenas cobrar o saldo devedor. A cláusula que impõe a perda total do benefício por causa de uma única parcela é abusiva, pois coloca o consumidor em desvantagem exagerada (art. 51, IV, do CDC). Marina pagou 23 das 24 parcelas e ofereceu o pagamento da última. A alternativa A está correta. Marina pode exigir a manutenção do direito às diárias, pagando a parcela em aberto. A alternativa B está incorreta. Marina não está limitada ao reembolso; tem direito ao cumprimento do contrato. A alternativa C está incorreta. A solução não se restringe à divulgação mais clara da regra. A alternativa D está incorreta. Pelo mesmo motivo, Marina não precisa se contentar com o reembolso."
     },
     {
       "id": 46,
@@ -550,7 +595,8 @@
         "c": "Ana deve ficar com o pote entregue e nada pagar, ante a alegação de que não há mais o produto.",
         "d": "Ana deve optar entre abater o preço, pedir a complementação ou a substituição do produto ou, ainda, o desfazimento da compra."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata do vício de quantidade do produto. Segundo o art. 19 do CDC, os fornecedores respondem pelos vícios de quantidade do produto sempre que o seu conteúdo líquido for inferior às indicações, “podendo o consumidor exigir, alternativamente e à sua escolha: I – o abatimento proporcional do preço; II – complementação do peso ou medida; III – a substituição do produto por outro da mesma espécie, marca ou modelo, sem os aludidos vícios; IV – a restituição imediata da quantia paga, monetariamente atualizada, sem prejuízo de eventuais perdas e danos”. A alternativa A está incorreta. No vício de quantidade não há prazo para o fornecedor sanar o problema; a escolha é imediata e cabe ao consumidor. A alternativa B está incorreta. A opção pertence ao consumidor, e não ao preposto do fornecedor. A alternativa C está incorreta. Não há previsão de que o consumidor fique com o produto sem pagar nada. A alternativa D está correta. Ana pode escolher entre as alternativas do art. 19 do CDC."
     },
     {
       "id": 47,
@@ -563,6 +609,7 @@
         "d": "A duplicata é título executivo extrajudicial, pois, com o aceite, ela se torna título autônomo em relação ao negócio subjacente, independentemente da ausência do lugar do pagamento e da data de emissão."
       },
       "correta": null,
+      "comentario": "Questão anulada pela banca no gabarito definitivo, por isso é pontuada para todos os candidatos. A questão trata dos requisitos da duplicata mercantil. O art. 2º, § 1º, da Lei 5.474/1968 lista os elementos que a duplicata deve conter, entre eles a data de emissão (inciso I) e a praça de pagamento (inciso VI). O art. 15, I, da mesma lei permite a cobrança judicial, por execução, da duplicata aceita, protestada ou não. Para estudo, vale revisar quais requisitos a lei e a doutrina tratam como essenciais e quais podem ser supridos.",
       "anulada": true
     },
     {
@@ -575,7 +622,8 @@
         "c": "A sociedade será empresária, ainda que a atividade econômica a ser exercida não seja própria de empresário, devendo o ato constitutivo ser arquivado na Junta Comercial para que a sociedade venha a adquirir personalidade jurídica.",
         "d": "A sociedade será simples, em virtude de o objeto social não ser atividade própria de empresário, já o arquivamento do ato constitutivo deve ser feito no Registro Civil de Pessoas Jurídicas, ressalvada a possibilidade de transformação do tipo anônima para limitada, hipótese em que ela será empresária."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata da natureza das sociedades por ações. O art. 982, parágrafo único, do CC estabelece que, “independentemente de seu objeto, considera-se empresária a sociedade por ações”. No mesmo sentido, o art. 2º, § 1º, da Lei 6.404/1976. A sociedade empresária adquire personalidade jurídica com a inscrição do ato constitutivo no Registro Público de Empresas Mercantis, a cargo das Juntas Comerciais (arts. 985 e 1.150 do CC). A alternativa A está incorreta. A natureza da sociedade anônima não depende do órgão em que o ato constitutivo é registrado; ela é sempre empresária. A alternativa B está incorreta. Adotado o tipo sociedade anônima, a sociedade é empresária, ainda que o objeto seja atividade intelectual. A alternativa C está correta. A sociedade será empresária por força do tipo adotado, e o registro deve ser feito na Junta Comercial. A alternativa D está incorreta. A sociedade anônima é empresária desde a constituição, e não apenas em eventual transformação."
     },
     {
       "id": 49,
@@ -587,7 +635,8 @@
         "c": "É preciso a aprovação da medida pela maioria de votos dos presentes, sendo direito dos sócios dissidentes pleitear a liquidação de suas quotas se o contrato social dispuser nesse sentido.",
         "d": "Caso seja atingido o quórum deliberativo de três quartos do capital social, a medida estará aprovada, sendo direito potestativo dos sócios dissidentes pleitear a liquidação de suas quotas."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da transformação de sociedade limitada em sociedade anônima. O art. 1.114 do CC dispõe que “a transformação depende do consentimento de todos os sócios, salvo se prevista no ato constitutivo, caso em que o dissidente poderá retirar-se da sociedade”. Como a transformação já está prevista no contrato social, ela pode ser aprovada como modificação do contrato social, que, após a Lei 14.451/2022, exige os votos correspondentes a mais da metade do capital social (art. 1.071, V, c/c art. 1.076, I, do CC). Quanto à retirada, o art. 221, parágrafo único, da Lei 6.404/1976, aplicável de forma supletiva por previsão do contrato social, permite que os sócios renunciem, no contrato social, ao direito de retirada no caso de transformação em companhia. A alternativa A está correta. A alternativa B está incorreta. A unanimidade só é exigida quando a transformação não estiver prevista no ato constitutivo. A alternativa C está incorreta. O quórum é de mais da metade do capital social, e não da maioria dos presentes. A alternativa D está incorreta. O quórum de três quartos foi revogado pela Lei 14.451/2022, e o direito de retirada pode ser renunciado no contrato social."
     },
     {
       "id": 50,
@@ -599,7 +648,8 @@
         "c": "os juros de mora incidirão sobre o valor do principal, da data do vencimento até a data do pagamento na falência, pois apenas os credores subordinados ficam na dependência da suficiência do ativo para o pagamento dos juros.",
         "d": "poderão ser cobrados juros de mora da data do vencimento até a data da decretação da falência, pois, após esse evento, o pagamento fica na dependência de ser o ativo apurado suficiente para o pagamento dos credores subordinados."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da incidência de juros na falência. O art. 124 da Lei 11.101/2005 dispõe: “Contra a massa falida não são exigíveis juros vencidos após a decretação da falência, previstos em lei ou em contrato, se o ativo apurado não bastar para o pagamento dos credores subordinados”. Os juros posteriores à quebra ficam, portanto, na última posição, depois dos créditos subordinados (art. 83, IX). Os juros vencidos até a decretação integram o crédito habilitado. A alternativa A está incorreta. Os juros de mora são devidos, ao menos até a decretação da falência. A alternativa B está incorreta. Os juros anteriores à falência (do vencimento até a quebra) também são exigíveis. A alternativa C está incorreta. Os juros posteriores à decretação ficam condicionados à suficiência do ativo para pagar os subordinados. A alternativa D está correta. Os juros de mora correm do vencimento até a decretação, e os posteriores dependem da suficiência do ativo."
     },
     {
       "id": 51,
@@ -611,7 +661,8 @@
         "c": "O justo título de propriedade e a prova da posse de má-fé de Thiago.",
         "d": "A prova da posse anterior, do esbulho e do perigo da demora ou do risco de dano irreparável."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da liminar nas ações possessórias. A ação de força nova, proposta dentro de ano e dia do esbulho, segue o procedimento especial (art. 558 do CPC). Nesse caso, o art. 562 do CPC autoriza a expedição liminar do mandado de reintegração quando a petição inicial estiver devidamente instruída com os requisitos do art. 561: “I – a sua posse; II – a turbação ou o esbulho praticado pelo réu; III – a data da turbação ou do esbulho; IV – a continuação da posse, embora turbada, na ação de manutenção, ou a perda da posse, na ação de reintegração”. A alternativa A está incorreta. A prova da posse não basta; é preciso provar também o esbulho e sua data. A alternativa B está correta. A alternativa C está incorreta. Nas possessórias discute-se posse, e não propriedade, e não se exige prova de má-fé do réu. A alternativa D está incorreta. A liminar possessória é tutela de evidência, que não exige perigo da demora."
     },
     {
       "id": 52,
@@ -623,7 +674,8 @@
         "c": "O Juiz pode, a seu critério, conceder o parcelamento independentemente da previsão legal, considerando os princípios da razoabilidade e da proporcionalidade.",
         "d": "O pedido de parcelamento formulado por Márcio deve ser deferido, pois a legislação processual permite essa modalidade de pagamento em qualquer fase de execução."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata do parcelamento do débito na execução. O art. 916 do CPC permite que o executado, no prazo para embargos, reconhecendo o crédito e depositando 30% do valor em execução, acrescido de custas e honorários, requeira o pagamento do restante em até seis parcelas mensais, com correção monetária e juros de 1% ao mês. O § 7º do mesmo artigo estabelece: “O disposto neste artigo não se aplica ao cumprimento da sentença”. A alternativa A está incorreta. O parcelamento legal só se aplica à execução de título extrajudicial. A alternativa B está correta. A alternativa C está incorreta. O juiz não pode conceder o parcelamento contra a vedação legal expressa, salvo eventual acordo entre as partes. A alternativa D está incorreta. A lei não admite o parcelamento em qualquer fase, e o exclui expressamente no cumprimento de sentença."
     },
     {
       "id": 53,
@@ -635,7 +687,8 @@
         "c": "Propor ação de consignação em pagamento, a fim de efetuar o pagamento e se eximir dos efeitos da mora.",
         "d": "Interpor mandado de segurança e, por meio de depósito, eximir-se da obrigação, pois a recusa de William configura ato coator, que viola o seu direito líquido e certo previsto no contrato."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata da ação de consignação em pagamento. Segundo o art. 335, I, do CC, a consignação tem lugar “se o credor não puder, ou, sem justa causa, recusar receber o pagamento, ou dar quitação na devida forma”. O art. 539 do CPC permite ao devedor requerer a consignação da quantia devida, com efeito de pagamento, e o art. 67 da Lei 8.245/1991 disciplina a consignação de aluguéis. O depósito afasta os efeitos da mora. A alternativa A está incorreta. A ação monitória serve ao credor para cobrar, e não ao devedor para pagar. A alternativa B está incorreta. A execução também é instrumento do credor. A alternativa C está correta. A consignação permite a Laura pagar e se livrar da mora. A alternativa D está incorreta. O mandado de segurança é cabível contra ato de autoridade pública, e não contra a recusa de um locador particular."
     },
     {
       "id": 54,
@@ -647,7 +700,8 @@
         "c": "É admitida a interposição de recurso para a majoração de honorários de sucumbência, embora Paula tenha que arcar com o preparo do recurso e dividir o valor das custas processuais pagas pelas partes ao longo do processo.",
         "d": "É admitida a interposição de recurso para a majoração de honorários de sucumbência e Paula terá de arcar com o preparo do recurso, tendo em vista que possui recursos suficientes para pagá-lo e não faz jus à gratuidade de justiça."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata do preparo no recurso sobre honorários de advogado de parte beneficiária da gratuidade. O art. 99, § 5º, do CPC dispõe: “Na hipótese do § 4º, o recurso que verse exclusivamente sobre valor de honorários de sucumbência fixados em favor do advogado de beneficiário estará sujeito a preparo, salvo se o próprio advogado demonstrar que tem direito à gratuidade”. A alternativa A está incorreta. O advogado tem legitimidade para recorrer da parte da sentença que fixa os honorários, que lhe pertencem (art. 23 do EAOAB). A alternativa B está incorreta. A gratuidade de Juliana não se estende ao recurso que trata exclusivamente dos honorários de Paula. A alternativa C está incorreta. Paula não precisa dividir as custas já pagas pelas partes; deve apenas recolher o preparo do recurso. A alternativa D está correta."
     },
     {
       "id": 55,
@@ -659,7 +713,8 @@
         "c": "O Juízo agiu corretamente ao indeferir a petição inicial de Paulo, pois de acordo com o Código de Processo Civil, não é admissível ação declaratória quando o direito já tiver sido violado, devendo o autor buscar a tutela condenatória ou constitutiva.",
         "d": "O Juízo agiu corretamente, uma vez que Paulo buscou tão somente a declaração judicial de inexistência de vínculo com os fatos narrados, e a Fazenda Pública não pode ser compelida a litigar em face de pedidos meramente declaratórios, cabendo ao autor, pelo menos, formular um pedido condenatório."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da ação meramente declaratória. O art. 19 do CPC admite que o interesse do autor se limite à declaração, e o art. 20 dispõe: “É admissível a ação meramente declaratória, ainda que tenha ocorrido a violação do direito”. Assim, o indeferimento da inicial sob o fundamento de que a pretensão é apenas declaratória está equivocado. Contra a sentença que indefere a petição inicial cabe apelação, facultado ao juiz retratar-se em 5 dias (art. 331 do CPC). A alternativa A está incorreta. O prazo para o juízo de retratação é de 5 dias, e não de 10. A alternativa B está correta. A alternativa C está incorreta. O CPC admite expressamente a ação declaratória mesmo após a violação do direito. A alternativa D está incorreta. Não há regra que impeça a propositura de ação meramente declaratória contra a Fazenda Pública."
     },
     {
       "id": 56,
@@ -671,7 +726,8 @@
         "c": "A liquidação pelo procedimento comum é obrigatória, pois a apuração do valor da condenação exige dilação probatória.",
         "d": "O credor pode promover desde logo o cumprimento de sentença, mediante apresentação de memória de cálculo, pois a apuração do valor depende apenas de cálculo aritmético."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da liquidação de sentença. O art. 509, § 2º, do CPC dispõe: “Quando a apuração do valor depender apenas de cálculo aritmético, o credor poderá promover, desde logo, o cumprimento da sentença”. Nesse caso, o credor apresenta demonstrativo discriminado e atualizado do crédito (art. 524 do CPC). A liquidação por arbitramento e a liquidação pelo procedimento comum só são necessárias quando houver necessidade de perícia ou de alegar e provar fato novo (art. 509, I e II). A alternativa A está incorreta. Não há necessidade de arbitramento, pois os parâmetros já estão fixados. A alternativa B está incorreta. Não há fato novo a provar, o que afasta a liquidação pelo procedimento comum. A alternativa C está incorreta. O enunciado deixa claro que não há necessidade de novas provas. A alternativa D está correta."
     },
     {
       "id": 57,
@@ -683,7 +739,8 @@
         "c": "Teobaldo praticou comportamento típico, mas cuja antijuridicidade está excluída em razão da relação de parentesco.",
         "d": "Teobaldo praticou comportamento atípico por incidência do princípio da insignificância, haja vista o valor do bem subtraído em comparação com o patrimônio de Túlio."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata das escusas absolutórias nos crimes contra o patrimônio. O art. 181, II, do CP dispõe que é isento de pena quem comete crime contra o patrimônio em prejuízo de ascendente ou descendente. O art. 183 afasta esse benefício se o crime é de roubo ou extorsão ou envolve violência ou grave ameaça, ao estranho que participa do crime e quando a vítima tem 60 anos ou mais. Nenhuma dessas exceções se aplica: o furto foi sem violência à pessoa, e a vítima tem 20 anos (a idade de Teobaldo é irrelevante). A alternativa A está incorreta. Embora haja furto qualificado pelo rompimento de obstáculo, Teobaldo é isento de pena. A alternativa B está correta. A escusa absolutória não afasta a tipicidade nem a ilicitude; apenas isenta de pena. A alternativa C está incorreta. O parentesco não exclui a antijuridicidade. A alternativa D está incorreta. O valor de R$ 100.000,00 afasta o princípio da insignificância, que considera o valor do bem e a lesão ao bem jurídico, e não o patrimônio total da vítima."
     },
     {
       "id": 58,
@@ -695,7 +752,8 @@
         "c": "Configura causa legal de diminuição de pena especificamente aplicável ao crime de peculato, por força do princípio da especialidade.",
         "d": "A reparação antes do recebimento da denúncia configura o instituto do arrependimento eficaz, devendo Júlia responder apenas pelos atos praticados, se constituírem crime autônomo."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata do arrependimento posterior no peculato doloso. O art. 16 do CP dispõe: “Nos crimes cometidos sem violência ou grave ameaça à pessoa, reparado o dano ou restituída a coisa, até o recebimento da denúncia ou da queixa, por ato voluntário do agente, a pena será reduzida de um a dois terços”. Júlia reparou integralmente o dano antes do recebimento da denúncia. A alternativa A está incorreta. A extinção da punibilidade pela reparação do dano antes da sentença irrecorrível só se aplica ao peculato culposo (art. 312, § 3º, do CP), e o crime de Júlia foi doloso. A alternativa B está correta. Há arrependimento posterior, com redução de um a dois terços da pena. A alternativa C está incorreta. A causa de diminuição específica do art. 312, § 3º (redução pela metade, se a reparação for posterior à sentença) também é exclusiva do peculato culposo. A alternativa D está incorreta. O arrependimento eficaz (art. 15 do CP) ocorre antes da consumação, quando o agente impede o resultado; no caso, o crime já estava consumado."
     },
     {
       "id": 59,
@@ -707,7 +765,8 @@
         "c": "Ambos respondem como coautores do furto qualificado, sendo a reincidência comunicável a Pierre, pois estava ciente dessa circunstância que agrava a pena.",
         "d": "José e Pierre devem responder como coautores do furto qualificado pelo rompimento de obstáculo, sendo a reincidência uma circunstância pessoal incomunicável a Pierre."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata do concurso de pessoas e da comunicabilidade das circunstâncias. Pela teoria do domínio do fato, José, que planejou o crime e garantiu a fuga com divisão de tarefas, e Pierre, que executou a subtração, são coautores. O art. 30 do CP dispõe que “não se comunicam as circunstâncias e as condições de caráter pessoal, salvo quando elementares do crime”. O rompimento de obstáculo é circunstância objetiva (relativa ao modo de execução) e se comunica a todos que dela têm conhecimento. Já a reincidência é circunstância pessoal e não se comunica. A alternativa A está incorreta. José não é mero partícipe, pois teve domínio funcional do fato. A alternativa B está incorreta. A qualificadora objetiva, conhecida e planejada por José, se comunica a ele. A alternativa C está incorreta. A reincidência não se comunica a Pierre, ainda que ele dela tenha conhecimento. A alternativa D está correta."
     },
     {
       "id": 60,
@@ -719,7 +778,8 @@
         "c": "A substituição da pena privativa de liberdade pela prestação de serviços e pela prestação pecuniária está correta, mas a modalidade de prestação de serviços à comunidade é obrigatória e deve ser aplicada sozinha, e não em cumulação com a prestação pecuniária.",
         "d": "A substituição da pena privativa de liberdade está correta, pois, sendo a pena inferior a um ano, é possível que a substituição seja feita por multa ou uma pena restritiva de direitos, mas, excepcionalmente, o Juiz pode aplicar duas, se fundamentado na insuficiência de apenas uma."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da substituição da pena privativa de liberdade por restritivas de direitos. O art. 44, § 2º, do CP dispõe: “Na condenação igual ou inferior a um ano, a substituição pode ser feita por multa ou por uma pena restritiva de direitos; se superior a um ano, a pena privativa de liberdade pode ser substituída por uma pena restritiva de direitos e multa ou por duas restritivas de direitos”. Como a pena foi de exatamente um ano, o juiz só poderia substituí-la por multa ou por uma restritiva de direitos. A alternativa A está correta. A alternativa B está incorreta. A substituição por duas restritivas de direitos é possível quando a pena é superior a um ano, e não apenas quando chega a dois anos. A alternativa C está incorreta. A prestação de serviços à comunidade não é obrigatória, e a cumulação em si não foi o problema. A alternativa D está incorreta. A lei não prevê a exceção de aplicar duas penas restritivas quando a pena é igual ou inferior a um ano."
     },
     {
       "id": 61,
@@ -731,7 +791,8 @@
         "c": "A medida de segurança de internação deve perdurar por prazo ilimitado, enquanto não for verificada, mediante perícia médica, a cessação da patologia do agente.",
         "d": "A desinternação de Carlos será sempre condicional, devendo ser restabelecida caso ele pratique, no prazo de dez anos, fato que revele a persistência de sua periculosidade."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata do limite de duração da medida de segurança. Embora o art. 97, § 1º, do CP fale em prazo indeterminado, a Súmula 527 do STJ fixou que “o tempo de duração da medida de segurança não deve ultrapassar o limite máximo da pena abstratamente cominada ao delito praticado”, em respeito à vedação constitucional de penas de caráter perpétuo (art. 5º, XLVII, “b”, da CRFB/88). A pena máxima da lesão corporal grave (art. 129, § 1º, do CP) é de cinco anos, e Carlos já cumpriu seis anos de internação. A alternativa A está correta. A medida deve ser extinta, sem prejuízo de eventual tratamento na esfera civil e de saúde. A alternativa B está incorreta. Não há previsão legal de conversão da medida de segurança em pena para o inimputável absolvido impropriamente. A alternativa C está incorreta. A jurisprudência do STJ afasta a duração ilimitada. A alternativa D está incorreta. A desinternação condicional é restabelecida se o agente praticar fato indicativo de periculosidade antes do decurso de um ano, e não de dez anos (art. 97, § 3º, do CP)."
     },
     {
       "id": 62,
@@ -743,7 +804,8 @@
         "c": "A afirmação feita na assembleia configura o crime de calúnia, pois Paulo imputou falsamente a Roberto um fato definido como crime, enquanto a mensagem telefônica privada configura o crime de injúria.",
         "d": "Por se tratar de uma discussão em assembleia de condomínio, a conduta de Paulo é atípica em relação ao que foi dito publicamente, sendo protegida pela imunidade judiciária, restando apenas o crime de injúria pela mensagem telefônica privada."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata dos crimes contra a honra. Calúnia é imputar falsamente a alguém fato definido como crime (art. 138 do CP); difamação é imputar fato ofensivo à reputação que não seja crime (art. 139); e injúria é ofender a dignidade ou o decoro, atribuindo qualidades negativas (art. 140). Na assembleia, Paulo imputou a Roberto, sabendo ser falso, um desvio criminoso de valores, o que configura calúnia. Na mensagem privada, chamou-o de desonesto, incapaz e estúpido, o que configura injúria, consumada quando a vítima toma conhecimento da ofensa. A alternativa A está incorreta. A imputação falsa de fato criminoso é calúnia, e não difamação. A alternativa B está incorreta. A exceção da verdade restrita ao funcionário público no exercício das funções é regra da difamação (art. 139, parágrafo único). Na calúnia, a exceção da verdade é, em regra, admitida (art. 138, § 3º). A alternativa C está correta. A alternativa D está incorreta. A imunidade judiciária (art. 142, I, do CP) protege a ofensa irrogada em juízo, na discussão da causa, e não falas em assembleia de condomínio. Além disso, a imunidade não alcança a calúnia."
     },
     {
       "id": 63,
@@ -755,7 +817,8 @@
         "c": "a quebra da fiança não é matéria passível de discussão perante o Juiz de primeiro grau, porque somente pode ser decretada por decisão de Plenário de Tribunal.",
         "d": "a consequência legal da quebra da fiança é a perda de 1/3 do valor, não sendo possível decretar a quebra da fiança por ato de obstrução ao andamento do processo."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata das consequências do quebramento da fiança. O art. 341, II, do CPP considera quebrada a fiança quando o acusado “deliberadamente praticar ato de obstrução ao andamento do processo”. Quanto às consequências, o art. 343 do CPP dispõe que “o quebramento injustificado da fiança importará na perda de metade do seu valor”, cabendo ao juiz decidir sobre a imposição de outras medidas cautelares ou, se for o caso, a decretação da prisão preventiva. A perda total do valor ocorre apenas quando o condenado não se apresenta para o início do cumprimento da pena definitivamente imposta (art. 344 do CPP). A alternativa A está incorreta. A obstrução do andamento do processo é hipótese expressa de quebramento. A alternativa B está correta. A alternativa C está incorreta. O quebramento é decretado pelo juiz da causa, e não por Plenário de Tribunal. A alternativa D está incorreta. A perda é de metade, e não de um terço, e a obstrução é causa de quebramento."
     },
     {
       "id": 64,
@@ -767,7 +830,8 @@
         "c": "a necessidade de enviar o processo para o Superior Tribunal de Justiça, uma vez que a ré é servidora pública federal.",
         "d": "a incompetência absoluta da Justiça Federal, uma vez que o fato não tem relação com a função de servidora pública de Amanda."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da competência da Justiça Federal em matéria criminal. Segundo o art. 109, IV, da CRFB/88, compete aos juízes federais processar e julgar as infrações penais praticadas “em detrimento de bens, serviços ou interesse da União ou de suas entidades autárquicas ou empresas públicas”. O simples fato de a autora ser servidora pública federal não atrai a competência federal quando o crime não tem relação com a função. A agressão entre vizinhas, durante as férias, por causa da vaga de garagem, é da competência da Justiça Estadual. Por ser competência em razão da matéria, fixada na Constituição, trata-se de incompetência absoluta. A alternativa A está incorreta. A incompetência é absoluta, e não relativa. A alternativa B está incorreta. A exceção da verdade é própria dos crimes contra a honra e não se aplica à lesão corporal. A alternativa C está incorreta. Servidor público federal não tem foro por prerrogativa de função no STJ. A alternativa D está correta."
     },
     {
       "id": 65,
@@ -779,7 +843,8 @@
         "c": "A falta de justa causa para a ação, em virtude da devolução do bem subtraído ser causa extralegal de extinção de punibilidade.",
         "d": "A ilegitimidade ativa para a deflagração da demanda, porque o crime de roubo é de ação penal pública incondicionada e não existe inércia do Ministério Público."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da legitimidade para a ação penal no crime de roubo. O roubo é crime de ação penal pública incondicionada, cuja titularidade é do Ministério Público (art. 129, I, da CRFB/88). A vítima só pode oferecer queixa-crime subsidiária quando o Ministério Público não oferece a denúncia no prazo legal (art. 5º, LIX, da CRFB/88 e art. 29 do CPP). No caso, a queixa foi oferecida no mesmo dia da remessa do inquérito ao Ministério Público, sem qualquer inércia. A alternativa A está incorreta. A devolução do bem não afasta o interesse de agir na ação penal. A alternativa B está incorreta. O vício está na legitimidade ativa, e não na possibilidade jurídica do pedido. A alternativa C está incorreta. A devolução do bem no roubo, crime com grave ameaça, não extingue a punibilidade e nem sequer permite o arrependimento posterior (art. 16 do CP). A alternativa D está correta."
     },
     {
       "id": 66,
@@ -791,7 +856,8 @@
         "c": "embargos infringentes.",
         "d": "embargos de divergência."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata dos embargos infringentes no processo penal. O art. 609, parágrafo único, do CPP dispõe: “Quando não for unânime a decisão de segunda instância, desfavorável ao réu, admitem-se embargos infringentes e de nulidade, que poderão ser opostos dentro de 10 (dez) dias, a contar da publicação de acórdão”, restritos à matéria objeto de divergência. Como o voto vencido do relator era favorável à pena mínima, cabem embargos infringentes. A alternativa A está incorreta. A revisão criminal pressupõe trânsito em julgado e as hipóteses do art. 621 do CPP. A alternativa B está incorreta. O agravo em execução impugna decisões do juízo da execução penal (art. 197 da LEP). A alternativa C está correta. A alternativa D está incorreta. Os embargos de divergência são cabíveis no STF e no STJ contra acórdãos que divergem de outros órgãos do mesmo tribunal."
     },
     {
       "id": 67,
@@ -803,7 +869,8 @@
         "c": "acordo de colaboração premiada.",
         "d": "suspensão condicional do processo."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata do acordo de não persecução penal (ANPP). O art. 28-A do CPP permite o ANPP quando não for caso de arquivamento, o investigado confessar formal e circunstancialmente a infração, esta for praticada sem violência ou grave ameaça e tiver pena mínima inferior a 4 anos. O § 2º veda o acordo, entre outros casos, ao reincidente. A receptação de animal (art. 180-A do CP) tem pena mínima de 2 anos e não envolve violência, e Rubens não tem condenações anteriores; a mera investigação por outro crime não gera reincidência. A alternativa A está incorreta. A suspensão condicional da pena (sursis) é aplicada na sentença condenatória, e não em resposta à acusação. A alternativa B está correta. A alternativa C está incorreta. A colaboração premiada (Lei 12.850/2013) não guarda relação com o caso. A alternativa D está incorreta. A suspensão condicional do processo exige pena mínima igual ou inferior a um ano (art. 89 da Lei 9.099/1995), e a receptação de animal tem pena mínima de dois anos."
     },
     {
       "id": 68,
@@ -815,7 +882,8 @@
         "c": "Princípio da presunção de inocência.",
         "d": "Princípio da obrigatoriedade da ação penal pública."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata do princípio da comunhão da prova. Pelo princípio da comunhão (ou aquisição) da prova, a prova, uma vez produzida, passa a pertencer ao processo, e não à parte que a requereu, podendo ser usada por qualquer das partes e pelo juiz. Embora o art. 401, § 2º, do CPP permita à parte desistir da inquirição de testemunha arrolada, essa desistência só é possível antes da produção da prova. Depois do depoimento, o Ministério Público não pode pedir a sua desconsideração. A alternativa A está incorreta. O princípio da oportunidade se refere à discricionariedade para propor a ação penal privada e não trata da prova produzida. A alternativa B está correta. A alternativa C está incorreta. A presunção de inocência trata do ônus da prova e do tratamento do acusado, mas não é o princípio específico que impede a exclusão da prova já produzida. A alternativa D está incorreta. A obrigatoriedade diz respeito ao dever do Ministério Público de propor a ação penal pública."
     },
     {
       "id": 69,
@@ -827,7 +895,8 @@
         "c": "Manuel poderá obter aposentadoria por incapacidade permanente, pois o afastamento superior a um ano produz presunção de invalidez, na forma da legislação vigente.",
         "d": "Manuel não terá direito a qualquer prestação da Previdência Social, pois o acidente não possui qualquer conexão com a sua atividade remunerada, sendo decorrência de responsabilidade exclusiva do segurado."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata do benefício por incapacidade temporária e da dispensa de carência. O art. 26, II, da Lei 8.213/1991 dispensa a carência para o auxílio por incapacidade temporária e para a aposentadoria por incapacidade permanente “nos casos de acidente de qualquer natureza ou causa”, o que inclui o acidente sofrido em atividade de lazer, sem relação com o trabalho. Como contribuinte individual, Manuel tem direito ao benefício a partir do início da incapacidade, desde que ela supere 15 dias (art. 59 e art. 60 da Lei 8.213/1991). A alternativa A está incorreta. O auxílio-acidente não é devido ao contribuinte individual (art. 18, § 1º, da Lei 8.213/1991) e pressupõe sequela que reduza a capacidade de trabalho após a consolidação das lesões, e não incapacidade superior a 30 dias. A alternativa B está correta. A alternativa C está incorreta. Não há presunção de invalidez pelo afastamento superior a um ano; a aposentadoria por incapacidade permanente exige incapacidade total e insuscetível de reabilitação, apurada em perícia. A alternativa D está incorreta. A cobertura previdenciária não depende de o acidente ter relação com o trabalho."
     },
     {
       "id": 70,
@@ -839,7 +908,8 @@
         "c": "Jorge poderá filiar-se ao Regime Geral de Previdência Social na condição de empregador doméstico, situação na qual poderá obter todos os benefícios desse regime.",
         "d": "Jorge, caso desempenhe atividade remunerada lícita, concomitantemente ao seu cargo público federal, poderá ser filiado como segurado obrigatório do Regime Geral de Previdência Social."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da filiação ao RGPS de servidor vinculado a regime próprio. O art. 12 da Lei 8.213/1991 exclui do RGPS o servidor amparado por regime próprio, mas o seu § 1º dispõe que, “caso o servidor ou o militar venham a exercer, concomitantemente, uma ou mais atividades abrangidas pelo Regime Geral de Previdência Social, tornar-se-ão segurados obrigatórios em relação a essas atividades”. A alternativa A está incorreta. O art. 201, § 5º, da CRFB/88 veda “a filiação ao regime geral de previdência social, na qualidade de segurado facultativo, de pessoa participante de regime próprio de previdência”. A alternativa B está incorreta. A filiação simultânea é possível quando o servidor exerce atividade remunerada abrangida pelo RGPS. A alternativa C está incorreta. O empregador doméstico não é categoria de segurado do RGPS; segurado é o empregado doméstico. A alternativa D está correta."
     },
     {
       "id": 71,
@@ -851,7 +921,8 @@
         "c": "O banco de horas é válido, mesmo por acordo individual, desde que a compensação ocorra no prazo máximo de um ano, sendo o prazo de seis meses estabelecido pela sociedade empresária uma liberalidade.",
         "d": "O banco de horas é válido apenas se a compensação for feita integralmente no mesmo mês, caso contrário, as horas extras devem ser pagas com o adicional legal."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata do banco de horas por acordo individual. Após a Reforma Trabalhista, o art. 59, § 5º, da CLT dispõe: “O banco de horas de que trata o § 2º deste artigo poderá ser pactuado por acordo individual escrito, desde que a compensação ocorra no período máximo de seis meses”. O banco de horas anual depende de negociação coletiva (art. 59, § 2º). As horas não compensadas no prazo devem ser pagas como extras, com o adicional de, no mínimo, 50% (art. 59, § 1º, e art. 7º, XVI, da CRFB/88). A alternativa A está correta. A alternativa B está incorreta. A lei admite o banco de horas semestral por acordo individual escrito. A alternativa C está incorreta. O prazo de um ano exige acordo ou convenção coletiva; o prazo de seis meses é o limite legal para o acordo individual, e não uma liberalidade. A alternativa D está incorreta. A compensação no mesmo mês é outra modalidade (art. 59, § 6º, da CLT), que admite até acordo tácito; não é a única forma válida."
     },
     {
       "id": 72,
@@ -863,7 +934,8 @@
         "c": "Paula não tem direito à equiparação do seu salário ao de Carla, pois a diferença salarial se justifica pela existência de um quadro de carreira na sociedade empresária que entrará em vigor, o que afasta a presunção de discriminação.",
         "d": "Paula tem direito à equiparação do seu salário ao de Carla, porque ambas exercem as mesmas funções, com a mesma produtividade e perfeição técnica, considerando, ainda, que a diferença de tempo na função não é superior a dois anos."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata da equiparação salarial. O art. 461 da CLT garante igual salário para trabalho de igual valor, prestado ao mesmo empregador e no mesmo estabelecimento, entre pessoas cuja diferença de tempo de serviço para o empregador não seja superior a quatro anos e cuja diferença de tempo na função não seja superior a dois anos (§ 1º). O quadro de carreira só afasta a equiparação quando efetivamente adotado (§ 2º). Paula e Carla exercem as mesmas funções, com igual produtividade e perfeição técnica, e a diferença de tempo na função não ultrapassa dois anos. A alternativa A está incorreta. Joana foi promovida e passou a ter outras responsabilidades, de modo que não há identidade de funções. A alternativa B está incorreta. A contratação de empregado mais novo com salário maior, para a mesma função, é justamente uma hipótese de equiparação. A alternativa C está incorreta. O quadro de carreira que ainda vai entrar em vigor não afasta o direito à equiparação. A alternativa D está correta."
     },
     {
       "id": 73,
@@ -875,7 +947,8 @@
         "c": "Mariana tem direito à estabilidade da gestante, mas o empregador só seria obrigado a reintegrá-la se a gravidez tivesse sido comunicada por meio de atestado médico antes da dispensa.",
         "d": "Mariana não tem direito à estabilidade da gestante, pois o empregador desconhecia a condição dela no momento da dispensa, e a lei exige a comunicação formal da gravidez antes da rescisão."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da estabilidade provisória da gestante. O art. 10, II, “b”, do ADCT veda a dispensa arbitrária ou sem justa causa da empregada gestante, desde a confirmação da gravidez até cinco meses após o parto. A Súmula 244 do TST dispõe que “o desconhecimento do estado gravídico pelo empregador não afasta o direito ao pagamento da indenização decorrente da estabilidade” (item I) e que a reintegração só é garantida se ocorrer durante o período de estabilidade; caso contrário, a garantia se restringe aos salários e demais direitos do período (item II). O STF (Tema 497) fixou que basta a anterioridade da gravidez à dispensa. A alternativa A está incorreta. Dentro do período de estabilidade, Mariana tem direito à reintegração. A alternativa B está correta. A alternativa C está incorreta. Não se exige comunicação prévia da gravidez por atestado. A alternativa D está incorreta. O desconhecimento do empregador não afasta a estabilidade, e a lei não exige comunicação formal antes da rescisão."
     },
     {
       "id": 74,
@@ -887,7 +960,8 @@
         "c": "O desconto salarial é lícito, caso Mário tivesse agido com dolo, pois a culpa não autoriza o empregador a efetuar descontos sem a prévia autorização judicial.",
         "d": "O desconto salarial é lícito, pois o empregado é responsável pelos danos que causar ao patrimônio do empregador, independentemente de previsão contratual ou culpa."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata dos descontos salariais por dano causado pelo empregado. O art. 462, § 1º, da CLT dispõe: “Em caso de dano causado pelo empregado, o desconto será lícito, desde que esta possibilidade tenha sido acordada ou na ocorrência de dolo do empregado”. Assim, se o dano foi culposo, o desconto depende de previsão contratual. Sem cláusula contratual e sem dolo, o desconto é ilícito. A alternativa A está correta. A alternativa B está incorreta. A CLT admite outros descontos além dos judiciais e previdenciários, como adiantamentos, os previstos em lei ou norma coletiva e os do § 1º do art. 462. A alternativa C está incorreta. Havendo dolo, o desconto é lícito independentemente de autorização judicial; a culpa autoriza o desconto quando houver previsão contratual. A alternativa D está incorreta. O desconto depende de previsão contratual (em caso de culpa) ou de dolo."
     },
     {
       "id": 75,
@@ -899,7 +973,8 @@
         "c": "O empregador agiu corretamente ao evitar a justa causa, podendo suspender o contrato por até 90 dias antes de optar pela rescisão definitiva.",
         "d": "A suspensão do empregado por mais de 30 dias consecutivos importa na rescisão injusta do contrato de trabalho, sendo a penalidade considerada ilegal."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata do limite da suspensão disciplinar. O art. 474 da CLT dispõe: “A suspensão do empregado por mais de 30 (trinta) dias consecutivos importa na rescisão injusta do contrato de trabalho”. A suspensão de 45 dias é, portanto, ilegal, e pode levar ao reconhecimento da rescisão indireta. A alternativa A está incorreta. O poder disciplinar do empregador tem limites, e a suspensão não pode passar de 30 dias. A alternativa B está incorreta. Na suspensão disciplinar não há pagamento de salários, e o problema está na duração da penalidade. A alternativa C está incorreta. Não há previsão de suspensão disciplinar por até 90 dias. A alternativa D está correta."
     },
     {
       "id": 76,
@@ -911,7 +986,8 @@
         "c": "As partes devem requerer a homologação por meio de petição conjunta ao Juízo competente, que analisará a validade e a conformidade do acordo com a lei, sem a previsão legal para a audiência.",
         "d": "As partes podem requerer a homologação, mas o Juiz é obrigado a homologar o acordo, desde que as partes estejam assistidas por advogados distintos, não cabendo a ele analisar o mérito."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata do processo de homologação de acordo extrajudicial na Justiça do Trabalho. A Reforma Trabalhista incluiu os arts. 855-B a 855-E na CLT. O processo de jurisdição voluntária começa por petição conjunta, sendo obrigatória a representação das partes por advogado, e as partes não podem ser representadas por advogado comum (art. 855-B). Segundo o art. 855-D, no prazo de 15 dias a contar da distribuição da petição, “o juiz analisará o acordo, designará audiência se entender necessário e proferirá sentença”. A alternativa A está correta. A alternativa B está incorreta. A homologação de acordo extrajudicial é expressamente prevista na CLT. A alternativa C está incorreta. A lei prevê a possibilidade de audiência, a critério do juiz. A alternativa D está incorreta. O juiz não é obrigado a homologar o acordo, podendo recusá-lo de forma fundamentada (Súmula 418 do TST)."
     },
     {
       "id": 77,
@@ -923,7 +999,8 @@
         "c": "É competente para julgar os pedidos de verbas rescisórias e danos morais, mas a questão da PLR deve ser discutida na Justiça Comum, pois se trata de direito societário.",
         "d": "É competente para julgar a totalidade dos pedidos, mas a indenização por danos morais deve ser remetida à Justiça Comum, por não ter natureza exclusivamente trabalhista."
       },
-      "correta": "b"
+      "correta": "b",
+      "comentario": "A alternativa correta é a letra B. A questão trata da competência material da Justiça do Trabalho. O art. 114 da CRFB/88 atribui à Justiça do Trabalho o julgamento das ações oriundas da relação de trabalho (inciso I) e das ações de indenização por dano moral ou patrimonial decorrentes da relação de trabalho (inciso VI). A Súmula Vinculante 22 reforça a competência para as indenizações decorrentes de acidente e danos ligados ao trabalho. A participação nos lucros ou resultados é direito trabalhista (art. 7º, XI, da CRFB/88 e Lei 10.101/2000). Assim, verbas rescisórias, dano moral por assédio sexual e PLR são todos de competência da Justiça do Trabalho. A alternativa A está incorreta. Os danos morais e a PLR também decorrem da relação de trabalho. A alternativa B está correta. A alternativa C está incorreta. A PLR é direito do trabalhador, e não matéria de direito societário. A alternativa D está incorreta. A indenização por dano moral decorrente da relação de trabalho é da competência da Justiça do Trabalho."
     },
     {
       "id": 78,
@@ -935,7 +1012,8 @@
         "c": "Ela tem o direito de parcelar o valor do depósito recursal em até seis vezes, mediante comprovação de dificuldade financeira, mas o recolhimento das custas deve ser integral.",
         "d": "Ela deverá efetuar o pagamento das custas processuais e do depósito recursal de forma integral, no prazo e nos valores corretos, sob pena de não conhecimento do recurso por deserção."
       },
-      "correta": "d"
+      "correta": "d",
+      "comentario": "A alternativa correta é a letra D. A questão trata dos pressupostos de admissibilidade do recurso ordinário. A empresa condenada deve recolher as custas processuais (art. 789, § 1º, da CLT) e o depósito recursal (art. 899, § 1º, da CLT), comprovando-os no prazo do recurso (Súmula 245 do TST), sob pena de deserção. A isenção do depósito só alcança os beneficiários da justiça gratuita, as entidades filantrópicas e as empresas em recuperação judicial (art. 899, § 10), e a redução pela metade alcança entidades sem fins lucrativos, empregadores domésticos, microempreendedores individuais, microempresas e empresas de pequeno porte (art. 899, § 9º). A Viação Cruzeiro não se enquadra em nenhuma dessas hipóteses. A alternativa A está incorreta. O depósito recursal é exigido para recorrer na fase de conhecimento. A alternativa B está incorreta. Não há isenção de depósito recursal por valor da condenação. A alternativa C está incorreta. Não há previsão de parcelamento do depósito recursal. A alternativa D está correta. Vale lembrar que, havendo recolhimento insuficiente, o TST exige que se conceda prazo de 5 dias para complementação antes de declarar a deserção (OJ 140 da SDI-1)."
     },
     {
       "id": 79,
@@ -947,7 +1025,8 @@
         "c": "Paulo poderá interpor Recurso Ordinário na modalidade adesiva, dentro do prazo das contrarrazões ao recurso principal da microempresa, pois o Recurso Adesivo segue a sorte do principal e permite a impugnação da parte da sentença que lhe foi desfavorável.",
         "d": "Paulo não poderá mais recorrer, pois o prazo para interpor o Recurso Ordinário já se encerrou, operando-se a preclusão temporal para a sua manifestação de inconformismo com a sentença, podendo apenas se manifestar em contrarrazões sobre o recurso da microempresa."
       },
-      "correta": "c"
+      "correta": "c",
+      "comentario": "A alternativa correta é a letra C. A questão trata do recurso adesivo no processo do trabalho. A Súmula 283 do TST dispõe que “o recurso adesivo é compatível com o processo do trabalho e cabe, no prazo de 8 (oito) dias, nas hipóteses de interposição de recurso ordinário, de agravo de petição, de revista e de embargos, sendo desnecessário que a matéria nele veiculada esteja relacionada com a do recurso interposto pela parte contrária”. Pelo art. 997 do CPC, o recurso adesivo pressupõe sucumbência recíproca, é interposto no prazo das contrarrazões e fica subordinado ao recurso principal. A alternativa A está incorreta. Os embargos de declaração servem para sanar omissão, contradição, obscuridade ou erro material, e o prazo já teria se esgotado. A alternativa B está incorreta. O recurso de revista é cabível contra acórdãos de TRT em recurso ordinário, e não contra sentença de primeiro grau. A alternativa C está correta. A alternativa D está incorreta. Embora o prazo do recurso ordinário autônomo tenha passado, Paulo ainda pode recorrer de forma adesiva."
     },
     {
       "id": 80,
@@ -959,7 +1038,8 @@
         "c": "O empregado deverá necessariamente ajuizar uma reclamação trabalhista individual para pleitear as diferenças salariais e as demais verbas, pois a sentença normativa não possui eficácia executória direta para cada trabalhador.",
         "d": "O sindicato da categoria profissional X deverá ajuizar uma Ação de Cumprimento em nome de todos os empregados, sendo esta a única medida cabível para exigir o cumprimento da sentença normativa."
       },
-      "correta": "a"
+      "correta": "a",
+      "comentario": "A alternativa correta é a letra A. A questão trata da ação de cumprimento de sentença normativa. O art. 872, parágrafo único, da CLT dispõe que, quando os empregadores deixarem de pagar os salários na conformidade da decisão proferida, “poderão os empregados ou seus sindicatos, independentes de outorga de poderes de seus associados, juntando certidão de tal decisão, apresentar reclamação à Junta ou Juízo competente”. O sindicato atua como substituto processual (Súmula 286 do TST), e a ação de cumprimento dispensa o trânsito em julgado da sentença normativa (Súmula 246 do TST). A alternativa A está correta. O empregado pode ajuizar a ação de cumprimento individualmente, sem assistência sindical, ou o sindicato pode fazê-lo. A alternativa B está incorreta. A sentença normativa cria obrigações exigíveis por meio da ação de cumprimento. A alternativa C está incorreta. O instrumento adequado é a ação de cumprimento, e não há necessidade de reclamação trabalhista comum. A alternativa D está incorreta. O sindicato não é o único legitimado; o próprio empregado também pode ajuizar a ação."
     }
   ]
 }

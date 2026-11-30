@@ -75,3 +75,25 @@ export function getTimerOptions(mode) {
         }),
     ];
 }
+
+const VALID_OPTIONS = new Set(['a', 'b', 'c', 'd']);
+
+// Questões anuladas pela banca chegam com `anulada: true` ou com `correta`
+// fora de a–d (null, 'anulada', '*'). No Exame da OAB, a questão anulada é
+// pontuada para todos os candidatos. A mesma regra vale no backend.
+export function isQuestionAnnulled(question) {
+    if (!question) return false;
+    return question.anulada === true || !getCorrectOption(question);
+}
+
+export function getCorrectOption(question) {
+    if (!question || question.anulada === true) return '';
+    const correta = String(question.correta ?? '').trim().toLowerCase();
+    return VALID_OPTIONS.has(correta) ? correta : '';
+}
+
+export function isAnswerCorrect(question, answer) {
+    if (!question) return false;
+    if (isQuestionAnnulled(question)) return true;
+    return String(answer ?? '').trim().toLowerCase() === getCorrectOption(question);
+}

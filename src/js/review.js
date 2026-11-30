@@ -1,4 +1,4 @@
-import { getSubjectLabel, normalizeSubject } from "./exam.js";
+import { getSubjectLabel, isQuestionAnnulled, normalizeSubject } from "./exam.js";
 
 export const REVIEW_SIZE_OPTIONS = [10, 20, 40, null];
 
@@ -36,7 +36,7 @@ export function resolveReviewQuestions(queue, questionsByEdition) {
     for (const item of Array.isArray(queue) ? queue : []) {
         const questions = questionsByEdition.get(String(item.edition)) || [];
         const question = questions.find(q => q.id === item.question_id);
-        if (!question || !question.correta || !question.alternativas) continue;
+        if (!question || isQuestionAnnulled(question) || !question.alternativas) continue;
         resolved.push({ ...question, edicao: String(item.edition) });
     }
     return resolved;
