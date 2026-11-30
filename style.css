@@ -607,6 +607,22 @@ body {
     color: #fbbf24;
 }
 
+.history-status-annulled {
+    color: #f59e0b;
+}
+
+.question-annulled-badge {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-left: 4px solid #f59e0b;
+    border-radius: 6px;
+    background: rgba(245, 158, 11, 0.08);
+    color: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
 .history-question-content {
     padding: 0 16px 16px;
 }
@@ -2285,7 +2301,7 @@ select.input-edicao { background-image: url("data:image/svg+xml;charset=UTF-8,%3
 .history-option { border-color: #ebebeb; border-radius: 6px; background: #fff; color: #4d4d4d; }
 .history-option-correct { border-color: #8f8f8f; background: #fafafa; }
 .history-option-selected:not(.history-option-correct) { border-color: #c9c9c9; background: #f5f5f5; }
-.history-status-correct, .history-status-incorrect, .history-status-unknown { border-color: #ebebeb; background: #f5f5f5; color: #4d4d4d; }
+.history-status-correct, .history-status-incorrect, .history-status-unknown, .history-status-annulled { border-color: #ebebeb; background: #f5f5f5; color: #4d4d4d; }
 .history-comment { border-color: #ebebeb; background: #fafafa; color: #4d4d4d; }
 .history-comment > strong { color: #171717; }
 

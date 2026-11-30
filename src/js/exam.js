@@ -75,3 +75,21 @@ export function getTimerOptions(mode) {
         }),
     ];
 }
+
+// Questões anuladas pela banca chegam com `correta: null` (e `anulada: true`).
+// No Exame da OAB, a questão anulada é pontuada para todos os candidatos.
+export function isQuestionAnnulled(question) {
+    if (!question) return false;
+    return question.anulada === true || !getCorrectOption(question);
+}
+
+export function getCorrectOption(question) {
+    if (!question || question.anulada === true) return '';
+    return String(question.correta ?? '').trim().toLowerCase();
+}
+
+export function isAnswerCorrect(question, answer) {
+    if (!question) return false;
+    if (isQuestionAnnulled(question)) return true;
+    return String(answer ?? '').trim().toLowerCase() === getCorrectOption(question);
+}
