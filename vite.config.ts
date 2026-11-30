@@ -1,7 +1,9 @@
+/// <reference types="vitest/config" />
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
-import { EDITION_FILE_PATTERN, listEditions } from './src/js/editions.js';
+import react from '@vitejs/plugin-react';
+import { defineConfig, type Plugin } from 'vite';
+import { EDITION_FILE_PATTERN, listEditions } from './src/features/exam/editions';
 
 const DATA_DIR = fileURLToPath(new URL('./public/data', import.meta.url));
 const VIRTUAL_ID = 'virtual:edicoes';
@@ -9,7 +11,7 @@ const RESOLVED_ID = '\0' + VIRTUAL_ID;
 
 // Gera a lista de edições a partir dos arquivos em public/data.
 // Para adicionar uma edição basta colocar o arquivo questoes_oab_<ed>_tipo1.json lá.
-function edicoesPlugin() {
+function edicoesPlugin(): Plugin {
     return {
         name: 'simu-oab-edicoes',
         resolveId(id) {
@@ -24,8 +26,8 @@ function edicoesPlugin() {
             return `export const EDICOES = ${JSON.stringify(edicoes)};`;
         },
         configureServer(server) {
-            const recarregar = file => {
-                const name = file.split(/[\\/]/).pop();
+            const recarregar = (file: string) => {
+                const name = file.split(/[\\/]/).pop() ?? '';
                 if (!file.startsWith(DATA_DIR) || !EDITION_FILE_PATTERN.test(name)) return;
                 const mod = server.moduleGraph.getModuleById(RESOLVED_ID);
                 if (mod) server.moduleGraph.invalidateModule(mod);
@@ -38,5 +40,15 @@ function edicoesPlugin() {
 }
 
 export default defineConfig({
-    plugins: [edicoesPlugin()],
+    plugins: [react(), edicoesPlugin()],
+    resolve: {
+        alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    },
+    test: {
+        environment: 'jsdom',
+        globals: true,
+        setupFiles: ['./src/test/setup.ts'],
+        include: ['src/**/*.test.{ts,tsx}'],
+        css: { modules: { classNameStrategy: 'non-scoped' } },
+    },
 });
