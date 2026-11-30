@@ -1,3 +1,5 @@
+import { EDICOES } from "virtual:edicoes";
+
 export let userState = {
     correctAnswers: 0,
     questionId: [],
@@ -15,7 +17,7 @@ export const state = {
     test: null,
     currentIndex: 0,
     correctAnswers: 0,
-    editionSelected: '47',
+    editionSelected: EDICOES.at(-1),
     currentResultIndex: 0,
     totalQuestions: 0,
     arrayAnswers: [],
