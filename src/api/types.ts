@@ -1,0 +1,128 @@
+// Formatos das respostas da API (conferidos em simu-oab-backend/app/routes).
+import type { Option } from '@/types/question';
+
+export interface LoginResponse {
+    token: string;
+    estudante: { id: number; nome: string };
+    is_admin: boolean;
+    can_use_personal_theme: boolean;
+}
+
+export interface Profile {
+    id: number;
+    nome: string;
+    email: string;
+    is_admin: boolean;
+    can_use_personal_theme: boolean;
+}
+
+export interface ProfileUpdate {
+    nome?: string;
+    email?: string;
+    senha_atual?: string;
+    nova_senha?: string;
+}
+
+export interface ProfileUpdateResponse {
+    mensagem?: string;
+    estudante?: { nome?: string; email?: string };
+    token?: string;
+}
+
+export interface AnswerPayload {
+    question_id: number;
+    selected_option: Option;
+}
+
+export interface ExamSubmission {
+    edition: string;
+    total_questions: number;
+    score: number;
+    answers: AnswerPayload[];
+}
+
+export interface SavedAnswer extends AnswerPayload {
+    subject: string;
+    is_correct: boolean;
+}
+
+export interface HistoryItem {
+    id: number;
+    edition: string;
+    total_questions: number;
+    score: number;
+    answers: SavedAnswer[];
+    submitted_at: string;
+}
+
+export interface HistoryPage {
+    items: HistoryItem[];
+    total: number;
+    page: number;
+    perPage: number;
+    totalPages: number;
+}
+
+export interface StatsResponse {
+    completed_simulations: number;
+    questions_answered: number;
+    correct_answers: number;
+    overall_accuracy: number;
+    subjects: { subject: string; answered: number; correct: number; accuracy: number }[];
+    evolution: {
+        id: number;
+        edition: string;
+        answered: number;
+        total_questions: number;
+        score: number;
+        percentage: number;
+        submitted_at: string;
+    }[];
+}
+
+export interface PendingErrorsResponse {
+    total_pending: number;
+    subjects: { subject: string; pending: number; accuracy: number }[];
+    questions: { edition: number | string; question_id: number; subject: string }[];
+}
+
+export interface ReviewAnswerPayload extends AnswerPayload {
+    edition: string;
+}
+
+export interface ReviewSaveResponse {
+    mensagem: string;
+    answered: number;
+    correct: number;
+}
+
+export interface AdminUser {
+    id: number;
+    name: string;
+    email: string;
+    is_admin: boolean;
+}
+
+export interface AdminDashboard {
+    summary: {
+        total_students: number;
+        total_simulations: number;
+        online_students: number;
+        online_anonymous: number;
+        online_total: number;
+        online_window_seconds: number;
+    };
+    online_users: (AdminUser & { last_activity: string })[];
+    students: (AdminUser & {
+        online: boolean;
+        last_access: string | null;
+        simulations: HistoryItem[];
+    })[];
+}
+
+export interface AdminUserInput {
+    nome: string;
+    email: string;
+    senha?: string;
+    is_admin?: boolean;
+}

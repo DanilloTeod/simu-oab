@@ -1,0 +1,18 @@
+/*
+ * Modo foco (layout "C"): paleta própria, independente do tema escolhido.
+ * Ativado por data-focus="on" no <html> durante a prova.
+ */
+:root[data-focus="on"] {
+    color-scheme: dark;
+    --theme-page: #0b0d10;
+    --theme-surface: #14171c;
+    --theme-text: #e8eaed;
+    --theme-muted: #9aa1ac;
+    --theme-border: #2a2f37;
+    --theme-accent: #f5b83d;
+    --theme-accent-text: #f5b83d;
+    --theme-accent-contrast: #0b0d10;
+    --theme-soft: #1d1a12;
+    --theme-input-bg: #14171c;
+    --theme-input-text: #e8eaed;
+}

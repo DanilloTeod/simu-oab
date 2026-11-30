@@ -1,0 +1,95 @@
+import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useEffect } from 'react';
+import { expect, it, vi } from 'vitest';
+import { useExam } from '@/features/exam/ExamContext';
+import type { ExamAction } from '@/features/exam/examReducer';
+import { makeQuestion } from '@/features/exam/testQuestions';
+import { LocationDisplay, renderWithProviders } from '@/test/renderApp';
+import type { Option, SimulationMode } from '@/types/question';
+import Result from './Result';
+
+vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
+
+const QUESTIONS = Array.from({ length: 80 }, (_, index) => makeQuestion(index + 1, 'a'));
+
+/** Monta uma prova finalizada: `correct` acertos, `wrong` erros (B) e o resto em branco. */
+interface FinishedProps { correct: number; wrong?: number; mode?: SimulationMode; by?: 'user' | 'timeout'; total?: number }
+
+function Finished({ correct, wrong = 0, mode = 'full', by = 'user', total = 80 }: FinishedProps) {
+    const { state, dispatch } = useExam();
+    useEffect(() => {
+        const actions: ExamAction[] = [{
+            type: 'start', questions: QUESTIONS.slice(0, total), mode, edition: '47', subject: null,
+            reviewQueue: [], timerDurationMinutes: null, now: Date.now(),
+        }];
+        for (let index = 0; index < correct + wrong; index++) {
+            const option: Option = index < correct ? 'a' : 'b';
+            actions.push({ type: 'goTo', index }, { type: 'answer', option });
+        }
+        actions.push({ type: 'finish', by });
+        actions.forEach(dispatch);
+    }, [dispatch, correct, wrong, mode, by, total]);
+    return state?.status === 'finished' ? <Result /> : null;
+}
+
+it('52 de 80 na prova completa mostra 65% e acima da linha de aprovação', () => {
+    renderWithProviders(<Finished correct={52} wrong={20} />);
+
+    expect(screen.getByText('65%')).toBeInTheDocument();
+    expect(screen.getByText(/52 de 80/)).toBeInTheDocument();
+    expect(screen.getByText('Acima da linha de aprovação (50%)')).toBeInTheDocument();
+});
+
+it('abaixo de 50% mostra a faixa abaixo da linha', () => {
+    renderWithProviders(<Finished correct={30} />);
+    expect(screen.getByText('Abaixo da linha de aprovação (50%)')).toBeInTheDocument();
+});
+
+it('fora da prova completa não mostra a linha de aprovação', () => {
+    renderWithProviders(<Finished correct={3} total={5} mode="subject" />);
+    expect(screen.queryByText(/linha de aprovação/)).not.toBeInTheDocument();
+});
+
+it('prova encerrada pelo tempo mostra o aviso', () => {
+    renderWithProviders(<Finished correct={1} by="timeout" />);
+    expect(screen.getByText(/O tempo acabou\./)).toBeInTheDocument();
+});
+
+it('"Só erros" mostra só as erradas e as em branco', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Finished correct={2} wrong={1} total={4} mode="subject" />);
+    const map = screen.getByRole('navigation', { name: 'Questões da prova' });
+    expect(within(map).getAllByRole('button')).toHaveLength(4);
+
+    await user.click(screen.getByRole('checkbox', { name: 'Só erros' }));
+
+    const labels = within(map).getAllByRole('button').map(button => button.getAttribute('aria-label'));
+    expect(labels).toEqual(['Questão 3, errou', 'Questão 4, em branco']);
+    expect(screen.getByRole('heading', { name: /Questão 3/ })).toBeInTheDocument();
+});
+
+it('anterior e próxima percorrem as questões com a resposta comentada', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Finished correct={1} wrong={1} total={3} mode="subject" />);
+
+    expect(screen.getByRole('heading', { name: /Questão 1/ })).toBeInTheDocument();
+    expect(screen.getByText('Comentário 1')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Próxima' }));
+    expect(screen.getByRole('heading', { name: /Questão 2/ })).toBeInTheDocument();
+    expect(screen.getByText('Errou')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Anterior' }));
+    expect(screen.getByRole('heading', { name: /Questão 1/ })).toBeInTheDocument();
+});
+
+it('mostra os botões Novo simulado e Revisar erros', () => {
+    renderWithProviders(<Finished correct={1} total={2} mode="subject" />);
+    expect(screen.getByRole('link', { name: 'Novo simulado' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Revisar erros' })).toHaveAttribute('href', '/?modo=revisao');
+});
+
+it('sem resultado em memória volta para o início', () => {
+    renderWithProviders(<><Result /><LocationDisplay /></>, { route: '/resultado' });
+    expect(screen.getByTestId('location')).toHaveTextContent('/');
+    expect(screen.getByTestId('location')).not.toHaveTextContent('resultado');
+});

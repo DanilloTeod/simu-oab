@@ -1,0 +1,117 @@
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { EDICOES } from 'virtual:edicoes';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { loadEditionQuestions } from '@/api/questions';
+import { getPendingErrors } from '@/api/review';
+import { makeQuestion } from '@/features/exam/testQuestions';
+import { LocationDisplay, renderWithProviders } from '@/test/renderApp';
+import Home from './Home';
+
+vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
+vi.mock('@/api/questions', () => ({
+    loadEditionQuestions: vi.fn(),
+    loadReviewQuestions: vi.fn(async () => [makeQuestion(5, 'a', { edicao: '45' })]),
+}));
+vi.mock('@/api/review', () => ({ getPendingErrors: vi.fn() }));
+vi.mock('@/api/exams', () => ({
+    getStats: vi.fn(async () => ({ completed_simulations: 0, questions_answered: 0, correct_answers: 0, overall_accuracy: 0, subjects: [], evolution: [] })),
+    getHistory: vi.fn(async () => ({ items: [], total: 0, page: 1, perPage: 3, totalPages: 1 })),
+}));
+
+const questions = [
+    makeQuestion(1, 'a', { materia: 'penal' }),
+    makeQuestion(2, 'b', { materia: 'civil' }),
+    makeQuestion(3, 'c', { materia: 'penal' }),
+];
+
+beforeEach(() => {
+    vi.mocked(loadEditionQuestions).mockReset().mockResolvedValue(questions);
+});
+
+function login() {
+    localStorage.setItem('token_oab', 't');
+    localStorage.setItem('user_name', 'Aluno');
+    localStorage.setItem('account_last_activity_at', String(Date.now()));
+}
+
+it('o modo Por matéria lista as matérias da edição', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Home />);
+
+    await user.click(screen.getByRole('button', { name: /Por matéria/ }));
+
+    const select = await screen.findByLabelText('Matéria');
+    await waitFor(() => expect(select).toBeEnabled());
+    const labels = Array.from((select as HTMLSelectElement).options).map(option => option.textContent);
+    expect(labels).toEqual(['Selecione uma matéria', 'Direito Civil', 'Direito Penal']);
+});
+
+it('Revisar erros sem login mostra o convite para entrar', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Home />);
+
+    await user.click(screen.getByRole('button', { name: /Revisar erros/ }));
+
+    expect(screen.getByText('Entre na sua conta para revisar as questões que você errou.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Iniciar revisão' })).toBeDisabled();
+});
+
+it('prova completa carrega a última edição e vai para /simulado', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<><Home /><LocationDisplay /></>);
+
+    await user.click(screen.getByRole('button', { name: 'Iniciar simulado' }));
+
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/simulado'));
+    expect(loadEditionQuestions).toHaveBeenCalledWith(EDICOES.at(-1));
+});
+
+it('prova completa usa 5 horas como tempo padrão', () => {
+    renderWithProviders(<Home />);
+    expect(screen.getByLabelText('Tempo do simulado')).toHaveDisplayValue('5 horas — tempo oficial da prova');
+});
+
+it('logado, a revisão mostra quantos erros há por matéria', async () => {
+    login();
+    vi.mocked(getPendingErrors).mockResolvedValue({
+        total_pending: 2,
+        subjects: [{ subject: 'penal', pending: 2, accuracy: 10 }],
+        questions: [
+            { edition: 45, question_id: 5, subject: 'penal' },
+            { edition: 46, question_id: 6, subject: 'penal' },
+        ],
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<Home />, { route: '/?modo=revisao' });
+
+    expect(await screen.findByText('Você tem 2 questões erradas para revisar.')).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Direito Penal (2)' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Iniciar revisão' })).toBeEnabled());
+    await user.click(screen.getByRole('button', { name: 'Iniciar revisão' }));
+});
+
+it('visitante vê o convite para criar conta e o texto sobre a prova', () => {
+    renderWithProviders(<Home />);
+    expect(screen.getByRole('heading', { name: 'Prepare-se para a 1ª fase do Exame de Ordem' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Criar conta grátis' })).toBeInTheDocument();
+});
+
+it('mostra o aviso de simulado em andamento com link para continuar', async () => {
+    const { examReducer } = await import('@/features/exam/examReducer');
+    const { saveExam } = await import('@/features/exam/examStorage');
+    saveExam(examReducer(null, {
+        type: 'start', questions, mode: 'full', edition: '45', subject: null,
+        reviewQueue: [], timerDurationMinutes: null, now: Date.now(),
+    }));
+    renderWithProviders(<Home />);
+
+    const banner = screen.getByRole('region', { name: 'Você tem um simulado em andamento' });
+    expect(banner).toHaveTextContent('45º Exame');
+    expect(screen.getByRole('link', { name: 'Continuar simulado' })).toHaveAttribute('href', '/simulado');
+});
+
+it('sem simulado salvo, não mostra o aviso', () => {
+    renderWithProviders(<Home />);
+    expect(screen.queryByRole('region', { name: 'Você tem um simulado em andamento' })).not.toBeInTheDocument();
+});

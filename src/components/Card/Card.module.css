@@ -1,0 +1,10 @@
+.card {
+    min-width: 0;
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-lg);
+    background: var(--theme-surface);
+}
+
+.padded {
+    padding: 22px;
+}

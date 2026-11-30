@@ -1,0 +1,26 @@
+import { request } from './client';
+import type { AdminDashboard, AdminUserInput } from './types';
+
+export async function getAdminDashboard(): Promise<AdminDashboard> {
+    return request('/api/admin/dashboard', { auth: true });
+}
+
+export async function createUser(user: AdminUserInput): Promise<{ mensagem?: string }> {
+    return request('/api/admin/users', { method: 'POST', auth: true, json: user });
+}
+
+export async function setAdmin(id: number, isAdmin: boolean): Promise<{ mensagem?: string; is_admin: boolean }> {
+    return request(`/api/admin/users/${encodeURIComponent(id)}/role`, {
+        method: 'PATCH',
+        auth: true,
+        json: { is_admin: isAdmin },
+    });
+}
+
+export async function editUser(id: number, user: Partial<AdminUserInput>): Promise<{ mensagem?: string }> {
+    return request(`/api/admin/users/${encodeURIComponent(id)}`, { method: 'PATCH', auth: true, json: user });
+}
+
+export async function deleteUser(id: number): Promise<{ mensagem?: string }> {
+    return request(`/api/admin/users/${encodeURIComponent(id)}`, { method: 'DELETE', auth: true });
+}

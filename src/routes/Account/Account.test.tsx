@@ -1,0 +1,173 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, expect, it, vi } from 'vitest';
+import * as authApi from '@/api/auth';
+import { ApiError } from '@/api/client';
+import { getHistory, getStats } from '@/api/exams';
+import { loadEditionQuestions } from '@/api/questions';
+import type { HistoryItem, StatsResponse } from '@/api/types';
+import { EvolutionChart } from '@/components/EvolutionChart/EvolutionChart';
+import { makeQuestion } from '@/features/exam/testQuestions';
+import { renderWithProviders } from '@/test/renderApp';
+import History from './History';
+import Password from './Password';
+import Profile from './Profile';
+import Stats from './Stats';
+
+vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
+vi.mock('@/api/exams', () => ({ getStats: vi.fn(), getHistory: vi.fn() }));
+vi.mock('@/api/questions', () => ({ loadEditionQuestions: vi.fn() }));
+vi.mock('@/api/auth', async importOriginal => ({
+    ...(await importOriginal<typeof import('@/api/auth')>()),
+    getProfile: vi.fn(),
+    updateProfile: vi.fn(),
+}));
+
+const EMPTY_STATS: StatsResponse = {
+    completed_simulations: 0, questions_answered: 0, correct_answers: 0, overall_accuracy: 0, subjects: [], evolution: [],
+};
+
+function run(id: number, answers: HistoryItem['answers'] = []): HistoryItem {
+    return { id, edition: '45', total_questions: 2, score: 1, answers, submitted_at: '2026-11-20T10:00:00Z' };
+}
+
+beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.setItem('token_oab', 't');
+    localStorage.setItem('user_name', 'Aluno');
+    localStorage.setItem('account_last_activity_at', String(Date.now()));
+    vi.mocked(loadEditionQuestions).mockResolvedValue([makeQuestion(1, 'a'), makeQuestion(2, 'b')]);
+});
+
+it('histórico com 3 páginas mostra a paginação e Próxima pede a página 2', async () => {
+    vi.mocked(getHistory).mockResolvedValue({ items: [run(1)], total: 45, page: 1, perPage: 20, totalPages: 3 });
+    const user = userEvent.setup();
+    renderWithProviders(<History />);
+
+    const pagination = await screen.findByRole('navigation', { name: 'Paginação do histórico' });
+    expect(pagination).toHaveTextContent('Página 1 de 3');
+    expect(screen.getByText('45 simulados')).toBeInTheDocument();
+
+    await user.click(within(pagination).getByRole('button', { name: /Próxima/ }));
+    expect(getHistory).toHaveBeenLastCalledWith(2);
+});
+
+it('cada simulado do histórico abre com as questões corrigidas', async () => {
+    vi.mocked(getHistory).mockResolvedValue({
+        items: [run(7, [
+            { question_id: 1, selected_option: 'a', subject: 'etica', is_correct: true },
+            { question_id: 2, selected_option: 'c', subject: 'etica', is_correct: false },
+        ])],
+        total: 1, page: 1, perPage: 20, totalPages: 1,
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<History />);
+
+    await user.click(await screen.findByText('45º Exame de Ordem'));
+
+    expect(screen.getByRole('heading', { name: 'Questão 1' })).toBeInTheDocument();
+    expect(screen.getByText('Acertou')).toBeInTheDocument();
+    expect(screen.getByText('Errou')).toBeInTheDocument();
+    expect(loadEditionQuestions).toHaveBeenCalledWith('45');
+});
+
+it('histórico vazio mostra o aviso', async () => {
+    vi.mocked(getHistory).mockResolvedValue({ items: [], total: 0, page: 1, perPage: 20, totalPages: 1 });
+    renderWithProviders(<History />);
+    expect(await screen.findByText('Nenhum simulado salvo ainda.')).toBeInTheDocument();
+});
+
+it('Estatísticas sem simulados mostra o estado vazio', async () => {
+    vi.mocked(getStats).mockResolvedValue(EMPTY_STATS);
+    renderWithProviders(<Stats />);
+    expect(await screen.findByText('Faça seu primeiro simulado para ver suas estatísticas.')).toBeInTheDocument();
+});
+
+it('Estatísticas mostra o acerto por matéria e o gráfico', async () => {
+    vi.mocked(getStats).mockResolvedValue({
+        completed_simulations: 2, questions_answered: 20, correct_answers: 12, overall_accuracy: 60,
+        subjects: [
+            { subject: 'etica', answered: 10, correct: 8, accuracy: 80 },
+            { subject: 'penal', answered: 10, correct: 4, accuracy: 40 },
+        ],
+        evolution: [
+            { id: 1, edition: '45', percentage: 50, submitted_at: '2026-11-01T10:00:00Z' },
+            { id: 2, edition: '46', percentage: 70, submitted_at: '2026-11-10T10:00:00Z' },
+        ],
+    } as StatsResponse);
+    renderWithProviders(<Stats />);
+
+    expect(await screen.findByText('60%')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Direito Penal: 40% de acertos/ })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Evolução do percentual de acertos/ })).toBeInTheDocument();
+});
+
+it('o gráfico de evolução desenha um ponto por simulado', () => {
+    render(<EvolutionChart points={[
+        { percentage: 40, label: 'Simulado 1' },
+        { percentage: 55, label: 'Simulado 2' },
+        { percentage: 70, label: 'Simulado 3' },
+    ]} />);
+    const svg = screen.getByRole('img', { name: /Evolução do percentual de acertos/ });
+    expect(svg.tagName.toLowerCase()).toBe('svg');
+    expect(svg.querySelectorAll('circle')).toHaveLength(3);
+});
+
+it('senha atual errada no perfil aparece no campo e não desloga', async () => {
+    vi.mocked(authApi.getProfile).mockResolvedValue({ id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false });
+    vi.mocked(authApi.updateProfile).mockRejectedValue(new ApiError('Senha atual incorreta.', 401));
+    const user = userEvent.setup();
+    renderWithProviders(<Profile />);
+
+    expect(await screen.findByLabelText('Nome')).toHaveValue('Aluno');
+    await user.type(screen.getByLabelText('Senha atual'), 'errada');
+    await user.click(screen.getByRole('button', { name: 'Salvar alterações' }));
+
+    expect(await screen.findByText('Senha atual incorreta.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Senha atual')).toHaveAccessibleDescription('Senha atual incorreta.');
+    expect(localStorage.getItem('token_oab')).toBe('t');
+});
+
+it('perfil mostra a escolha de tema', async () => {
+    vi.mocked(authApi.getProfile).mockResolvedValue({ id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false });
+    const user = userEvent.setup();
+    renderWithProviders(<Profile />);
+
+    const group = await screen.findByRole('radiogroup', { name: 'Tema do site' });
+    await user.click(within(group).getByRole('radio', { name: 'Floresta' }));
+    expect(document.documentElement.dataset.theme).toBe('forest');
+});
+
+it('trocar senha valida a confirmação e a senha nova', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Password />);
+
+    await user.type(screen.getByLabelText('Senha atual'), 'antiga123');
+    await user.type(screen.getByLabelText('Nova senha'), 'nova12345');
+    await user.type(screen.getByLabelText('Confirme a nova senha'), 'outra1234');
+    await user.click(screen.getByRole('button', { name: 'Alterar senha' }));
+    expect(screen.getByLabelText('Confirme a nova senha')).toHaveAccessibleDescription('As novas senhas não conferem.');
+
+    await user.clear(screen.getByLabelText('Nova senha'));
+    await user.type(screen.getByLabelText('Nova senha'), 'antiga123');
+    await user.clear(screen.getByLabelText('Confirme a nova senha'));
+    await user.type(screen.getByLabelText('Confirme a nova senha'), 'antiga123');
+    await user.click(screen.getByRole('button', { name: 'Alterar senha' }));
+    expect(screen.getByLabelText('Nova senha')).toHaveAccessibleDescription('A nova senha deve ser diferente da senha atual.');
+    expect(authApi.updateProfile).not.toHaveBeenCalled();
+});
+
+it('trocar senha com sucesso avisa e limpa o formulário', async () => {
+    vi.mocked(authApi.updateProfile).mockResolvedValue({});
+    const user = userEvent.setup();
+    renderWithProviders(<Password />);
+
+    await user.type(screen.getByLabelText('Senha atual'), 'antiga123');
+    await user.type(screen.getByLabelText('Nova senha'), 'nova12345');
+    await user.type(screen.getByLabelText('Confirme a nova senha'), 'nova12345');
+    await user.click(screen.getByRole('button', { name: 'Alterar senha' }));
+
+    expect(authApi.updateProfile).toHaveBeenCalledWith({ senha_atual: 'antiga123', nova_senha: 'nova12345' });
+    expect(await screen.findByText('Senha alterada com sucesso.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Senha atual')).toHaveValue('');
+});
