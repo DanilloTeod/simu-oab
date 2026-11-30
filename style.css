@@ -3536,3 +3536,151 @@ body:has(#app .quiz-heading) {
 @media (prefers-reduced-motion: reduce) {
     .subject-bar-fill, .account-nav-item { transition: none; }
 }
+
+/* =========================================================
+   CONTRASTE DE TEXTO EM TODOS OS TEMAS
+   Algumas regras antigas usam cores fixas pensadas só para o
+   tema claro (#666, #4d4d4d, #171717) ou só para o escuro
+   original (#94a3b8, #cbd5e1, #4ade80). Aqui tudo passa a
+   seguir as variáveis do tema ativo.
+   ========================================================= */
+:root[data-theme] {
+    --theme-success-text: #166534;
+    --theme-danger-text: #b91c1c;
+    --theme-warning-text: #92400e;
+}
+:root[data-theme$="-dark"],
+:root[data-theme="personal"] {
+    --theme-success-text: #4ade80;
+    --theme-danger-text: #fca5a5;
+    --theme-warning-text: #fbbf24;
+}
+/* Variáveis legadas usadas pelas regras antigas */
+:root[data-theme] {
+    --text-main: var(--theme-text);
+    --text-muted: var(--theme-muted);
+    --accent-light: var(--theme-accent-text, var(--theme-accent));
+    --accent-pale: var(--theme-accent-text, var(--theme-accent));
+}
+/* No tema Névoa o cinza secundário sumia sobre o fundo dos itens selecionados */
+:root[data-theme="mist"] { --theme-muted: #63636b; }
+
+/* Textos principais */
+:root[data-theme] .concluido,
+:root[data-theme] .notification,
+:root[data-theme] .history-enunciado,
+:root[data-theme] .history-empty,
+:root[data-theme] .quiz-progress,
+:root[data-theme] .admin-stat strong,
+:root[data-theme] .admin-stat-online-total strong,
+:root[data-theme] .admin-simulation > summary strong,
+:root[data-theme] .rodape-site strong {
+    color: var(--theme-text);
+}
+
+/* Textos secundários */
+:root[data-theme] .seo-content,
+:root[data-theme] .seo-content p,
+:root[data-theme] .form-footer,
+:root[data-theme] .rodape-site,
+:root[data-theme] .review-status,
+:root[data-theme] .notification-message,
+:root[data-theme] .notification-close,
+:root[data-theme] .confirmation-dialog p,
+:root[data-theme] .history-score,
+:root[data-theme] .history-score span,
+:root[data-theme] .history-option,
+:root[data-theme] .history-option > span,
+:root[data-theme] .history-comment p,
+:root[data-theme] .history-unavailable,
+:root[data-theme] .admin-online-note,
+:root[data-theme] .admin-online-list li,
+:root[data-theme] .admin-online-list li span,
+:root[data-theme] .admin-online-list li time,
+:root[data-theme] .admin-students-heading > span,
+:root[data-theme] .admin-student-identity > span,
+:root[data-theme] .admin-student-count,
+:root[data-theme] .admin-user-form label,
+:root[data-theme] .admin-user-edit-form label,
+:root[data-theme] .admin-user-form .admin-checkbox-label,
+:root[data-theme] .admin-simulation-content,
+:root[data-theme] .admin-simulation-content > p,
+:root[data-theme] .quiz-answer > p,
+:root[data-theme] .quiz-answer div,
+:root[data-theme] .timer-unlimited {
+    color: var(--theme-muted);
+}
+:root[data-theme] .card .simulation-mode-option span { color: var(--theme-muted); }
+
+/* Links e controles de abrir/fechar */
+:root[data-theme] .history-run-toggle,
+:root[data-theme] .admin-user-edit > summary {
+    color: var(--theme-accent-text, var(--theme-accent));
+}
+
+/* Acerto, erro e anulada */
+:root[data-theme] .history-score strong,
+:root[data-theme] .history-answer-line span:last-child strong,
+:root[data-theme] .result-score,
+:root[data-theme] .answer-letter-correct {
+    color: var(--theme-success-text);
+}
+:root[data-theme] .answer-letter-wrong { color: var(--theme-danger-text); }
+:root[data-theme] .answer-letter-annulled { color: var(--theme-warning-text); }
+
+/* Caixas que ficavam brancas nos temas escuros */
+:root[data-theme$="-dark"] .quiz-answer,
+:root[data-theme="personal"] .quiz-answer,
+:root[data-theme$="-dark"] .history-status-correct,
+:root[data-theme$="-dark"] .history-status-incorrect,
+:root[data-theme$="-dark"] .history-status-unknown,
+:root[data-theme$="-dark"] .history-status-annulled,
+:root[data-theme="personal"] .history-status-correct,
+:root[data-theme="personal"] .history-status-incorrect,
+:root[data-theme="personal"] .history-status-unknown,
+:root[data-theme="personal"] .history-status-annulled,
+:root[data-theme$="-dark"] .countdown-warning,
+:root[data-theme="personal"] .countdown-warning,
+:root[data-theme$="-dark"] .admin-delete-user,
+:root[data-theme="personal"] .admin-delete-user,
+:root[data-theme$="-dark"] .history-option-selected:not(.history-option-correct),
+:root[data-theme="personal"] .history-option-selected:not(.history-option-correct) {
+    border-color: var(--theme-border);
+    background: var(--theme-soft);
+    color: var(--theme-text);
+}
+:root[data-theme$="-dark"] .btn-quiz-exit,
+:root[data-theme="personal"] .btn-quiz-exit,
+:root[data-theme$="-dark"] .btn-danger,
+:root[data-theme="personal"] .btn-danger {
+    border-color: color-mix(in srgb, var(--theme-danger-text) 45%, transparent);
+    background: var(--theme-surface);
+    color: var(--theme-danger-text);
+}
+:root[data-theme$="-dark"] .btn-quiz-exit:hover,
+:root[data-theme="personal"] .btn-quiz-exit:hover,
+:root[data-theme$="-dark"] .btn-danger:hover,
+:root[data-theme="personal"] .btn-danger:hover {
+    border-color: #991b1b;
+    background: #991b1b;
+    color: #fff;
+}
+
+/* Esqueleto de carregamento inicial acompanha o tema (antes piscava branco nos temas escuros) */
+:root[data-theme] #app::before {
+    background-color: var(--theme-page);
+    background-image:
+        linear-gradient(var(--theme-border), var(--theme-border)),
+        linear-gradient(var(--theme-border), var(--theme-border)),
+        linear-gradient(var(--theme-soft), var(--theme-soft)),
+        linear-gradient(var(--theme-border), var(--theme-border)),
+        linear-gradient(var(--theme-border), var(--theme-border)),
+        linear-gradient(var(--theme-soft), var(--theme-soft)),
+        linear-gradient(var(--theme-border), var(--theme-border)),
+        linear-gradient(var(--theme-soft), var(--theme-soft)),
+        linear-gradient(var(--theme-border), var(--theme-border));
+}
+:root[data-theme] #app::after {
+    border-color: var(--theme-border);
+    background-image: linear-gradient(100deg, var(--theme-surface) 25%, var(--theme-soft) 38%, var(--theme-surface) 50%, var(--theme-surface) 62%);
+}

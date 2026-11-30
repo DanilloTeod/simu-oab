@@ -2033,6 +2033,9 @@ export function render() {
             const corFundoDetalhe = anuladaAtual
                 ? 'rgba(245, 158, 11, 0.07)'
                 : (acertouAtual ? 'rgba(34, 197, 94, 0.05)' : 'rgba(239, 68, 68, 0.07)');
+            const classeLetraResposta = anuladaAtual
+                ? 'answer-letter-annulled'
+                : (acertouAtual ? 'answer-letter-correct' : 'answer-letter-wrong');
 
             let alternativasHTML = '';
             ['a', 'b', 'c', 'd'].forEach(letra => {
@@ -2055,7 +2058,7 @@ export function render() {
                             : ''
                         }
                         <p class="concluido" style="font-size: 1.1rem; margin: 0; opacity: 0.9;">
-                            Você acertou <strong style="color: #4ade80; font-size: 1.2rem;">${userState.correctAnswers}</strong> de <strong>${userState.answers.length}</strong> questões.
+                            Você acertou <strong class="result-score" style="font-size: 1.2rem;">${userState.correctAnswers}</strong> de <strong>${userState.answers.length}</strong> questões.
                         </p>
                     </div>
                     
@@ -2077,10 +2080,10 @@ export function render() {
                             </div>
 
                             <div class="gabarito-rodape">
-                                <span>Sua resposta: <strong style="color: ${corBordaDetalhe}; font-size: 1.1rem;">${respostaUsuario.toUpperCase()}</strong></span>
+                                <span>Sua resposta: <strong class="${classeLetraResposta}" style="font-size: 1.1rem;">${respostaUsuario.toUpperCase()}</strong></span>
                                 ${anuladaAtual
-                                    ? `<span class="gabarito-badge">Gabarito: <strong style="color: ${COR_ANULADA}; font-size: 1.1rem;">Anulada</strong></span>`
-                                    : `<span class="gabarito-badge">Correta: <strong style="color: #4ade80; font-size: 1.1rem;">${corretaAtual.toUpperCase()}</strong></span>`
+                                    ? `<span class="gabarito-badge">Gabarito: <strong class="answer-letter-annulled" style="font-size: 1.1rem;">Anulada</strong></span>`
+                                    : `<span class="gabarito-badge">Correta: <strong class="answer-letter-correct" style="font-size: 1.1rem;">${corretaAtual.toUpperCase()}</strong></span>`
                                 }
                             </div>
 
