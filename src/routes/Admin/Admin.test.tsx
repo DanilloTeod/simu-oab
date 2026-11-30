@@ -1,0 +1,104 @@
+import { act, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { createUser, deleteUser, getAdminDashboard, setAdmin } from '@/api/admin';
+import type { AdminDashboard } from '@/api/types';
+import { renderWithProviders } from '@/test/renderApp';
+import Admin, { ADMIN_REFRESH_MS } from './Admin';
+
+vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
+vi.mock('@/api/questions', () => ({ loadEditionQuestions: vi.fn(async () => []) }));
+vi.mock('@/api/admin', () => ({
+    getAdminDashboard: vi.fn(),
+    createUser: vi.fn(async () => ({})),
+    setAdmin: vi.fn(async () => ({ is_admin: true })),
+    editUser: vi.fn(async () => ({})),
+    deleteUser: vi.fn(async () => ({})),
+}));
+
+const DASHBOARD: AdminDashboard = {
+    summary: { total_students: 2, total_simulations: 3, online_students: 1, online_anonymous: 4, online_total: 5, online_window_seconds: 300 },
+    online_users: [{ id: 5, name: 'Ana', email: 'ana@x.com', is_admin: false, last_activity: '2026-11-30T10:00:00Z' }],
+    students: [
+        { id: 5, name: 'Ana', email: 'ana@x.com', is_admin: false, online: true, last_access: '2026-11-30T10:00:00Z', simulations: [] },
+        { id: 6, name: 'Bruno', email: 'bruno@x.com', is_admin: true, online: false, last_access: null, simulations: [] },
+    ],
+};
+
+beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.setItem('token_oab', 't');
+    localStorage.setItem('user_name', 'Admin');
+    localStorage.setItem('is_admin', 'true');
+    localStorage.setItem('account_last_activity_at', String(Date.now()));
+    vi.mocked(getAdminDashboard).mockResolvedValue(DASHBOARD);
+});
+
+afterEach(() => vi.useRealTimers());
+
+it('mostra o resumo e as contas online', async () => {
+    renderWithProviders(<Admin />);
+
+    const summary = await screen.findByRole('region', { name: 'Resumo' });
+    expect(within(summary).getByText('Anônimos online').nextSibling).toHaveTextContent('4');
+    expect(screen.getByText('Online = atividade nos últimos 5 minutos. Contagens atualizadas automaticamente.')).toBeInTheDocument();
+    const online = screen.getByRole('region', { name: 'Contas online' });
+    expect(within(online).getByText('Ana')).toBeInTheDocument();
+});
+
+it('excluir pede confirmação e só chama deleteUser se confirmado', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    await user.click(await screen.findByRole('button', { name: /Ana/ }));
+    await user.click(screen.getByRole('button', { name: 'Excluir conta' }));
+    let dialog = screen.getByRole('dialog', { name: 'Excluir a conta de Ana?' });
+    expect(dialog).toHaveTextContent('Os dados pessoais serão removidos. Os simulados serão mantidos anonimizados, e a conta não poderá mais entrar.');
+    await user.click(within(dialog).getByRole('button', { name: 'Cancelar' }));
+    expect(deleteUser).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: 'Excluir conta' }));
+    dialog = screen.getByRole('dialog', { name: 'Excluir a conta de Ana?' });
+    await user.click(within(dialog).getByRole('button', { name: 'Excluir conta' }));
+    expect(deleteUser).toHaveBeenCalledWith(5);
+    expect(await screen.findByText('Conta excluída e dados pessoais anonimizados.')).toBeInTheDocument();
+});
+
+it('alternar administrador chama setAdmin com o valor invertido', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    await user.click(await screen.findByRole('button', { name: /Bruno/ }));
+    await user.click(screen.getByRole('button', { name: 'Remover administrador' }));
+    expect(setAdmin).toHaveBeenCalledWith(6, false);
+});
+
+it('criar conta envia os dados do formulário', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    const form = await screen.findByRole('form', { name: 'Criar conta' });
+    await user.type(within(form).getByLabelText('Nome'), 'Carla');
+    await user.type(within(form).getByLabelText('E-mail'), 'carla@x.com');
+    await user.type(within(form).getByLabelText('Senha inicial'), 'segredo123');
+    await user.click(within(form).getByRole('checkbox', { name: 'Criar como administrador' }));
+    await user.click(within(form).getByRole('button', { name: 'Criar conta' }));
+
+    expect(createUser).toHaveBeenCalledWith({ nome: 'Carla', email: 'carla@x.com', senha: 'segredo123', is_admin: true });
+    expect(await screen.findByText('Conta criada com sucesso.')).toBeInTheDocument();
+});
+
+it('a atualização periódica roda a cada 30 s e para ao sair da tela', async () => {
+    vi.useFakeTimers();
+    const { unmount } = renderWithProviders(<Admin />);
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(getAdminDashboard).toHaveBeenCalledTimes(1);
+    expect(ADMIN_REFRESH_MS).toBe(30_000);
+
+    await act(() => vi.advanceTimersByTimeAsync(ADMIN_REFRESH_MS));
+    expect(getAdminDashboard).toHaveBeenCalledTimes(2);
+
+    unmount();
+    await vi.advanceTimersByTimeAsync(ADMIN_REFRESH_MS * 3);
+    expect(getAdminDashboard).toHaveBeenCalledTimes(2);
+});
