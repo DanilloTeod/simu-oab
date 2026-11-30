@@ -10,6 +10,8 @@ import {
     redefinirSenha,
     carregarPerfil,
     carregarEstatisticas,
+    carregarErrosPendentes,
+    enviarRevisao,
     atualizarPerfil,
     historico,
     carregarPainelAdmin,
@@ -39,7 +41,19 @@ import {
     formatPercentage,
     mergeSubjects,
 } from "./stats.js";
-import { getExamSubjects, getSubjectLabel, getTimerOptions } from "./exam.js";
+import {
+    getCorrectOption,
+    getExamSubjects,
+    getSubjectLabel,
+    getTimerOptions,
+    isAnswerCorrect,
+    isQuestionAnnulled,
+} from "./exam.js";
+import {
+    REVIEW_SIZE_OPTIONS,
+    buildReviewQueue,
+    groupPendingSubjects,
+} from "./review.js";
 import { applySavedTheme, canUsePersonalTheme, setSiteTheme } from "./themes.js";
 import {
     clearQuizProgress,
@@ -84,14 +98,35 @@ function finalizarSimulado(tempoEsgotado = false) {
         notify('O tempo acabou. Confira as questões que você conseguiu responder.', 'info');
     }
 
-    enviarSimulado(
-        state.arrayAnswers,
-        state.correctAnswers,
-        state.editionSelected,
-        state.totalQuestions
-    );
+    if (state.simulationMode === 'review') {
+        enviarRevisao(state.arrayAnswers);
+    } else {
+        enviarSimulado(
+            state.arrayAnswers,
+            state.correctAnswers,
+            state.editionSelected,
+            state.totalQuestions
+        );
+    }
     state.screen = 'RESULT';
     render();
+}
+
+const COR_ANULADA = '#f59e0b';
+const TEXTO_QUESTAO_ANULADA = 'Esta questão foi anulada pela banca. No Exame da OAB, questões anuladas são pontuadas para todos os candidatos, por isso ela conta como acerto qualquer que seja a alternativa marcada.';
+// Questão respondida na posição `index`. Na revisão as questões vêm de
+// edições diferentes, então o número sozinho não basta para identificá-la.
+function questaoRespondida(questoes, index) {
+    const id = userState.questionId[index];
+    if (state.simulationMode === 'review') {
+        const edicao = String(state.arrayAnswers[index]?.edition);
+        return questoes.find(q => q.id === id && q.edicao === edicao);
+    }
+    return questoes.find(q => q.id === id);
+}
+
+function edicaoDaQuestao(questao) {
+    return questao?.edicao ?? state.editionSelected;
 }
 
 function formatarComentario(texto) {
@@ -165,16 +200,20 @@ function renderQuestaoHistorico(resposta, questoes, numeroQuestao, edicao) {
         (!resposta.subject || item.materia === resposta.subject)
     );
     const alternativaMarcada = String(resposta.selected_option || '').toLowerCase();
-    const gabarito = String(questao?.correta || '').toLowerCase();
+    const anulada = Boolean(questao) && isQuestionAnnulled(questao);
+    const gabarito = getCorrectOption(questao);
     const acertou = gabarito
         ? alternativaMarcada === gabarito
         : Boolean(resposta.is_correct);
-    const status = gabarito
-        ? (acertou ? 'history-status-correct' : 'history-status-incorrect')
-        : 'history-status-unknown';
-    const textoStatus = gabarito
-        ? (acertou ? 'Acertou' : 'Errou')
-        : 'Gabarito indisponível';
+    let status = 'history-status-unknown';
+    let textoStatus = 'Gabarito indisponível';
+    if (anulada) {
+        status = 'history-status-annulled';
+        textoStatus = 'Anulada';
+    } else if (gabarito) {
+        status = acertou ? 'history-status-correct' : 'history-status-incorrect';
+        textoStatus = acertou ? 'Acertou' : 'Errou';
+    }
 
     let alternativasHTML = '';
     if (questao?.alternativas) {
@@ -373,6 +412,9 @@ async function renderSecaoEstatisticas(container) {
                     <h2>Suas estatísticas</h2>
                     <p class="card-subtitle">Acompanhe seu volume de estudo, seus pontos fortes e sua evolução.</p>
                 </div>
+                ${dados.questions_answered > dados.correct_answers
+                    ? '<button type="button" class="btn-primary btn-review-errors" id="btn-stats-review">Revisar erros</button>'
+                    : ''}
             </div>
             <div class="stats-summary">
                 <div class="stat-tile">
@@ -424,6 +466,12 @@ async function renderSecaoEstatisticas(container) {
         `;
         container.querySelectorAll('[data-width]').forEach(barra => {
             barra.style.width = `${Math.min(100, Math.max(0, Number(barra.dataset.width) || 0))}%`;
+        });
+        container.querySelector('#btn-stats-review')?.addEventListener('click', () => {
+            state.simulationMode = 'review';
+            state.subject = null;
+            state.screen = 'HOME';
+            render();
         });
     } catch (erro) {
         if (!contaSecaoAtiva(container, 'stats')) return;
@@ -1167,10 +1215,13 @@ export function render() {
                     <button class="simulation-mode-option" type="button" data-simulation-mode="subject" aria-pressed="${state.simulationMode === 'subject'}">
                         Por matéria <span>Questões da matéria escolhida</span>
                     </button>
+                    <button class="simulation-mode-option" type="button" data-simulation-mode="review" aria-pressed="${state.simulationMode === 'review'}">
+                        Revisar erros <span>Refaça as questões que você errou</span>
+                    </button>
                 </div>
                 <p id="simulation-mode-help" class="simulation-mode-help"></p>
 
-                <div class="edicao-container">
+                <div class="edicao-container" id="edition-selection">
                     <label for="edicao" class="label-edicao">Edição da Prova: </label>
                     <select class="input-edicao" id="edicao" name="edicao">
                         ${EDICOES.map(ed =>
@@ -1184,7 +1235,20 @@ export function render() {
                         <option value="">Carregando matérias...</option>
                     </select>
                 </div>
-                <div class="timer-selection">
+                <div class="review-selection" id="review-selection" hidden>
+                    <p class="review-status" id="review-status" role="status"></p>
+                    <label for="review-subject">Matéria</label>
+                    <select class="input-edicao" id="review-subject" disabled>
+                        <option value="">Carregando seus erros...</option>
+                    </select>
+                    <label for="review-size">Quantidade de questões</label>
+                    <select class="input-edicao" id="review-size">
+                        ${REVIEW_SIZE_OPTIONS.map(size => `
+                            <option value="${size ?? 'all'}">${size ? `Até ${size} questões` : 'Todas as pendentes'}</option>
+                        `).join('')}
+                    </select>
+                </div>
+                <div class="timer-selection" id="timer-selection">
                     <label for="timer-duration">Tempo do simulado</label>
                     <select class="input-edicao" id="timer-duration" aria-describedby="timer-duration-help">
                     </select>
@@ -1212,7 +1276,17 @@ export function render() {
         const modeHelp = app.querySelector('#simulation-mode-help');
         const timerHelp = app.querySelector('#timer-duration-help');
         const modeOptions = app.querySelectorAll('[data-simulation-mode]');
+        const editionSelection = app.querySelector('#edition-selection');
+        const timerSelection = app.querySelector('#timer-selection');
+        const reviewSelection = app.querySelector('#review-selection');
+        const reviewStatus = app.querySelector('#review-status');
+        const reviewSubject = app.querySelector('#review-subject');
+        const reviewSize = app.querySelector('#review-size');
         let subjectLoadVersion = 0;
+        let reviewLoadVersion = 0;
+        let pendingQuestions = null;
+
+        reviewSize.value = state.reviewSize === null ? 'all' : String(state.reviewSize);
 
         edition.value = state.editionSelected;
 
@@ -1235,8 +1309,16 @@ export function render() {
             state.timerDurationMinutes = timerDuration.value === 'none'
                 ? null
                 : Number(timerDuration.value);
-            subjectSelection.hidden = fullExam;
-            modeHelp.textContent = fullExam
+            const review = state.simulationMode === 'review';
+            subjectSelection.hidden = fullExam || review;
+            editionSelection.hidden = review;
+            timerSelection.hidden = review;
+            reviewSelection.hidden = !review;
+            if (review) state.timerDurationMinutes = null;
+            start.textContent = review ? 'Iniciar revisão' : 'Iniciar simulado';
+            modeHelp.textContent = review
+                ? 'Refaça as questões que você errou nos simulados, começando pelas matérias com menor taxa de acerto. Acertou na revisão? A questão sai da lista.'
+                : fullExam
                 ? 'Responda às 80 questões da edição escolhida, na ordem original da prova.'
                 : 'Escolha uma das matérias disponíveis nesta edição para responder às questões correspondentes.';
             timerHelp.textContent = fullExam
@@ -1252,7 +1334,7 @@ export function render() {
 
             try {
                 const questions = await loadEditionQuestions(state.editionSelected);
-                if (loadVersion !== subjectLoadVersion) return;
+                if (loadVersion !== subjectLoadVersion || state.simulationMode === 'review') return;
 
                 const subjects = getExamSubjects(questions);
                 subjectSelect.innerHTML = `
@@ -1277,8 +1359,68 @@ export function render() {
             }
         };
 
+        const carregarRevisao = async () => {
+            const loadVersion = ++reviewLoadVersion;
+            start.disabled = true;
+            reviewSubject.disabled = true;
+            pendingQuestions = null;
+
+            if (!localStorage.getItem('token_oab')) {
+                reviewStatus.textContent = 'Entre na sua conta para revisar as questões que você errou.';
+                reviewSubject.innerHTML = '<option value="">Disponível com login</option>';
+                return;
+            }
+
+            reviewStatus.textContent = 'Carregando suas questões erradas...';
+            try {
+                const dados = await carregarErrosPendentes();
+                if (loadVersion !== reviewLoadVersion || state.simulationMode !== 'review') return;
+
+                pendingQuestions = Array.isArray(dados.questions) ? dados.questions : [];
+                const subjects = groupPendingSubjects(dados.subjects);
+                const total = pendingQuestions.length;
+                if (!total) {
+                    reviewStatus.textContent = dados.total_pending === 0
+                        ? 'Nenhuma questão errada pendente. Faça um simulado logado e seus erros aparecem aqui.'
+                        : 'Não foi possível montar a revisão.';
+                    reviewSubject.innerHTML = '<option value="">Nenhum erro pendente</option>';
+                    return;
+                }
+
+                reviewStatus.textContent = total === 1
+                    ? 'Você tem 1 questão errada para revisar.'
+                    : `Você tem ${total.toLocaleString('pt-BR')} questões erradas para revisar.`;
+                reviewSubject.innerHTML = `
+                    <option value="">Todas as matérias (${total})</option>
+                    ${subjects.map(item =>
+                        `<option value="${escaparHTML(item.key)}">${escaparHTML(item.label)} (${item.pending})</option>`
+                    ).join('')}
+                `;
+                state.subject = subjects.some(item => item.key === state.subject)
+                    ? state.subject
+                    : null;
+                reviewSubject.value = state.subject || '';
+                reviewSubject.disabled = false;
+                start.disabled = false;
+            } catch (erro) {
+                if (loadVersion !== reviewLoadVersion) return;
+                console.error('Erro ao carregar as questões erradas:', erro);
+                reviewStatus.textContent = erro.message || 'Não foi possível carregar suas questões erradas.';
+                reviewSubject.innerHTML = '<option value="">Indisponível</option>';
+            }
+        };
+
+        reviewSubject.addEventListener('change', event => {
+            state.subject = event.target.value || null;
+        });
+
+        reviewSize.addEventListener('change', event => {
+            state.reviewSize = event.target.value === 'all' ? null : Number(event.target.value);
+        });
+
         atualizarOpcoesDeTempo();
-        carregarMaterias();
+        if (state.simulationMode === 'review') carregarRevisao();
+        else carregarMaterias();
 
         edition.addEventListener('change', event => {
             state.editionSelected = event.target.value;
@@ -1304,6 +1446,7 @@ export function render() {
                 const newMode = button.dataset.simulationMode;
                 if (state.simulationMode === newMode) return;
 
+                const leavingReview = state.simulationMode === 'review';
                 state.simulationMode = newMode;
                 if (newMode === 'full') {
                     state.subject = null;
@@ -1315,7 +1458,15 @@ export function render() {
                     option.setAttribute('aria-pressed', String(option === button))
                 );
                 atualizarOpcoesDeTempo();
-                if (newMode === 'subject' && !subjectSelect.options.length) {
+                if (newMode === 'review') {
+                    state.subject = null;
+                    carregarRevisao();
+                } else if (leavingReview && newMode === 'subject') {
+                    state.subject = null;
+                    carregarMaterias();
+                } else if (newMode === 'subject' && subjectSelect.disabled) {
+                    carregarMaterias();
+                } else if (newMode === 'subject' && !subjectSelect.options.length) {
                     carregarMaterias();
                 } else if (newMode === 'subject') {
                     state.subject = subjectSelect.value || null;
@@ -1327,10 +1478,23 @@ export function render() {
         });
 
         start.addEventListener("click", () => {
-            if (state.simulationMode === 'subject' && state.subject === null) {
+            if (state.simulationMode === 'review') {
+                const queue = buildReviewQueue(pendingQuestions, state.subject, state.reviewSize);
+                if (!queue.length) {
+                    notify('Não há questões erradas para revisar nesta matéria.', 'info');
+                    return;
+                }
+                resetarTentativa();
+                state.reviewQueue = queue;
+                state.timerDeadline = null;
+                state.screen = 'QUIZ';
+                saveQuizProgress();
+                render();
+            } else if (state.simulationMode === 'subject' && state.subject === null) {
                 notify('Escolha uma matéria para iniciar o simulado.', 'error');
             } else {
                 resetarTentativa();
+                state.reviewQueue = [];
                 state.timerDeadline = state.timerDurationMinutes === null
                     ? null
                     : Date.now() + state.timerDurationMinutes * 60_000;
@@ -1629,7 +1793,9 @@ export function render() {
                 app.innerHTML = `
                     ${headerHTML}
                     <div class="card" style="text-align: center;">
-                        <p>Não existem questões cadastradas para esta matéria ainda.</p>
+                        <p>${state.simulationMode === 'review'
+                            ? 'As questões desta revisão não estão mais disponíveis.'
+                            : 'Não existem questões cadastradas para esta matéria ainda.'}</p>
                     </div>
                 `;
                 bindHeaderEvents(app)
@@ -1649,6 +1815,8 @@ export function render() {
                         <button class="btn-quiz-exit" id="btn-sair-simulado" type="button">Sair do simulado</button>
                         <h1>${state.simulationMode === 'full'
                             ? `Simulado completo — ${state.editionSelected}º Exame`
+                            : state.simulationMode === 'review'
+                            ? `Revisão de erros${state.subject ? ` — ${escaparHTML(getSubjectLabel(state.subject))}` : ''}`
                             : `Simulado de ${escaparHTML(getSubjectLabel(state.subject))}`
                         }</h1>
                         ${state.timerDeadline
@@ -1693,9 +1861,16 @@ export function render() {
             state.totalQuestions = questoes.length;
             const questao = questoes[state.currentIndex];
             const letters = ['a', 'b', 'c', 'd'];
-            const correta = String(questao.correta || '').toLowerCase();
+            const anulada = isQuestionAnnulled(questao);
+            const correta = getCorrectOption(questao);
             const alternativaCorreta = questao.alternativas?.[correta];
-            const respostaHTML = `
+            const respostaHTML = anulada
+                ? `
+                <strong>Questão anulada.</strong>
+                <p>${escaparHTML(TEXTO_QUESTAO_ANULADA)}</p>
+                ${questao.comentario ? `<div>${formatarComentario(questao.comentario)}</div>` : ''}
+            `
+                : `
                 <strong>Resposta correta: ${escaparHTML(correta.toUpperCase())}.</strong>
                 ${alternativaCorreta ? `<p>${escaparHTML(alternativaCorreta)}</p>` : ''}
                 <div>${formatarComentario(questao.comentario)}</div>
@@ -1711,7 +1886,8 @@ export function render() {
             });
 
             container.innerHTML = `
-            <p class="enunciado"><strong> Questão ${questao.id} (${state.editionSelected}º Exame OAB 1ª Fase). </strong>${questao.enunciado}</p>
+            ${anulada ? `<p class="question-annulled-badge" role="note">Questão anulada pela banca: vale ponto para todos.</p>` : ''}
+            <p class="enunciado"><strong> Questão ${questao.id} (${edicaoDaQuestao(questao)}º Exame OAB 1ª Fase). </strong>${questao.enunciado}</p>
             <div class="container-alternativas">
                 ${buttonsHTML}
             </div>
@@ -1747,18 +1923,22 @@ export function render() {
                 userState.questionId.push(questao.id);
                 
                 let acertou = false;
-                if (userState.answers[state.currentIndex].toLowerCase() === questao.correta.toLowerCase()){
+                if (isAnswerCorrect(questao, state.selectedAnswer)){
                     state.correctAnswers++;
                     userState.correctAnswers++;
                     acertou = true;
                 };
 
-                state.arrayAnswers.push({
+                const resposta = {
                     question_id: questao.id,
                     subject: questao.materia,
                     selected_option: state.selectedAnswer,
                     is_correct: acertou
-                });
+                };
+                if (state.simulationMode === 'review') {
+                    resposta.edition = Number(questao.edicao);
+                }
+                state.arrayAnswers.push(resposta);
 
                 state.currentIndex++;
                 state.selectedAnswer = null;
@@ -1828,28 +2008,31 @@ export function render() {
 
             let gridBotoesHTML = '';
             userState.answers.forEach((answer, index) => {
-                const qId = userState.questionId[index];
-                const qOriginal = questoes.find(q => q.id === qId);
+                const qOriginal = questaoRespondida(questoes, index);
 
-                const acertou = answer.toLowerCase() == qOriginal.correta.toLowerCase();
-                const corBorda = acertou ? '#22c55e' : '#ef4444';
+                const anulada = isQuestionAnnulled(qOriginal);
+                const acertou = isAnswerCorrect(qOriginal, answer);
+                const corBorda = anulada ? COR_ANULADA : (acertou ? '#22c55e' : '#ef4444');
                 const classeAtiva = index === state.currentResultIndex ? 'ativo' : '';
 
                 gridBotoesHTML += `
-                    <button class="btn-grid-questao ${classeAtiva}" data-index="${index}" style="border-bottom: 3px solid ${corBorda};">
+                    <button class="btn-grid-questao ${classeAtiva}" data-index="${index}" style="border-bottom: 3px solid ${corBorda};"${anulada ? ' title="Questão anulada"' : ''}>
                         ${index + 1}
                     </button>
                 `;
             }); 
             
             const indexAtual = state.currentResultIndex;
-            const qIdAtual = userState.questionId[indexAtual];
-            const qOriginalAtual = questoes.find(q => q.id === qIdAtual);
+            const qOriginalAtual = questaoRespondida(questoes, indexAtual);
             const respostaUsuario = userState.answers[indexAtual];
 
-            const acertouAtual = respostaUsuario.toLowerCase() === qOriginalAtual.correta.toLowerCase();
-            const corBordaDetalhe = acertouAtual ? '#22c55e' : '#ef4444';
-            const corFundoDetalhe = acertouAtual ? 'rgba(34, 197, 94, 0.05)' : 'rgba(239, 68, 68, 0.07)';
+            const anuladaAtual = isQuestionAnnulled(qOriginalAtual);
+            const corretaAtual = getCorrectOption(qOriginalAtual);
+            const acertouAtual = isAnswerCorrect(qOriginalAtual, respostaUsuario);
+            const corBordaDetalhe = anuladaAtual ? COR_ANULADA : (acertouAtual ? '#22c55e' : '#ef4444');
+            const corFundoDetalhe = anuladaAtual
+                ? 'rgba(245, 158, 11, 0.07)'
+                : (acertouAtual ? 'rgba(34, 197, 94, 0.05)' : 'rgba(239, 68, 68, 0.07)');
 
             let alternativasHTML = '';
             ['a', 'b', 'c', 'd'].forEach(letra => {
@@ -1866,7 +2049,7 @@ export function render() {
 
                 <div class="card card-result" style="max-width: 1050px !important;">
                     <div style="text-align: center; margin-bottom: 25px;">
-                        <h1 style="margin-bottom: 8px;">Simulado Concluído!</h1>
+                        <h1 style="margin-bottom: 8px;">${state.simulationMode === 'review' ? 'Revisão concluída!' : 'Simulado Concluído!'}</h1>
                         ${state.timerExpired
                             ? '<p class="countdown-expired">Tempo esgotado. Veja abaixo as questões respondidas.</p>'
                             : ''
@@ -1886,7 +2069,7 @@ export function render() {
 
                         <div class="painel-detalhe" style="border-left: 6px solid ${corBordaDetalhe}; background-color: ${corFundoDetalhe};">
                             <div class="gabarito-enunciado">
-                                <strong>Questão ${qOriginalAtual.id} (${state.editionSelected}º Exame OAB 1ª Fase) (${indexAtual + 1} de ${userState.answers.length}).</strong> ${qOriginalAtual.enunciado}
+                                <strong>Questão ${qOriginalAtual.id} (${edicaoDaQuestao(qOriginalAtual)}º Exame OAB 1ª Fase) (${indexAtual + 1} de ${userState.answers.length}).</strong> ${qOriginalAtual.enunciado}
                             </div>
 
                             <div style="margin-bottom: 15px;">
@@ -1895,9 +2078,13 @@ export function render() {
 
                             <div class="gabarito-rodape">
                                 <span>Sua resposta: <strong style="color: ${corBordaDetalhe}; font-size: 1.1rem;">${respostaUsuario.toUpperCase()}</strong></span>
-                                <span class="gabarito-badge">Correta: <strong style="color: #4ade80; font-size: 1.1rem;">${qOriginalAtual.correta.toUpperCase()}</strong></span>
+                                ${anuladaAtual
+                                    ? `<span class="gabarito-badge">Gabarito: <strong style="color: ${COR_ANULADA}; font-size: 1.1rem;">Anulada</strong></span>`
+                                    : `<span class="gabarito-badge">Correta: <strong style="color: #4ade80; font-size: 1.1rem;">${corretaAtual.toUpperCase()}</strong></span>`
+                                }
                             </div>
 
+                            ${anuladaAtual ? `<p class="question-annulled-badge" role="note">${escaparHTML(TEXTO_QUESTAO_ANULADA)}</p>` : ''}
                             <div class="gabarito-comentario">
                                 <strong>Gabarito Detalhado:</strong>
                                 <p>${formatarComentario(qOriginalAtual.comentario)}</p>
