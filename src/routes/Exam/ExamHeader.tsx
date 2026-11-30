@@ -31,7 +31,9 @@ export function ExamHeader({ state, onLeave, onFinish, onToggleMap, mapOpen, ext
                 Mapa
             </Button>
             <Button variant="secondary" onClick={onLeave}>Sair</Button>
-            <Button variant="primary" onClick={onFinish} title="Finalizar prova (F)">Finalizar prova</Button>
+            <Button variant="primary" onClick={onFinish} title="Finalizar prova (F)" aria-label="Finalizar prova">
+                Finalizar<span className={styles.wideOnly}>prova</span>
+            </Button>
         </header>
     );
 }

@@ -225,6 +225,17 @@
   color: var(--theme-danger-text);
 }
 
+/* Alternativa marcada já conferida: a letra preenchida ganha a cor do resultado. */
+.selected.correct .letter {
+  background: var(--theme-success-text);
+  color: var(--theme-surface);
+}
+
+.selected.wrong .letter {
+  background: var(--theme-danger-text);
+  color: var(--theme-surface);
+}
+
 .tag {
   flex: none;
   align-self: center;
@@ -330,6 +341,7 @@
 
 .mapCell {
   position: relative;
+  width: 100%;
   aspect-ratio: 1;
   min-width: 0;
   padding: 0;
@@ -403,6 +415,7 @@
 }
 
 .swatch {
+  position: relative;
   display: inline-block;
   width: 10px;
   height: 10px;
@@ -461,8 +474,21 @@
     gap: var(--space-2);
   }
 
-  .headerTitle {
+  .headerTitle,
+  .wideOnly {
     display: none;
+  }
+
+  .alternative {
+    flex-wrap: wrap;
+  }
+
+  .alternativeText {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .alternative .tag {
+    margin-left: 44px;
   }
 
   .mapToggle {
@@ -510,6 +536,9 @@
 }
 
 .focusToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   min-height: var(--touch);
   padding: 0 var(--space-3);
   border: 1px solid var(--theme-border);

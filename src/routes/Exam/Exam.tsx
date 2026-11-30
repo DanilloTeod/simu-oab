@@ -12,6 +12,7 @@ import { useExamShortcuts } from '@/features/exam/useExamShortcuts';
 import { useFocusMode } from '@/features/exam/useFocusMode';
 import { useLeaveGuard } from '@/features/exam/useLeaveGuard';
 import { useSubmitExam } from '@/features/exam/useSubmitExam';
+import { Icon } from '@/components/Icon/Icon';
 import type { Option } from '@/types/question';
 import styles from './Exam.module.css';
 import { ExamHeader } from './ExamHeader';
@@ -152,8 +153,10 @@ export default function Exam() {
             aria-pressed={focus}
             onClick={toggleFocus}
             title="Modo foco (Shift+F)"
+            aria-label="Modo foco"
         >
-            Modo foco
+            <Icon name="focus" />
+            <span className={styles.wideOnly}>Modo foco</span>
         </button>
     );
 
