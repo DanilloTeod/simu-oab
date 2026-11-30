@@ -78,7 +78,7 @@ it('keepSessionOn401 não limpa a sessão (ex.: senha atual incorreta no perfil)
     localStorage.setItem('token_oab', 'abc');
     fetchMock.mockResolvedValue(jsonResponse({ erro: 'Senha atual incorreta.' }, 401));
 
-    const erro = await request('/api/perfil', { method: 'PATCH', auth: true, keepSessionOn401: true })
+    const erro: ApiError = await request('/api/perfil', { method: 'PATCH', auth: true, keepSessionOn401: true })
         .catch((e: ApiError) => e);
 
     expect(erro.message).toBe('Senha atual incorreta.');
