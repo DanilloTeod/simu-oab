@@ -1,0 +1,41 @@
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.control {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-md);
+    background: var(--theme-input-bg);
+    color: var(--theme-input-text);
+    font-size: 15px;
+}
+
+.control:disabled {
+    opacity: 0.6;
+}
+
+.control[aria-invalid='true'] {
+    border-color: var(--theme-danger-text);
+}
+
+.hint {
+    color: var(--theme-muted);
+    font-size: 13px;
+}
+
+.error {
+    color: var(--theme-danger-text);
+    font-size: 13px;
+    font-weight: 500;
+}

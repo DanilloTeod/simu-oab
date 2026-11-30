@@ -1,0 +1,41 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: rgba(8, 12, 20, 0.55);
+    animation: fade 120ms ease-out;
+}
+
+.dialog {
+    width: min(440px, 100%);
+    padding: var(--space-5);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-xl);
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    box-shadow: var(--shadow-pop);
+}
+
+.title {
+    font-size: 20px;
+}
+
+.message {
+    margin-top: var(--space-2);
+    color: var(--theme-muted);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+}

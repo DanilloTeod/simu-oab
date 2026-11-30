@@ -1,0 +1,42 @@
+// Ícones de traço em SVG inline (sem biblioteca), herdam a cor do texto.
+const PATHS = {
+    home: <path d="M4 11l8-6 8 6v8H4z" strokeLinejoin="round" />,
+    exam: <><rect x="5" y="4" width="14" height="16" rx="2" /><path d="M9 9h6M9 13h6M9 17h3" /></>,
+    review: <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" />,
+    stats: <path d="M5 19V11M12 19V5M19 19v-6" strokeLinecap="round" />,
+    history: <><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></>,
+    admin: <><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" strokeLinejoin="round" /><path d="M9 12l2 2 4-4" /></>,
+    account: <><circle cx="12" cy="9" r="4" /><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" /></>,
+    moon: <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />,
+    bookmark: <path d="M6 4h12v16l-6-4-6 4z" strokeLinejoin="round" />,
+    'chevron-left': <path d="M15 5l-7 7 7 7" />,
+    'chevron-right': <path d="M9 5l7 7-7 7" />,
+    check: <path d="M5 12l5 5 9-10" />,
+    x: <path d="M6 6l12 12M18 6L6 18" />,
+    focus: <><path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4" /><circle cx="12" cy="12" r="2.5" /></>,
+    grid: <><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></>,
+    logout: <path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" />,
+    github: <path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.3 5.8 2.6 5.8 2.6a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2v3.5" strokeLinejoin="round" />,
+    clock: <><circle cx="12" cy="12" r="8" /><path d="M12 8v4l2.5 1.5" /></>,
+    menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+} as const;
+
+export type IconName = keyof typeof PATHS;
+
+export function Icon({ name, size = 18, className }: { name: IconName; size?: number; className?: string }) {
+    return (
+        <svg
+            className={className}
+            width={size}
+            height={size}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.7}
+            aria-hidden="true"
+            focusable="false"
+        >
+            {PATHS[name]}
+        </svg>
+    );
+}
