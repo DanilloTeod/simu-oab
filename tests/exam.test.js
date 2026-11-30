@@ -95,6 +95,14 @@ test('questão anulada (correta: null) não quebra e conta como acerto', async (
     assert.equal(isAnswerCorrect(normal, 'c'), true);
     assert.equal(isAnswerCorrect(normal, 'a'), false);
     assert.equal(isQuestionAnnulled(null), false);
+
+    for (const [edition, id] of [[40, 5], [42, 43]]) {
+        const marcada = (await loadExam(edition)).find(question => question.id === id);
+        assert.equal(isQuestionAnnulled(marcada), true, `edição ${edition}, questão ${id}`);
+        assert.equal(isAnswerCorrect(marcada, 'b'), true, `edição ${edition}, questão ${id}`);
+    }
+    assert.equal(isQuestionAnnulled({ correta: '*' }), true);
+    assert.equal(isQuestionAnnulled({ correta: 'anulada' }), true);
     assert.equal(isAnswerCorrect(undefined, 'a'), false);
 });
 
