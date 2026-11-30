@@ -1,0 +1,142 @@
+import { expect, it } from 'vitest';
+import { examReducer } from './examReducer';
+import { clearExam, loadExam, restoreState, saveExam, STORAGE_KEY } from './examStorage';
+import { makeQuestion } from './testQuestions';
+
+function startedState() {
+    let state = examReducer(null, {
+        type: 'start',
+        questions: [makeQuestion(1), makeQuestion(2), makeQuestion(3)],
+        mode: 'subject',
+        edition: '46',
+        subject: 'penal',
+        reviewQueue: [],
+        timerDurationMinutes: 30,
+        now: 1000,
+    });
+    state = examReducer(state, { type: 'answer', option: 'b' });
+    state = examReducer(state, { type: 'reveal' });
+    state = examReducer(state, { type: 'goTo', index: 2 });
+    state = examReducer(state, { type: 'toggleMark' });
+    return state;
+}
+
+it('salva e lê de volta no formato novo (v2)', () => {
+    const state = startedState();
+    saveExam(state);
+
+    const stored = loadExam();
+
+    expect(stored).toEqual({
+        version: 2,
+        mode: 'subject',
+        edition: '46',
+        subject: 'penal',
+        reviewQueue: [],
+        questionIds: [1, 2, 3],
+        currentIndex: 2,
+        answers: { 0: 'b' },
+        revealed: [0],
+        marked: [2],
+        timerDurationMinutes: 30,
+        timerDeadline: 1000 + 30 * 60_000,
+    });
+    expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY)!).version).toBe(2);
+});
+
+it('converte o formato da versão antiga do site', () => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+        simulationMode: 'full',
+        subject: null,
+        reviewQueue: [],
+        editionSelected: '47',
+        currentIndex: 2,
+        correctAnswers: 1,
+        totalQuestions: 80,
+        arrayAnswers: [
+            { question_id: 1, subject: 'etica', selected_option: 'a', is_correct: true },
+            { question_id: 2, subject: 'etica', selected_option: 'c', is_correct: false },
+        ],
+        answers: ['a', 'c'],
+        questionId: [1, 2],
+        timerDurationMinutes: 300,
+        timerDeadline: 5000,
+        selectedAnswer: 'b',
+        answerRevealed: true,
+    }));
+
+    expect(loadExam()).toMatchObject({
+        version: 2,
+        mode: 'full',
+        edition: '47',
+        subject: null,
+        currentIndex: 2,
+        answers: { 0: 'a', 1: 'c', 2: 'b' },
+        revealed: [2],
+        marked: [],
+        timerDurationMinutes: 300,
+        timerDeadline: 5000,
+        legacyQuestionIds: [1, 2],
+    });
+});
+
+it('JSON inválido devolve null e limpa a chave', () => {
+    sessionStorage.setItem(STORAGE_KEY, '{quebrado');
+    expect(loadExam()).toBeNull();
+    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+});
+
+it('dados com formato errado devolvem null e limpam a chave', () => {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, mode: 'outro' }));
+    expect(loadExam()).toBeNull();
+    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+});
+
+it('prova finalizada não é salva', () => {
+    const state = examReducer(startedState(), { type: 'finish', by: 'user' });
+    saveExam(state);
+    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+});
+
+it('clearExam remove o simulado salvo', () => {
+    saveExam(startedState());
+    clearExam();
+    expect(loadExam()).toBeNull();
+});
+
+it('restoreState reordena as questões pelos ids salvos', () => {
+    saveExam(startedState());
+    const stored = loadExam()!;
+    const questions = [makeQuestion(3), makeQuestion(1), makeQuestion(2), makeQuestion(9)];
+
+    const state = restoreState(stored, questions, 2000)!;
+
+    expect(state.questions.map(question => question.id)).toEqual([1, 2, 3]);
+    expect(state.status).toBe('in_progress');
+    expect(state.answers).toEqual({ 0: 'b' });
+});
+
+it('restoreState com o prazo vencido finaliza a prova por tempo', () => {
+    saveExam(startedState());
+    const stored = loadExam()!;
+
+    const state = restoreState(stored, [makeQuestion(1), makeQuestion(2), makeQuestion(3)], stored.timerDeadline! + 1)!;
+
+    expect(state.status).toBe('finished');
+    expect(state.finishedBy).toBe('timeout');
+});
+
+it('restoreState devolve null se alguma questão salva sumiu', () => {
+    saveExam(startedState());
+    expect(restoreState(loadExam()!, [makeQuestion(1), makeQuestion(2)], 2000)).toBeNull();
+});
+
+it('restoreState do formato antigo usa as questões na ordem carregada e confere os ids respondidos', () => {
+    const stored = {
+        version: 2 as const, mode: 'full' as const, edition: '47', subject: null, reviewQueue: [],
+        questionIds: [], currentIndex: 1, answers: { 0: 'a' as const }, revealed: [], marked: [],
+        timerDurationMinutes: null, timerDeadline: null, legacyQuestionIds: [1],
+    };
+    expect(restoreState(stored, [makeQuestion(1), makeQuestion(2)], 0)?.questions).toHaveLength(2);
+    expect(restoreState({ ...stored, legacyQuestionIds: [7] }, [makeQuestion(1), makeQuestion(2)], 0)).toBeNull();
+});
