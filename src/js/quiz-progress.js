@@ -1,4 +1,5 @@
 import { state, userState } from "./state.js";
+import { isValidReviewQueue } from "./review.js";
 
 const STORAGE_KEY = 'simu-oab-active-quiz';
 const validAnswers = new Set(['a', 'b', 'c', 'd']);
@@ -9,6 +10,7 @@ export function saveQuizProgress() {
     const progress = {
         simulationMode: state.simulationMode,
         subject: state.subject,
+        reviewQueue: state.reviewQueue,
         editionSelected: state.editionSelected,
         currentIndex: state.currentIndex,
         correctAnswers: state.correctAnswers,
@@ -43,10 +45,14 @@ export function restoreQuizProgress() {
         const progress = JSON.parse(rawProgress);
         const simulationMode = progress.simulationMode || 'subject';
         const valid = progress
-            && ['full', 'subject'].includes(simulationMode)
+            && ['full', 'subject', 'review'].includes(simulationMode)
             && (simulationMode === 'full'
                 ? progress.subject === null
-                : typeof progress.subject === 'string')
+                : simulationMode === 'review'
+                    ? (progress.subject === null || typeof progress.subject === 'string')
+                        && isValidReviewQueue(progress.reviewQueue)
+                        && progress.reviewQueue.length > 0
+                    : typeof progress.subject === 'string')
             && typeof progress.editionSelected === 'string'
             && Number.isInteger(progress.currentIndex)
             && progress.currentIndex >= 0
@@ -77,6 +83,7 @@ export function restoreQuizProgress() {
         state.screen = 'QUIZ';
         state.simulationMode = simulationMode;
         state.subject = progress.subject;
+        state.reviewQueue = simulationMode === 'review' ? progress.reviewQueue : [];
         state.editionSelected = progress.editionSelected;
         state.currentIndex = progress.currentIndex;
         state.correctAnswers = progress.correctAnswers;

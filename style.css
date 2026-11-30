@@ -1043,7 +1043,7 @@ p {
 
 .simulation-mode-switch {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     margin: 18px 0;
 }
@@ -1095,8 +1095,39 @@ p {
     text-align: left;
 }
 
-.subject-selection[hidden] {
+.subject-selection[hidden],
+.review-selection[hidden],
+.timer-selection[hidden],
+.edicao-container[hidden] {
     display: none;
+}
+
+.review-selection {
+    display: grid;
+    gap: 8px;
+    margin: 8px 0 18px;
+    text-align: left;
+}
+
+.review-selection label {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.review-status {
+    margin: 0 0 4px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.account-panel-heading .btn-review-errors {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 10px 18px;
+    white-space: nowrap;
 }
 
 .subject-selection label {
@@ -1856,6 +1887,7 @@ select.input-edicao {
     }
 
     .simulation-mode-switch {
+        grid-template-columns: minmax(0, 1fr);
         gap: 8px;
     }
 
@@ -2193,7 +2225,7 @@ h3 { font-size: 20px; line-height: 1.2; }
 
 .label-edicao,
 .form-group label,
-.subject-selection label,
+.subject-selection label, .review-selection label,
 .timer-selection label,
 .field-error,
 .form-error { color: #4d4d4d; }
@@ -2731,7 +2763,7 @@ h1, h2, h3, .history-run-title, .sidebar-titulo,
 .admin-stat strong, .history-comment > strong { color: var(--theme-text); }
 .card-subtitle, .simulation-mode-help, .timer-selection p,
 .history-run-date, .history-run-subject, .user-badge,
-.form-group label, .label-edicao, .subject-selection label,
+.form-group label, .label-edicao, .subject-selection label, .review-selection label,
 .timer-selection label, .history-question-id, .history-answer-line,
 .admin-stat span, .admin-user-badges > span { color: var(--theme-muted); }
 .input-edicao, .admin-user-form input:not([type="checkbox"]), .admin-user-edit-form input {
@@ -3128,7 +3160,7 @@ body:has(#app .quiz-heading) {
 :root[data-theme$="-dark"] .user-badge,
 :root[data-theme$="-dark"] .form-group label,
 :root[data-theme$="-dark"] .label-edicao,
-:root[data-theme$="-dark"] .subject-selection label,
+:root[data-theme$="-dark"] .subject-selection label, :root[data-theme$="-dark"] .review-selection label,
 :root[data-theme$="-dark"] .timer-selection label,
 :root[data-theme$="-dark"] .history-question-id,
 :root[data-theme$="-dark"] .history-question-id span,
@@ -3147,7 +3179,7 @@ body:has(#app .quiz-heading) {
 :root[data-theme="personal"] .user-badge,
 :root[data-theme="personal"] .form-group label,
 :root[data-theme="personal"] .label-edicao,
-:root[data-theme="personal"] .subject-selection label,
+:root[data-theme="personal"] .subject-selection label, :root[data-theme="personal"] .review-selection label,
 :root[data-theme="personal"] .timer-selection label,
 :root[data-theme="personal"] .history-question-id,
 :root[data-theme="personal"] .history-question-id span,
