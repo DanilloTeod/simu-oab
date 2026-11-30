@@ -42,7 +42,7 @@ it('401 autenticado limpa a sessão local e rejeita com status 401', async () =>
     localStorage.setItem('user_name', 'Aluno');
     fetchMock.mockResolvedValue(jsonResponse({ erro: 'Token expirado' }, 401));
 
-    const erro = await request('/api/perfil', { auth: true }).catch((e: ApiError) => e);
+    const erro = await request('/api/perfil', { auth: true }).catch((e: unknown) => e as ApiError);
 
     expect(erro).toBeInstanceOf(ApiError);
     expect(erro.status).toBe(401);
@@ -57,7 +57,7 @@ it('a mensagem de erro do servidor vira a mensagem do ApiError', async () => {
 });
 
 it('auth sem token rejeita sem chamar o servidor', async () => {
-    const erro = await request('/api/perfil', { auth: true }).catch((e: ApiError) => e);
+    const erro = await request('/api/perfil', { auth: true }).catch((e: unknown) => e as ApiError);
 
     expect(erro).toBeInstanceOf(ApiError);
     expect(erro.status).toBe(401);
@@ -67,7 +67,7 @@ it('auth sem token rejeita sem chamar o servidor', async () => {
 it('falha de rede vira ApiError com status 0 e mensagem amigável', async () => {
     fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
 
-    const erro = await request('/api/login', { method: 'POST' }).catch((e: ApiError) => e);
+    const erro = await request('/api/login', { method: 'POST' }).catch((e: unknown) => e as ApiError);
 
     expect(erro).toBeInstanceOf(ApiError);
     expect(erro.status).toBe(0);
@@ -78,8 +78,8 @@ it('keepSessionOn401 não limpa a sessão (ex.: senha atual incorreta no perfil)
     localStorage.setItem('token_oab', 'abc');
     fetchMock.mockResolvedValue(jsonResponse({ erro: 'Senha atual incorreta.' }, 401));
 
-    const erro: ApiError = await request('/api/perfil', { method: 'PATCH', auth: true, keepSessionOn401: true })
-        .catch((e: ApiError) => e);
+    const erro = await request('/api/perfil', { method: 'PATCH', auth: true, keepSessionOn401: true })
+        .catch((e: unknown) => e as ApiError);
 
     expect(erro.message).toBe('Senha atual incorreta.');
     expect(erro.status).toBe(401);
