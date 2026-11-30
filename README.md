@@ -1,6 +1,6 @@
 # Simulado OAB — 1ª Fase
 
-Aplicação web para praticar questões da 1ª fase do Exame de Ordem da OAB. O projeto usa JavaScript puro, módulos ES e Vite. As questões são carregadas de arquivos JSON estáticos; cadastro, login e salvamento de resultados são integrados à API Flask do [backend](https://github.com/DanilloTeod/simu-oab-backend).
+Aplicação web para praticar questões da 1ª fase do Exame de Ordem da OAB. O frontend é feito em React + TypeScript com Vite. As questões são carregadas de arquivos JSON estáticos; cadastro, login e salvamento de resultados são integrados à API Flask do [backend](https://github.com/DanilloTeod/simu-oab-backend).
 
 - **Aplicação publicada:** [simu-oab.vercel.app](https://simu-oab.vercel.app/)
 - **Backend publicado:** `https://danilloteod.pythonanywhere.com`
@@ -9,25 +9,33 @@ Aplicação web para praticar questões da 1ª fase do Exame de Ordem da OAB. O 
 
 - Simulado completo com as 80 questões de uma edição ou prática por matéria.
 - Seleção de todas as matérias disponíveis na edição escolhida.
+- Revisão de erros: refaça as questões que você errou, agrupadas por matéria.
+- Navegação livre pela prova, com mapa das questões (respondidas, conferidas, marcadas e em branco).
+- Resposta pode ser trocada até o aluno pedir para ver o gabarito; depois, a questão fica travada e mostra o comentário.
+- Marcar questões para revisar depois.
+- Atalhos de teclado: A–D responde, ← → navega, M marca, R mostra a resposta, F finaliza, Shift+F liga o modo foco.
+- Modo foco: layout escuro, sem menu, só a questão, a barra de progresso e o cronômetro.
 - Cronômetro opcional: 5 horas ou sem limite na prova completa; de 30 a 60 minutos ou sem limite por matéria.
-- Opção para revelar e ocultar a resposta correta e o comentário de cada questão durante o simulado.
-- Confirmação do navegador ao tentar sair durante o simulado e restauração do progresso após recarregar a página.
-- Resolução de questões e visualização do resultado.
+- Confirmação do navegador ao tentar sair durante o simulado, restauração do progresso após recarregar a página e aviso para continuar o simulado na tela inicial.
+- Resultado com percentual, linha de aprovação (50%) e correção questão a questão, com filtro "Só erros". Questões em branco contam como erro.
 - Cadastro e login de estudantes.
 - Encerramento automático da sessão após uma hora sem atividade, com manutenção da sessão durante o uso ativo.
 - Recuperação de senha por email e gerenciamento dos próprios dados e senha.
 - Salvamento do resultado e das respostas no backend para usuários autenticados.
-- Histórico com revisão de questões, gabaritos e comentários.
+- Minha conta: estatísticas por matéria, gráfico de evolução e histórico com a revisão das questões.
 - Painel administrativo com contas online, criação e edição de usuários.
 - Gestão de permissões de administrador e exclusão com anonimização de dados pessoais.
+- 11 temas de cores (claros e escuros), todos com contraste conferido por teste automatizado.
 - Notificações acessíveis, mensagens de validação junto aos campos e confirmações para ações destrutivas.
-- Layout responsivo e interface construída sem frameworks de frontend.
+- Layout responsivo: menu lateral no computador e barra inferior no celular.
 
 ## Tecnologias
 
-- HTML5 e CSS3.
-- JavaScript (ES modules) e Fetch API.
+- React 18 e TypeScript (modo strict).
+- React Router para as rotas (`/simulado`, `/resultado`, `/conta/...`).
+- CSS Modules e variáveis CSS para os temas.
 - Vite para desenvolvimento e build.
+- Vitest, Testing Library e ESLint.
 - API Flask, SQLite e JWT para autenticação e persistência dos resultados.
 
 ## Executar localmente
@@ -56,7 +64,7 @@ CSP e headers de segurança para o frontend; o backend adiciona headers próprio
 reduz o impacto de injeções, mas não elimina o risco de XSS nem substitui
 práticas seguras de renderização.
 
-O cliente HTTP do frontend está em [`src/js/api.js`](src/js/api.js). Ele usa `http://127.0.0.1:5000` durante o desenvolvimento e `https://danilloteod.pythonanywhere.com` no build de produção:
+O cliente HTTP do frontend está em [`src/api/`](src/api/) (o núcleo é [`src/api/client.ts`](src/api/client.ts)). Ele usa `http://127.0.0.1:5000` durante o desenvolvimento e `https://danilloteod.pythonanywhere.com` no build de produção:
 
 | Ação | Endpoint | Autenticação |
 | --- | --- | --- |
@@ -67,6 +75,8 @@ O cliente HTTP do frontend está em [`src/js/api.js`](src/js/api.js). Ele usa `h
 | Redefinir senha por token | `POST /api/senha/redefinir` | Não |
 | Consultar ou atualizar o próprio perfil | `GET/PATCH /api/perfil` | JWT |
 | Consultar histórico | `GET /api/simulados/historico` | JWT |
+| Consultar estatísticas | `GET /api/estatisticas` | JWT |
+| Listar erros pendentes / salvar revisão | `GET /api/revisao/erros`, `POST /api/revisao/salvar` | JWT |
 | Registrar presença / contador online | `POST /api/presenca` | Opcional |
 | Consultar painel administrativo e contas online | `GET /api/admin/dashboard` | JWT de administrador |
 | Criar conta no painel | `POST /api/admin/users` | JWT de administrador |
@@ -91,7 +101,7 @@ As questões não são obtidas pela API. Os arquivos ficam em `public/data/` e s
 /data/questoes_oab_<edição>_tipo1.json
 ```
 
-O formato esperado é um objeto JSON com a propriedade `questoes` contendo uma lista de questões. O frontend filtra essa lista pela matéria selecionada. Para adicionar ou atualizar uma edição, basta colocar o arquivo correspondente nessa pasta: a lista de edições da tela inicial é gerada a partir desses arquivos pelo plugin em [`vite.config.js`](vite.config.js), e a edição mais recente vem selecionada por padrão. Com `npm run dev` rodando, a página recarrega sozinha ao adicionar ou remover um arquivo.
+O formato esperado é um objeto JSON com a propriedade `questoes` contendo uma lista de questões. O frontend filtra essa lista pela matéria selecionada. Para adicionar ou atualizar uma edição, basta colocar o arquivo correspondente nessa pasta: a lista de edições da tela inicial é gerada a partir desses arquivos pelo plugin em [`vite.config.ts`](vite.config.ts), e a edição mais recente vem selecionada por padrão. Com `npm run dev` rodando, a página recarrega sozinha ao adicionar ou remover um arquivo.
 
 Ao adicionar uma edição nova (ou corrigir um gabarito), atualize também o gabarito do backend, senão a API recusa salvar simulados dessa edição. Na pasta do [simu-oab-backend](https://github.com/DanilloTeod/simu-oab-backend), com os dois repositórios lado a lado:
 
@@ -103,27 +113,38 @@ Depois faça commit do arquivo gerado, `app/data/gabaritos.json`, no backend.
 
 ## Testes
 
-Execute os testes de lógica do frontend e a compilação:
-
 ```bash
-npm test
-npm run build
+npm test            # Vitest: lógica, telas e contraste dos temas
+npm run lint        # ESLint
+npm run typecheck   # TypeScript
+npm run build       # typecheck + build de produção
 ```
 
 ## Estrutura principal
 
 ```text
-├── public/
-│   └── data/             # Questões em JSON por edição
+├── public/data/          # Questões em JSON por edição
 ├── src/
-│   ├── assets/           # Ícones e imagens
-│   └── js/
-│       ├── api.js        # Questões e chamadas ao backend
-│       ├── main.js       # Inicialização da aplicação
-│       ├── state.js      # Estado do simulado
-│       ├── timer.js      # Lógica de cronômetro
-│       └── views.js      # Renderização das telas e eventos
-├── index.html
-├── style.css
-└── package.json
+│   ├── api/              # Chamadas ao backend e carregamento das questões
+│   ├── features/         # Regras: prova, revisão, estatísticas, temas, login
+│   ├── components/       # Componentes visuais reaproveitados
+│   ├── routes/           # Uma pasta por tela
+│   └── styles/           # Temas (tokens.css), modo foco e estilos globais
+├── docs/ARQUITETURA.md   # Como o front funciona e onde está cada coisa
+└── index.html
 ```
+
+Os detalhes (fluxo de uma prova, temas, como adicionar uma tela ou uma edição) estão em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md).
+
+## Como este front foi construído com IA
+
+O frontend foi reescrito de JavaScript puro para React + TypeScript em novembro de 2026, com o [Claude Code](https://claude.com/claude-code) fazendo a implementação e eu conduzindo as decisões. O processo foi:
+
+1. **Brainstorm e decisão.** Comparamos alguns caminhos, de só refinar o visual atual até reescrever a interface. Escolhi a reescrita em React + TypeScript, aproveitando os módulos de lógica que já tinham testes, em uma branch com prévia na Vercel antes de trocar a produção.
+2. **Mockups.** A IA gerou três direções visuais. Escolhi o "Painel de estudos" (menu lateral e mapa das 80 questões) como padrão, mantendo os temas de cores, e o "Modo foco" (escuro, centrado na questão, com atalhos) como opção que o aluno liga.
+3. **Fluxo de respostas.** Defini que o aluno navega livremente, pode trocar a resposta até pedir o gabarito, e que as questões em branco contam como erro.
+4. **Especificação e plano.** A IA escreveu a [especificação](docs/superpowers/specs/2026-11-30-redesign-front-react-design.md) e o [plano de implementação](docs/superpowers/plans/2026-11-30-redesign-front-react.md) em 15 tarefas, que eu revisei antes de começar.
+5. **Implementação com testes primeiro.** Cada tarefa começou por um teste que falhava, depois o código, depois o teste passando (TDD). As decisões tomadas no caminho ficaram registradas com o motivo de cada uma.
+6. **Revisão.** No fim, um revisor independente (outra instância do modelo, sem o contexto da implementação) leu a branch inteira contra a especificação, e os problemas importantes foram corrigidos com teste antes de abrir o PR.
+
+O que foi gerado pela IA: o código, os testes, os estilos e esta documentação. O que foi meu: a escolha da abordagem, do visual e das regras da prova, a revisão do plano e a aprovação final.
