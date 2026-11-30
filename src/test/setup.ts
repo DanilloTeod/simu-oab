@@ -7,3 +7,6 @@ afterEach(() => {
     localStorage.clear();
     sessionStorage.clear();
 });
+
+// jsdom não implementa a rolagem da página.
+window.scrollTo = (() => undefined) as typeof window.scrollTo;

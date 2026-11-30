@@ -143,3 +143,15 @@ it('o tempo acabando finaliza a prova', async () => {
         vi.useRealTimers();
     }
 });
+
+it('ir para outra questão volta para o topo', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const user = userEvent.setup();
+    renderWithProviders(<Started />);
+    scrollTo.mockClear();
+
+    await user.click(screen.getByRole('button', { name: 'Próxima' }));
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    scrollTo.mockRestore();
+});

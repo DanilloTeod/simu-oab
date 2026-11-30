@@ -1,7 +1,7 @@
 /*
  * Tokens de design do Simu OAB.
  * Cada tema define só cores; espaçamentos, raios e fontes são comuns.
- * Valores dos temas vieram do style.css antigo (com a correção de contraste de 2026-11-30).
+ * Valores dos temas vieram da folha de estilos antiga (com a correção de contraste de 2026-11-30).
  * --theme-nav-* colorem o menu lateral escuro do layout "Painel de estudos".
  */
 :root {

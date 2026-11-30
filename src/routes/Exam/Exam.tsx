@@ -85,6 +85,12 @@ export default function Exam() {
         submit(state).finally(() => navigate('/resultado', { replace: true }));
     }, [state, submit, navigate, notify]);
 
+    // Nova questão: volta para o topo do enunciado.
+    const currentIndex = state?.currentIndex;
+    useEffect(() => {
+        if (currentIndex !== undefined) window.scrollTo(0, 0);
+    }, [currentIndex]);
+
     const expire = useCallback(() => dispatch({ type: 'finish', by: 'timeout' }), [dispatch]);
     const seconds = useCountdown(inProgress ? state.timerDeadline : null, expire);
 

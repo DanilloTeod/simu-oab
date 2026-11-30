@@ -41,3 +41,16 @@ it('o menu lateral mostra Admin só para administradores', () => {
     renderWithProviders(<><AppRoutes /><LocationDisplay /></>, { route: '/qualquer' });
     expect(screen.getAllByRole('link', { name: 'Admin' }).length).toBeGreaterThan(0);
 });
+
+it('trocar de tela volta para o topo da página', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    const { default: userEvent } = await import('@testing-library/user-event');
+    const user = userEvent.setup();
+    renderWithProviders(<AppRoutes />, { route: '/qualquer-coisa' });
+    scrollTo.mockClear();
+
+    await user.click(screen.getAllByRole('link', { name: /Entrar/ })[0]);
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    scrollTo.mockRestore();
+});

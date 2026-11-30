@@ -137,7 +137,7 @@ function parseV2(data: Record<string, unknown>): StoredExam | null {
     };
 }
 
-/** Formato salvo pela versão em JavaScript puro (src/js/quiz-progress.js). */
+/** Formato salvo pela versão em JavaScript puro (antigo quiz-progress.js). */
 function parseLegacy(data: unknown): StoredExam | null {
     if (!isRecord(data)) return null;
     const mode = data.simulationMode ?? 'subject';

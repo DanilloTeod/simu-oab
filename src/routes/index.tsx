@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppLayout } from '@/components/AppLayout/AppLayout';
 import AccountLayout from './Account/AccountLayout';
 import History from './Account/History';
@@ -16,9 +17,20 @@ import Home from './Home/Home';
 import NotFound from './NotFound';
 import Result from './Result/Result';
 
+/** Cada tela nova começa do topo, como numa navegação comum. */
+function ScrollToTop() {
+    const { pathname } = useLocation();
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
+    return null;
+}
+
 /** Mapa de URLs do app. A prova usa layout próprio, fora do menu lateral. */
 export function AppRoutes() {
     return (
+        <>
+        <ScrollToTop />
         <Routes>
             <Route path="/simulado" element={<Exam />} />
             <Route element={<AppLayout />}>
@@ -39,5 +51,6 @@ export function AppRoutes() {
                 <Route path="*" element={<NotFound />} />
             </Route>
         </Routes>
+        </>
     );
 }
