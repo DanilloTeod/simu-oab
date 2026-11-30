@@ -1,0 +1,42 @@
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
+import { EDITION_FILE_PATTERN, listEditions } from './src/js/editions.js';
+
+const DATA_DIR = fileURLToPath(new URL('./public/data', import.meta.url));
+const VIRTUAL_ID = 'virtual:edicoes';
+const RESOLVED_ID = '\0' + VIRTUAL_ID;
+
+// Gera a lista de edições a partir dos arquivos em public/data.
+// Para adicionar uma edição basta colocar o arquivo questoes_oab_<ed>_tipo1.json lá.
+function edicoesPlugin() {
+    return {
+        name: 'simu-oab-edicoes',
+        resolveId(id) {
+            if (id === VIRTUAL_ID) return RESOLVED_ID;
+        },
+        load(id) {
+            if (id !== RESOLVED_ID) return;
+            const edicoes = listEditions(readdirSync(DATA_DIR));
+            if (edicoes.length === 0) {
+                throw new Error(`Nenhum arquivo de questões encontrado em ${DATA_DIR}`);
+            }
+            return `export const EDICOES = ${JSON.stringify(edicoes)};`;
+        },
+        configureServer(server) {
+            const recarregar = file => {
+                const name = file.split(/[\\/]/).pop();
+                if (!file.startsWith(DATA_DIR) || !EDITION_FILE_PATTERN.test(name)) return;
+                const mod = server.moduleGraph.getModuleById(RESOLVED_ID);
+                if (mod) server.moduleGraph.invalidateModule(mod);
+                server.ws.send({ type: 'full-reload' });
+            };
+            server.watcher.on('add', recarregar);
+            server.watcher.on('unlink', recarregar);
+        },
+    };
+}
+
+export default defineConfig({
+    plugins: [edicoesPlugin()],
+});

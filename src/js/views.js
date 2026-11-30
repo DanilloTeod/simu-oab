@@ -1,4 +1,5 @@
 import { userState, state } from "./state.js";
+import { EDICOES } from "virtual:edicoes";
 import {
     loadQuestions,
     loadEditionQuestions,
@@ -1172,15 +1173,9 @@ export function render() {
                 <div class="edicao-container">
                     <label for="edicao" class="label-edicao">Edição da Prova: </label>
                     <select class="input-edicao" id="edicao" name="edicao">
-                        <option value="39">39° Exame de Ordem Unificado</option>
-                        <option value="40">40° Exame de Ordem Unificado</option>
-                        <option value="41">41° Exame de Ordem Unificado</option>
-                        <option value="42">42° Exame de Ordem Unificado</option>
-                        <option value="43">43° Exame de Ordem Unificado</option>
-                        <option value="44">44° Exame de Ordem Unificado</option>
-                        <option value="45">45° Exame de Ordem Unificado</option>
-                        <option value="46">46° Exame de Ordem Unificado</option>
-                        <option value="47">47° Exame de Ordem Unificado</option>
+                        ${EDICOES.map(ed =>
+                            `<option value="${ed}">${ed}° Exame de Ordem Unificado</option>`
+                        ).join('')}
                     </select>
                 </div>
                 <div class="subject-selection" id="subject-selection">
