@@ -11,14 +11,23 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
+import { ConfirmProvider } from './components/ConfirmDialog/ConfirmProvider';
+import { ToastProvider } from './components/Toast/ToastProvider';
+import { AuthProvider } from './features/auth/AuthContext';
 import { ThemeProvider } from './features/themes/ThemeContext';
 
 createRoot(document.getElementById('app')!).render(
     <StrictMode>
-        <ThemeProvider>
-            <BrowserRouter>
-                <App />
-            </BrowserRouter>
-        </ThemeProvider>
+        <BrowserRouter>
+            <ThemeProvider>
+                <ToastProvider>
+                    <ConfirmProvider>
+                        <AuthProvider>
+                            <App />
+                        </AuthProvider>
+                    </ConfirmProvider>
+                </ToastProvider>
+            </ThemeProvider>
+        </BrowserRouter>
     </StrictMode>,
 );

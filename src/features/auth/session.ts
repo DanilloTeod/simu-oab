@@ -1,0 +1,30 @@
+// Regras de sessão do aluno (mesmos valores do app antigo).
+export const ACCOUNT_IDLE_LIMIT_MS = 60 * 60 * 1000;
+export const ACTIVITY_SYNC_INTERVAL_MS = 2 * 60 * 1000;
+export const IDLE_CHECK_INTERVAL_MS = 30_000;
+export const PRESENCE_INTERVAL_MS = 30_000;
+export const LAST_ACTIVITY_KEY = 'account_last_activity_at';
+
+export interface SessionUser {
+    name: string;
+    isAdmin: boolean;
+    canUsePersonalTheme: boolean;
+}
+
+export function readStoredUser(): SessionUser | null {
+    if (!localStorage.getItem('token_oab')) return null;
+    return {
+        name: localStorage.getItem('user_name') || 'Estudante',
+        isAdmin: localStorage.getItem('is_admin') === 'true',
+        canUsePersonalTheme: localStorage.getItem('can_use_personal_theme') === 'true',
+    };
+}
+
+export function lastActivityAt(): number {
+    return Number(localStorage.getItem(LAST_ACTIVITY_KEY)) || 0;
+}
+
+export function isSessionIdle(now = Date.now()): boolean {
+    const last = lastActivityAt();
+    return Boolean(last) && now - last >= ACCOUNT_IDLE_LIMIT_MS;
+}

@@ -1,0 +1,32 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 520px;
+    padding: 48px 0;
+}
+
+.code {
+    color: var(--theme-accent-text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.text {
+    color: var(--theme-muted);
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch);
+    margin-top: 8px;
+    padding: 0 18px;
+    border-radius: var(--radius-md);
+    background: var(--theme-accent);
+    color: var(--theme-accent-contrast);
+    font-weight: 600;
+    text-decoration: none;
+}
