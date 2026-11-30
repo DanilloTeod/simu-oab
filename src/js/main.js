@@ -138,7 +138,9 @@ window.addEventListener('DOMContentLoaded', () => {
         if (document.visibilityState !== 'visible') return;
         atualizarPresenca()
             .then(total => {
-                indicadorOnline.textContent = `Estudantes online: ${total}`;
+                indicadorOnline.innerHTML =
+                    `<span class="online-students-full">Estudantes online: ${total}</span>` +
+                    `<span class="online-students-short" aria-hidden="true">${total} online</span>`;
                 indicadorOnline.dataset.status = 'connected';
             })
             .catch(erro => {

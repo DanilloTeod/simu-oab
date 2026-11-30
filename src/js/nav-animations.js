@@ -1,62 +1,7 @@
 import { gsap } from "gsap";
 
-const VISIBLE_MS = 3200;
-const navElements = () => [
-    document.querySelector("#online-students"),
-    document.querySelector("#app .top-navbar"),
-].filter(Boolean);
-
 export function initNavAnimations() {
-    let hideTimer;
-    let navVisible = false;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const keepNavVisible = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
-
-    const showNav = () => {
-        window.clearTimeout(hideTimer);
-        if (!navVisible) {
-            navVisible = true;
-            const elements = navElements();
-            if (reducedMotion) {
-                gsap.set(elements, { autoAlpha: 1, y: 0 });
-            } else {
-                gsap.to(elements, {
-                    autoAlpha: 1,
-                    y: 0,
-                    duration: 0.28,
-                    stagger: 0.045,
-                    ease: "power2.out",
-                    overwrite: true,
-                });
-            }
-        }
-        hideTimer = window.setTimeout(hideNav, VISIBLE_MS);
-    };
-
-    const hideNav = () => {
-        if (keepNavVisible) {
-            navVisible = true;
-            return;
-        }
-        if (document.querySelector("#settings-panel:not([hidden])")) {
-            hideTimer = window.setTimeout(hideNav, VISIBLE_MS);
-            return;
-        }
-        navVisible = false;
-        const elements = navElements();
-        if (reducedMotion) {
-            gsap.set(elements, { autoAlpha: 0, y: -6 });
-        } else {
-            gsap.to(elements, {
-                autoAlpha: 0,
-                y: -8,
-                duration: 0.24,
-                stagger: 0.035,
-                ease: "power2.in",
-                overwrite: true,
-            });
-        }
-    };
 
     const animateNewHeader = (header) => {
         if (reducedMotion) {
@@ -80,8 +25,6 @@ export function initNavAnimations() {
                 if (!animateNewHeader.hasAnimated) {
                     animateNewHeader.hasAnimated = true;
                     animateNewHeader(header);
-                } else {
-                    gsap.set(header, { autoAlpha: navVisible ? 1 : 0, y: navVisible ? 0 : -8 });
                 }
             }
 
@@ -103,11 +46,6 @@ export function initNavAnimations() {
         observer.observe(app, { childList: true, subtree: true });
     }
 
-    document.addEventListener("pointermove", showNav, { passive: true });
-    document.addEventListener("keydown", showNav);
-    document.addEventListener("touchstart", showNav, { passive: true });
-    document.addEventListener("focusin", showNav);
-
     const status = document.querySelector("#online-students");
     if (status && !reducedMotion) {
         gsap.fromTo(status,
@@ -115,9 +53,6 @@ export function initNavAnimations() {
             { autoAlpha: 1, y: 0, duration: 0.42, ease: "power2.out", delay: 0.08 }
         );
     }
-
-    // Show the first header briefly, then let it tuck away until interaction.
-    window.requestAnimationFrame(showNav);
 }
 
 if (document.readyState === "loading") {
