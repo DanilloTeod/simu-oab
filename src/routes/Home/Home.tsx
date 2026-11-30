@@ -1,4 +1,72 @@
-// Tela provisória; substituída pela tela real numa etapa seguinte do plano.
+import { Link, useSearchParams } from 'react-router-dom';
+import { SiteCredits } from '@/components/AppLayout/SiteCredits';
+import { Card } from '@/components/Card/Card';
+import { useAuth } from '@/features/auth/AuthContext';
+import type { SimulationMode } from '@/types/question';
+import { DashboardPanels } from './DashboardPanels';
+import styles from './Home.module.css';
+import { ModeCards } from './ModeCards';
+import { StartForm } from './StartForm';
+
+const MODE_PARAM: Record<string, SimulationMode> = { revisao: 'review', materia: 'subject' };
+const PARAM_FOR_MODE: Partial<Record<SimulationMode, string>> = { review: 'revisao', subject: 'materia' };
+
 export default function Home() {
-    return <h1>Home</h1>;
+    const { user } = useAuth();
+    const [params, setParams] = useSearchParams();
+    const mode = MODE_PARAM[params.get('modo') ?? ''] ?? 'full';
+
+    const changeMode = (next: SimulationMode) => {
+        const param = PARAM_FOR_MODE[next];
+        setParams(param ? { modo: param } : {}, { replace: true });
+    };
+
+    return (
+        <div className={styles.page}>
+            <header className={styles.header}>
+                <h1 className={styles.title}>{user ? 'Bom te ver de novo.' : 'Treine para a 1ª fase da OAB.'}</h1>
+                <p className={styles.subtitle}>
+                    {user
+                        ? 'Escolha como quer praticar hoje.'
+                        : 'Provas reais dos últimos exames, com gabarito comentado em cada questão.'}
+                </p>
+            </header>
+
+            <ModeCards value={mode} onChange={changeMode} />
+            {/* key: o formulário recomeça limpo ao trocar de modo. */}
+            <StartForm key={mode} mode={mode} />
+
+            {user ? (
+                <DashboardPanels />
+            ) : (
+                <>
+                    <Card className={styles.invite} aria-labelledby="invite-title">
+                        <div>
+                            <h2 id="invite-title" className={styles.panelTitle}>Salve seu progresso</h2>
+                            <p className={styles.muted}>
+                                Com uma conta você guarda o histórico, acompanha o acerto por matéria e revisa as questões que errou.
+                            </p>
+                        </div>
+                        <div className={styles.inviteActions}>
+                            <Link className={styles.primaryLink} to="/cadastro">Criar conta grátis</Link>
+                            <Link className={styles.secondaryLink} to="/entrar">Já tenho conta</Link>
+                        </div>
+                    </Card>
+                    <section className={styles.about} aria-labelledby="sobre-simulado">
+                        <h2 id="sobre-simulado">Prepare-se para a 1ª fase do Exame de Ordem</h2>
+                        <p>
+                            Pratique para a prova da OAB com questões de exames anteriores. Escolha a prova completa com 80 questões
+                            ou um simulado por matéria, e selecione a edição desejada.
+                        </p>
+                        <h3>Como funciona o simulado</h3>
+                        <p>
+                            Responda às questões da edição escolhida, use o cronômetro opcional e confira seu desempenho ao concluir.
+                            Na modalidade por matéria, todas as disciplinas disponíveis naquela edição podem ser selecionadas.
+                        </p>
+                    </section>
+                </>
+            )}
+            <SiteCredits />
+        </div>
+    );
 }
