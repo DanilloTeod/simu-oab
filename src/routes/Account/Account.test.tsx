@@ -171,3 +171,13 @@ it('trocar senha com sucesso avisa e limpa o formulário', async () => {
     expect(await screen.findByText('Senha alterada com sucesso.')).toBeInTheDocument();
     expect(screen.getByLabelText('Senha atual')).toHaveValue('');
 });
+
+it('perfil deixa escolher a fonte do site', async () => {
+    vi.mocked(authApi.getProfile).mockResolvedValue({ id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false });
+    const user = userEvent.setup();
+    renderWithProviders(<Profile />);
+
+    const group = await screen.findByRole('radiogroup', { name: 'Fonte do texto' });
+    await user.click(within(group).getByRole('radio', { name: /Serifada/ }));
+    expect(document.documentElement.dataset.font).toBe('serif');
+});

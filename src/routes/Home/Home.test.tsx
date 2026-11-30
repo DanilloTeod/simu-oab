@@ -47,6 +47,21 @@ it('o modo Por matéria lista as matérias da edição', async () => {
     expect(labels).toEqual(['Selecione uma matéria', 'Direito Civil', 'Direito Penal']);
 });
 
+it('o tempo por matéria é proporcional às questões da matéria escolhida', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Home />);
+    await user.click(screen.getByRole('button', { name: /Por matéria/ }));
+    const subject = await screen.findByLabelText('Matéria');
+    await waitFor(() => expect(subject).toBeEnabled());
+
+    const timer = screen.getByLabelText('Tempo do simulado') as HTMLSelectElement;
+    expect(Array.from(timer.options).map(option => option.textContent)).toEqual(['Sem limite (sem cronômetro)']);
+
+    await user.selectOptions(subject, 'penal');
+    expect(Array.from(timer.options).map(option => option.textContent)).toContain('8 minutos — tempo proporcional a 2 questões');
+    expect(screen.getByText(/Direito Penal tem 2 questões nesta edição/)).toBeInTheDocument();
+});
+
 it('Revisar erros sem login mostra o convite para entrar', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Home />);

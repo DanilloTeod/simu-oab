@@ -3,6 +3,7 @@ import { getCorrectOption, getSubjectLabel, isAnswerCorrect, isQuestionAnnulled 
 import { Comment } from '@/routes/Exam/RevealPanel';
 import { OPTIONS, type Option, type Question } from '@/types/question';
 import styles from './QuestionReview.module.css';
+import { Statement } from '@/components/Statement/Statement';
 
 export type ReviewOutcome = 'correct' | 'wrong' | 'blank' | 'annulled' | 'unknown';
 
@@ -55,7 +56,7 @@ export function QuestionReview({ heading, question, answer, savedCorrect, meta }
                 <p className={styles.missing}>Não foi possível carregar o enunciado desta questão.</p>
             ) : (
                 <>
-                    <p className={styles.statement}>{question.enunciado}</p>
+                    <Statement text={question.enunciado} />
                     <ul className={styles.options}>
                         {OPTIONS.map(option => {
                             const isAnswer = option === answer;

@@ -67,3 +67,22 @@ it('no celular, o cabeçalho tem sair da conta e o link do admin', async () => {
     expect(inside(header).getByRole('button', { name: 'Sair da conta' })).toBeInTheDocument();
     expect(inside(header).getByRole('link', { name: 'Admin' })).toHaveAttribute('href', '/admin');
 });
+
+it('no menu lateral, a conta mostra o nome completo e um botão Sair com texto', async () => {
+    const { within: inside } = await import('@testing-library/react');
+    localStorage.setItem('token_oab', 't');
+    localStorage.setItem('user_name', 'Felipe Augusto de Souza');
+    localStorage.setItem('account_last_activity_at', String(Date.now()));
+    renderWithProviders(<AppRoutes />, { route: '/qualquer' });
+
+    const account = screen.getByRole('group', { name: 'Sua conta' });
+    expect(inside(account).getByRole('link', { name: /Felipe Augusto de Souza/ })).toHaveAttribute('title', 'Felipe Augusto de Souza');
+    expect(inside(account).getByRole('button', { name: 'Sair da conta' })).toHaveTextContent('Sair');
+    expect(inside(account).getByRole('button', { name: 'Trocar tema' })).toBeInTheDocument();
+});
+
+it('sem login, o menu lateral mostra Entrar e o tema lado a lado, fora do cartão da conta', () => {
+    renderWithProviders(<AppRoutes />, { route: '/qualquer' });
+    expect(screen.queryByRole('group', { name: 'Sua conta' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Entrar ou criar conta' }).length).toBeGreaterThan(0);
+});

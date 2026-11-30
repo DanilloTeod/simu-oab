@@ -9,7 +9,7 @@ import { Card } from '@/components/Card/Card';
 import { Select } from '@/components/Select/Select';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { useAuth } from '@/features/auth/AuthContext';
-import { getExamSubjects, getSubjectLabel, getTimerOptions } from '@/features/exam/exam';
+import { getExamSubjects, getQuestionsForSimulation, getSubjectLabel, getTimerOptions, proportionalMinutes } from '@/features/exam/exam';
 import { useStartExam } from '@/features/exam/useStartExam';
 import { buildReviewQueue, groupPendingSubjects, REVIEW_SIZE_OPTIONS } from '@/features/review/review';
 import type { SimulationMode } from '@/types/question';
@@ -21,14 +21,17 @@ const MODE_HELP: Record<SimulationMode, string> = {
     review: 'Refaça as questões que você errou nos simulados, começando pelas matérias com menor taxa de acerto. Acertou na revisão? A questão sai da lista.',
 };
 
-const TIMER_HELP = {
-    full: 'A prova oficial tem 80 questões e duração de até 5 horas.',
-    subject: 'A média proporcional é 30 minutos para 8 questões. Você pode acrescentar 5 minutos por opção, até 1 hora.',
-};
+const FULL_TIMER_HELP = 'A prova oficial tem 80 questões e duração de até 5 horas.';
+
+function subjectTimerHelp(subject: string, count: number) {
+    if (!subject || count <= 0) return 'Escolha a matéria para ver o tempo proporcional ao número de questões.';
+    const questions = count === 1 ? '1 questão' : `${count} questões`;
+    return `${getSubjectLabel(subject)} tem ${questions} nesta edição: ${proportionalMinutes(count)} minutos no ritmo da prova oficial (5 horas para 80 questões). Você pode somar até 30 minutos.`;
+}
 
 const minutesValue = (minutes: number | null) => (minutes === null ? 'none' : String(minutes));
 
-type SubjectsState = { status: 'loading' } | { status: 'ready'; subjects: string[] } | { status: 'error' };
+type SubjectsState = { status: 'loading' } | { status: 'ready'; subjects: string[]; counts: Record<string, number> } | { status: 'error' };
 type ReviewState =
     | { status: 'anonymous' }
     | { status: 'loading' }
@@ -48,7 +51,15 @@ export function StartForm({ mode }: { mode: SimulationMode }) {
     const [review, setReview] = useState<ReviewState>({ status: 'loading' });
     const [starting, setStarting] = useState(false);
 
-    const timerOptions = useMemo(() => getTimerOptions(mode), [mode]);
+    const subjectCount = mode === 'subject' && subjects.status === 'ready' ? subjects.counts[subject] ?? 0 : 0;
+    const timerOptions = useMemo(() => getTimerOptions(mode, subjectCount), [mode, subjectCount]);
+
+    // Trocar de matéria muda os tempos: se o escolhido sumiu da lista, volta para o primeiro.
+    useEffect(() => {
+        setTimer(current => (timerOptions.some(option => minutesValue(option.minutes) === current)
+            ? current
+            : minutesValue(timerOptions[0].minutes)));
+    }, [timerOptions]);
 
     // Ao trocar de modo, volta para o tempo padrão do modo.
     useEffect(() => {
@@ -63,7 +74,8 @@ export function StartForm({ mode }: { mode: SimulationMode }) {
             .then(questions => {
                 if (!active) return;
                 const list = getExamSubjects(questions);
-                setSubjects({ status: 'ready', subjects: list });
+                const counts = Object.fromEntries(list.map(item => [item, getQuestionsForSimulation(questions, 'subject', item).length]));
+                setSubjects({ status: 'ready', subjects: list, counts });
                 setSubject(current => (list.includes(current) ? current : ''));
             })
             .catch((erro: Error) => {
@@ -145,7 +157,7 @@ export function StartForm({ mode }: { mode: SimulationMode }) {
                         label="Tempo do simulado"
                         value={timer}
                         onChange={event => setTimer(event.target.value)}
-                        hint={mode === 'full' ? TIMER_HELP.full : TIMER_HELP.subject}
+                        hint={mode === 'full' ? FULL_TIMER_HELP : subjectTimerHelp(subject, subjectCount)}
                         options={timerOptions.map(option => ({ value: minutesValue(option.minutes), label: option.label }))}
                     />
                 </div>

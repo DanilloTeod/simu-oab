@@ -374,6 +374,8 @@
   color: var(--theme-text);
   font: inherit;
   font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
   cursor: pointer;
 }
 
@@ -417,4 +419,16 @@
   .runSummary {
     padding: var(--space-3) var(--space-4);
   }
+}
+
+.fontSample {
+  flex: none;
+  width: 20px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.themes + .blockTitle {
+  margin-top: var(--space-5);
 }

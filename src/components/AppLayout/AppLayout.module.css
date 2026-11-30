@@ -102,21 +102,21 @@
 
 .account {
     display: flex;
-    align-items: center;
-    gap: 4px;
-    padding-top: 10px;
-    border-top: 1px solid var(--theme-nav-active);
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--theme-nav-active);
+    border-radius: var(--radius-lg);
     color: var(--theme-nav-text);
 }
 
 .accountLink {
     display: flex;
-    flex: 1;
     align-items: center;
     gap: 10px;
     min-width: 0;
     min-height: var(--touch);
-    padding: 0 6px;
+    padding: 6px;
     border-radius: var(--radius-sm);
     color: inherit;
     text-decoration: none;
@@ -130,42 +130,97 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: var(--theme-nav-active);
-    font-size: 13px;
-    font-weight: 600;
+    background: var(--theme-accent);
+    color: var(--theme-accent-contrast);
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .accountName {
     display: flex;
     flex-direction: column;
+    gap: 2px;
     min-width: 0;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 600;
     line-height: 1.3;
 }
 
+/* Nome em até duas linhas; o nome completo fica no title do link. */
 .accountName span {
+    display: -webkit-box;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
 }
 
 .accountName small {
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
     color: var(--theme-nav-muted);
+}
+
+.accountActions {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--theme-nav-active);
+}
+
+.accountActions > :last-child {
+    margin-left: auto;
+}
+
+.logoutButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--touch);
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.logoutButton:hover {
+    background: var(--theme-nav-active);
+}
+
+.guest {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--theme-nav-text);
 }
 
 .loginLink {
     flex: 1;
+    min-width: 0;
+    white-space: nowrap;
     display: flex;
     align-items: center;
+    justify-content: center;
     min-height: var(--touch);
-    padding: 0 10px;
+    padding: 0 8px;
     border-radius: var(--radius-sm);
     background: var(--theme-accent);
     color: var(--theme-accent-contrast);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
 }

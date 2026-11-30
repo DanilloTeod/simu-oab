@@ -50,13 +50,6 @@
   color: var(--theme-muted);
 }
 
-.statement {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.7;
-  white-space: pre-line;
-}
-
 .missing {
   margin: 0;
   color: var(--theme-muted);

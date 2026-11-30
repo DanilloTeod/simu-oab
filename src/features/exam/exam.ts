@@ -67,7 +67,21 @@ export interface TimerOption {
     label: string;
 }
 
-export function getTimerOptions(mode: SimulationMode): TimerOption[] {
+/** Ritmo da prova oficial: 5 horas (300 minutos) para 80 questões. */
+export const OFFICIAL_MINUTES_PER_QUESTION = 300 / 80;
+const EXTRA_STEP_MINUTES = 5;
+const EXTRA_STEPS = 6;
+
+/** Minutos proporcionais ao ritmo oficial, arredondados para cima (2 questões = 8 minutos). */
+export function proportionalMinutes(questionCount: number): number {
+    return Math.ceil(questionCount * OFFICIAL_MINUTES_PER_QUESTION);
+}
+
+/**
+ * Tempos oferecidos no início do simulado. Por matéria, o tempo parte do ritmo
+ * oficial para a quantidade real de questões e soma de 5 em 5 minutos, até 30 a mais.
+ */
+export function getTimerOptions(mode: SimulationMode, questionCount = 0): TimerOption[] {
     if (mode === 'full') {
         return [
             { minutes: 300, label: '5 horas — tempo oficial da prova' },
@@ -75,18 +89,20 @@ export function getTimerOptions(mode: SimulationMode): TimerOption[] {
         ];
     }
 
+    const none: TimerOption = { minutes: null, label: 'Sem limite (sem cronômetro)' };
+    if (questionCount <= 0) return [none];
+
+    const base = proportionalMinutes(questionCount);
+    const unit = questionCount === 1 ? 'questão' : 'questões';
     return [
-        { minutes: null, label: 'Sem limite (sem cronômetro)' },
-        ...Array.from({ length: 7 }, (_, index) => {
-            const minutes = 30 + index * 5;
-            const reference = minutes === 30
-                ? ' — tempo médio para 8 questões'
-                : '';
+        none,
+        ...Array.from({ length: EXTRA_STEPS + 1 }, (_, index) => {
+            const minutes = base + index * EXTRA_STEP_MINUTES;
+            const reference = index === 0 ? ` — tempo proporcional a ${questionCount} ${unit}` : '';
             return { minutes, label: `${minutes} minutos${reference}` };
         }),
     ];
 }
-
 
 // Questões anuladas pela banca chegam com `anulada: true` ou com `correta`
 // fora de a–d (null, 'anulada', '*'). No Exame da OAB, a questão anulada é

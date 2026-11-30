@@ -3,8 +3,13 @@ import { Icon } from '@/components/Icon/Icon';
 import { useTheme } from '@/features/themes/ThemeContext';
 import styles from './ThemePicker.module.css';
 
-export function ThemePicker({ placement = 'up' }: { placement?: 'up' | 'down' }) {
-    const { theme, available, setTheme } = useTheme();
+/**
+ * Seletor de tema e fonte.
+ * placement "stretch" abre o painel para cima, com a largura do bloco que contém o seletor
+ * (o menu lateral é estreito demais para um painel ancorado no botão).
+ */
+export function ThemePicker({ placement = 'up' }: { placement?: 'up' | 'down' | 'stretch' }) {
+    const { theme, available, setTheme, font, fonts, setFont } = useTheme();
     const [open, setOpen] = useState(false);
     const panelId = useId();
     const rootRef = useRef<HTMLDivElement>(null);
@@ -24,7 +29,7 @@ export function ThemePicker({ placement = 'up' }: { placement?: 'up' | 'down' })
     }, [open]);
 
     return (
-        <div className={styles.root} ref={rootRef}>
+        <div className={placement === 'stretch' ? styles.rootStatic : styles.root} ref={rootRef}>
             <button
                 type="button"
                 className={styles.trigger}
@@ -53,6 +58,22 @@ export function ThemePicker({ placement = 'up' }: { placement?: 'up' | 'down' })
                             {item.label}
                         </button>
                     ))}
+                    <div className={styles.fonts} role="group" aria-label="Escolha a fonte">
+                        <p className={styles.groupTitle} aria-hidden="true">Fonte</p>
+                        {fonts.map(item => (
+                            <button
+                                key={item.id}
+                                type="button"
+                                className={styles.option}
+                                aria-pressed={font === item.id}
+                                onClick={() => setFont(item.id)}
+                                style={{ fontFamily: item.sample }}
+                            >
+                                <span className={styles.fontSample} aria-hidden="true">Aa</span>
+                                {item.label}
+                            </button>
+                        ))}
+                    </div>
                 </div>
             )}
         </div>

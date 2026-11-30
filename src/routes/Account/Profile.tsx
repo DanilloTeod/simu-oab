@@ -54,7 +54,7 @@ function ProfileForm({ profile }: { profile: ProfileData }) {
 }
 
 function ThemeChooser() {
-    const { theme, available, setTheme } = useTheme();
+    const { theme, available, setTheme, font, fonts, setFont } = useTheme();
     return (
         <section className={styles.block} aria-labelledby="theme-title">
             <h3 id="theme-title" className={styles.blockTitle}>Tema do site</h3>
@@ -74,6 +74,22 @@ function ThemeChooser() {
                             aria-hidden="true"
                         />
                         {item.label}
+                    </button>
+                ))}
+            </div>
+            <h3 id="font-title" className={styles.blockTitle}>Fonte do texto</h3>
+            <div className={styles.themes} role="radiogroup" aria-labelledby="font-title">
+                {fonts.map(item => (
+                    <button
+                        key={item.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={font === item.id}
+                        className={`${styles.themeOption} ${font === item.id ? styles.themeActive : ''}`}
+                        onClick={() => setFont(item.id)}
+                    >
+                        <span className={styles.fontSample} style={{ fontFamily: item.sample }} aria-hidden="true">Aa</span>
+                        <span style={{ fontFamily: item.sample }}>{item.label}</span>
                     </button>
                 ))}
             </div>

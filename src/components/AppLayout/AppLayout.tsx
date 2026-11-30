@@ -54,30 +54,34 @@ export function AppLayout() {
                 </nav>
                 <div className={styles.sidebarFooter}>
                     <OnlineCounter />
-                    <div className={styles.account}>
-                        {user ? (
-                            <>
-                                <Link to="/conta/perfil" className={styles.accountLink}>
-                                    <span className={styles.avatar} aria-hidden="true">{initials(user.name)}</span>
-                                    <span className={styles.accountName}>
-                                        <span>{user.name}</span>
-                                        <small>Minha conta</small>
-                                    </span>
-                                </Link>
+                    {user ? (
+                        <div className={styles.account} role="group" aria-label="Sua conta">
+                            <Link to="/conta/perfil" className={styles.accountLink} title={user.name}>
+                                <span className={styles.avatar} aria-hidden="true">{initials(user.name)}</span>
+                                <span className={styles.accountName}>
+                                    <span>{user.name}</span>
+                                    <small>Minha conta</small>
+                                </span>
+                            </Link>
+                            <div className={styles.accountActions}>
                                 <button
                                     type="button"
-                                    className={styles.iconButton}
+                                    className={styles.logoutButton}
                                     aria-label="Sair da conta"
                                     onClick={() => logout('Você saiu da sua conta.')}
                                 >
                                     <Icon name="logout" />
+                                    Sair
                                 </button>
-                            </>
-                        ) : (
+                                <ThemePicker placement="stretch" />
+                            </div>
+                        </div>
+                    ) : (
+                        <div className={styles.guest}>
                             <Link to="/entrar" className={styles.loginLink}>Entrar ou criar conta</Link>
-                        )}
-                        <ThemePicker />
-                    </div>
+                            <ThemePicker placement="stretch" />
+                        </div>
+                    )}
                     <a
                         className={styles.github}
                         href="https://github.com/DanilloTeod/simu-oab"
