@@ -1,6 +1,6 @@
 # Redesign do front em React + TypeScript
 
-Data: 2026-11-30 · Status: rascunho para aprovação do Danillo
+Data: 2026-11-30 · Status: aguardando aprovação do Danillo
 Mockups de referência: https://claude.ai/artifact/2CtP7JfxFysF1TtXariaBC (direções B e C)
 
 ## 1. Intenção
@@ -78,6 +78,14 @@ Paridade com o README e o `views.js` atuais:
 15. Notificações acessíveis, erros junto aos campos e confirmação de ações destrutivas.
 16. Página 404.
 17. Metadados de SEO, dados estruturados e conteúdo de `<noscript>` no `index.html`.
+
+**Como o aluno responde (decidido pelo Danillo em 2026-11-30):** navegação livre, como na prova real.
+- O aluno vai para qualquer questão pelo mapa, por Anterior/Próxima ou pelas setas, e pode voltar.
+- Clicar numa alternativa registra a resposta na hora (não há mais botão "Confirmar resposta"). Ela pode ser trocada quantas vezes o aluno quiser.
+- "Ver resposta" continua em cada questão. Ao abrir, mostra o gabarito e o comentário e trava a resposta daquela questão. O mapa mostra essas questões com um estado próprio ("conferida").
+- A prova termina pelo botão Finalizar (com confirmação, avisando quantas estão em branco) ou quando o tempo acaba. Questões em branco contam como erro.
+- Para o backend: `total_questions` é o total de questões do simulado, `score` é o número de acertos (o servidor recalcula pelo gabarito dele de qualquer forma), e `answers` traz uma entrada por questão respondida, sem repetir questão, no mesmo formato de hoje. Questões em branco não são enviadas; o validador do backend já aceita menos respostas que `total_questions`. Isso mantém o histórico e as estatísticas consistentes com os simulados antigos.
+- A revisão de erros usa a mesma tela e o mesmo mapa.
 
 Novidades que vêm dos mockups:
 - Mapa da prova (navegar clicando no número da questão).
