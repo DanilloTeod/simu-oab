@@ -1,0 +1,35 @@
+.statement {
+  max-width: 70ch;
+  font-family: var(--font-reading);
+  font-size: 17.5px;
+  line-height: 1.75;
+  color: var(--theme-text);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.statement p {
+  margin: 0;
+}
+
+.statement p + p {
+  margin-top: 0.85em;
+}
+
+/* O pedido da questão fica separado do caso narrado. */
+.command {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--theme-accent);
+  font-weight: 600;
+}
+
+:global([data-focus='on']) .statement {
+  font-size: 19px;
+}
+
+@media (max-width: 900px) {
+  .statement {
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+}

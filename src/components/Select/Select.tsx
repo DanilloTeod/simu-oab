@@ -1,4 +1,5 @@
 import { forwardRef, useId, type SelectHTMLAttributes } from 'react';
+import { Icon } from '@/components/Icon/Icon';
 import styles from '@/components/Field.module.css';
 
 export interface SelectOption {
@@ -22,11 +23,14 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
     return (
         <div className={[styles.field, className].filter(Boolean).join(' ')}>
             <label className={styles.label} htmlFor={selectId}>{label}</label>
-            <select ref={ref} id={selectId} className={styles.control} aria-describedby={hint ? hintId : undefined} {...rest}>
-                {options.map(option => (
-                    <option key={option.value} value={option.value}>{option.label}</option>
-                ))}
-            </select>
+            <div className={styles.selectWrap}>
+                <select ref={ref} id={selectId} className={`${styles.control} ${styles.select}`} aria-describedby={hint ? hintId : undefined} {...rest}>
+                    {options.map(option => (
+                        <option key={option.value} value={option.value}>{option.label}</option>
+                    ))}
+                </select>
+                <Icon name="chevron-down" className={styles.chevron} />
+            </div>
             {hint && <p id={hintId} className={styles.hint}>{hint}</p>}
         </div>
     );

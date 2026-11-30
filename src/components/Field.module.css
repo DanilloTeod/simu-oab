@@ -39,3 +39,43 @@
     font-size: 13px;
     font-weight: 500;
 }
+
+/* Seletores (edição, matéria, tempo): mais visíveis que um campo de texto. */
+.selectWrap {
+    position: relative;
+}
+
+.select {
+    appearance: none;
+    min-height: 52px;
+    padding-right: 44px;
+    border: 1.5px solid color-mix(in srgb, var(--theme-accent) 45%, var(--theme-border));
+    background: color-mix(in srgb, var(--theme-accent) 6%, var(--theme-input-bg));
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(14, 23, 38, 0.06);
+    transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.select:hover:not(:disabled) {
+    border-color: var(--theme-accent);
+    background: color-mix(in srgb, var(--theme-accent) 10%, var(--theme-input-bg));
+}
+
+.select:focus-visible {
+    border-color: var(--theme-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-accent) 25%, transparent);
+}
+
+.select:disabled {
+    cursor: not-allowed;
+}
+
+.chevron {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    color: var(--theme-accent);
+    pointer-events: none;
+}

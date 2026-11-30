@@ -200,3 +200,17 @@ it('se o tempo acaba com um diálogo aberto, o diálogo fecha', async () => {
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/resultado'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
+
+it('o enunciado separa os parágrafos', () => {
+    const questions = [makeQuestion(1, 'a', { enunciado: 'Primeiro parágrafo.\nSegundo parágrafo.\n\nTerceiro.' })];
+    function One() {
+        const { state, dispatch } = useExam();
+        useEffect(() => {
+            dispatch({ type: 'start', questions, mode: 'full', edition: '47', subject: null, reviewQueue: [], timerDurationMinutes: null, now: Date.now() });
+        }, [dispatch]);
+        return state ? <Exam /> : null;
+    }
+    renderWithProviders(<One />);
+    const statement = screen.getByTestId('statement');
+    expect(Array.from(statement.querySelectorAll('p')).map(p => p.textContent)).toEqual(['Primeiro parágrafo.', 'Segundo parágrafo.', 'Terceiro.']);
+});

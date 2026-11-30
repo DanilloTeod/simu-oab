@@ -8,6 +8,7 @@ import type { Option } from '@/types/question';
 import { AlternativeList } from './AlternativeList';
 import styles from './Exam.module.css';
 import { RevealPanel } from './RevealPanel';
+import { Statement } from '@/components/Statement/Statement';
 
 interface Props {
     state: ExamState;
@@ -48,7 +49,7 @@ export function QuestionView({ state, onAnswer, onReveal, onToggleMark, onPrev, 
             {isQuestionAnnulled(question) && (
                 <p className={styles.annulled} role="note">Questão anulada pela banca: vale ponto para todos.</p>
             )}
-            <p className={styles.statement}>{question.enunciado}</p>
+            <Statement text={question.enunciado} />
             <AlternativeList
                 question={question}
                 selected={state.answers[index]}

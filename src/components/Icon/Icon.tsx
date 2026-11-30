@@ -11,6 +11,7 @@ const PATHS = {
     bookmark: <path d="M6 4h12v16l-6-4-6 4z" strokeLinejoin="round" />,
     'chevron-left': <path d="M15 5l-7 7 7 7" />,
     'chevron-right': <path d="M9 5l7 7-7 7" />,
+    'chevron-down': <path d="M5 9l7 7 7-7" />,
     check: <path d="M5 12l5 5 9-10" />,
     x: <path d="M6 6l12 12M18 6L6 18" />,
     focus: <><path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4" /><circle cx="12" cy="12" r="2.5" /></>,

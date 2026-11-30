@@ -8,6 +8,8 @@
     --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+    /* Fonte do texto corrido das questões (enunciado e alternativas). */
+    --font-reading: var(--font-sans);
 
     --radius-sm: 8px;
     --radius-md: 10px;
@@ -31,6 +33,13 @@
     --theme-danger: #b91c1c;
     --theme-danger-contrast: #ffffff;
     --theme-weak: #c2410c;
+}
+
+/* Fonte serifada (estilo editorial), escolhida pelo aluno no seletor de tema ou no perfil. */
+:root[data-font='serif'] {
+    --font-sans: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-reading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 }
 
 :root[data-theme="paper"] {

@@ -54,29 +54,32 @@ export function AppLayout() {
                 </nav>
                 <div className={styles.sidebarFooter}>
                     <OnlineCounter />
-                    <div className={styles.account}>
+                    <div className={styles.account} role="group" aria-label="Sua conta">
                         {user ? (
-                            <>
-                                <Link to="/conta/perfil" className={styles.accountLink}>
-                                    <span className={styles.avatar} aria-hidden="true">{initials(user.name)}</span>
-                                    <span className={styles.accountName}>
-                                        <span>{user.name}</span>
-                                        <small>Minha conta</small>
-                                    </span>
-                                </Link>
+                            <Link to="/conta/perfil" className={styles.accountLink} title={user.name}>
+                                <span className={styles.avatar} aria-hidden="true">{initials(user.name)}</span>
+                                <span className={styles.accountName}>
+                                    <span>{user.name}</span>
+                                    <small>Minha conta</small>
+                                </span>
+                            </Link>
+                        ) : (
+                            <Link to="/entrar" className={styles.loginLink}>Entrar ou criar conta</Link>
+                        )}
+                        <div className={styles.accountActions}>
+                            {user && (
                                 <button
                                     type="button"
-                                    className={styles.iconButton}
+                                    className={styles.logoutButton}
                                     aria-label="Sair da conta"
                                     onClick={() => logout('Você saiu da sua conta.')}
                                 >
                                     <Icon name="logout" />
+                                    Sair
                                 </button>
-                            </>
-                        ) : (
-                            <Link to="/entrar" className={styles.loginLink}>Entrar ou criar conta</Link>
-                        )}
-                        <ThemePicker />
+                            )}
+                            <ThemePicker placement="stretch" />
+                        </div>
                     </div>
                     <a
                         className={styles.github}

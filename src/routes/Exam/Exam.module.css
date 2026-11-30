@@ -137,13 +137,6 @@
   font-size: 14px;
 }
 
-.statement {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.7;
-  white-space: pre-line;
-}
-
 /* Alternativas */
 .alternatives {
   display: flex;
@@ -193,6 +186,7 @@
 }
 
 .alternativeText {
+  font-family: var(--font-reading);
   flex: 1;
   padding-top: 3px;
 }
@@ -464,11 +458,6 @@
   color: var(--theme-muted);
 }
 
-:global([data-focus='on']) .statement {
-  font-size: 19px;
-  line-height: 1.65;
-}
-
 @media (max-width: 900px) {
   .header {
     flex-wrap: wrap;
@@ -527,10 +516,6 @@
 
   .questionCard {
     padding: var(--space-4);
-  }
-
-  .statement {
-    font-size: 16px;
   }
 
   .side {

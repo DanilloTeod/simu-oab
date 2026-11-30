@@ -72,11 +72,22 @@ test('tempos oferecem 5 horas ou sem limite para prova completa', () => {
     );
 });
 
-test('tempos por matéria começam na média de 30 minutos e avançam até 60', () => {
+test('tempos por matéria seguem o ritmo oficial (5h para 80 questões) e somam até 30 minutos', () => {
     assert.deepEqual(
-        getTimerOptions('subject').map(option => option.minutes),
+        getTimerOptions('subject', 8).map(option => option.minutes),
         [null, 30, 35, 40, 45, 50, 55, 60],
     );
+    assert.deepEqual(
+        getTimerOptions('subject', 2).map(option => option.minutes),
+        [null, 8, 13, 18, 23, 28, 33, 38],
+    );
+    assert.equal(getTimerOptions('subject', 2)[1].label, '8 minutos — tempo proporcional a 2 questões');
+    assert.equal(getTimerOptions('subject', 1)[1].minutes, 4);
+});
+
+test('sem matéria escolhida, o tempo por matéria só oferece sem limite', () => {
+    assert.deepEqual(getTimerOptions('subject').map(option => option.minutes), [null]);
+    assert.deepEqual(getTimerOptions('subject', 0).map(option => option.minutes), [null]);
 });
 
 test('prova completa exibe horas, minutos e segundos no cronômetro', () => {
