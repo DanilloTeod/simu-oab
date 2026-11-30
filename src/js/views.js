@@ -38,7 +38,15 @@ import {
     formatPercentage,
     mergeSubjects,
 } from "./stats.js";
-import { getExamSubjects, getSubjectLabel, getTimerOptions } from "./exam.js";
+import {
+    getExamSubjects,
+    getGabarito,
+    getGabaritoLabel,
+    getSubjectLabel,
+    getTimerOptions,
+    isQuestaoAnulada,
+    isRespostaCorreta,
+} from "./exam.js";
 import { applySavedTheme, canUsePersonalTheme, setSiteTheme } from "./themes.js";
 import {
     clearQuizProgress,
@@ -164,16 +172,17 @@ function renderQuestaoHistorico(resposta, questoes, numeroQuestao, edicao) {
         (!resposta.subject || item.materia === resposta.subject)
     );
     const alternativaMarcada = String(resposta.selected_option || '').toLowerCase();
-    const gabarito = String(questao?.correta || '').toLowerCase();
-    const acertou = gabarito
-        ? alternativaMarcada === gabarito
+    const anulada = isQuestaoAnulada(questao);
+    const gabarito = getGabarito(questao) || '';
+    const acertou = questao
+        ? isRespostaCorreta(questao, alternativaMarcada)
         : Boolean(resposta.is_correct);
-    const status = gabarito
+    const status = questao
         ? (acertou ? 'history-status-correct' : 'history-status-incorrect')
         : 'history-status-unknown';
-    const textoStatus = gabarito
-        ? (acertou ? 'Acertou' : 'Errou')
-        : 'Gabarito indisponível';
+    const textoStatus = !questao
+        ? 'Gabarito indisponível'
+        : (anulada ? 'Anulada' : (acertou ? 'Acertou' : 'Errou'));
 
     let alternativasHTML = '';
     if (questao?.alternativas) {
@@ -206,7 +215,7 @@ function renderQuestaoHistorico(resposta, questoes, numeroQuestao, edicao) {
                        <div class="history-options">${alternativasHTML}</div>
                        <div class="history-answer-line">
                            <span>Sua resposta: <strong>${escaparHTML(alternativaMarcada.toUpperCase() || '—')}</strong></span>
-                           <span>Gabarito: <strong>${escaparHTML(gabarito.toUpperCase() || '—')}</strong></span>
+                           <span>Gabarito: <strong>${escaparHTML(getGabaritoLabel(questao))}</strong></span>
                        </div>
                        <div class="history-comment">
                            <strong>Comentário</strong>
@@ -1698,10 +1707,12 @@ export function render() {
             state.totalQuestions = questoes.length;
             const questao = questoes[state.currentIndex];
             const letters = ['a', 'b', 'c', 'd'];
-            const correta = String(questao.correta || '').toLowerCase();
-            const alternativaCorreta = questao.alternativas?.[correta];
+            const correta = getGabarito(questao);
+            const alternativaCorreta = correta ? questao.alternativas?.[correta] : null;
             const respostaHTML = `
-                <strong>Resposta correta: ${escaparHTML(correta.toUpperCase())}.</strong>
+                <strong>${correta
+                    ? `Resposta correta: ${escaparHTML(correta.toUpperCase())}.`
+                    : 'Questão anulada: vale ponto para qualquer alternativa.'}</strong>
                 ${alternativaCorreta ? `<p>${escaparHTML(alternativaCorreta)}</p>` : ''}
                 <div>${formatarComentario(questao.comentario)}</div>
             `;
@@ -1752,7 +1763,7 @@ export function render() {
                 userState.questionId.push(questao.id);
                 
                 let acertou = false;
-                if (userState.answers[state.currentIndex].toLowerCase() === questao.correta.toLowerCase()){
+                if (isRespostaCorreta(questao, userState.answers[state.currentIndex])){
                     state.correctAnswers++;
                     userState.correctAnswers++;
                     acertou = true;
@@ -1836,7 +1847,7 @@ export function render() {
                 const qId = userState.questionId[index];
                 const qOriginal = questoes.find(q => q.id === qId);
 
-                const acertou = answer.toLowerCase() == qOriginal.correta.toLowerCase();
+                const acertou = isRespostaCorreta(qOriginal, answer);
                 const corBorda = acertou ? '#22c55e' : '#ef4444';
                 const classeAtiva = index === state.currentResultIndex ? 'ativo' : '';
 
@@ -1852,7 +1863,7 @@ export function render() {
             const qOriginalAtual = questoes.find(q => q.id === qIdAtual);
             const respostaUsuario = userState.answers[indexAtual];
 
-            const acertouAtual = respostaUsuario.toLowerCase() === qOriginalAtual.correta.toLowerCase();
+            const acertouAtual = isRespostaCorreta(qOriginalAtual, respostaUsuario);
             const corBordaDetalhe = acertouAtual ? '#22c55e' : '#ef4444';
             const corFundoDetalhe = acertouAtual ? 'rgba(34, 197, 94, 0.05)' : 'rgba(239, 68, 68, 0.07)';
 
@@ -1900,7 +1911,7 @@ export function render() {
 
                             <div class="gabarito-rodape">
                                 <span>Sua resposta: <strong style="color: ${corBordaDetalhe}; font-size: 1.1rem;">${respostaUsuario.toUpperCase()}</strong></span>
-                                <span class="gabarito-badge">Correta: <strong style="color: #4ade80; font-size: 1.1rem;">${qOriginalAtual.correta.toUpperCase()}</strong></span>
+                                <span class="gabarito-badge">Correta: <strong style="color: #4ade80; font-size: 1.1rem;">${escaparHTML(getGabaritoLabel(qOriginalAtual))}</strong></span>
                             </div>
 
                             <div class="gabarito-comentario">

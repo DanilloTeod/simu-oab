@@ -75,3 +75,27 @@ export function getTimerOptions(mode) {
         }),
     ];
 }
+
+const ALTERNATIVAS_VALIDAS = new Set(['a', 'b', 'c', 'd']);
+
+// Letra correta da questão, ou null se ela foi anulada ("anulada", "*",
+// null ou anulada: true). Mesma regra do backend (app/gabaritos.py).
+export function getGabarito(questao) {
+    const correta = String(questao?.correta ?? '').trim().toLowerCase();
+    if (questao?.anulada || !ALTERNATIVAS_VALIDAS.has(correta)) return null;
+    return correta;
+}
+
+export function isQuestaoAnulada(questao) {
+    return Boolean(questao) && getGabarito(questao) === null;
+}
+
+// Questão anulada vale ponto para qualquer alternativa, como na OAB.
+export function isRespostaCorreta(questao, opcao) {
+    const gabarito = getGabarito(questao);
+    return gabarito === null || String(opcao ?? '').toLowerCase() === gabarito;
+}
+
+export function getGabaritoLabel(questao) {
+    return getGabarito(questao)?.toUpperCase() ?? 'Anulada';
+}

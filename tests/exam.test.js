@@ -3,6 +3,10 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import {
     getExamSubjects,
+    getGabarito,
+    getGabaritoLabel,
+    isQuestaoAnulada,
+    isRespostaCorreta,
     getQuestionsForSimulation,
     getSubjectLabel,
     getTimerOptions,
@@ -75,4 +79,30 @@ test('prova completa exibe horas, minutos e segundos no cronômetro', () => {
     assert.equal(formatarTempo(18_000, true), '05:00:00');
     assert.equal(formatarTempo(3_599, true), '00:59:59');
     assert.equal(formatarTempo(3_599), '59:59');
+});
+
+test('questões anuladas valem ponto para qualquer alternativa', async () => {
+    const anuladas = [
+        (await loadExam(40)).find(q => q.id === 5),
+        (await loadExam(42)).find(q => q.id === 43),
+        (await loadExam(47)).find(q => q.id === 47),
+    ];
+    for (const questao of anuladas) {
+        assert.equal(getGabarito(questao), null);
+        assert.equal(isQuestaoAnulada(questao), true);
+        assert.equal(getGabaritoLabel(questao), 'Anulada');
+        for (const opcao of ['a', 'b', 'c', 'd']) {
+            assert.equal(isRespostaCorreta(questao, opcao), true);
+        }
+    }
+});
+
+test('isRespostaCorreta compara com o gabarito sem diferenciar maiúsculas', () => {
+    const questao = { correta: 'C' };
+    assert.equal(getGabarito(questao), 'c');
+    assert.equal(isRespostaCorreta(questao, 'c'), true);
+    assert.equal(isRespostaCorreta(questao, 'C'), true);
+    assert.equal(isRespostaCorreta(questao, 'a'), false);
+    assert.equal(isQuestaoAnulada(questao), false);
+    assert.equal(isQuestaoAnulada(undefined), false);
 });
