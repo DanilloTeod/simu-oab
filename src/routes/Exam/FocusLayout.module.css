@@ -1,0 +1,145 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--theme-page);
+  color: var(--theme-text);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-7);
+  font-family: var(--font-mono);
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.slash {
+  color: var(--theme-accent);
+}
+
+.title,
+.counter {
+  font-size: 13px;
+  color: var(--theme-muted);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.timer {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--theme-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.timerLow {
+  color: var(--theme-danger-text);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.ghost {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--theme-text);
+  font: 500 13px var(--font-sans);
+  cursor: pointer;
+}
+
+.ghost:hover,
+.ghost[aria-pressed='true'],
+.ghost[aria-expanded='true'] {
+  border-color: var(--theme-accent);
+}
+
+.ticks {
+  display: flex;
+  gap: 3px;
+  padding: 0 var(--space-7);
+}
+
+.tick {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--theme-border);
+}
+
+.tick_answered,
+.tick_revealed {
+  background: var(--theme-muted);
+}
+
+.tick_marked {
+  background: var(--theme-warning-text);
+}
+
+.tick_current {
+  background: var(--theme-accent);
+}
+
+.mapPanel {
+  width: min(420px, calc(100% - 2 * var(--space-4)));
+  margin: var(--space-4) auto 0;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-7) var(--space-7) var(--space-6);
+}
+
+.column {
+  width: 100%;
+  max-width: 780px;
+}
+
+/* O cartão da questão perde a moldura: o foco é só o texto. */
+.column > * {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.footer {
+  padding: 18px var(--space-7);
+  border-top: 1px solid var(--theme-border);
+  font: 12px var(--font-mono);
+  color: var(--theme-muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .header,
+  .ticks,
+  .main,
+  .footer {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .title,
+  .footer {
+    display: none;
+  }
+
+  .main {
+    padding-top: var(--space-5);
+  }
+}

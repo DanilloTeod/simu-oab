@@ -9,11 +9,14 @@ import { summarize } from '@/features/exam/examReducer';
 import { clearExam, loadExam, restoreState, type StoredExam } from '@/features/exam/examStorage';
 import { useCountdown } from '@/features/exam/useCountdown';
 import { useExamShortcuts } from '@/features/exam/useExamShortcuts';
+import { useFocusMode } from '@/features/exam/useFocusMode';
 import { useLeaveGuard } from '@/features/exam/useLeaveGuard';
 import { useSubmitExam } from '@/features/exam/useSubmitExam';
 import type { Option } from '@/types/question';
 import styles from './Exam.module.css';
 import { ExamHeader } from './ExamHeader';
+import { FocusLayout } from './FocusLayout';
+import focusStyles from './FocusLayout.module.css';
 import { QuestionMap } from './QuestionMap';
 import { QuestionView } from './QuestionView';
 import { TimerCard } from './TimerCard';
@@ -66,6 +69,7 @@ export default function Exam() {
     const notify = useToast();
     const submit = useSubmitExam();
     const [mapOpen, setMapOpen] = useState(false);
+    const [focus, toggleFocus] = useFocusMode();
     const submitted = useRef(false);
     const inProgress = state?.status === 'in_progress';
 
@@ -113,10 +117,55 @@ export default function Exam() {
         toggleMark: () => dispatch({ type: 'toggleMark' }),
         reveal: () => dispatch({ type: 'reveal' }),
         finish: askFinish,
+        toggleFocus,
     }, inProgress);
 
     if (!state || state.status !== 'in_progress') {
         return <p className={styles.loading} role="status">Carregando simulado...</p>;
+    }
+
+    const goTo = (index: number) => {
+        dispatch({ type: 'goTo', index });
+        setMapOpen(false);
+    };
+    const toggleMap = () => setMapOpen(open => !open);
+    const question = (
+        <QuestionView
+            state={state}
+            onAnswer={answer}
+            onReveal={() => dispatch({ type: 'reveal' })}
+            onToggleMark={() => dispatch({ type: 'toggleMark' })}
+            onPrev={() => dispatch({ type: 'prev' })}
+            onNext={() => dispatch({ type: 'next' })}
+        />
+    );
+    const focusToggle = (
+        <button
+            type="button"
+            className={focus ? focusStyles.ghost : styles.focusToggle}
+            aria-pressed={focus}
+            onClick={toggleFocus}
+            title="Modo foco (Shift+F)"
+        >
+            Modo foco
+        </button>
+    );
+
+    if (focus) {
+        return (
+            <FocusLayout
+                state={state}
+                seconds={seconds}
+                mapOpen={mapOpen}
+                onToggleMap={toggleMap}
+                onGo={goTo}
+                onLeave={askLeave}
+                onFinish={askFinish}
+                focusToggle={focusToggle}
+            >
+                {question}
+            </FocusLayout>
+        );
     }
 
     return (
@@ -126,29 +175,17 @@ export default function Exam() {
                 onLeave={askLeave}
                 onFinish={askFinish}
                 mapOpen={mapOpen}
-                onToggleMap={() => setMapOpen(open => !open)}
+                onToggleMap={toggleMap}
+                extra={focusToggle}
             />
             <div className={styles.body}>
-                <QuestionView
-                    state={state}
-                    onAnswer={answer}
-                    onReveal={() => dispatch({ type: 'reveal' })}
-                    onToggleMark={() => dispatch({ type: 'toggleMark' })}
-                    onPrev={() => dispatch({ type: 'prev' })}
-                    onNext={() => dispatch({ type: 'next' })}
-                />
+                {question}
                 <aside className={`${styles.side} ${mapOpen ? styles.sideOpen : ''}`}>
                     {seconds !== null && state.timerDurationMinutes && (
                         <TimerCard seconds={seconds} totalMinutes={state.timerDurationMinutes} />
                     )}
-                    <QuestionMap
-                        state={state}
-                        onGo={index => {
-                            dispatch({ type: 'goTo', index });
-                            setMapOpen(false);
-                        }}
-                    />
-                    <p className={styles.shortcuts}>Atalhos: A–D responde · ← → navega · M marca · R resposta · F finaliza</p>
+                    <QuestionMap state={state} onGo={goTo} />
+                    <p className={styles.shortcuts}>Atalhos: A–D responde · ← → navega · M marca · R resposta · F finaliza · Shift+F modo foco</p>
                 </aside>
             </div>
         </div>

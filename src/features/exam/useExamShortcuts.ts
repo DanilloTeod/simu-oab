@@ -8,6 +8,8 @@ export interface ShortcutHandlers {
     toggleMark(): void;
     reveal(): void;
     finish(): void;
+    /** Shift+F: liga/desliga o modo foco. */
+    toggleFocus?(): void;
 }
 
 function isTyping(target: EventTarget | null): boolean {
@@ -16,7 +18,8 @@ function isTyping(target: EventTarget | null): boolean {
 }
 
 /**
- * Atalhos da prova: A–D respondem, ←/→ navegam, M marca, R mostra a resposta, F finaliza.
+ * Atalhos da prova: A–D respondem, ←/→ navegam, M marca, R mostra a resposta, F finaliza,
+ * Shift+F alterna o modo foco.
  * Não agem enquanto o aluno digita num campo ou usa Ctrl/Cmd/Alt (atalhos do navegador).
  */
 export function useExamShortcuts(handlers: ShortcutHandlers, enabled: boolean): void {
@@ -38,6 +41,7 @@ export function useExamShortcuts(handlers: ShortcutHandlers, enabled: boolean): 
             else if (key === 'm' && !event.shiftKey) h.toggleMark();
             else if (key === 'r' && !event.shiftKey) h.reveal();
             else if (key === 'f' && !event.shiftKey) h.finish();
+            else if (key === 'f' && event.shiftKey && h.toggleFocus) h.toggleFocus();
             else return;
             event.preventDefault();
         };
