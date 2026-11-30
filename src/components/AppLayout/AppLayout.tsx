@@ -54,8 +54,8 @@ export function AppLayout() {
                 </nav>
                 <div className={styles.sidebarFooter}>
                     <OnlineCounter />
-                    <div className={styles.account} role="group" aria-label="Sua conta">
-                        {user ? (
+                    {user ? (
+                        <div className={styles.account} role="group" aria-label="Sua conta">
                             <Link to="/conta/perfil" className={styles.accountLink} title={user.name}>
                                 <span className={styles.avatar} aria-hidden="true">{initials(user.name)}</span>
                                 <span className={styles.accountName}>
@@ -63,11 +63,7 @@ export function AppLayout() {
                                     <small>Minha conta</small>
                                 </span>
                             </Link>
-                        ) : (
-                            <Link to="/entrar" className={styles.loginLink}>Entrar ou criar conta</Link>
-                        )}
-                        <div className={styles.accountActions}>
-                            {user && (
+                            <div className={styles.accountActions}>
                                 <button
                                     type="button"
                                     className={styles.logoutButton}
@@ -77,10 +73,15 @@ export function AppLayout() {
                                     <Icon name="logout" />
                                     Sair
                                 </button>
-                            )}
+                                <ThemePicker placement="stretch" />
+                            </div>
+                        </div>
+                    ) : (
+                        <div className={styles.guest}>
+                            <Link to="/entrar" className={styles.loginLink}>Entrar ou criar conta</Link>
                             <ThemePicker placement="stretch" />
                         </div>
-                    </div>
+                    )}
                     <a
                         className={styles.github}
                         href="https://github.com/DanilloTeod/simu-oab"

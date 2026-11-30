@@ -200,16 +200,27 @@
     background: var(--theme-nav-active);
 }
 
-.loginLink {
-    flex: 1;
+.guest {
+    position: relative;
     display: flex;
     align-items: center;
+    gap: 6px;
+    color: var(--theme-nav-text);
+}
+
+.loginLink {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-height: var(--touch);
-    padding: 0 10px;
+    padding: 0 8px;
     border-radius: var(--radius-sm);
     background: var(--theme-accent);
     color: var(--theme-accent-contrast);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
 }

@@ -80,3 +80,9 @@ it('no menu lateral, a conta mostra o nome completo e um botão Sair com texto',
     expect(inside(account).getByRole('button', { name: 'Sair da conta' })).toHaveTextContent('Sair');
     expect(inside(account).getByRole('button', { name: 'Trocar tema' })).toBeInTheDocument();
 });
+
+it('sem login, o menu lateral mostra Entrar e o tema lado a lado, fora do cartão da conta', () => {
+    renderWithProviders(<AppRoutes />, { route: '/qualquer' });
+    expect(screen.queryByRole('group', { name: 'Sua conta' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Entrar ou criar conta' }).length).toBeGreaterThan(0);
+});
