@@ -4,6 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { ConfirmProvider } from '@/components/ConfirmDialog/ConfirmProvider';
 import { ToastProvider } from '@/components/Toast/ToastProvider';
 import { AuthProvider } from '@/features/auth/AuthContext';
+import { PresenceProvider } from '@/features/auth/PresenceContext';
 import { ExamProvider } from '@/features/exam/ExamContext';
 import { ThemeProvider } from '@/features/themes/ThemeContext';
 
@@ -14,7 +15,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
             <ToastProvider>
                 <ConfirmProvider>
                     <AuthProvider>
-                        <ExamProvider>{children}</ExamProvider>
+                        <PresenceProvider>
+                            <ExamProvider>{children}</ExamProvider>
+                        </PresenceProvider>
                     </AuthProvider>
                 </ConfirmProvider>
             </ToastProvider>

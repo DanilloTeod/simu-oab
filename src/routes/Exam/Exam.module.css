@@ -50,7 +50,8 @@
   flex: 1;
 }
 
-.mapToggle {
+.mapToggle,
+.headerTimer {
   display: none;
 }
 
@@ -470,8 +471,24 @@
 
 @media (max-width: 900px) {
   .header {
-    padding: 0 var(--space-4);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding: var(--space-2) var(--space-3);
     gap: var(--space-2);
+  }
+
+  .header .logo,
+  .header .spacer {
+    display: none;
+  }
+
+  .header > button {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .headerTimer {
+    margin-right: auto;
   }
 
   .headerTitle,
@@ -493,6 +510,14 @@
 
   .mapToggle {
     display: inline-flex;
+  }
+
+  .headerTimer {
+    display: inline;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 
   .body {
@@ -532,6 +557,11 @@
 
   .shortcuts {
     display: none;
+  }
+
+  /* Células do mapa com área de toque de 44px. */
+  .mapGrid {
+    grid-template-columns: repeat(auto-fill, minmax(var(--touch), 1fr));
   }
 }
 

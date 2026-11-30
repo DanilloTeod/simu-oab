@@ -48,8 +48,8 @@
 
 .close {
     flex: none;
-    width: 32px;
-    height: 32px;
+    width: var(--touch);
+    height: var(--touch);
     border: 0;
     border-radius: var(--radius-sm);
     background: transparent;

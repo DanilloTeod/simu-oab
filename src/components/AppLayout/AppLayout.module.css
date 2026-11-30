@@ -207,7 +207,8 @@
 }
 
 .mobileHeader,
-.bottomNav {
+.bottomNav,
+.mobileMeta {
     display: none;
 }
 
@@ -253,10 +254,39 @@
         gap: 4px;
     }
 
+    .mobileActions .iconButton {
+        text-decoration: none;
+    }
+
+    .mobileMeta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--theme-border);
+        font-size: 13px;
+        color: var(--theme-muted);
+    }
+
+    .mobileMeta .online {
+        color: var(--theme-muted);
+    }
+
+    .mobileMeta a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: var(--touch);
+        color: var(--theme-muted);
+    }
+
     .mobileLogin {
         display: flex;
         align-items: center;
-        min-height: 40px;
+        min-height: var(--touch);
         padding: 0 14px;
         border-radius: var(--radius-sm);
         background: var(--theme-accent);

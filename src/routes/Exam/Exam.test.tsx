@@ -2,6 +2,7 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useEffect } from 'react';
 import { beforeEach, expect, it, vi } from 'vitest';
+import { submitExam } from '@/api/exams';
 import { loadEditionQuestions } from '@/api/questions';
 import { useExam } from '@/features/exam/ExamContext';
 import { examReducer } from '@/features/exam/examReducer';
@@ -28,7 +29,10 @@ function Started({ minutes = null as number | null }) {
     return state ? <Exam /> : null;
 }
 
-beforeEach(() => vi.mocked(loadEditionQuestions).mockReset().mockResolvedValue(QUESTIONS));
+beforeEach(() => {
+    vi.mocked(loadEditionQuestions).mockReset().mockResolvedValue(QUESTIONS);
+    vi.mocked(submitExam).mockReset().mockResolvedValue(undefined as never);
+});
 
 it('clicar no número 5 do mapa mostra a questão 5', async () => {
     const user = userEvent.setup();
@@ -154,4 +158,45 @@ it('ir para outra questão volta para o topo', async () => {
 
     expect(scrollTo).toHaveBeenCalledWith(0, 0);
     scrollTo.mockRestore();
+});
+
+it('o cabeçalho mostra o tempo restante (no celular o painel lateral fica fechado)', () => {
+    renderWithProviders(<Started minutes={30} />);
+    const header = screen.getAllByRole('banner')[0];
+    expect(within(header).getByRole('timer', { name: 'Tempo restante' })).toHaveTextContent(/^(30:00|29:5\d)$/);
+});
+
+it('o resultado abre na hora, sem esperar o servidor salvar', async () => {
+    vi.mocked(submitExam).mockImplementation(() => new Promise(() => undefined));
+    localStorage.setItem('token_oab', 't');
+    localStorage.setItem('user_name', 'Aluno');
+    localStorage.setItem('account_last_activity_at', String(Date.now()));
+    const user = userEvent.setup();
+    renderWithProviders(<><Started /><LocationDisplay /></>);
+
+    await user.click(screen.getByRole('radio', { name: /^A/ }));
+    await user.click(screen.getByRole('button', { name: 'Finalizar prova' }));
+    await user.click(screen.getByRole('button', { name: 'Finalizar' }));
+
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/resultado'));
+    expect(submitExam).toHaveBeenCalled();
+});
+
+function TimeUpButton() {
+    const { dispatch } = useExam();
+    return <button type="button" onClick={() => dispatch({ type: 'finish', by: 'timeout' })}>acabar o tempo</button>;
+}
+
+it('se o tempo acaba com um diálogo aberto, o diálogo fecha', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<><Started /><TimeUpButton /><LocationDisplay /></>);
+
+    await user.click(screen.getByRole('button', { name: 'Sair' }));
+    expect(screen.getByRole('dialog', { name: 'Sair do simulado?' })).toBeInTheDocument();
+    await act(async () => {
+        screen.getByRole('button', { name: 'acabar o tempo' }).click();
+    });
+
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/resultado'));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });

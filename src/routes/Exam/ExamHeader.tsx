@@ -1,3 +1,4 @@
+import { formatTime } from '@/features/exam/timer';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/Button/Button';
 import { getSubjectLabel } from '@/features/exam/exam';
@@ -16,16 +17,28 @@ interface Props {
     onFinish(): void;
     onToggleMap(): void;
     mapOpen: boolean;
+    /** Segundos restantes; null quando a prova não tem cronômetro. */
+    seconds?: number | null;
     /** Controles extras (ex.: botão do modo foco). */
     extra?: ReactNode;
 }
 
-export function ExamHeader({ state, onLeave, onFinish, onToggleMap, mapOpen, extra }: Props) {
+export function ExamHeader({ state, onLeave, onFinish, onToggleMap, mapOpen, seconds = null, extra }: Props) {
     return (
         <header className={styles.header}>
             <span className={styles.logo} aria-hidden="true">S</span>
             <p className={styles.headerTitle}>{examTitle(state)}</p>
             <span className={styles.spacer} />
+            {seconds !== null && (
+                <span
+                    className={`${styles.headerTimer} ${seconds <= 5 * 60 ? styles.timerLow : ''}`}
+                    role="timer"
+                    aria-label="Tempo restante"
+                    aria-live="off"
+                >
+                    {formatTime(seconds, seconds >= 3600)}
+                </span>
+            )}
             {extra}
             <Button variant="secondary" className={styles.mapToggle} aria-expanded={mapOpen} onClick={onToggleMap}>
                 Mapa

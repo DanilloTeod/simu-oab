@@ -14,6 +14,7 @@ import App from './App';
 import { ConfirmProvider } from './components/ConfirmDialog/ConfirmProvider';
 import { ToastProvider } from './components/Toast/ToastProvider';
 import { AuthProvider } from './features/auth/AuthContext';
+import { PresenceProvider } from './features/auth/PresenceContext';
 import { ExamProvider } from './features/exam/ExamContext';
 import { ThemeProvider } from './features/themes/ThemeContext';
 
@@ -24,9 +25,11 @@ createRoot(document.getElementById('app')!).render(
                 <ToastProvider>
                     <ConfirmProvider>
                         <AuthProvider>
-                            <ExamProvider>
-                                <App />
-                            </ExamProvider>
+                            <PresenceProvider>
+                                <ExamProvider>
+                                    <App />
+                                </ExamProvider>
+                            </PresenceProvider>
                         </AuthProvider>
                     </ConfirmProvider>
                 </ToastProvider>

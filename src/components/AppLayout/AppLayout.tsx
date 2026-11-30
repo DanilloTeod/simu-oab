@@ -53,7 +53,7 @@ export function AppLayout() {
                     ))}
                 </nav>
                 <div className={styles.sidebarFooter}>
-                    <OnlineCounter userKey={user?.name ?? 'anon'} />
+                    <OnlineCounter />
                     <div className={styles.account}>
                         {user ? (
                             <>
@@ -96,12 +96,34 @@ export function AppLayout() {
                 </Link>
                 <div className={styles.mobileActions}>
                     {!user && <Link to="/entrar" className={styles.mobileLogin}>Entrar</Link>}
+                    {user?.isAdmin && (
+                        <Link to="/admin" className={styles.iconButton} aria-label="Admin">
+                            <Icon name="admin" />
+                        </Link>
+                    )}
                     <ThemePicker placement="down" />
+                    {user && (
+                        <button
+                            type="button"
+                            className={styles.iconButton}
+                            aria-label="Sair da conta"
+                            onClick={() => logout('Você saiu da sua conta.')}
+                        >
+                            <Icon name="logout" />
+                        </button>
+                    )}
                 </div>
             </header>
 
             <main className={styles.main} id="conteudo">
                 <Outlet />
+                {/* No celular o menu lateral some: contador e link do código vão para o fim da página. */}
+                <div className={styles.mobileMeta}>
+                    <OnlineCounter />
+                    <a href="https://github.com/DanilloTeod/simu-oab" target="_blank" rel="noopener noreferrer">
+                        <Icon name="github" size={16} /> Código no GitHub
+                    </a>
+                </div>
             </main>
 
             <nav className={styles.bottomNav} aria-label="Navegação principal">

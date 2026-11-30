@@ -54,3 +54,16 @@ it('trocar de tela volta para o topo da página', async () => {
     expect(scrollTo).toHaveBeenCalledWith(0, 0);
     scrollTo.mockRestore();
 });
+
+it('no celular, o cabeçalho tem sair da conta e o link do admin', async () => {
+    const { within: inside } = await import('@testing-library/react');
+    localStorage.setItem('token_oab', 't');
+    localStorage.setItem('user_name', 'Admin');
+    localStorage.setItem('is_admin', 'true');
+    localStorage.setItem('account_last_activity_at', String(Date.now()));
+    renderWithProviders(<AppRoutes />, { route: '/' });
+
+    const header = screen.getAllByRole('banner')[0];
+    expect(inside(header).getByRole('button', { name: 'Sair da conta' })).toBeInTheDocument();
+    expect(inside(header).getByRole('link', { name: 'Admin' })).toHaveAttribute('href', '/admin');
+});

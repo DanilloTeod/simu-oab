@@ -83,7 +83,9 @@ export default function Exam() {
         submitted.current = true;
         clearExam();
         if (state.finishedBy === 'timeout') notify('O tempo acabou. Confira as questões que você conseguiu responder.', 'info');
-        submit(state).finally(() => navigate('/resultado', { replace: true }));
+        // O resultado abre na hora; o envio ao servidor segue em segundo plano e avisa por notificação.
+        void submit(state);
+        navigate('/resultado', { replace: true });
     }, [state, submit, navigate, notify]);
 
     // Nova questão: volta para o topo do enunciado.
@@ -185,6 +187,7 @@ export default function Exam() {
                 onFinish={askFinish}
                 mapOpen={mapOpen}
                 onToggleMap={toggleMap}
+                seconds={seconds}
                 extra={focusToggle}
             />
             <div className={styles.body}>

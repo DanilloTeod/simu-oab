@@ -33,7 +33,7 @@ it('salva e lê de volta no formato novo (v2)', () => {
         edition: '46',
         subject: 'penal',
         reviewQueue: [],
-        questionIds: [1, 2, 3],
+        questionKeys: ['46:1', '46:2', '46:3'],
         currentIndex: 2,
         answers: { 0: 'b' },
         revealed: [0],
@@ -134,9 +134,24 @@ it('restoreState devolve null se alguma questão salva sumiu', () => {
 it('restoreState do formato antigo usa as questões na ordem carregada e confere os ids respondidos', () => {
     const stored = {
         version: 2 as const, mode: 'full' as const, edition: '47', subject: null, reviewQueue: [],
-        questionIds: [], currentIndex: 1, answers: { 0: 'a' as const }, revealed: [], marked: [],
+        questionKeys: [], currentIndex: 1, answers: { 0: 'a' as const }, revealed: [], marked: [],
         timerDurationMinutes: null, timerDeadline: null, legacyQuestionIds: [1],
     };
     expect(restoreState(stored, [makeQuestion(1), makeQuestion(2)], 0)?.questions).toHaveLength(2);
     expect(restoreState({ ...stored, legacyQuestionIds: [7] }, [makeQuestion(1), makeQuestion(2)], 0)).toBeNull();
+});
+
+it('revisão com o mesmo id em edições diferentes volta com cada questão no lugar certo', () => {
+    const q39 = makeQuestion(5, 'a', { edicao: '39', enunciado: 'Questão 5 do 39' });
+    const q40 = makeQuestion(5, 'b', { edicao: '40', enunciado: 'Questão 5 do 40' });
+    const state = examReducer(null, {
+        type: 'start', questions: [q39, q40], mode: 'review', edition: 'revisao', subject: null,
+        reviewQueue: [{ edition: '39', question_id: 5 }, { edition: '40', question_id: 5 }] as never,
+        timerDurationMinutes: null, now: 1000,
+    });
+    saveExam(state);
+
+    const restored = restoreState(loadExam()!, [q39, q40], 2000);
+
+    expect(restored?.questions.map(question => question.enunciado)).toEqual(['Questão 5 do 39', 'Questão 5 do 40']);
 });

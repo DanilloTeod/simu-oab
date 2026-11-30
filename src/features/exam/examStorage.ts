@@ -13,8 +13,11 @@ export interface StoredExam {
     edition: string;
     subject: string | null;
     reviewQueue: ReviewItem[];
-    /** Ids de todas as questões da prova, na ordem. Vazio quando veio da versão antiga. */
-    questionIds: number[];
+    /**
+     * Chave "edição:id" de todas as questões da prova, na ordem. Vazio quando veio da
+     * versão antiga. O id sozinho não basta: na revisão, edições diferentes repetem ids.
+     */
+    questionKeys: string[];
     currentIndex: number;
     answers: Record<number, Option>;
     revealed: number[];
@@ -27,6 +30,10 @@ export interface StoredExam {
 
 const MODES: SimulationMode[] = ['full', 'subject', 'review'];
 
+function questionKey(question: ExamState['questions'][number], edition: string): string {
+    return `${question.edicao ?? edition}:${question.id}`;
+}
+
 export function saveExam(state: ExamState): void {
     if (state.status !== 'in_progress') return;
     const stored: StoredExam = {
@@ -35,7 +42,7 @@ export function saveExam(state: ExamState): void {
         edition: state.edition,
         subject: state.subject,
         reviewQueue: state.reviewQueue,
-        questionIds: state.questions.map(question => question.id),
+        questionKeys: state.questions.map(question => questionKey(question, state.edition)),
         currentIndex: state.currentIndex,
         answers: state.answers,
         revealed: state.revealed,
@@ -111,7 +118,7 @@ function parseV2(data: Record<string, unknown>): StoredExam | null {
     if (
         !validCommon(data.mode, data.subject, data.reviewQueue)
         || typeof data.edition !== 'string'
-        || !isIndexList(data.questionIds)
+        || !Array.isArray(data.questionKeys) || !data.questionKeys.every(key => typeof key === 'string')
         || !Number.isInteger(data.currentIndex)
         || (data.currentIndex as number) < 0
         || !answers
@@ -127,7 +134,7 @@ function parseV2(data: Record<string, unknown>): StoredExam | null {
         edition: data.edition,
         subject: (data.subject as string | null) ?? null,
         reviewQueue: data.mode === 'review' ? (data.reviewQueue as ReviewItem[]) : [],
-        questionIds: data.questionIds,
+        questionKeys: data.questionKeys as string[],
         currentIndex: data.currentIndex as number,
         answers,
         revealed: data.revealed,
@@ -167,7 +174,7 @@ function parseLegacy(data: unknown): StoredExam | null {
         edition: data.editionSelected,
         subject: (data.subject as string | null) ?? null,
         reviewQueue: mode === 'review' ? (data.reviewQueue as ReviewItem[]) : [],
-        questionIds: [],
+        questionKeys: [],
         currentIndex: index,
         answers: converted,
         revealed: data.answerRevealed === true ? [index] : [],
@@ -185,9 +192,9 @@ function parseLegacy(data: unknown): StoredExam | null {
  */
 export function restoreState(stored: StoredExam, loaded: ExamState['questions'], now: number): ExamState | null {
     let questions = loaded;
-    if (stored.questionIds.length > 0) {
-        const byId = new Map(loaded.map(question => [question.id, question]));
-        const ordered = stored.questionIds.map(id => byId.get(id));
+    if (stored.questionKeys.length > 0) {
+        const byKey = new Map(loaded.map(question => [questionKey(question, stored.edition), question]));
+        const ordered = stored.questionKeys.map(key => byKey.get(key));
         if (ordered.some(question => !question)) return null;
         questions = ordered as ExamState['questions'];
     } else if (stored.legacyQuestionIds?.some((id, index) => loaded[index]?.id !== id)) {

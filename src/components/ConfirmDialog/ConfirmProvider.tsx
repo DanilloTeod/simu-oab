@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Button } from '@/components/Button/Button';
 import styles from './ConfirmDialog.module.css';
 
@@ -31,6 +32,13 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
             return null;
         });
     }, []);
+
+    // Trocar de tela (ex.: a prova acabou pelo tempo) cancela a pergunta aberta:
+    // ela era sobre a tela anterior.
+    const { pathname } = useLocation();
+    useEffect(() => {
+        finish(false);
+    }, [pathname, finish]);
 
     return (
         <ConfirmContext.Provider value={confirm}>

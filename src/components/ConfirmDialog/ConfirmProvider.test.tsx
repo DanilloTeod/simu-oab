@@ -1,3 +1,4 @@
+import { MemoryRouter } from 'react-router-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
@@ -22,7 +23,7 @@ function Trigger() {
 
 it('resolve true ao confirmar', async () => {
     const user = userEvent.setup();
-    render(<ConfirmProvider><Trigger /></ConfirmProvider>);
+    render(<MemoryRouter><ConfirmProvider><Trigger /></ConfirmProvider></MemoryRouter>);
 
     await user.click(screen.getByRole('button', { name: 'abrir' }));
     expect(screen.getByRole('dialog', { name: 'Finalizar a prova?' })).toBeInTheDocument();
@@ -34,7 +35,7 @@ it('resolve true ao confirmar', async () => {
 
 it('resolve false com Esc', async () => {
     const user = userEvent.setup();
-    render(<ConfirmProvider><Trigger /></ConfirmProvider>);
+    render(<MemoryRouter><ConfirmProvider><Trigger /></ConfirmProvider></MemoryRouter>);
 
     await user.click(screen.getByRole('button', { name: 'abrir' }));
     await user.keyboard('{Escape}');
@@ -44,7 +45,7 @@ it('resolve false com Esc', async () => {
 
 it('resolve false ao cancelar', async () => {
     const user = userEvent.setup();
-    render(<ConfirmProvider><Trigger /></ConfirmProvider>);
+    render(<MemoryRouter><ConfirmProvider><Trigger /></ConfirmProvider></MemoryRouter>);
 
     await user.click(screen.getByRole('button', { name: 'abrir' }));
     await user.click(screen.getByRole('button', { name: 'Cancelar' }));
