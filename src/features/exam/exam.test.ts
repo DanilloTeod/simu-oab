@@ -1,21 +1,26 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { test } from 'node:test';
+import { join } from 'node:path';
+import { test } from 'vitest';
 import {
     getExamSubjects,
     getQuestionsForSimulation,
     getSubjectLabel,
     getTimerOptions,
     normalizeSubject,
-} from '../src/js/exam.js';
-import { formatarTempo } from '../src/js/timer.js';
-import { listEditions } from '../src/js/editions.js';
+} from './exam';
+import { formatTime } from './timer';
+import { listEditions } from './editions';
+import type { Question } from '@/types/question';
 
-const EDITIONS = listEditions(await readdir(new URL('../public/data/', import.meta.url)));
+const DATA_DIR = join(process.cwd(), 'public/data');
+const q = (fields: Partial<Question>) => fields as Question;
 
-async function loadExam(edition) {
+const EDITIONS = listEditions(await readdir(DATA_DIR));
+
+async function loadExam(edition: string | number): Promise<Question[]> {
     const raw = await readFile(
-        new URL(`../public/data/questoes_oab_${edition}_tipo1.json`, import.meta.url),
+        join(DATA_DIR, `questoes_oab_${edition}_tipo1.json`),
         'utf8',
     );
     return JSON.parse(raw).questoes;
@@ -75,9 +80,9 @@ test('tempos por matéria começam na média de 30 minutos e avançam até 60', 
 });
 
 test('prova completa exibe horas, minutos e segundos no cronômetro', () => {
-    assert.equal(formatarTempo(18_000, true), '05:00:00');
-    assert.equal(formatarTempo(3_599, true), '00:59:59');
-    assert.equal(formatarTempo(3_599), '59:59');
+    assert.equal(formatTime(18_000, true), '05:00:00');
+    assert.equal(formatTime(3_599, true), '00:59:59');
+    assert.equal(formatTime(3_599), '59:59');
 });
 
 test('lista de edições vem dos arquivos de public/data, em ordem numérica', () => {
@@ -96,18 +101,18 @@ test('lista de edições vem dos arquivos de public/data, em ordem numérica', (
 });
 
 test('questão anulada (correta: null) não quebra e conta como acerto', async () => {
-    const { isQuestionAnnulled, getCorrectOption, isAnswerCorrect } = await import('../src/js/exam.js');
+    const { isQuestionAnnulled, getCorrectOption, isAnswerCorrect } = await import('./exam');
     const questions = await loadExam(47);
     const anulada = questions.find(question => question.id === 47);
 
-    assert.equal(anulada.correta, null);
+    assert.equal(anulada?.correta, null);
     assert.equal(isQuestionAnnulled(anulada), true);
     assert.equal(getCorrectOption(anulada), '');
     for (const letra of ['a', 'b', 'c', 'd']) {
         assert.equal(isAnswerCorrect(anulada, letra), true);
     }
 
-    const normal = { correta: 'C' };
+    const normal = q({ correta: 'C' });
     assert.equal(isQuestionAnnulled(normal), false);
     assert.equal(getCorrectOption(normal), 'c');
     assert.equal(isAnswerCorrect(normal, 'c'), true);
@@ -119,8 +124,8 @@ test('questão anulada (correta: null) não quebra e conta como acerto', async (
         assert.equal(isQuestionAnnulled(marcada), true, `edição ${edition}, questão ${id}`);
         assert.equal(isAnswerCorrect(marcada, 'b'), true, `edição ${edition}, questão ${id}`);
     }
-    assert.equal(isQuestionAnnulled({ correta: '*' }), true);
-    assert.equal(isQuestionAnnulled({ correta: 'anulada' }), true);
+    assert.equal(isQuestionAnnulled(q({ correta: '*' })), true);
+    assert.equal(isQuestionAnnulled(q({ correta: 'anulada' })), true);
     assert.equal(isAnswerCorrect(undefined, 'a'), false);
 });
 

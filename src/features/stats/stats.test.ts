@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import {
     accuracyLevel,
-    buildEvolutionChart,
+    evolutionChartGeometry,
     formatPercentage,
     mergeSubjects,
-} from '../src/js/stats.js';
+} from './stats';
 
 test('mergeSubjects junta aliases e ordena do ponto mais forte ao mais fraco', () => {
     const resultado = mergeSubjects([
@@ -38,20 +38,27 @@ test('formatPercentage usa formato brasileiro', () => {
     assert.equal(formatPercentage('x'), '0%');
 });
 
-test('buildEvolutionChart gera SVG acessível e escapa rótulos', () => {
-    const svg = buildEvolutionChart([
-        { percentage: 40, label: '<script>alert(1)</script>' },
+test('evolutionChartGeometry posiciona um ponto por simulado', () => {
+    const chart = evolutionChartGeometry([
+        { percentage: 40, label: 'Simulado 1' },
         { percentage: 70, label: 'Simulado 2' },
     ]);
-
-    assert.match(svg, /<svg[^>]+role="img"/);
-    assert.match(svg, /<polyline/);
-    assert.ok(!svg.includes('<script>'));
-    assert.equal((svg.match(/<circle/g) || []).length, 2);
+    assert.equal(chart.width, 640);
+    assert.equal(chart.height, 280);
+    assert.equal(chart.points.length, 2);
+    assert.equal(chart.points[0].x, 44);
+    assert.equal(chart.points[1].x, 640 - 20);
+    assert.deepEqual(chart.ticks.map(tick => tick.value), [0, 25, 50, 75, 100]);
+    assert.ok(chart.points[1].y < chart.points[0].y);
 });
 
-test('buildEvolutionChart funciona com um único ponto', () => {
-    const svg = buildEvolutionChart([{ percentage: 55, label: 'Simulado 1' }]);
-    assert.ok(!svg.includes('<polyline'));
-    assert.equal((svg.match(/<circle/g) || []).length, 1);
+test('evolutionChartGeometry centraliza um único ponto', () => {
+    const chart = evolutionChartGeometry([{ percentage: 50, label: 'x' }]);
+    assert.equal(chart.points[0].x, 44 + (640 - 64) / 2);
+});
+
+test('evolutionChartGeometry limita percentuais entre 0 e 100', () => {
+    const chart = evolutionChartGeometry([{ percentage: 140, label: 'x' }, { percentage: -5, label: 'y' }]);
+    assert.equal(chart.points[0].y, 16);
+    assert.equal(chart.points[1].y, 280 - 36);
 });

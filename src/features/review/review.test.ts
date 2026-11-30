@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import {
     buildReviewQueue,
     groupPendingSubjects,
     isValidReviewQueue,
     resolveReviewQuestions,
-} from '../src/js/review.js';
+} from './review';
+import type { Question } from '@/types/question';
 
 const pendentes = [
     { edition: 45, question_id: 2, subject: 'penal' },
@@ -41,8 +42,8 @@ test('fila de revisão filtra por matéria normalizada e respeita o limite', () 
 
 test('resolve questões de várias edições e ignora anuladas ou inexistentes', () => {
     const porEdicao = new Map([
-        ['45', [{ id: 2, correta: 'a', alternativas: {}, materia: 'penal' }]],
-        ['46', [{ id: 3, correta: null, alternativas: {}, materia: 'civil' }]],
+        ['45', [{ id: 2, correta: 'a', alternativas: {}, materia: 'penal' } as unknown as Question]],
+        ['46', [{ id: 3, correta: null, alternativas: {}, materia: 'civil' } as unknown as Question]],
     ]);
     const questoes = resolveReviewQuestions([
         { edition: '45', question_id: 2 },
