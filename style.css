@@ -3684,3 +3684,121 @@ body:has(#app .quiz-heading) {
     border-color: var(--theme-border);
     background-image: linear-gradient(100deg, var(--theme-surface) 25%, var(--theme-soft) 38%, var(--theme-surface) 50%, var(--theme-surface) 62%);
 }
+
+/* =========================================================
+   BARRA DO TOPO FIXA
+   Sempre visível e legível em todos os temas. O contador de
+   estudantes online fica fora do #app, então é posicionado por
+   cima do lado esquerdo da mesma barra.
+   ========================================================= */
+:root {
+    --topbar-height: 64px;
+    --topbar-gutter: max(24px, calc((100vw - 1280px) / 2));
+    --online-dot: #16a34a;
+}
+
+:root[data-theme$="-dark"],
+:root[data-theme="personal"] {
+    --online-dot: #4ade80;
+}
+
+#app .top-navbar {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: none;
+    height: var(--topbar-height);
+    min-height: var(--topbar-height);
+    margin: 0;
+    padding: 0 var(--topbar-gutter);
+    box-sizing: border-box;
+    border: 0;
+    border-bottom: 1px solid var(--theme-border);
+    border-radius: 0;
+    background: var(--theme-surface);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#app .top-navbar .navbar-content {
+    min-height: 0;
+    padding: 0;
+    gap: 8px;
+}
+
+#app .top-navbar .user-badge {
+    color: var(--theme-text);
+    font-size: 13px;
+}
+
+#online-students {
+    position: fixed;
+    z-index: 101;
+    top: 0;
+    left: var(--topbar-gutter);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--topbar-height);
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    color: var(--theme-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+}
+
+#online-students::before {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--theme-muted);
+    box-shadow: none;
+    content: "";
+}
+
+#online-students[data-status="connected"]::before {
+    background: var(--online-dot);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--online-dot) 22%, transparent);
+}
+
+#online-students[data-status="error"]::before { background: var(--theme-muted); }
+#online-students .online-students-short { display: none; }
+
+/* O conteúdo começa abaixo da barra fixa. */
+#app { padding-top: calc(var(--topbar-height) + 24px); }
+
+@media (max-width: 768px) {
+    :root { --topbar-height: 56px; --topbar-gutter: 12px; }
+    #app { padding-top: calc(var(--topbar-height) + 16px); }
+    #online-students { display: inline-flex; font-size: 12px; }
+    #online-students .online-students-full { display: none; }
+    #online-students .online-students-short { display: inline; }
+    #app .top-navbar .navbar-content { gap: 4px; }
+    .settings-panel { top: calc(var(--topbar-height) + 8px); }
+}
+
+@media (max-width: 340px) {
+    #online-students .online-students-short { display: none; }
+}
