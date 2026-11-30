@@ -1,15 +1,11 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
-import { applySavedTheme, canUsePersonalTheme, setSiteTheme } from '../src/js/themes.js';
+import { test } from 'vitest';
+import { applySavedTheme, canUsePersonalTheme, setSiteTheme, THEMES } from './themes';
 
-function configureBrowserStorage(values = {}) {
-    const storage = new Map(Object.entries(values));
-    globalThis.localStorage = {
-        getItem: key => storage.get(key) ?? null,
-        setItem: (key, value) => storage.set(key, String(value)),
-        removeItem: key => storage.delete(key),
-    };
-    globalThis.document = { documentElement: { dataset: {} } };
+function configureBrowserStorage(values: Record<string, string> = {}) {
+    localStorage.clear();
+    for (const [key, value] of Object.entries(values)) localStorage.setItem(key, value);
+    delete document.documentElement.dataset.theme;
 }
 
 test('tema pessoal pode ser aplicado quando o backend concede a permissão', () => {
@@ -62,4 +58,40 @@ test('novos temas escuros podem ser selecionados e persistidos', () => {
         assert.equal(document.documentElement.dataset.theme, theme);
         assert.equal(applySavedTheme(), theme);
     }
+});
+
+test('valor legado purple vira plum', () => {
+    configureBrowserStorage({ site_theme: 'purple' });
+
+    assert.equal(applySavedTheme(), 'plum');
+    assert.equal(document.documentElement.dataset.theme, 'plum');
+});
+
+test('tema pessoal salvo sem permissão volta para ocean', () => {
+    configureBrowserStorage({ site_theme: 'personal' });
+
+    assert.equal(applySavedTheme(), 'ocean');
+});
+
+test('tema desconhecido volta para ocean', () => {
+    configureBrowserStorage({ site_theme: 'neon' });
+
+    assert.equal(applySavedTheme(), 'ocean');
+});
+
+test('lista de temas mantém os 12 temas com os rótulos atuais', () => {
+    assert.deepEqual(THEMES.map(theme => [theme.id, theme.label]), [
+        ['paper', 'Papel'],
+        ['mist', 'Névoa'],
+        ['ocean', 'Oceano'],
+        ['forest', 'Floresta'],
+        ['plum', 'Ameixa'],
+        ['sunset', 'Pôr do sol'],
+        ['paper-dark', 'Papel escuro'],
+        ['mist-dark', 'Névoa escura'],
+        ['ocean-dark', 'Oceano noturno'],
+        ['forest-dark', 'Floresta noturna'],
+        ['sunset-dark', 'Pôr do sol noturno'],
+        ['personal', 'Roxo personalizado'],
+    ]);
 });
