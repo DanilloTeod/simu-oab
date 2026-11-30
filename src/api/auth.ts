@@ -1,0 +1,70 @@
+import { ApiError, clearSession, request, STORAGE_KEYS } from './client';
+import { updatePresence } from './presence';
+import type { LoginResponse, Profile, ProfileUpdate, ProfileUpdateResponse } from './types';
+
+function storeLogin(data: LoginResponse): void {
+    localStorage.setItem(STORAGE_KEYS.token, data.token);
+    localStorage.setItem(STORAGE_KEYS.userName, data.estudante.nome);
+    localStorage.setItem(STORAGE_KEYS.isAdmin, String(data.is_admin === true));
+    localStorage.setItem(STORAGE_KEYS.canUsePersonalTheme, String(data.can_use_personal_theme === true));
+    localStorage.setItem(STORAGE_KEYS.lastActivity, String(Date.now()));
+}
+
+export async function login(email: string, senha: string): Promise<LoginResponse> {
+    const data = await request<LoginResponse>('/api/login', { method: 'POST', json: { email, senha } });
+    storeLogin(data);
+    // A presença passa a contar este navegador como aluno logado.
+    await updatePresence().catch(() => undefined);
+    return data;
+}
+
+export async function register(nome: string, email: string, senha: string): Promise<void> {
+    await request('/api/cadastro', { method: 'POST', json: { nome, email, senha } });
+}
+
+export function logout(): void {
+    clearSession();
+}
+
+/** Renova a atividade da sessão. Devolve false se o servidor recusou o token. */
+export async function touchSession(): Promise<boolean> {
+    try {
+        const data = await request<{ token?: string }>('/api/sessao/atividade', { method: 'POST', auth: true });
+        if (data?.token) localStorage.setItem(STORAGE_KEYS.token, data.token);
+        return true;
+    } catch (erro) {
+        if (erro instanceof ApiError && erro.status === 401) return false;
+        throw erro;
+    }
+}
+
+export async function requestPasswordReset(email: string): Promise<{ mensagem?: string }> {
+    return request('/api/senha/recuperar', { method: 'POST', json: { email } });
+}
+
+export async function resetPassword(token: string, senha: string): Promise<{ mensagem?: string }> {
+    return request('/api/senha/redefinir', { method: 'POST', json: { token, senha } });
+}
+
+export async function getProfile(): Promise<Profile> {
+    const data = await request<Profile>('/api/perfil', { auth: true });
+    localStorage.setItem(STORAGE_KEYS.canUsePersonalTheme, String(data.can_use_personal_theme === true));
+    localStorage.setItem(STORAGE_KEYS.isAdmin, String(data.is_admin === true));
+    if (data.nome) localStorage.setItem(STORAGE_KEYS.userName, data.nome);
+    return data;
+}
+
+export async function updateProfile(changes: ProfileUpdate): Promise<ProfileUpdateResponse> {
+    const data = await request<ProfileUpdateResponse>('/api/perfil', {
+        method: 'PATCH',
+        auth: true,
+        json: changes,
+        keepSessionOn401: true,
+    });
+    if (data.estudante?.nome) localStorage.setItem(STORAGE_KEYS.userName, data.estudante.nome);
+    if (data.token) {
+        localStorage.setItem(STORAGE_KEYS.token, data.token);
+        localStorage.setItem(STORAGE_KEYS.lastActivity, String(Date.now()));
+    }
+    return data;
+}
