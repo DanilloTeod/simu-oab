@@ -96,3 +96,22 @@ it('visitante vê o convite para criar conta e o texto sobre a prova', () => {
     expect(screen.getByRole('heading', { name: 'Prepare-se para a 1ª fase do Exame de Ordem' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Criar conta grátis' })).toBeInTheDocument();
 });
+
+it('mostra o aviso de simulado em andamento com link para continuar', async () => {
+    const { examReducer } = await import('@/features/exam/examReducer');
+    const { saveExam } = await import('@/features/exam/examStorage');
+    saveExam(examReducer(null, {
+        type: 'start', questions, mode: 'full', edition: '45', subject: null,
+        reviewQueue: [], timerDurationMinutes: null, now: Date.now(),
+    }));
+    renderWithProviders(<Home />);
+
+    const banner = screen.getByRole('region', { name: 'Você tem um simulado em andamento' });
+    expect(banner).toHaveTextContent('45º Exame');
+    expect(screen.getByRole('link', { name: 'Continuar simulado' })).toHaveAttribute('href', '/simulado');
+});
+
+it('sem simulado salvo, não mostra o aviso', () => {
+    renderWithProviders(<Home />);
+    expect(screen.queryByRole('region', { name: 'Você tem um simulado em andamento' })).not.toBeInTheDocument();
+});

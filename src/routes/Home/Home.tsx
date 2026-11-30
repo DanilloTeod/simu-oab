@@ -2,6 +2,9 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { SiteCredits } from '@/components/AppLayout/SiteCredits';
 import { Card } from '@/components/Card/Card';
 import { useAuth } from '@/features/auth/AuthContext';
+import { useExam } from '@/features/exam/ExamContext';
+import { loadExam } from '@/features/exam/examStorage';
+import { examTitle } from '@/routes/Exam/ExamHeader';
 import type { SimulationMode } from '@/types/question';
 import { DashboardPanels } from './DashboardPanels';
 import styles from './Home.module.css';
@@ -9,6 +12,22 @@ import { ModeCards } from './ModeCards';
 import { StartForm } from './StartForm';
 
 const MODE_PARAM: Record<string, SimulationMode> = { revisao: 'review', materia: 'subject' };
+function ResumeBanner() {
+    const { state } = useExam();
+    // A prova fica no contexto (voltar pelo navegador) e no sessionStorage (recarregar a página).
+    const active = state?.status === 'in_progress' ? state : loadExam();
+    if (!active) return null;
+    return (
+        <section className={styles.resume} aria-labelledby="resume-title">
+            <div>
+                <h2 id="resume-title" className={styles.panelTitle}>Você tem um simulado em andamento</h2>
+                <p className={styles.muted}>{examTitle(active)}</p>
+            </div>
+            <Link className={styles.primaryLink} to="/simulado">Continuar simulado</Link>
+        </section>
+    );
+}
+
 const PARAM_FOR_MODE: Partial<Record<SimulationMode, string>> = { review: 'revisao', subject: 'materia' };
 
 export default function Home() {
@@ -32,6 +51,7 @@ export default function Home() {
                 </p>
             </header>
 
+            <ResumeBanner />
             <ModeCards value={mode} onChange={changeMode} />
             {/* key: o formulário recomeça limpo ao trocar de modo. */}
             <StartForm key={mode} mode={mode} />

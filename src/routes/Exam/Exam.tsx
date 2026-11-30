@@ -1,4 +1,156 @@
-// Tela provisória; substituída pela tela real numa etapa seguinte do plano.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { loadEditionQuestions, loadReviewQuestions } from '@/api/questions';
+import { useConfirm } from '@/components/ConfirmDialog/ConfirmProvider';
+import { useToast } from '@/components/Toast/ToastProvider';
+import { getQuestionsForSimulation } from '@/features/exam/exam';
+import { useExam } from '@/features/exam/ExamContext';
+import { summarize } from '@/features/exam/examReducer';
+import { clearExam, loadExam, restoreState, type StoredExam } from '@/features/exam/examStorage';
+import { useCountdown } from '@/features/exam/useCountdown';
+import { useExamShortcuts } from '@/features/exam/useExamShortcuts';
+import { useLeaveGuard } from '@/features/exam/useLeaveGuard';
+import { useSubmitExam } from '@/features/exam/useSubmitExam';
+import type { Option } from '@/types/question';
+import styles from './Exam.module.css';
+import { ExamHeader } from './ExamHeader';
+import { QuestionMap } from './QuestionMap';
+import { QuestionView } from './QuestionView';
+import { TimerCard } from './TimerCard';
+
+async function questionsFor(stored: StoredExam) {
+    if (stored.mode === 'review') return loadReviewQuestions(stored.reviewQueue);
+    return getQuestionsForSimulation(await loadEditionQuestions(stored.edition), stored.mode, stored.subject);
+}
+
+function blankMessage(blank: number) {
+    if (blank === 0) return 'Você respondeu todas as questões.';
+    if (blank === 1) return 'Você deixou 1 questão em branco. Ela conta como erro. Finalizar mesmo assim?';
+    return `Você deixou ${blank} questões em branco. Elas contam como erro. Finalizar mesmo assim?`;
+}
+
+/** Recupera a prova salva no sessionStorage quando /simulado abre sem prova na memória. */
+function useRestoreExam(active: boolean) {
+    const { dispatch } = useExam();
+    const navigate = useNavigate();
+    const notify = useToast();
+    const started = useRef(false);
+
+    useEffect(() => {
+        if (!active || started.current) return;
+        started.current = true;
+        const stored = loadExam();
+        if (!stored) {
+            navigate('/', { replace: true });
+            return;
+        }
+        questionsFor(stored)
+            .then(questions => {
+                const state = restoreState(stored, questions, Date.now());
+                if (!state) throw new Error('As questões deste simulado mudaram.');
+                dispatch({ type: 'restore', state });
+                if (state.status === 'in_progress') notify('Seu simulado foi restaurado de onde você parou.', 'info');
+            })
+            .catch(() => {
+                clearExam();
+                notify('Não foi possível restaurar o simulado. Comece um novo pela tela inicial.', 'error');
+                navigate('/', { replace: true });
+            });
+    }, [active, dispatch, navigate, notify]);
+}
+
 export default function Exam() {
-    return <h1>Exam</h1>;
+    const { state, dispatch } = useExam();
+    const navigate = useNavigate();
+    const confirm = useConfirm();
+    const notify = useToast();
+    const submit = useSubmitExam();
+    const [mapOpen, setMapOpen] = useState(false);
+    const submitted = useRef(false);
+    const inProgress = state?.status === 'in_progress';
+
+    useRestoreExam(!state);
+    useLeaveGuard(inProgress);
+
+    // Prova finalizada (pelo aluno ou pelo tempo): salva e abre o resultado.
+    useEffect(() => {
+        if (state?.status !== 'finished' || submitted.current) return;
+        submitted.current = true;
+        clearExam();
+        if (state.finishedBy === 'timeout') notify('O tempo acabou. Confira as questões que você conseguiu responder.', 'info');
+        submit(state).finally(() => navigate('/resultado', { replace: true }));
+    }, [state, submit, navigate, notify]);
+
+    const expire = useCallback(() => dispatch({ type: 'finish', by: 'timeout' }), [dispatch]);
+    const seconds = useCountdown(inProgress ? state.timerDeadline : null, expire);
+
+    const askFinish = useCallback(async () => {
+        if (!state || state.status !== 'in_progress') return;
+        const { blank } = summarize(state);
+        const ok = await confirm({
+            title: 'Finalizar a prova?',
+            message: blankMessage(blank),
+            confirmLabel: 'Finalizar',
+        });
+        if (ok) dispatch({ type: 'finish', by: 'user' });
+    }, [state, confirm, dispatch]);
+
+    const askLeave = useCallback(async () => {
+        const ok = await confirm({
+            title: 'Sair do simulado?',
+            message: 'Seu progresso fica salvo nesta aba. Você pode continuar pela tela inicial.',
+            confirmLabel: 'Sair',
+        });
+        if (ok) navigate('/');
+    }, [confirm, navigate]);
+
+    const answer = useCallback((option: Option) => dispatch({ type: 'answer', option }), [dispatch]);
+
+    useExamShortcuts({
+        answer,
+        next: () => dispatch({ type: 'next' }),
+        prev: () => dispatch({ type: 'prev' }),
+        toggleMark: () => dispatch({ type: 'toggleMark' }),
+        reveal: () => dispatch({ type: 'reveal' }),
+        finish: askFinish,
+    }, inProgress);
+
+    if (!state || state.status !== 'in_progress') {
+        return <p className={styles.loading} role="status">Carregando simulado...</p>;
+    }
+
+    return (
+        <div className={styles.page}>
+            <ExamHeader
+                state={state}
+                onLeave={askLeave}
+                onFinish={askFinish}
+                mapOpen={mapOpen}
+                onToggleMap={() => setMapOpen(open => !open)}
+            />
+            <div className={styles.body}>
+                <QuestionView
+                    state={state}
+                    onAnswer={answer}
+                    onReveal={() => dispatch({ type: 'reveal' })}
+                    onToggleMark={() => dispatch({ type: 'toggleMark' })}
+                    onPrev={() => dispatch({ type: 'prev' })}
+                    onNext={() => dispatch({ type: 'next' })}
+                />
+                <aside className={`${styles.side} ${mapOpen ? styles.sideOpen : ''}`}>
+                    {seconds !== null && state.timerDurationMinutes && (
+                        <TimerCard seconds={seconds} totalMinutes={state.timerDurationMinutes} />
+                    )}
+                    <QuestionMap
+                        state={state}
+                        onGo={index => {
+                            dispatch({ type: 'goTo', index });
+                            setMapOpen(false);
+                        }}
+                    />
+                    <p className={styles.shortcuts}>Atalhos: A–D responde · ← → navega · M marca · R resposta · F finaliza</p>
+                </aside>
+            </div>
+        </div>
+    );
 }
