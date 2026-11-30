@@ -10,6 +10,8 @@ export const state = {
     accountSection: 'stats',
     simulationMode: 'full',
     subject: null,
+    reviewQueue: [],
+    reviewSize: 20,
     test: null,
     currentIndex: 0,
     correctAnswers: 0,
