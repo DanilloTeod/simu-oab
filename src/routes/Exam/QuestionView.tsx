@@ -7,6 +7,7 @@ import type { ExamState } from '@/features/exam/examReducer';
 import type { Option } from '@/types/question';
 import { AlternativeList } from './AlternativeList';
 import styles from './Exam.module.css';
+import { ReportErrorButton } from './ReportErrorButton';
 import { RevealPanel } from './RevealPanel';
 import { Statement } from '@/components/Statement/Statement';
 
@@ -36,6 +37,7 @@ export function QuestionView({ state, onAnswer, onReveal, onToggleMark, onPrev, 
                 <Badge>{getSubjectLabel(question.materia)}</Badge>
                 <Badge tone="neutral">{edition}º Exame · nº {question.id}</Badge>
                 <span className={styles.spacer} />
+                <ReportErrorButton state={state} />
                 <button
                     type="button"
                     className={`${styles.markButton} ${marked ? styles.markActive : ''}`}

@@ -22,6 +22,8 @@ const PATHS = {
     menu: <path d="M4 7h16M4 12h16M4 17h16" />,
     sliders: <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" strokeLinecap="round" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>,
     lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
+    flag: <path d="M6 21V4M6 4h11l-2 4 2 4H6" strokeLinejoin="round" />,
+    help: <><circle cx="12" cy="12" r="8" /><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.2" strokeLinecap="round" /></>,
 } as const;
 
 export type IconName = keyof typeof PATHS;
