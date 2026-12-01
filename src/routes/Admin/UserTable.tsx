@@ -305,26 +305,26 @@ function DeletedRow({ account }: { account: DeletedStudent }) {
             </StudentSummary>
             {open && (
                 <div className={styles.studentContent}>
-                    <SimulationList runs={account.simulations} empty="Sem simulados registrados." />
+                    <SimulationList runs={account.simulations} empty="Nenhum simulado mantido." />
                 </div>
             )}
         </li>
     );
 }
 
-/** Contas excluídas cujos simulados foram mantidos (só leitura). */
+/** Contas excluídas, já anonimizadas, com os simulados mantidos (só leitura). */
 export function DeletedAccounts({ accounts }: { accounts: DeletedStudent[] }) {
     return (
         <section className={styles.listSection} aria-labelledby="admin-deleted-title">
             <div className={styles.sectionHeading}>
                 <div>
                     <h2 id="admin-deleted-title" className={styles.sectionTitle}>Contas excluídas</h2>
-                    <p className={styles.sectionHint}>Contas apagadas que mantiveram os simulados, sem dados pessoais. Só leitura.</p>
+                    <p className={styles.sectionHint}>Contas apagadas, sem dados pessoais, e os simulados que foram mantidos. Só leitura.</p>
                 </div>
                 <span className={styles.pill}>{accounts.length}</span>
             </div>
             {accounts.length === 0 ? (
-                <p className={styles.empty}>Nenhuma conta excluída com simulados mantidos.</p>
+                <p className={styles.empty}>Nenhuma conta excluída.</p>
             ) : (
                 <ul className={styles.students}>
                     {accounts.map(account => <DeletedRow key={account.id} account={account} />)}
