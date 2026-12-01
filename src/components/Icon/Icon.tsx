@@ -23,6 +23,10 @@ const PATHS = {
     sliders: <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" strokeLinecap="round" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>,
     lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
     flag: <path d="M6 21V4M6 4h11l-2 4 2 4H6" strokeLinejoin="round" />,
+    users: <><circle cx="9" cy="9" r="3.5" /><path d="M2.5 19c1.2-3 3.6-4.5 6.5-4.5s5.3 1.5 6.5 4.5M15.5 5.7a3.5 3.5 0 0 1 0 6.6M17.5 14.8c1.8.6 3.2 2 4 4.2" strokeLinecap="round" /></>,
+    'user-plus': <><circle cx="10" cy="9" r="4" /><path d="M3 20c1.4-3.5 4-5 7-5s5.6 1.5 7 5M19 7v6M16 10h6" strokeLinecap="round" /></>,
+    trash: <path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v5M14 11v5" strokeLinejoin="round" strokeLinecap="round" />,
+    search: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" strokeLinecap="round" /></>,
     help: <><circle cx="12" cy="12" r="8" /><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.2" strokeLinecap="round" /></>,
 } as const;
 
