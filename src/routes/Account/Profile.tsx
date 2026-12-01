@@ -9,6 +9,7 @@ import { useTheme } from '@/features/themes/ThemeContext';
 import { ShowPasswords } from '@/routes/Auth/AuthCard';
 import { useFormErrors } from '@/routes/Auth/formError';
 import styles from './Account.module.css';
+import { NotificationSettings } from './NotificationSettings';
 import { PanelHeading, SectionError, SectionLoading } from './SectionStatus';
 import { useSection } from './useSection';
 
@@ -106,6 +107,7 @@ export default function Profile() {
             {state.status === 'error' && <SectionError message={state.message} onRetry={retry} />}
             {state.status === 'ready' && <ProfileForm profile={state.data} />}
             <ThemeChooser />
+            <NotificationSettings />
         </>
     );
 }

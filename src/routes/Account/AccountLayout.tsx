@@ -4,7 +4,7 @@ import styles from './Account.module.css';
 const SECTIONS = [
     { to: 'estatisticas', title: 'Estatísticas', description: 'Desempenho e evolução' },
     { to: 'historico', title: 'Histórico', description: 'Simulados e revisão das questões' },
-    { to: 'perfil', title: 'Dados da conta', description: 'Nome, e-mail e tema' },
+    { to: 'perfil', title: 'Dados da conta', description: 'Nome, e-mail, tema e notificações' },
     { to: 'senha', title: 'Alterar senha', description: 'Troque sua senha de acesso' },
 ];
 
