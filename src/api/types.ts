@@ -130,7 +130,7 @@ export interface AdminDashboard {
         extra_themes?: string[];
         simulations: HistoryItem[];
     })[];
-    /** Contas excluídas que mantiveram os simulados (nome = userdeleted<id>). */
+    /** Contas excluídas (nome = userdeleted<id>) e os simulados mantidos. */
     deleted_students?: { id: number; name: string; simulations: HistoryItem[] }[];
 }
 

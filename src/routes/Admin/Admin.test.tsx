@@ -79,15 +79,17 @@ it('excluir com a opção de apagar os simulados', async () => {
     expect(await screen.findByText('Conta e simulados excluídos.')).toBeInTheDocument();
 });
 
-it('mostra as contas excluídas que mantiveram simulados', async () => {
+it('mostra as contas excluídas, mesmo sem simulados', async () => {
     vi.mocked(getAdminDashboard).mockResolvedValue({
         ...DASHBOARD,
         deleted_students: [{ id: 9, name: 'userdeleted9', simulations: [] }],
     });
+    const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
     const section = await screen.findByRole('region', { name: 'Contas excluídas' });
-    expect(within(section).getByText('userdeleted9')).toBeInTheDocument();
+    await user.click(within(section).getByRole('button', { name: /userdeleted9/ }));
+    expect(within(section).getByText('Nenhum simulado mantido.')).toBeInTheDocument();
 });
 
 it('alternar administrador chama setAdmin com o valor invertido', async () => {
