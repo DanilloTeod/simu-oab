@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { EDICOES } from 'virtual:edicoes';
 import { loadEditionQuestions, loadEditions } from '@/api/questions';
 import { getPendingErrors } from '@/api/review';
@@ -15,6 +15,7 @@ import {
     getSubjectLabel,
     getSubjectQuestionsAcrossEditions,
     getTimerOptions,
+    normalizeSubject,
     isMultiEdition,
     MULTI_EDITION,
     proportionalMinutes,
@@ -64,7 +65,9 @@ export function StartForm({ mode }: { mode: SimulationMode }) {
     const startExam = useStartExam();
     const [edition, setEdition] = useState(mode === 'subject' ? MULTI_EDITION : LATEST_EDITION);
     const [subjectSize, setSubjectSize] = useState('20');
-    const [subject, setSubject] = useState('');
+    const [params] = useSearchParams();
+    // As páginas estáticas de matéria (/materias/<slug>) linkam para /?modo=materia&materia=<chave>.
+    const [subject, setSubject] = useState(() => (mode === 'subject' ? normalizeSubject(params.get('materia') ?? '') : ''));
     const [timer, setTimer] = useState(() => minutesValue(getTimerOptions(mode)[0].minutes));
     const [reviewSubject, setReviewSubject] = useState('');
     const [reviewSize, setReviewSize] = useState('20');

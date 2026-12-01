@@ -62,6 +62,15 @@ it('o modo Por matéria começa com todas as edições e mostra quantas questõe
     expect(screen.getByText(/Direito Penal tem 3 questões nas edições disponíveis. Serão sorteadas 3 questões/)).toBeInTheDocument();
 });
 
+it('o link das páginas de matéria (?modo=materia&materia=) já abre com a matéria escolhida', async () => {
+    renderWithProviders(<Home />, { route: '/?modo=materia&materia=penal' });
+
+    const select = await screen.findByLabelText('Matéria');
+    await waitFor(() => expect(select).toBeEnabled());
+    expect(select).toHaveValue('penal');
+    expect(screen.getByRole('button', { name: /Iniciar/ })).toBeEnabled();
+});
+
 it('o treino com várias edições sorteia as questões e abre /simulado', async () => {
     const user = userEvent.setup();
     renderWithProviders(<><Home /><LocationDisplay /></>);

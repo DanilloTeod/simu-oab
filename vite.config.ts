@@ -1,9 +1,11 @@
 /// <reference types="vitest/config" />
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { EDITION_FILE_PATTERN, listEditions } from './src/features/exam/editions';
+import { buildStaticFiles, renderHomeSnapshot, type EditionData } from './src/seo/staticPages';
 
 const DATA_DIR = fileURLToPath(new URL('./public/data', import.meta.url));
 const VIRTUAL_ID = 'virtual:edicoes';
@@ -39,8 +41,36 @@ function edicoesPlugin(): Plugin {
     };
 }
 
+function readEditionData(): EditionData[] {
+    return listEditions(readdirSync(DATA_DIR)).map(edition => {
+        const file = join(DATA_DIR, `questoes_oab_${edition}_tipo1.json`);
+        return { edition, questions: JSON.parse(readFileSync(file, 'utf8')).questoes };
+    });
+}
+
+// Só no build: põe o texto da tela inicial no index.html e gera /materias/* e o sitemap.xml,
+// para o Google ler conteúdo de verdade sem depender do JavaScript (ver src/seo/staticPages.ts).
+function seoPlugin(): Plugin {
+    let built: ReturnType<typeof buildStaticFiles> | null = null;
+    const get = () => (built ??= buildStaticFiles(readEditionData()));
+    return {
+        name: 'simu-oab-seo',
+        apply: 'build',
+        transformIndexHtml(html) {
+            const marker = '<div id="app"></div>';
+            if (!html.includes(marker)) throw new Error('index.html sem <div id="app"></div>');
+            return html.replace(marker, `<div id="app">${renderHomeSnapshot(get().catalog)}</div>`);
+        },
+        generateBundle() {
+            for (const [fileName, source] of Object.entries(get().files)) {
+                this.emitFile({ type: 'asset', fileName, source });
+            }
+        },
+    };
+}
+
 export default defineConfig({
-    plugins: [react(), edicoesPlugin()],
+    plugins: [react(), edicoesPlugin(), seoPlugin()],
     resolve: {
         alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },

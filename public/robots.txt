@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+# Telas que só funcionam logado ou no meio de um simulado: não têm o que indexar.
+Disallow: /admin
+Disallow: /conta
+Disallow: /simulado
+Disallow: /resultado
+Disallow: /redefinir-senha
 
 Sitemap: https://simu-oab.vercel.app/sitemap.xml
