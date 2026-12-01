@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { EDICOES } from 'virtual:edicoes';
 import { beforeEach, expect, it, vi } from 'vitest';
@@ -124,6 +124,29 @@ it('mostra o aviso de simulado em andamento com link para continuar', async () =
     const banner = screen.getByRole('region', { name: 'Você tem um simulado em andamento' });
     expect(banner).toHaveTextContent('45º Exame');
     expect(screen.getByRole('link', { name: 'Continuar simulado' })).toHaveAttribute('href', '/simulado');
+});
+
+it('cancelar simulado pede confirmação e descarta a prova salva', async () => {
+    const user = userEvent.setup();
+    const { examReducer } = await import('@/features/exam/examReducer');
+    const { saveExam, loadExam } = await import('@/features/exam/examStorage');
+    saveExam(examReducer(null, {
+        type: 'start', questions, mode: 'full', edition: '45', subject: null,
+        reviewQueue: [], timerDurationMinutes: null, now: Date.now(),
+    }));
+    renderWithProviders(<Home />);
+    const bannerName = 'Você tem um simulado em andamento';
+
+    await user.click(screen.getByRole('button', { name: 'Cancelar simulado' }));
+    const dialog = screen.getByRole('dialog', { name: 'Cancelar o simulado?' });
+    await user.click(within(dialog).getByRole('button', { name: 'Voltar' }));
+    expect(screen.getByRole('region', { name: bannerName })).toBeInTheDocument();
+    expect(loadExam()).not.toBeNull();
+
+    await user.click(screen.getByRole('button', { name: 'Cancelar simulado' }));
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancelar simulado' }));
+    expect(screen.queryByRole('region', { name: bannerName })).not.toBeInTheDocument();
+    expect(loadExam()).toBeNull();
 });
 
 it('sem simulado salvo, não mostra o aviso', () => {

@@ -10,6 +10,13 @@ export interface LoginResponse {
     extra_themes?: string[];
 }
 
+export interface RegisterResponse {
+    mensagem?: string;
+    /** true quando a conta só é criada depois de confirmar o código enviado por email. */
+    verificacao_pendente?: boolean;
+    email?: string;
+}
+
 export interface Profile {
     id: number;
     nome: string;

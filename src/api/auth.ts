@@ -1,6 +1,6 @@
 import { ApiError, clearSession, request, STORAGE_KEYS } from './client';
 import { updatePresence } from './presence';
-import type { LoginResponse, Profile, ProfileUpdate, ProfileUpdateResponse } from './types';
+import type { LoginResponse, Profile, ProfileUpdate, ProfileUpdateResponse, RegisterResponse } from './types';
 
 function storeExtraThemes(themes: unknown): void {
     const list = Array.isArray(themes) ? themes.filter(item => typeof item === 'string') : [];
@@ -24,8 +24,26 @@ export async function login(email: string, senha: string): Promise<LoginResponse
     return data;
 }
 
-export async function register(nome: string, email: string, senha: string): Promise<void> {
-    await request('/api/cadastro', { method: 'POST', json: { nome, email, senha } });
+/**
+ * Primeira etapa do cadastro: o servidor guarda os dados e manda um código por email.
+ * `verificacao_pendente` só vem do backend com confirmação por código; sem ele, a
+ * conta já foi criada (versão antiga) e basta entrar.
+ */
+export async function register(nome: string, email: string, senha: string): Promise<RegisterResponse> {
+    const data = await request<RegisterResponse | null>('/api/cadastro', { method: 'POST', json: { nome, email, senha } });
+    return data ?? {};
+}
+
+/** Segunda etapa: confere o código, cria a conta e já deixa o aluno logado. */
+export async function confirmRegistration(email: string, codigo: string): Promise<LoginResponse> {
+    const data = await request<LoginResponse>('/api/cadastro/confirmar', { method: 'POST', json: { email, codigo } });
+    storeLogin(data);
+    await updatePresence().catch(() => undefined);
+    return data;
+}
+
+export async function resendRegistrationCode(email: string): Promise<{ mensagem?: string }> {
+    return request('/api/cadastro/reenviar', { method: 'POST', json: { email } });
 }
 
 export function logout(): void {
