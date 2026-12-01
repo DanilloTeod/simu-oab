@@ -1,0 +1,85 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    overflow-y: auto;
+    background: rgba(8, 12, 20, 0.55);
+    animation: fade 120ms ease-out;
+}
+
+.dialog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: min(520px, 100%);
+    padding: var(--space-5);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-xl);
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    box-shadow: var(--shadow-pop);
+}
+
+.title {
+    font-size: 20px;
+}
+
+.description {
+    margin-top: calc(-1 * var(--space-2));
+    color: var(--theme-muted);
+    font-size: 14px;
+}
+
+.textarea {
+    min-height: 120px;
+    padding: 12px 14px;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+.privacy {
+    color: var(--theme-muted);
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}
+
+/* Botão "Reportar erro" ao lado de "Marcar para revisar" na prova. */
+.reportButton {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--touch);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--theme-muted);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.reportButton:hover {
+    background: var(--theme-soft);
+    color: var(--theme-text);
+}
+
+@media (max-width: 599px) {
+    .reportLabel {
+        display: none;
+    }
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+}
