@@ -146,6 +146,7 @@ export default function Exam() {
             onToggleMark={() => dispatch({ type: 'toggleMark' })}
             onPrev={() => dispatch({ type: 'prev' })}
             onNext={() => dispatch({ type: 'next' })}
+            onFinish={askFinish}
         />
     );
     const focusToggle = (

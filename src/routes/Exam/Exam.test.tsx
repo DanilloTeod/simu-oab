@@ -76,7 +76,7 @@ it('finalizar com questões em branco avisa quantas são', async () => {
     await user.click(screen.getByRole('radio', { name: /^A/ }));
     for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Próxima' }));
     await user.click(screen.getByRole('radio', { name: /^A/ }));
-    await user.click(screen.getByRole('button', { name: 'Finalizar prova' }));
+    await user.click(within(screen.getAllByRole('banner')[0]).getByRole('button', { name: 'Finalizar prova' }));
 
     expect(screen.getByRole('dialog')).toHaveTextContent('Você deixou 4 questões em branco. Elas contam como erro. Finalizar mesmo assim?');
 });
@@ -89,7 +89,11 @@ it('finalizar sem questões em branco só pede confirmação e vai para o result
         await user.click(screen.getByRole('radio', { name: /^A/ }));
         if (i < QUESTIONS.length - 1) await user.click(screen.getByRole('button', { name: 'Próxima' }));
     }
-    await user.click(screen.getByRole('button', { name: 'Finalizar prova' }));
+    // Na última questão, "Próxima" vira "Finalizar prova" (além do botão do topo).
+    expect(screen.queryByRole('button', { name: 'Próxima' })).toBeNull();
+    const finishButtons = screen.getAllByRole('button', { name: 'Finalizar prova' });
+    expect(finishButtons).toHaveLength(2);
+    await user.click(within(screen.getByRole('article')).getByRole('button', { name: 'Finalizar prova' }));
     expect(screen.getByRole('dialog')).toHaveTextContent('Finalizar a prova?');
     await user.click(screen.getByRole('button', { name: 'Finalizar' }));
 
