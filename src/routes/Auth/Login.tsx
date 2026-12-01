@@ -6,19 +6,20 @@ import { useToast } from '@/components/Toast/ToastProvider';
 import { useAuth } from '@/features/auth/AuthContext';
 import styles from './Auth.module.css';
 import { AuthCard, FormAlert } from './AuthCard';
+import { GoogleButton } from './GoogleButton';
 import { safeNext, useFormErrors } from './formError';
 
 const FIELDS = ['email' as const, 'senha' as const];
 
 export default function Login() {
-    const { login } = useAuth();
+    const { login, syncFromStorage } = useAuth();
     const notify = useToast();
     const navigate = useNavigate();
     const [params] = useSearchParams();
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
     const [loading, setLoading] = useState(false);
-    const { errors, showError, clearErrors } = useFormErrors(FIELDS);
+    const { errors, setErrors, showError, clearErrors } = useFormErrors(FIELDS);
     const next = params.get('next');
 
     const submit = async (event: FormEvent) => {
@@ -33,6 +34,19 @@ export default function Login() {
             showError(error);
             setLoading(false);
         }
+    };
+
+    const googleSuccess = () => {
+        syncFromStorage();
+        notify('Bem-vindo!', 'success');
+        navigate(safeNext(next), { replace: true });
+    };
+
+    const googleError = (error: unknown) => {
+        const message = error instanceof Error && error.message
+            ? error.message
+            : 'Não foi possível entrar com o Google. Tente novamente.';
+        setErrors({ form: message });
     };
 
     const registerLink = next ? `/cadastro?next=${encodeURIComponent(next)}` : '/cadastro';
@@ -54,6 +68,7 @@ export default function Login() {
                     value={senha} onChange={event => setSenha(event.target.value)} error={errors.senha} />
                 <Button type="submit" size="lg" block loading={loading} loadingLabel="Entrando...">Entrar</Button>
             </form>
+            <GoogleButton onSuccess={googleSuccess} onError={googleError} />
         </AuthCard>
     );
 }
