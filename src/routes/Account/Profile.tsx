@@ -5,109 +5,132 @@ import { Button } from '@/components/Button/Button';
 import { TextField } from '@/components/TextField/TextField';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { useAuth } from '@/features/auth/AuthContext';
-import { useTheme } from '@/features/themes/ThemeContext';
 import { ShowPasswords } from '@/routes/Auth/AuthCard';
 import { useFormErrors } from '@/routes/Auth/formError';
 import styles from './Account.module.css';
-import { NotificationSettings } from './NotificationSettings';
-import { PanelHeading, SectionError, SectionLoading } from './SectionStatus';
+import { SectionError, SectionLoading } from './SectionStatus';
+import { SettingsGroup } from './SettingsGroup';
 import { useSection } from './useSection';
 
-const FIELDS = ['nome' as const, 'email' as const, 'senhaAtual' as const, 'senha' as const];
+const NAME_FIELDS = ['nome' as const];
+const EMAIL_FIELDS = ['email' as const, 'senhaAtual' as const, 'senha' as const];
 
-function ProfileForm({ profile }: { profile: ProfileData }) {
+/** Trocar o nome não pede senha: não muda o acesso à conta. */
+function NameForm({ initial }: { initial: string }) {
     const notify = useToast();
     const { syncFromStorage } = useAuth();
-    const [nome, setNome] = useState(profile.nome);
-    const [email, setEmail] = useState(profile.email);
-    const [senhaAtual, setSenhaAtual] = useState('');
-    const [show, setShow] = useState(false);
+    const [saved, setSaved] = useState(initial);
+    const [nome, setNome] = useState(initial);
     const [loading, setLoading] = useState(false);
-    const { errors, showError, clearErrors } = useFormErrors(FIELDS);
+    const { errors, showError, clearErrors } = useFormErrors(NAME_FIELDS);
+    const changed = nome.trim() !== '' && nome.trim() !== saved;
 
     const submit = async (event: FormEvent) => {
         event.preventDefault();
+        if (!changed) return;
         clearErrors();
         setLoading(true);
         try {
-            await updateProfile({ nome: nome.trim(), email: email.trim(), senha_atual: senhaAtual });
-            notify('Seus dados foram atualizados.', 'success');
-            setSenhaAtual('');
+            const data = await updateProfile({ nome: nome.trim() });
+            const next = data.estudante?.nome ?? nome.trim();
+            setSaved(next);
+            setNome(next);
             syncFromStorage();
+            notify('Nome atualizado.', 'success');
         } catch (error) {
-            showError(error, 'Não foi possível atualizar sua conta.');
+            showError(error, 'Não foi possível atualizar o nome.');
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <form className={styles.form} onSubmit={submit} onInput={clearErrors}>
-            <TextField label="Nome" maxLength={120} autoComplete="name" required value={nome} onChange={event => setNome(event.target.value)} error={errors.nome} />
-            <TextField label="E-mail" type="email" maxLength={150} autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} error={errors.email} />
-            <TextField label="Senha atual" type={show ? 'text' : 'password'} autoComplete="current-password" required
-                value={senhaAtual} onChange={event => setSenhaAtual(event.target.value)} error={errors.senhaAtual ?? errors.senha} />
-            {errors.form && <p className={styles.formError} role="alert">{errors.form}</p>}
-            <ShowPasswords checked={show} onChange={setShow} />
-            <Button type="submit" loading={loading} loadingLabel="Salvando...">Salvar alterações</Button>
+        <form className={styles.inlineForm} onSubmit={submit} onInput={clearErrors}>
+            <TextField label="Nome" maxLength={120} autoComplete="name" required value={nome}
+                onChange={event => setNome(event.target.value)} error={errors.nome} />
+            <div className={styles.formActions}>
+                {changed && <Button variant="ghost" onClick={() => { setNome(saved); clearErrors(); }}>Cancelar</Button>}
+                <Button type="submit" disabled={!changed} loading={loading} loadingLabel="Salvando...">Salvar nome</Button>
+            </div>
         </form>
     );
 }
 
-function ThemeChooser() {
-    const { theme, available, setTheme, font, fonts, setFont } = useTheme();
+/** Trocar o e-mail muda o login, então pede a senha atual (só quando o e-mail mudou). */
+function EmailForm({ initial }: { initial: string }) {
+    const notify = useToast();
+    const { syncFromStorage } = useAuth();
+    const [saved, setSaved] = useState(initial);
+    const [email, setEmail] = useState(initial);
+    const [senhaAtual, setSenhaAtual] = useState('');
+    const [show, setShow] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const { errors, showError, clearErrors } = useFormErrors(EMAIL_FIELDS);
+    const changed = email.trim() !== '' && email.trim().toLowerCase() !== saved.toLowerCase();
+
+    const cancel = () => {
+        setEmail(saved);
+        setSenhaAtual('');
+        clearErrors();
+    };
+
+    const submit = async (event: FormEvent) => {
+        event.preventDefault();
+        if (!changed) return;
+        clearErrors();
+        setLoading(true);
+        try {
+            const data = await updateProfile({ email: email.trim(), senha_atual: senhaAtual });
+            const next = data.estudante?.email ?? email.trim().toLowerCase();
+            setSaved(next);
+            setEmail(next);
+            setSenhaAtual('');
+            syncFromStorage();
+            notify('E-mail atualizado.', 'success');
+        } catch (error) {
+            showError(error, 'Não foi possível atualizar o e-mail.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
-        <section className={styles.block} aria-labelledby="theme-title">
-            <h3 id="theme-title" className={styles.blockTitle}>Tema do site</h3>
-            <div className={styles.themes} role="radiogroup" aria-labelledby="theme-title">
-                {available.map(item => (
-                    <button
-                        key={item.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={theme === item.id}
-                        className={`${styles.themeOption} ${theme === item.id ? styles.themeActive : ''}`}
-                        onClick={() => setTheme(item.id)}
-                    >
-                        <span
-                            className={styles.themeSwatch}
-                            style={{ background: `linear-gradient(135deg, ${item.swatch[0]} 50%, ${item.swatch[1]} 50%)` }}
-                            aria-hidden="true"
-                        />
-                        {item.label}
-                    </button>
-                ))}
+        <form className={styles.inlineForm} onSubmit={submit} onInput={clearErrors}>
+            <TextField label="E-mail" type="email" maxLength={150} autoComplete="email" required value={email}
+                onChange={event => setEmail(event.target.value)} error={errors.email} />
+            {changed && (
+                <div className={styles.confirmBox}>
+                    <TextField label="Senha atual" type={show ? 'text' : 'password'} autoComplete="current-password" required
+                        hint="Para trocar o e-mail de acesso, confirme sua senha. Entrou com o Google? Crie uma senha em “Esqueci minha senha” na tela de login."
+                        value={senhaAtual} onChange={event => setSenhaAtual(event.target.value)} error={errors.senhaAtual ?? errors.senha} />
+                    <ShowPasswords checked={show} onChange={setShow} />
+                </div>
+            )}
+            {errors.form && <p className={styles.formError} role="alert">{errors.form}</p>}
+            <div className={styles.formActions}>
+                {changed && <Button variant="ghost" onClick={cancel}>Cancelar</Button>}
+                <Button type="submit" disabled={!changed} loading={loading} loadingLabel="Salvando...">Salvar e-mail</Button>
             </div>
-            <h3 id="font-title" className={styles.blockTitle}>Fonte do texto</h3>
-            <div className={styles.themes} role="radiogroup" aria-labelledby="font-title">
-                {fonts.map(item => (
-                    <button
-                        key={item.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={font === item.id}
-                        className={`${styles.themeOption} ${font === item.id ? styles.themeActive : ''}`}
-                        onClick={() => setFont(item.id)}
-                    >
-                        <span className={styles.fontSample} style={{ fontFamily: item.sample }} aria-hidden="true">Aa</span>
-                        <span style={{ fontFamily: item.sample }}>{item.label}</span>
-                    </button>
-                ))}
-            </div>
-        </section>
+        </form>
+    );
+}
+
+function ProfileForms({ profile }: { profile: ProfileData }) {
+    return (
+        <>
+            <SettingsGroup id="name-title" title="Nome" description="É como você aparece no menu e no site. Pode trocar quando quiser, sem senha.">
+                <NameForm initial={profile.nome} />
+            </SettingsGroup>
+            <SettingsGroup id="email-title" title="E-mail" description="Usado para entrar e para recuperar a senha.">
+                <EmailForm initial={profile.email} />
+            </SettingsGroup>
+        </>
     );
 }
 
 export default function Profile() {
     const [state, retry] = useSection(getProfile);
-    return (
-        <>
-            <PanelHeading title="Dados da conta" subtitle="Para salvar alterações, confirme sua senha atual." />
-            {state.status === 'loading' && <SectionLoading text="Carregando seus dados..." />}
-            {state.status === 'error' && <SectionError message={state.message} onRetry={retry} />}
-            {state.status === 'ready' && <ProfileForm profile={state.data} />}
-            <ThemeChooser />
-            <NotificationSettings />
-        </>
-    );
+    if (state.status === 'loading') return <SectionLoading text="Carregando seus dados..." />;
+    if (state.status === 'error') return <SectionError message={state.message} onRetry={retry} />;
+    return <ProfileForms profile={state.data} />;
 }

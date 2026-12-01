@@ -4,6 +4,7 @@ import { AppLayout } from '@/components/AppLayout/AppLayout';
 import AccountLayout from './Account/AccountLayout';
 import History from './Account/History';
 import Password from './Account/Password';
+import Preferences from './Account/Preferences';
 import Profile from './Account/Profile';
 import Stats from './Account/Stats';
 import Admin from './Admin/Admin';
@@ -45,6 +46,7 @@ export function AppRoutes() {
                     <Route path="estatisticas" element={<Stats />} />
                     <Route path="historico" element={<History />} />
                     <Route path="perfil" element={<Profile />} />
+                    <Route path="preferencias" element={<Preferences />} />
                     <Route path="senha" element={<Password />} />
                 </Route>
                 <Route path="admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
