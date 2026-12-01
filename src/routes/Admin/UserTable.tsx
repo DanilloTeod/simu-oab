@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
-import { deleteUser, editUser, setAdmin } from '@/api/admin';
+import { deleteUser, editUser, setAdmin, type DeleteSimulationsChoice } from '@/api/admin';
 import { loadEditionQuestions } from '@/api/questions';
 import type { AdminDashboard, HistoryItem } from '@/api/types';
 import { Button } from '@/components/Button/Button';
-import { useConfirm } from '@/components/ConfirmDialog/ConfirmProvider';
 import { QuestionReview } from '@/components/QuestionReview/QuestionReview';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { getSubjectLabel } from '@/features/exam/exam';
 import { formatDate } from '@/routes/Account/format';
 import type { Question } from '@/types/question';
 import styles from './Admin.module.css';
+import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { ThemeGrants } from './ThemeGrants';
 import { UserForm } from './UserForm';
 
@@ -20,7 +20,7 @@ function subjectsOf(run: HistoryItem): string {
     return subjects.length ? subjects.map(getSubjectLabel).join(' · ') : 'Matéria não identificada';
 }
 
-function Simulation({ run }: { run: HistoryItem }) {
+export function Simulation({ run }: { run: HistoryItem }) {
     const [open, setOpen] = useState(false);
     const [questions, setQuestions] = useState<Question[] | null>(null);
 
@@ -57,22 +57,13 @@ function Simulation({ run }: { run: HistoryItem }) {
 }
 
 function StudentRow({ student, onChanged }: { student: Student; onChanged(): void }) {
-    const confirm = useConfirm();
     const notify = useToast();
     const [open, setOpen] = useState(false);
     const [editing, setEditing] = useState(false);
     const [busy, setBusy] = useState<'role' | 'delete' | null>(null);
+    const [askingDelete, setAskingDelete] = useState(false);
 
-    const run = async (action: 'role' | 'delete') => {
-        if (action === 'delete') {
-            const ok = await confirm({
-                title: `Excluir a conta de ${student.name}?`,
-                message: 'Os dados pessoais serão removidos. Os simulados serão mantidos anonimizados, e a conta não poderá mais entrar.',
-                confirmLabel: 'Excluir conta',
-                danger: true,
-            });
-            if (!ok) return;
-        }
+    const run = async (action: 'role' | 'delete', simulations?: DeleteSimulationsChoice) => {
         setBusy(action);
         try {
             if (action === 'role') {
@@ -80,8 +71,13 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
                 await setAdmin(student.id, isAdmin);
                 notify(isAdmin ? 'Permissão de administrador concedida.' : 'Permissão de administrador removida.', 'success');
             } else {
-                await deleteUser(student.id);
-                notify('Conta excluída e dados pessoais anonimizados.', 'success');
+                await deleteUser(student.id, simulations ?? 'manter');
+                notify(
+                    simulations === 'apagar'
+                        ? 'Conta e simulados excluídos.'
+                        : `Conta excluída. Os simulados ficaram como userdeleted${student.id}.`,
+                    'success',
+                );
             }
             onChanged();
         } catch (error) {
@@ -112,8 +108,19 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
                             {student.is_admin ? 'Remover administrador' : 'Tornar administrador'}
                         </Button>
                         <Button variant="secondary" aria-expanded={editing} onClick={() => setEditing(value => !value)}>Editar conta</Button>
-                        <Button variant="danger" loading={busy === 'delete'} loadingLabel="Excluindo..." onClick={() => run('delete')}>Excluir conta</Button>
+                        <Button variant="danger" loading={busy === 'delete'} loadingLabel="Excluindo..." onClick={() => setAskingDelete(true)}>Excluir conta</Button>
                     </div>
+                    {askingDelete && (
+                        <DeleteAccountDialog
+                            studentId={student.id}
+                            studentName={student.name}
+                            simulationCount={student.simulations.length}
+                            onFinish={choice => {
+                                setAskingDelete(false);
+                                if (choice) run('delete', choice);
+                            }}
+                        />
+                    )}
                     {editing && (
                         <UserForm
                             mode="edit"
@@ -162,6 +169,46 @@ export function UserTable({ students, onChanged }: { students: Student[]; onChan
                     {students.map(student => <StudentRow key={student.id} student={student} onChanged={onChanged} />)}
                 </ul>
             )}
+        </section>
+    );
+}
+
+type DeletedStudent = NonNullable<AdminDashboard['deleted_students']>[number];
+
+function DeletedRow({ account }: { account: DeletedStudent }) {
+    const [open, setOpen] = useState(false);
+    return (
+        <li className={styles.student}>
+            <button type="button" className={styles.studentSummary} aria-expanded={open} onClick={() => setOpen(value => !value)}>
+                <span className={styles.identity}>
+                    <strong>{account.name}</strong>
+                    <span className={styles.badges}><span className={styles.badge}>Conta excluída</span></span>
+                </span>
+                <span className={styles.count}>{account.simulations.length} simulados</span>
+            </button>
+            {open && (
+                <div className={styles.studentContent}>
+                    <ul className={styles.simulations}>
+                        {account.simulations.map(simulation => <Simulation key={simulation.id} run={simulation} />)}
+                    </ul>
+                </div>
+            )}
+        </li>
+    );
+}
+
+/** Contas excluídas cujos simulados foram mantidos (só leitura). */
+export function DeletedAccounts({ accounts }: { accounts: DeletedStudent[] }) {
+    if (accounts.length === 0) return null;
+    return (
+        <section className={styles.section} aria-labelledby="admin-deleted-title">
+            <div className={styles.sectionHeading}>
+                <h2 id="admin-deleted-title" className={styles.sectionTitle}>Contas excluídas</h2>
+                <span className={styles.muted}>Simulados mantidos sem dados pessoais</span>
+            </div>
+            <ul className={styles.students}>
+                {accounts.map(account => <DeletedRow key={account.id} account={account} />)}
+            </ul>
         </section>
     );
 }

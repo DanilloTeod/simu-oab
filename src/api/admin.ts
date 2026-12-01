@@ -21,8 +21,11 @@ export async function editUser(id: number, user: Partial<AdminUserInput>): Promi
     return request(`/api/admin/users/${encodeURIComponent(id)}`, { method: 'PATCH', auth: true, json: user });
 }
 
-export async function deleteUser(id: number): Promise<{ mensagem?: string }> {
-    return request(`/api/admin/users/${encodeURIComponent(id)}`, { method: 'DELETE', auth: true });
+/** manter: os simulados ficam com o apelido userdeleted<id>; apagar: vão junto com a conta. */
+export type DeleteSimulationsChoice = 'manter' | 'apagar';
+
+export async function deleteUser(id: number, simulations: DeleteSimulationsChoice): Promise<{ mensagem?: string }> {
+    return request(`/api/admin/users/${encodeURIComponent(id)}?simulados=${simulations}`, { method: 'DELETE', auth: true });
 }
 
 export async function setExtraThemes(id: number, themes: string[]): Promise<{ mensagem?: string; extra_themes: string[] }> {
