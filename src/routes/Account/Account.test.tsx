@@ -98,7 +98,8 @@ it('Estatísticas mostra o acerto por matéria e o gráfico', async () => {
     } as StatsResponse);
     renderWithProviders(<Stats />);
 
-    expect(await screen.findByText('60%')).toBeInTheDocument();
+    const tileLabel = await screen.findByText('taxa de acerto geral');
+    expect(tileLabel.previousElementSibling).toHaveTextContent('60%');
     expect(screen.getByRole('img', { name: /Direito Penal: 40% de acertos/ })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /Evolução do percentual de acertos/ })).toBeInTheDocument();
 });
@@ -112,6 +113,22 @@ it('o gráfico de evolução desenha um ponto por simulado', () => {
     const svg = screen.getByRole('img', { name: /Evolução do percentual de acertos/ });
     expect(svg.tagName.toLowerCase()).toBe('svg');
     expect(svg.querySelectorAll('circle')).toHaveLength(3);
+});
+
+it('o gráfico de evolução resume os simulados e mostra a dica pelo teclado', async () => {
+    const user = userEvent.setup();
+    render(<EvolutionChart points={[
+        { percentage: 40, label: 'Simulado 1', edition: '45º Exame', date: '1 de novembro' },
+        { percentage: 70, label: 'Simulado 2', edition: '46º Exame', date: '10 de novembro' },
+    ]} />);
+    expect(screen.getByText('Média').nextElementSibling).toHaveTextContent('55%');
+    expect(screen.getByText('Último').nextElementSibling).toHaveTextContent('+30 p.p.');
+
+    await user.tab();
+    expect(screen.getByText('46º Exame')).toBeInTheDocument();
+    await user.keyboard('{ArrowLeft}');
+    expect(screen.getByText('45º Exame')).toBeInTheDocument();
+    expect(screen.queryByText('46º Exame')).not.toBeInTheDocument();
 });
 
 const PROFILE = { id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false };

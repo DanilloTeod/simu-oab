@@ -9,6 +9,14 @@ export function formatDate(value: string | null | undefined): string {
     return date.toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'short' });
 }
 
+/** Data curta para dicas de gráfico, ex.: "25 de out. de 2026, 14:30". */
+export function formatShortDate(value: string | null | undefined): string {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    return date.toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' });
+}
+
 export const formatNumber = (value: unknown) => Number(value || 0).toLocaleString('pt-BR');
 
 /** Edição de uma resposta do histórico: a própria, quando o simulado mistura edições. */

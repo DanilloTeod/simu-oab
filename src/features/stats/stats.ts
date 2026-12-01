@@ -55,7 +55,21 @@ export function accuracyLevel(accuracy: number): AccuracyLevel {
 
 export interface ChartPointInput {
     percentage: number;
+    /** Texto completo do ponto (leitores de tela). */
     label: string;
+    /** Linha secundária da dica (ex.: "45º Exame"). */
+    edition?: string;
+    /** Data já formatada para a dica. */
+    date?: string;
+}
+
+export interface ChartPoint {
+    x: number;
+    y: number;
+    label: string;
+    percentage: number;
+    passed: boolean;
+    showAxisLabel: boolean;
 }
 
 export interface ChartGeometry {
@@ -64,13 +78,24 @@ export interface ChartGeometry {
     margin: { top: number; right: number; bottom: number; left: number };
     ticks: { value: number; y: number }[];
     passY: number;
-    points: { x: number; y: number; label: string; percentage: number; showAxisLabel: boolean }[];
+    baseY: number;
+    points: ChartPoint[];
+    /** Curva suave que passa por todos os pontos (atributo `d` de um <path>). */
+    linePath: string;
+    /** Mesma curva fechada até o eixo de 0%, para a área com gradiente. */
+    areaPath: string;
 }
 
-// Coordenadas do gráfico de linhas de evolução; o SVG é desenhado pelo componente EvolutionChart.
-export function evolutionChartGeometry(points: ChartPointInput[]): ChartGeometry {
-    const width = 640;
-    const height = 280;
+export interface ChartSize {
+    width?: number;
+    height?: number;
+}
+
+// Coordenadas do gráfico de evolução; o SVG é desenhado pelo componente EvolutionChart.
+// `size` vem da largura real do gráfico na tela, para o texto não encolher no celular.
+export function evolutionChartGeometry(points: ChartPointInput[], size: ChartSize = {}): ChartGeometry {
+    const width = Math.max(240, Math.round(size.width ?? 640));
+    const height = Math.max(160, Math.round(size.height ?? 280));
     const margin = { top: 16, right: 20, bottom: 36, left: 44 };
     const innerWidth = width - margin.left - margin.right;
     const innerHeight = height - margin.top - margin.bottom;
@@ -78,7 +103,25 @@ export function evolutionChartGeometry(points: ChartPointInput[]): ChartGeometry
         + (points.length === 1 ? innerWidth / 2 : (innerWidth * index) / (points.length - 1));
     const y = (percentage: number) =>
         margin.top + innerHeight * (1 - Math.min(100, Math.max(0, percentage)) / 100);
-    const step = Math.ceil(points.length / 8);
+    // Rótulos do eixo horizontal com pelo menos ~44px entre eles.
+    const maxLabels = Math.max(2, Math.floor(innerWidth / 44));
+    const step = Math.ceil(points.length / maxLabels);
+    const baseY = y(0);
+
+    const chartPoints = points.map((point, index) => ({
+        x: x(index),
+        y: y(point.percentage),
+        label: point.label,
+        percentage: point.percentage,
+        passed: point.percentage >= PASSING_PERCENTAGE,
+        showAxisLabel: index === points.length - 1
+            ? true
+            : index % step === 0 && (points.length - 1 - index) >= step / 2,
+    }));
+    const linePath = smoothPath(chartPoints);
+    const areaPath = chartPoints.length > 1
+        ? `${linePath} L${fmt(chartPoints[chartPoints.length - 1].x)},${fmt(baseY)} L${fmt(chartPoints[0].x)},${fmt(baseY)} Z`
+        : '';
 
     return {
         width,
@@ -86,12 +129,73 @@ export function evolutionChartGeometry(points: ChartPointInput[]): ChartGeometry
         margin,
         ticks: [0, 25, 50, 75, 100].map(value => ({ value, y: y(value) })),
         passY: y(PASSING_PERCENTAGE),
-        points: points.map((point, index) => ({
-            x: x(index),
-            y: y(point.percentage),
-            label: point.label,
-            percentage: point.percentage,
-            showAxisLabel: index === 0 || index === points.length - 1 || index % step === 0,
-        })),
+        baseY,
+        points: chartPoints,
+        linePath,
+        areaPath,
+    };
+}
+
+const fmt = (value: number) => (Math.round(value * 10) / 10).toString();
+
+/**
+ * Curva monotônica (Fritsch–Carlson): suave, mas nunca passa acima de 100% nem abaixo de 0%
+ * entre dois pontos, ao contrário de uma curva de Bézier comum.
+ */
+export function smoothPath(points: { x: number; y: number }[]): string {
+    const n = points.length;
+    if (n === 0) return '';
+    if (n === 1) return `M${fmt(points[0].x)},${fmt(points[0].y)}`;
+
+    const dx: number[] = [];
+    const slope: number[] = [];
+    for (let i = 0; i < n - 1; i++) {
+        dx.push(points[i + 1].x - points[i].x);
+        slope.push((points[i + 1].y - points[i].y) / (dx[i] || 1));
+    }
+    const tangent: number[] = [slope[0]];
+    for (let i = 1; i < n - 1; i++) {
+        tangent.push(slope[i - 1] * slope[i] <= 0 ? 0 : (slope[i - 1] + slope[i]) / 2);
+    }
+    tangent.push(slope[n - 2]);
+    for (let i = 0; i < n - 1; i++) {
+        if (slope[i] === 0) {
+            tangent[i] = 0;
+            tangent[i + 1] = 0;
+            continue;
+        }
+        const a = tangent[i] / slope[i];
+        const b = tangent[i + 1] / slope[i];
+        const h = a * a + b * b;
+        if (h > 9) {
+            const t = 3 / Math.sqrt(h);
+            tangent[i] = t * a * slope[i];
+            tangent[i + 1] = t * b * slope[i];
+        }
+    }
+
+    let d = `M${fmt(points[0].x)},${fmt(points[0].y)}`;
+    for (let i = 0; i < n - 1; i++) {
+        const third = dx[i] / 3;
+        d += ` C${fmt(points[i].x + third)},${fmt(points[i].y + tangent[i] * third)}`
+            + ` ${fmt(points[i + 1].x - third)},${fmt(points[i + 1].y - tangent[i + 1] * third)}`
+            + ` ${fmt(points[i + 1].x)},${fmt(points[i + 1].y)}`;
+    }
+    return d;
+}
+
+/** Resumo mostrado acima do gráfico. */
+export function evolutionSummary(points: ChartPointInput[]) {
+    if (!points.length) return null;
+    const values = points.map(point => Number(point.percentage) || 0);
+    const last = values[values.length - 1];
+    const previous = values.length > 1 ? values[values.length - 2] : null;
+    return {
+        last,
+        change: previous === null ? null : Math.round((last - previous) * 10) / 10,
+        average: Math.round((10 * values.reduce((sum, value) => sum + value, 0)) / values.length) / 10,
+        best: Math.max(...values),
+        passed: values.filter(value => value >= PASSING_PERCENTAGE).length,
+        total: values.length,
     };
 }

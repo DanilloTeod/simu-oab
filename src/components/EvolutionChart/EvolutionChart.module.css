@@ -1,62 +1,285 @@
 .figure {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Resumo acima do gráfico */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.stat {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-soft);
+  min-width: 0;
+}
+
+.stat dt {
+  font-size: 12px;
+  color: var(--theme-muted);
+}
+
+.stat dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-text);
+}
+
+.stat dd small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--theme-muted);
+}
+
+.stat dd .up,
+.stat dd .down {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.up {
+  color: var(--theme-success-text);
+}
+
+.down {
+  color: var(--theme-danger-text);
+}
+
+@media (max-width: 560px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Área do gráfico */
+.plot {
+  position: relative;
+  border-radius: var(--radius-md);
+  outline: none;
+  touch-action: pan-y;
+}
+
+.plot:focus-visible {
+  box-shadow: 0 0 0 2px var(--theme-accent);
 }
 
 .chart {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 
 .grid {
   stroke: var(--theme-border);
   stroke-width: 1;
+  stroke-dasharray: 2 4;
 }
 
-.axis {
+.baseline {
+  stroke: var(--theme-border);
+  stroke-width: 1;
+}
+
+.axis,
+.axisPass {
   fill: var(--theme-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.axisPass {
+  fill: var(--theme-warning-text);
+  font-weight: 600;
+}
+
+.passZone {
+  fill: var(--theme-success-text);
+  opacity: 0.05;
 }
 
 .pass {
   stroke: var(--theme-warning-text);
   stroke-width: 1.5;
   stroke-dasharray: 6 5;
+  opacity: 0.85;
+}
+
+.areaTop {
+  stop-color: var(--theme-accent);
+  stop-opacity: 0.3;
+}
+
+.areaBottom {
+  stop-color: var(--theme-accent);
+  stop-opacity: 0;
+}
+
+.area {
+  animation: fade 0.6s ease-out both;
 }
 
 .line {
   fill: none;
   stroke: var(--theme-accent);
   stroke-width: 2.5;
+  stroke-linecap: round;
   stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: draw 0.9s ease-out both;
+}
+
+.cursor {
+  stroke: var(--theme-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.7;
 }
 
 .dot {
-  fill: var(--theme-surface);
-  stroke: var(--theme-accent);
-  stroke-width: 2.5;
+  stroke: var(--theme-surface);
+  stroke-width: 2;
+  transition: r 0.15s ease;
+  animation: fade 0.5s ease-out 0.4s both;
 }
 
+.dotPass {
+  fill: var(--theme-success-text);
+  background: var(--theme-success-text);
+}
+
+.dotFail {
+  fill: var(--theme-danger-text);
+  background: var(--theme-danger-text);
+}
+
+.dotActive {
+  stroke-width: 3;
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area,
+  .line,
+  .dot {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Dica do ponto ativo */
+.tip {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 132px;
+  max-width: 220px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-sm);
+  background: var(--theme-surface);
+  box-shadow: var(--shadow-pop);
+  color: var(--theme-text);
+  font-size: 12px;
+  line-height: 1.35;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
+}
+
+.tip strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tipTitle,
+.tipDate {
+  color: var(--theme-muted);
+}
+
+.tipStart {
+  transform: translate(-16px, calc(-100% - 14px));
+}
+
+.tipEnd {
+  transform: translate(calc(-100% + 16px), calc(-100% - 14px));
+}
+
+.tipBelow {
+  transform: translate(-50%, 14px);
+}
+
+.tipBelow.tipStart {
+  transform: translate(-16px, 14px);
+}
+
+.tipBelow.tipEnd {
+  transform: translate(calc(-100% + 16px), 14px);
+}
+
+/* Legenda */
 .legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-top: var(--space-2);
+  gap: 6px 16px;
   font-size: 12px;
   color: var(--theme-muted);
 }
 
-.legendLine,
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
 .legendPass {
   display: inline-block;
   width: 18px;
   height: 0;
-  border-top: 2.5px solid var(--theme-accent);
+  border-top: 2px dashed var(--theme-warning-text);
 }
 
-.legendPass {
-  margin-left: var(--space-2);
-  border-top: 2px dashed var(--theme-warning-text);
+.legendHint {
+  margin-left: auto;
+}
+
+@media (max-width: 560px) {
+  .legendHint {
+    margin-left: 0;
+  }
 }

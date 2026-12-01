@@ -3,6 +3,8 @@ import { test } from 'vitest';
 import {
     accuracyLevel,
     evolutionChartGeometry,
+    evolutionSummary,
+    smoothPath,
     formatPercentage,
     mergeSubjects,
 } from './stats';
@@ -61,4 +63,31 @@ test('evolutionChartGeometry limita percentuais entre 0 e 100', () => {
     const chart = evolutionChartGeometry([{ percentage: 140, label: 'x' }, { percentage: -5, label: 'y' }]);
     assert.equal(chart.points[0].y, 16);
     assert.equal(chart.points[1].y, 280 - 36);
+});
+
+test('smoothPath passa por todos os pontos sem sair do intervalo', () => {
+    const points = [{ x: 0, y: 100 }, { x: 10, y: 0 }, { x: 20, y: 0 }, { x: 30, y: 100 }];
+    const d = smoothPath(points);
+    assert.ok(d.startsWith('M0,100'));
+    assert.ok(d.endsWith('30,100'));
+    const numbers = d.match(/-?[\d.]+/g)!.map(Number);
+    const ys = numbers.filter((_, index) => index % 2 === 1);
+    assert.ok(Math.min(...ys) >= 0 && Math.max(...ys) <= 100);
+});
+
+test('evolutionChartGeometry usa a largura da tela e fecha a área no 0%', () => {
+    const chart = evolutionChartGeometry([{ percentage: 40, label: 'a' }, { percentage: 80, label: 'b' }], { width: 360, height: 220 });
+    assert.equal(chart.width, 360);
+    assert.equal(chart.points[1].x, 360 - 20);
+    assert.ok(chart.areaPath.endsWith('Z'));
+    assert.deepEqual(chart.points.map(point => point.passed), [false, true]);
+});
+
+test('evolutionSummary calcula último, variação, média e aprovações', () => {
+    assert.equal(evolutionSummary([]), null);
+    assert.deepEqual(evolutionSummary([
+        { percentage: 40, label: 'a' },
+        { percentage: 60, label: 'b' },
+        { percentage: 50, label: 'c' },
+    ]), { last: 50, change: -10, average: 50, best: 60, passed: 2, total: 3 });
 });
