@@ -181,3 +181,18 @@ it('perfil deixa escolher a fonte do site', async () => {
     await user.click(within(group).getByRole('radio', { name: /Serifada/ }));
     expect(document.documentElement.dataset.font).toBe('serif');
 });
+
+it('perfil tem interruptor para desativar as notificações, salvo no navegador', async () => {
+    localStorage.removeItem('site_notifications');
+    vi.mocked(authApi.getProfile).mockResolvedValue({ id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false });
+    const user = userEvent.setup();
+    renderWithProviders(<Profile />);
+
+    const toggle = await screen.findByRole('switch', { name: /Notificações do site/ });
+    expect(toggle).toBeChecked();
+    await user.click(toggle);
+    expect(toggle).not.toBeChecked();
+    expect(localStorage.getItem('site_notifications')).toBe('off');
+    await user.click(toggle);
+    expect(localStorage.getItem('site_notifications')).toBeNull();
+});
