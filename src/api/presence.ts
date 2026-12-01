@@ -1,4 +1,5 @@
 import { request, STORAGE_KEYS } from './client';
+import { savePresencePing } from './presenceCache';
 
 function presenceSessionId(): string {
     let id = localStorage.getItem(STORAGE_KEYS.presenceSession);
@@ -20,5 +21,6 @@ export async function updatePresence(): Promise<number> {
     if (!Number.isInteger(data.online_total) || data.online_total < 0) {
         throw new Error('O servidor retornou uma contagem de estudantes online inválida.');
     }
+    savePresencePing({ at: Date.now(), total: data.online_total, loggedIn });
     return data.online_total;
 }

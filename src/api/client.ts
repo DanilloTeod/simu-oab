@@ -17,6 +17,7 @@ export const STORAGE_KEYS = {
     extraThemes: 'extra_themes',
     lastActivity: 'account_last_activity_at',
     presenceSession: 'presence_session_id',
+    presenceLastPing: 'presence_last_ping',
 } as const;
 
 const NETWORK_ERROR = 'Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.';
