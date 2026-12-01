@@ -1,7 +1,7 @@
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createUser, deleteUser, getAdminDashboard, setAdmin, setExtraThemes } from '@/api/admin';
+import { clearUserHistory, createUser, deleteUser, getAdminDashboard, setAdmin, setExtraThemes } from '@/api/admin';
 import type { AdminDashboard } from '@/api/types';
 import { renderWithProviders } from '@/test/renderApp';
 import Admin, { ADMIN_REFRESH_MS } from './Admin';
@@ -14,6 +14,7 @@ vi.mock('@/api/admin', () => ({
     setAdmin: vi.fn(async () => ({ is_admin: true })),
     editUser: vi.fn(async () => ({})),
     deleteUser: vi.fn(async () => ({})),
+    clearUserHistory: vi.fn(async () => ({ simulados_apagados: 0, revisoes_apagadas: 0 })),
     setExtraThemes: vi.fn(async (_id: number, themes: string[]) => ({ extra_themes: themes })),
 }));
 
@@ -64,6 +65,29 @@ it('excluir pergunta o destino dos simulados e mantém por padrão', async () =>
     await user.click(within(dialog).getByRole('button', { name: 'Excluir conta' }));
     expect(deleteUser).toHaveBeenCalledWith(5, 'manter');
     expect(await screen.findByText('Conta excluída. Os simulados ficaram como userdeleted5.')).toBeInTheDocument();
+});
+
+it('apagar histórico só libera depois de digitar o nome do aluno', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    await user.click(await screen.findByRole('button', { name: /Ana/ }));
+    await user.click(screen.getByRole('button', { name: 'Apagar histórico' }));
+    const dialog = screen.getByRole('dialog', { name: 'Apagar o histórico de Ana?' });
+    expect(dialog).toHaveTextContent('Não dá para desfazer.');
+    const confirm = within(dialog).getByRole('button', { name: 'Apagar histórico' });
+    expect(confirm).toBeDisabled();
+
+    const input = within(dialog).getByLabelText('Digite Ana para confirmar');
+    await user.type(input, 'An');
+    expect(confirm).toBeDisabled();
+    await user.type(input, 'a');
+    expect(confirm).toBeEnabled();
+    await user.click(confirm);
+
+    expect(clearUserHistory).toHaveBeenCalledWith(5);
+    expect(deleteUser).not.toHaveBeenCalled();
+    expect(await screen.findByText('Histórico de Ana apagado.')).toBeInTheDocument();
 });
 
 it('excluir com a opção de apagar os simulados', async () => {

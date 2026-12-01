@@ -28,6 +28,11 @@ export async function deleteUser(id: number, simulations: DeleteSimulationsChoic
     return request(`/api/admin/users/${encodeURIComponent(id)}?simulados=${simulations}`, { method: 'DELETE', auth: true });
 }
 
+/** Apaga de vez os simulados e as respostas do "revisar erros"; a conta continua. */
+export async function clearUserHistory(id: number): Promise<{ mensagem?: string; simulados_apagados: number; revisoes_apagadas: number }> {
+    return request(`/api/admin/users/${encodeURIComponent(id)}/history`, { method: 'DELETE', auth: true });
+}
+
 export async function setExtraThemes(id: number, themes: string[]): Promise<{ mensagem?: string; extra_themes: string[] }> {
     return request(`/api/admin/users/${encodeURIComponent(id)}/themes`, {
         method: 'PUT',

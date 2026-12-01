@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { deleteUser, editUser, setAdmin, type DeleteSimulationsChoice } from '@/api/admin';
+import { clearUserHistory, deleteUser, editUser, setAdmin, type DeleteSimulationsChoice } from '@/api/admin';
 import { loadEditions } from '@/api/questions';
 import type { AdminDashboard, HistoryItem } from '@/api/types';
 import { Button } from '@/components/Button/Button';
@@ -9,6 +9,7 @@ import { editionLabel, getSubjectLabel } from '@/features/exam/exam';
 import { answerEdition, findAnswerQuestion, formatDate, runEditions } from '@/routes/Account/format';
 import type { Question } from '@/types/question';
 import styles from './Admin.module.css';
+import { ClearHistoryDialog } from './ClearHistoryDialog';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { ThemeGrants } from './ThemeGrants';
 import { UserForm } from './UserForm';
@@ -60,16 +61,20 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
     const notify = useToast();
     const [open, setOpen] = useState(false);
     const [editing, setEditing] = useState(false);
-    const [busy, setBusy] = useState<'role' | 'delete' | null>(null);
+    const [busy, setBusy] = useState<'role' | 'delete' | 'history' | null>(null);
     const [askingDelete, setAskingDelete] = useState(false);
+    const [askingHistory, setAskingHistory] = useState(false);
 
-    const run = async (action: 'role' | 'delete', simulations?: DeleteSimulationsChoice) => {
+    const run = async (action: 'role' | 'delete' | 'history', simulations?: DeleteSimulationsChoice) => {
         setBusy(action);
         try {
             if (action === 'role') {
                 const isAdmin = !student.is_admin;
                 await setAdmin(student.id, isAdmin);
                 notify(isAdmin ? 'Permissão de administrador concedida.' : 'Permissão de administrador removida.', 'success');
+            } else if (action === 'history') {
+                await clearUserHistory(student.id);
+                notify(`Histórico de ${student.name} apagado.`, 'success');
             } else {
                 await deleteUser(student.id, simulations ?? 'manter');
                 notify(
@@ -108,8 +113,19 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
                             {student.is_admin ? 'Remover administrador' : 'Tornar administrador'}
                         </Button>
                         <Button variant="secondary" aria-expanded={editing} onClick={() => setEditing(value => !value)}>Editar conta</Button>
+                        <Button variant="danger" loading={busy === 'history'} loadingLabel="Apagando..." onClick={() => setAskingHistory(true)}>Apagar histórico</Button>
                         <Button variant="danger" loading={busy === 'delete'} loadingLabel="Excluindo..." onClick={() => setAskingDelete(true)}>Excluir conta</Button>
                     </div>
+                    {askingHistory && (
+                        <ClearHistoryDialog
+                            studentName={student.name}
+                            simulationCount={student.simulations.length}
+                            onFinish={confirmed => {
+                                setAskingHistory(false);
+                                if (confirmed) run('history');
+                            }}
+                        />
+                    )}
                     {askingDelete && (
                         <DeleteAccountDialog
                             studentId={student.id}

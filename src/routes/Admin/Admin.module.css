@@ -326,6 +326,10 @@
   flex: none;
 }
 
+.confirmForm {
+  margin-top: var(--space-4);
+}
+
 .deleteChoice > span {
   display: flex;
   flex-direction: column;
