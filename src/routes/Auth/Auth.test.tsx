@@ -15,6 +15,8 @@ vi.mock('@/api/auth', async importOriginal => ({
     ...(await importOriginal<typeof import('@/api/auth')>()),
     login: vi.fn(),
     register: vi.fn(),
+    confirmRegistration: vi.fn(),
+    resendRegistrationCode: vi.fn(),
     requestPasswordReset: vi.fn(),
     resetPassword: vi.fn(),
     getProfile: vi.fn(async () => ({ nome: 'Aluno', email: 'a@b.c' })),
@@ -101,6 +103,75 @@ it('cadastro com email repetido mostra o erro no campo de e-mail', async () => {
 
     expect(await screen.findByText('Este email já está cadastrado.')).toBeInTheDocument();
     expect(screen.getByLabelText('E-mail')).toHaveAccessibleDescription('Este email já está cadastrado.');
+});
+
+async function fillRegister(user: ReturnType<typeof userEvent.setup>) {
+    await user.type(screen.getByLabelText('Nome completo'), 'Aluno');
+    await user.type(screen.getByLabelText('E-mail'), 'Aluno@B.c');
+    await user.type(screen.getByLabelText('Senha'), 'segredo123');
+    await user.type(screen.getByLabelText('Confirmar senha'), 'segredo123');
+    await user.click(screen.getByRole('button', { name: 'Criar minha conta' }));
+}
+
+it('cadastro pede o código enviado por email e entra ao confirmar', async () => {
+    vi.mocked(authApi.register).mockResolvedValue({ verificacao_pendente: true, email: 'aluno@b.c' });
+    vi.mocked(authApi.confirmRegistration).mockImplementation(async () => {
+        localStorage.setItem('token_oab', 't');
+        localStorage.setItem('user_name', 'Aluno');
+        return {} as never;
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<><Register /><LocationDisplay /></>, { route: '/cadastro?next=%2Fconta%2Fhistorico' });
+
+    await fillRegister(user);
+
+    expect(await screen.findByRole('heading', { name: 'Confirme seu email' })).toBeInTheDocument();
+    expect(screen.getByText(/aluno@b\.c/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Reenviar código em \d+s/ })).toBeDisabled();
+
+    await user.type(screen.getByLabelText('Código de confirmação'), '123 456');
+    expect(screen.getByLabelText('Código de confirmação')).toHaveValue('123456');
+    await user.click(screen.getByRole('button', { name: 'Confirmar e entrar' }));
+
+    expect(authApi.confirmRegistration).toHaveBeenCalledWith('aluno@b.c', '123456');
+    expect(await screen.findByTestId('location')).toHaveTextContent('/conta/historico');
+});
+
+it('código errado mostra o erro do servidor no campo do código', async () => {
+    vi.mocked(authApi.register).mockResolvedValue({ verificacao_pendente: true, email: 'aluno@b.c' });
+    vi.mocked(authApi.confirmRegistration).mockRejectedValue(new ApiError('Código incorreto. Restam 4 tentativas.', 400));
+    const user = userEvent.setup();
+    renderWithProviders(<Register />, { route: '/cadastro' });
+
+    await fillRegister(user);
+    await user.type(await screen.findByLabelText('Código de confirmação'), '000000');
+    await user.click(screen.getByRole('button', { name: 'Confirmar e entrar' }));
+
+    expect(await screen.findByText('Código incorreto. Restam 4 tentativas.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Código de confirmação')).toHaveAccessibleDescription('Código incorreto. Restam 4 tentativas.');
+});
+
+it('"Corrigir meus dados" volta para o formulário preenchido', async () => {
+    vi.mocked(authApi.register).mockResolvedValue({ verificacao_pendente: true, email: 'aluno@b.c' });
+    const user = userEvent.setup();
+    renderWithProviders(<Register />, { route: '/cadastro' });
+
+    await fillRegister(user);
+    await user.click(await screen.findByRole('button', { name: 'Corrigir meus dados' }));
+
+    expect(screen.getByLabelText('Nome completo')).toHaveValue('Aluno');
+    expect(screen.getByLabelText('E-mail')).toHaveValue('Aluno@B.c');
+});
+
+it('backend antigo (sem código) continua mandando para o login', async () => {
+    vi.mocked(authApi.register).mockResolvedValue({ mensagem: 'Estudante cadastrado com sucesso!' });
+    const user = userEvent.setup();
+    renderWithProviders(<><Register /><LocationDisplay /></>, { route: '/cadastro' });
+
+    await fillRegister(user);
+
+    expect(await screen.findByTestId('location')).toHaveTextContent('/entrar');
+    expect(authApi.confirmRegistration).not.toHaveBeenCalled();
 });
 
 it('"Mostrar senhas" revela os campos de senha', async () => {

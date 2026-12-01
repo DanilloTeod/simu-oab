@@ -78,3 +78,10 @@
     padding: var(--space-5);
   }
 }
+
+.code input {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 24px;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
