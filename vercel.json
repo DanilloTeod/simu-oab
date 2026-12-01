@@ -50,7 +50,15 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|data/).*)",
+      "source": "/materias",
+      "destination": "/materias/index.html"
+    },
+    {
+      "source": "/materias/:slug",
+      "destination": "/materias/:slug/index.html"
+    },
+    {
+      "source": "/((?!assets/|data/|materias).*)",
       "destination": "/index.html"
     }
   ]

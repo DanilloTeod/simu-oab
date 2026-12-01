@@ -90,6 +90,16 @@ python scripts/gerar_gabaritos.py ../simu-oab/public/data
 
 Depois faça commit do arquivo gerado, `app/data/gabaritos.json`, no backend.
 
+## Google (SEO)
+
+O app é uma SPA, então o HTML que o Google baixa viria com o `<div id="app">` vazio. No build, o `seoPlugin` do [`vite.config.ts`](vite.config.ts) usa [`src/seo/staticPages.ts`](src/seo/staticPages.ts) para:
+
+- pôr o texto da tela inicial (modos e links das matérias) dentro do `<div id="app">`, trocado pelo React ao carregar;
+- gerar páginas estáticas em `/materias` e `/materias/<matéria>`, com a contagem por edição e as questões mais recentes com gabarito e comentário;
+- gerar o `sitemap.xml` com todas essas URLs.
+
+Tudo sai dos arquivos em `public/data`: uma edição nova entra nas páginas e no sitemap sozinha. O botão das páginas de matéria abre `/?modo=materia&materia=<chave>`, com a matéria já escolhida.
+
 ## Testes
 
 ```bash
