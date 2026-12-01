@@ -17,9 +17,10 @@ interface Props {
     onToggleMark(): void;
     onPrev(): void;
     onNext(): void;
+    onFinish(): void;
 }
 
-export function QuestionView({ state, onAnswer, onReveal, onToggleMark, onPrev, onNext }: Props) {
+export function QuestionView({ state, onAnswer, onReveal, onToggleMark, onPrev, onNext, onFinish }: Props) {
     const index = state.currentIndex;
     const question = state.questions[index];
     const revealed = state.revealed.includes(index);
@@ -70,9 +71,15 @@ export function QuestionView({ state, onAnswer, onReveal, onToggleMark, onPrev, 
                 <Button variant="secondary" onClick={onPrev} disabled={index === 0}>
                     <Icon name="chevron-left" size={16} /> Anterior
                 </Button>
-                <Button variant="primary" className={styles.nextButton} onClick={onNext} disabled={last} aria-label="Próxima">
-                    Próxima <Icon name="chevron-right" size={16} />
-                </Button>
+                {last ? (
+                    <Button variant="primary" className={styles.nextButton} onClick={onFinish} title="Finalizar prova (F)">
+                        Finalizar prova
+                    </Button>
+                ) : (
+                    <Button variant="primary" className={styles.nextButton} onClick={onNext} aria-label="Próxima">
+                        Próxima <Icon name="chevron-right" size={16} />
+                    </Button>
+                )}
             </div>
         </article>
     );
