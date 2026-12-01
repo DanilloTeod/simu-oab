@@ -6,6 +6,8 @@ export interface LoginResponse {
     estudante: { id: number; nome: string };
     is_admin: boolean;
     can_use_personal_theme: boolean;
+    /** Temas extras liberados para a conta (ids de src/features/themes). */
+    extra_themes?: string[];
 }
 
 export interface Profile {
@@ -14,6 +16,8 @@ export interface Profile {
     email: string;
     is_admin: boolean;
     can_use_personal_theme: boolean;
+    /** Temas extras liberados para a conta (ids de src/features/themes). */
+    extra_themes?: string[];
 }
 
 export interface ProfileUpdate {
@@ -116,6 +120,7 @@ export interface AdminDashboard {
     students: (AdminUser & {
         online: boolean;
         last_access: string | null;
+        extra_themes?: string[];
         simulations: HistoryItem[];
     })[];
 }

@@ -24,3 +24,11 @@ export async function editUser(id: number, user: Partial<AdminUserInput>): Promi
 export async function deleteUser(id: number): Promise<{ mensagem?: string }> {
     return request(`/api/admin/users/${encodeURIComponent(id)}`, { method: 'DELETE', auth: true });
 }
+
+export async function setExtraThemes(id: number, themes: string[]): Promise<{ mensagem?: string; extra_themes: string[] }> {
+    return request(`/api/admin/users/${encodeURIComponent(id)}/themes`, {
+        method: 'PUT',
+        auth: true,
+        json: { themes },
+    });
+}

@@ -1,7 +1,7 @@
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createUser, deleteUser, getAdminDashboard, setAdmin } from '@/api/admin';
+import { createUser, deleteUser, getAdminDashboard, setAdmin, setExtraThemes } from '@/api/admin';
 import type { AdminDashboard } from '@/api/types';
 import { renderWithProviders } from '@/test/renderApp';
 import Admin, { ADMIN_REFRESH_MS } from './Admin';
@@ -14,13 +14,14 @@ vi.mock('@/api/admin', () => ({
     setAdmin: vi.fn(async () => ({ is_admin: true })),
     editUser: vi.fn(async () => ({})),
     deleteUser: vi.fn(async () => ({})),
+    setExtraThemes: vi.fn(async (_id: number, themes: string[]) => ({ extra_themes: themes })),
 }));
 
 const DASHBOARD: AdminDashboard = {
     summary: { total_students: 2, total_simulations: 3, online_students: 1, online_anonymous: 4, online_total: 5, online_window_seconds: 300 },
     online_users: [{ id: 5, name: 'Ana', email: 'ana@x.com', is_admin: false, last_activity: '2026-11-30T10:00:00Z' }],
     students: [
-        { id: 5, name: 'Ana', email: 'ana@x.com', is_admin: false, online: true, last_access: '2026-11-30T10:00:00Z', simulations: [] },
+        { id: 5, name: 'Ana', email: 'ana@x.com', is_admin: false, online: true, last_access: '2026-11-30T10:00:00Z', extra_themes: ['forest'], simulations: [] },
         { id: 6, name: 'Bruno', email: 'bruno@x.com', is_admin: true, online: false, last_access: null, simulations: [] },
     ],
 };
@@ -101,4 +102,30 @@ it('a atualização periódica roda a cada 30 s e para ao sair da tela', async (
     unmount();
     await vi.advanceTimersByTimeAsync(ADMIN_REFRESH_MS * 3);
     expect(getAdminDashboard).toHaveBeenCalledTimes(2);
+});
+
+it('libera temas extras para um aluno', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    await user.click(await screen.findByRole('button', { name: /Ana/ }));
+    const grants = screen.getByRole('group', { name: 'Temas extras de Ana' });
+    expect(within(grants).getByRole('checkbox', { name: 'Floresta' })).toBeChecked();
+    expect(within(grants).queryByRole('checkbox', { name: 'Oceano' })).not.toBeInTheDocument();
+    const save = within(grants).getByRole('button', { name: 'Salvar temas' });
+    expect(save).toBeDisabled();
+
+    await user.click(within(grants).getByRole('checkbox', { name: 'Ameixa' }));
+    await user.click(save);
+
+    expect(setExtraThemes).toHaveBeenCalledWith(5, ['forest', 'plum']);
+    expect(await screen.findByText('Temas atualizados.')).toBeInTheDocument();
+});
+
+it('administrador não precisa de liberação de temas', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    await user.click(await screen.findByRole('button', { name: /Bruno/ }));
+    expect(screen.getByText('Administradores já têm todos os temas.')).toBeInTheDocument();
 });
