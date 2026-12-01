@@ -46,9 +46,17 @@ export default defineConfig({
     },
     test: {
         environment: 'jsdom',
+        // vmThreads cria o jsdom uma vez por worker, mantendo cada arquivo isolado (~3x mais rápido).
+        pool: 'vmThreads',
         globals: true,
         setupFiles: ['./src/test/setup.ts'],
         include: ['src/**/*.test.{ts,tsx}'],
         css: { modules: { classNameStrategy: 'non-scoped' } },
+        coverage: {
+            provider: 'v8',
+            include: ['src/**/*.{ts,tsx}'],
+            exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'src/main.tsx', 'src/vite-env.d.ts'],
+            reporter: ['text-summary', 'html'],
+        },
     },
 });
