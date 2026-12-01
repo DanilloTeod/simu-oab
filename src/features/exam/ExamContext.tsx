@@ -1,11 +1,13 @@
-import { createContext, useContext, useEffect, useMemo, useReducer, type Dispatch, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type Dispatch, type ReactNode } from 'react';
 import { examReducer, type ExamAction, type ExamState } from './examReducer';
-import { saveExam } from './examStorage';
+import { clearExam, saveExam } from './examStorage';
 
 interface ExamContextValue {
     /** Prova em andamento ou recém-finalizada (o resultado lê daqui). */
     state: ExamState | null;
     dispatch: Dispatch<ExamAction>;
+    /** Descarta a prova em andamento (no contexto e no sessionStorage). */
+    discard(): void;
 }
 
 const ExamContext = createContext<ExamContextValue | null>(null);
@@ -23,7 +25,12 @@ export function ExamProvider({ children }: { children: ReactNode }) {
         if (state?.status === 'in_progress') saveExam(state);
     }, [state]);
 
-    const value = useMemo(() => ({ state, dispatch: dispatch as Dispatch<ExamAction> }), [state]);
+    const discard = useCallback(() => {
+        clearExam();
+        dispatch({ type: 'clear' });
+    }, []);
+
+    const value = useMemo(() => ({ state, dispatch: dispatch as Dispatch<ExamAction>, discard }), [state, discard]);
     return <ExamContext.Provider value={value}>{children}</ExamContext.Provider>;
 }
 

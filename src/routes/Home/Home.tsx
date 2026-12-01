@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { Button } from '@/components/Button/Button';
+import { useConfirm } from '@/components/ConfirmDialog/ConfirmProvider';
 import { SiteCredits } from '@/components/AppLayout/SiteCredits';
 import { Card } from '@/components/Card/Card';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -13,17 +16,37 @@ import { StartForm } from './StartForm';
 
 const MODE_PARAM: Record<string, SimulationMode> = { revisao: 'review', materia: 'subject' };
 function ResumeBanner() {
-    const { state } = useExam();
+    const { state, discard } = useExam();
+    const confirm = useConfirm();
+    // Se a prova só estava no sessionStorage (contexto vazio), limpar não re-renderiza sozinho.
+    const [discarded, setDiscarded] = useState(false);
     // A prova fica no contexto (voltar pelo navegador) e no sessionStorage (recarregar a página).
     const active = state?.status === 'in_progress' ? state : loadExam();
-    if (!active) return null;
+    if (!active || discarded) return null;
+
+    const askDiscard = async () => {
+        const ok = await confirm({
+            title: 'Cancelar o simulado?',
+            message: 'As respostas deste simulado serão descartadas e ele não entra no seu histórico. Não dá para desfazer.',
+            confirmLabel: 'Cancelar simulado',
+            cancelLabel: 'Voltar',
+            danger: true,
+        });
+        if (!ok) return;
+        discard();
+        setDiscarded(true);
+    };
+
     return (
         <section className={styles.resume} aria-labelledby="resume-title">
             <div>
                 <h2 id="resume-title" className={styles.panelTitle}>Você tem um simulado em andamento</h2>
                 <p className={styles.muted}>{examTitle(active)}</p>
             </div>
-            <Link className={styles.primaryLink} to="/simulado">Continuar simulado</Link>
+            <div className={styles.resumeActions}>
+                <Button variant="ghost" onClick={askDiscard}>Cancelar simulado</Button>
+                <Link className={styles.primaryLink} to="/simulado">Continuar simulado</Link>
+            </div>
         </section>
     );
 }
