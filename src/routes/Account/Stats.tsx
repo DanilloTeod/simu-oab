@@ -4,7 +4,7 @@ import { EvolutionChart } from '@/components/EvolutionChart/EvolutionChart';
 import { editionLabel } from '@/features/exam/exam';
 import { accuracyLevel, formatPercentage, mergeSubjects } from '@/features/stats/stats';
 import styles from './Account.module.css';
-import { formatDate, formatNumber } from './format';
+import { formatDate, formatNumber, formatShortDate } from './format';
 import { PanelHeading, SectionError, SectionLoading } from './SectionStatus';
 import { useSection } from './useSection';
 
@@ -21,6 +21,8 @@ export default function Stats() {
     const points = (data.evolution ?? []).map((item, index) => ({
         percentage: Number(item.percentage) || 0,
         label: `Simulado ${index + 1} · ${editionLabel(item.edition)} · ${formatDate(item.submitted_at)}`,
+        edition: editionLabel(item.edition),
+        date: formatShortDate(item.submitted_at),
     }));
 
     return (
