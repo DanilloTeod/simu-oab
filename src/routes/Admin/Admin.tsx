@@ -41,7 +41,8 @@ export default function Admin() {
         let timer: number | undefined;
         const schedule = () => {
             timer = window.setTimeout(async () => {
-                await load(true);
+                // Com a aba escondida o painel não se atualiza (economiza o servidor).
+                if (document.visibilityState !== 'hidden') await load(true);
                 if (mounted.current) schedule();
             }, ADMIN_REFRESH_MS);
         };
