@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { loadEditionQuestions, loadReviewQuestions } from '@/api/questions';
 import { useConfirm } from '@/components/ConfirmDialog/ConfirmProvider';
 import { useToast } from '@/components/Toast/ToastProvider';
-import { getQuestionsForSimulation } from '@/features/exam/exam';
+import { getQuestionsForSimulation, isMultiEdition } from '@/features/exam/exam';
 import { useExam } from '@/features/exam/ExamContext';
 import { summarize } from '@/features/exam/examReducer';
-import { clearExam, loadExam, restoreState, type StoredExam } from '@/features/exam/examStorage';
+import { clearExam, loadExam, questionRefsFromKeys, restoreState, type StoredExam } from '@/features/exam/examStorage';
 import { useCountdown } from '@/features/exam/useCountdown';
 import { useExamShortcuts } from '@/features/exam/useExamShortcuts';
 import { useFocusMode } from '@/features/exam/useFocusMode';
@@ -24,6 +24,8 @@ import { TimerCard } from './TimerCard';
 
 async function questionsFor(stored: StoredExam) {
     if (stored.mode === 'review') return loadReviewQuestions(stored.reviewQueue);
+    // Várias edições: as questões foram sorteadas, então voltam pelas chaves salvas.
+    if (isMultiEdition(stored.edition)) return loadReviewQuestions(questionRefsFromKeys(stored.questionKeys));
     return getQuestionsForSimulation(await loadEditionQuestions(stored.edition), stored.mode, stored.subject);
 }
 
@@ -41,7 +43,12 @@ function useRestoreExam(active: boolean) {
     const started = useRef(false);
 
     useEffect(() => {
-        if (!active || started.current) return;
+        // Ficou sem prova depois de ter uma (ex.: saiu da conta): tenta de novo.
+        if (!active) {
+            started.current = false;
+            return;
+        }
+        if (started.current) return;
         started.current = true;
         const stored = loadExam();
         if (!stored) {

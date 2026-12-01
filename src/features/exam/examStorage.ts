@@ -1,11 +1,45 @@
 // Guarda a prova em andamento no sessionStorage: sobrevive a recarregar a
 // página, mas não a fechar a aba (mesmo comportamento da versão antiga).
 // As questões não são salvas; ao restaurar, elas são recarregadas pelos ids.
+// Cada conta (e o visitante sem login) tem a sua chave: ao sair da conta o
+// simulado some da tela e volta quando a mesma conta entra de novo.
+import { getToken } from '@/api/client';
 import { isValidReviewQueue, type ReviewItem } from '@/features/review/review';
 import { isOption, type Option, type SimulationMode } from '@/types/question';
 import type { ExamState } from './examReducer';
 
-export const STORAGE_KEY = 'simu-oab-active-quiz';
+/** Chave usada antes da separação por conta; migrada para o dono atual na primeira leitura. */
+export const LEGACY_STORAGE_KEY = 'simu-oab-active-quiz';
+export const GUEST_OWNER = 'visitante';
+
+/**
+ * Dono da prova: o id do aluno (campo `sub` do token JWT) ou "visitante".
+ * O token não é validado aqui; só serve para separar as provas no navegador.
+ */
+export function currentExamOwner(): string {
+    const token = getToken();
+    if (!token) return GUEST_OWNER;
+    try {
+        const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const sub: unknown = JSON.parse(atob(payload)).sub;
+        if ((typeof sub === 'string' && sub) || typeof sub === 'number') return `aluno-${sub}`;
+    } catch {
+        // token em formato inesperado: cai no fallback abaixo
+    }
+    return 'aluno-desconhecido';
+}
+
+export function storageKeyFor(owner: string): string {
+    return `${LEGACY_STORAGE_KEY}:${owner}`;
+}
+
+/** O simulado salvo antes da separação por conta passa a ser de quem está no navegador agora. */
+function migrateLegacy(key: string): void {
+    const legacy = sessionStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacy === null) return;
+    if (sessionStorage.getItem(key) === null) sessionStorage.setItem(key, legacy);
+    sessionStorage.removeItem(LEGACY_STORAGE_KEY);
+}
 
 export interface StoredExam {
     version: 2;
@@ -34,6 +68,14 @@ function questionKey(question: ExamState['questions'][number], edition: string):
     return `${question.edicao ?? edition}:${question.id}`;
 }
 
+/** Converte as chaves "edição:id" de volta em referências, para recarregar as questões. */
+export function questionRefsFromKeys(keys: string[]): ReviewItem[] {
+    return keys.map(key => {
+        const [edition, id] = key.split(':');
+        return { edition, question_id: Number(id) };
+    });
+}
+
 export function saveExam(state: ExamState): void {
     if (state.status !== 'in_progress') return;
     const stored: StoredExam = {
@@ -51,7 +93,7 @@ export function saveExam(state: ExamState): void {
         timerDeadline: state.timerDeadline,
     };
     try {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+        sessionStorage.setItem(storageKeyFor(currentExamOwner()), JSON.stringify(stored));
     } catch {
         // Armazenamento cheio ou bloqueado: a prova segue, só não será restaurada.
     }
@@ -59,7 +101,7 @@ export function saveExam(state: ExamState): void {
 
 export function clearExam(): void {
     try {
-        sessionStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(storageKeyFor(currentExamOwner()));
     } catch {
         // ignorado
     }
@@ -68,7 +110,9 @@ export function clearExam(): void {
 export function loadExam(): StoredExam | null {
     let raw: string | null;
     try {
-        raw = sessionStorage.getItem(STORAGE_KEY);
+        const key = storageKeyFor(currentExamOwner());
+        migrateLegacy(key);
+        raw = sessionStorage.getItem(key);
     } catch {
         return null;
     }

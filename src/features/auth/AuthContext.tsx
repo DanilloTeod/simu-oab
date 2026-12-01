@@ -29,13 +29,21 @@ function initialUser(): SessionUser | null {
     return readStoredUser();
 }
 
+function sameUser(a: SessionUser | null, b: SessionUser | null): boolean {
+    if (a === null || b === null) return a === b;
+    return a.name === b.name && a.isAdmin === b.isAdmin && a.canUsePersonalTheme === b.canUsePersonalTheme;
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<SessionUser | null>(initialUser);
     const notify = useToast();
     const { refresh: refreshTheme } = useTheme();
 
     const syncFromStorage = useCallback(() => {
-        setUser(readStoredUser());
+        // Mantém o mesmo objeto quando nada mudou: quem depende de `user`
+        // (ex.: a lista de erros da revisão) não recarrega à toa.
+        const next = readStoredUser();
+        setUser(current => (sameUser(current, next) ? current : next));
         refreshTheme();
     }, [refreshTheme]);
 

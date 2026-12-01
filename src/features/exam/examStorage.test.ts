@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import { examReducer } from './examReducer';
-import { clearExam, loadExam, restoreState, saveExam, STORAGE_KEY } from './examStorage';
+import { clearExam, loadExam, restoreState, saveExam, storageKeyFor, GUEST_OWNER, LEGACY_STORAGE_KEY } from './examStorage';
+
+const KEY = storageKeyFor(GUEST_OWNER);
 import { makeQuestion } from './testQuestions';
 
 function startedState() {
@@ -41,11 +43,11 @@ it('salva e lê de volta no formato novo (v2)', () => {
         timerDurationMinutes: 30,
         timerDeadline: 1000 + 30 * 60_000,
     });
-    expect(JSON.parse(sessionStorage.getItem(STORAGE_KEY)!).version).toBe(2);
+    expect(JSON.parse(sessionStorage.getItem(KEY)!).version).toBe(2);
 });
 
 it('converte o formato da versão antiga do site', () => {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+    sessionStorage.setItem(KEY, JSON.stringify({
         simulationMode: 'full',
         subject: null,
         reviewQueue: [],
@@ -81,21 +83,21 @@ it('converte o formato da versão antiga do site', () => {
 });
 
 it('JSON inválido devolve null e limpa a chave', () => {
-    sessionStorage.setItem(STORAGE_KEY, '{quebrado');
+    sessionStorage.setItem(KEY, '{quebrado');
     expect(loadExam()).toBeNull();
-    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+    expect(sessionStorage.getItem(KEY)).toBeNull();
 });
 
 it('dados com formato errado devolvem null e limpam a chave', () => {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, mode: 'outro' }));
+    sessionStorage.setItem(KEY, JSON.stringify({ version: 2, mode: 'outro' }));
     expect(loadExam()).toBeNull();
-    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+    expect(sessionStorage.getItem(KEY)).toBeNull();
 });
 
 it('prova finalizada não é salva', () => {
     const state = examReducer(startedState(), { type: 'finish', by: 'user' });
     saveExam(state);
-    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+    expect(sessionStorage.getItem(KEY)).toBeNull();
 });
 
 it('clearExam remove o simulado salvo', () => {
@@ -154,4 +156,40 @@ it('revisão com o mesmo id em edições diferentes volta com cada questão no l
     const restored = restoreState(loadExam()!, [q39, q40], 2000);
 
     expect(restored?.questions.map(question => question.enunciado)).toEqual(['Questão 5 do 39', 'Questão 5 do 40']);
+});
+
+function fakeToken(sub: string): string {
+    const payload = btoa(JSON.stringify({ sub, auth_version: 0 })).replace(/=+$/, '');
+    return `header.${payload}.assinatura`;
+}
+
+it('cada conta tem o seu simulado salvo; o visitante não vê o da conta', () => {
+    localStorage.setItem('token_oab', fakeToken('7'));
+    saveExam(startedState());
+    expect(sessionStorage.getItem(storageKeyFor('aluno-7'))).not.toBeNull();
+
+    localStorage.removeItem('token_oab');
+    expect(loadExam()).toBeNull();
+
+    localStorage.setItem('token_oab', fakeToken('8'));
+    expect(loadExam()).toBeNull();
+
+    localStorage.setItem('token_oab', fakeToken('7'));
+    expect(loadExam()?.currentIndex).toBe(2);
+    localStorage.removeItem('token_oab');
+});
+
+it('o simulado salvo antes da separação passa a ser de quem está logado', () => {
+    saveExam(startedState());
+    const old = sessionStorage.getItem(KEY)!;
+    sessionStorage.removeItem(KEY);
+    sessionStorage.setItem(LEGACY_STORAGE_KEY, old);
+    localStorage.setItem('token_oab', fakeToken('7'));
+
+    expect(loadExam()?.currentIndex).toBe(2);
+    expect(sessionStorage.getItem(LEGACY_STORAGE_KEY)).toBeNull();
+    expect(sessionStorage.getItem(storageKeyFor('aluno-7'))).toBe(old);
+
+    localStorage.removeItem('token_oab');
+    expect(loadExam()).toBeNull();
 });

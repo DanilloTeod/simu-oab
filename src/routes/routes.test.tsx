@@ -86,3 +86,8 @@ it('sem login, o menu lateral mostra Entrar e o tema lado a lado, fora do cartã
     expect(screen.queryByRole('group', { name: 'Sua conta' })).not.toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Entrar ou criar conta' }).length).toBeGreaterThan(0);
 });
+
+it('o título da aba acompanha a tela aberta', () => {
+    renderWithProviders(<AppRoutes />, { route: '/entrar' });
+    expect(document.title).toBe('Entrar · Simu OAB');
+});

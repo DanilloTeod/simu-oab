@@ -26,5 +26,8 @@ dist-ssr
 notas.txt
 .continue
 old_data
-
 .codex/
+
+# Gerados pelo TypeScript e pela cobertura de testes
+*.tsbuildinfo
+coverage

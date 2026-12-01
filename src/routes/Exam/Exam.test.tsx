@@ -6,7 +6,9 @@ import { submitExam } from '@/api/exams';
 import { loadEditionQuestions } from '@/api/questions';
 import { useExam } from '@/features/exam/ExamContext';
 import { examReducer } from '@/features/exam/examReducer';
-import { saveExam, STORAGE_KEY } from '@/features/exam/examStorage';
+import { saveExam, storageKeyFor, GUEST_OWNER } from '@/features/exam/examStorage';
+
+const KEY = storageKeyFor(GUEST_OWNER);
 import { makeQuestion } from '@/features/exam/testQuestions';
 import { LocationDisplay, renderWithProviders } from '@/test/renderApp';
 import Exam from './Exam';
@@ -15,6 +17,7 @@ vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
 vi.mock('@/api/exams', () => ({ submitExam: vi.fn(async () => undefined) }));
 vi.mock('@/api/review', () => ({ submitReview: vi.fn() }));
 vi.mock('@/api/questions', () => ({ loadEditionQuestions: vi.fn(), loadReviewQuestions: vi.fn() }));
+vi.mock('@/api/support', () => ({ sendSupportMessage: vi.fn(async () => undefined) }));
 
 const QUESTIONS = Array.from({ length: 6 }, (_, index) => makeQuestion(index + 1, 'a'));
 
@@ -98,7 +101,7 @@ it('finalizar sem questões em branco só pede confirmação e vai para o result
     await user.click(screen.getByRole('button', { name: 'Finalizar' }));
 
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/resultado'));
-    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+    expect(sessionStorage.getItem(KEY)).toBeNull();
 });
 
 it('atalho de teclado responde a questão', async () => {
@@ -217,4 +220,37 @@ it('o enunciado separa os parágrafos', () => {
     renderWithProviders(<One />);
     const statement = screen.getByTestId('statement');
     expect(Array.from(statement.querySelectorAll('p')).map(p => p.textContent)).toEqual(['Primeiro parágrafo.', 'Segundo parágrafo.', 'Terceiro.']);
+});
+
+it('reportar erro envia a questão atual e a alternativa marcada, sem disparar os atalhos da prova', async () => {
+    const { sendSupportMessage } = await import('@/api/support');
+    const user = userEvent.setup();
+    renderWithProviders(<Started />);
+
+    await user.click(await screen.findByRole('button', { name: 'Próxima' }));
+    await user.click(screen.getByRole('radio', { name: /^B/ }));
+    await user.click(screen.getByRole('button', { name: 'Reportar erro nesta questão' }));
+    const dialog = screen.getByRole('dialog', { name: 'Reportar erro na questão' });
+    expect(within(dialog).getByText(/Questão 2 · 47º Exame, nº 2/)).toBeInTheDocument();
+
+    // "a" e "d" digitados na mensagem não podem responder a questão.
+    await user.type(within(dialog).getByLabelText('Mensagem'), 'A alternativa d está cortada.');
+    await user.click(within(dialog).getByRole('button', { name: 'Enviar' }));
+
+    await waitFor(() => expect(sendSupportMessage).toHaveBeenCalledTimes(1));
+    expect(sendSupportMessage).toHaveBeenCalledWith(expect.objectContaining({
+        tipo: 'questao',
+        mensagem: 'A alternativa d está cortada.',
+        questao: expect.objectContaining({
+            edicao: 47,
+            numero: 2,
+            posicao: 2,
+            total: 6,
+            modo: 'full',
+            enunciado: 'Enunciado 2',
+            alternativa_marcada: 'b',
+            resposta_revelada: false,
+        }),
+    }));
+    expect(screen.getByRole('radio', { name: /^B/ })).toBeChecked();
 });

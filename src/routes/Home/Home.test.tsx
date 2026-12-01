@@ -2,15 +2,17 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { EDICOES } from 'virtual:edicoes';
 import { beforeEach, expect, it, vi } from 'vitest';
-import { loadEditionQuestions } from '@/api/questions';
+import { loadEditionQuestions, loadEditions } from '@/api/questions';
 import { getPendingErrors } from '@/api/review';
 import { makeQuestion } from '@/features/exam/testQuestions';
+import { useAuth } from '@/features/auth/AuthContext';
 import { LocationDisplay, renderWithProviders } from '@/test/renderApp';
 import Home from './Home';
 
 vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
 vi.mock('@/api/questions', () => ({
     loadEditionQuestions: vi.fn(),
+    loadEditions: vi.fn(),
     loadReviewQuestions: vi.fn(async () => [makeQuestion(5, 'a', { edicao: '45' })]),
 }));
 vi.mock('@/api/review', () => ({ getPendingErrors: vi.fn() }));
@@ -25,8 +27,15 @@ const questions = [
     makeQuestion(3, 'c', { materia: 'penal' }),
 ];
 
+// Duas edições para o treino com várias edições: a 2ª repete o id 1 e tem uma anulada.
+const banks = new Map([
+    ['46', questions],
+    ['47', [makeQuestion(1, 'b', { materia: 'penal' }), makeQuestion(9, null, { materia: 'penal' })]],
+]);
+
 beforeEach(() => {
     vi.mocked(loadEditionQuestions).mockReset().mockResolvedValue(questions);
+    vi.mocked(loadEditions).mockReset().mockResolvedValue(banks);
 });
 
 function login() {
@@ -35,11 +44,45 @@ function login() {
     localStorage.setItem('account_last_activity_at', String(Date.now()));
 }
 
-it('o modo Por matéria lista as matérias da edição', async () => {
+it('o modo Por matéria começa com todas as edições e mostra quantas questões cada matéria tem', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Home />);
 
     await user.click(screen.getByRole('button', { name: /Por matéria/ }));
+
+    expect(screen.getByLabelText('Edição da prova')).toHaveDisplayValue(/^Todas as edições/);
+    const select = await screen.findByLabelText('Matéria');
+    await waitFor(() => expect(select).toBeEnabled());
+    const labels = Array.from((select as HTMLSelectElement).options).map(option => option.textContent);
+    // A anulada da 47 não entra na conta.
+    expect(labels).toEqual(['Selecione uma matéria', 'Direito Civil (1)', 'Direito Penal (3)']);
+    expect(screen.getByLabelText('Quantidade de questões')).toHaveDisplayValue('Até 20 questões');
+
+    await user.selectOptions(select, 'penal');
+    expect(screen.getByText(/Direito Penal tem 3 questões nas edições disponíveis. Serão sorteadas 3 questões/)).toBeInTheDocument();
+});
+
+it('o treino com várias edições sorteia as questões e abre /simulado', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<><Home /><LocationDisplay /></>);
+    await user.click(screen.getByRole('button', { name: /Por matéria/ }));
+    const subject = await screen.findByLabelText('Matéria');
+    await waitFor(() => expect(subject).toBeEnabled());
+    await user.selectOptions(subject, 'penal');
+
+    await user.click(screen.getByRole('button', { name: 'Iniciar simulado' }));
+
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/simulado'));
+    expect(loadEditions).toHaveBeenCalledWith(EDICOES);
+});
+
+it('o modo Por matéria com uma edição lista as matérias da edição', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Home />);
+
+    await user.click(screen.getByRole('button', { name: /Por matéria/ }));
+    await user.selectOptions(screen.getByLabelText('Edição da prova'), EDICOES.at(-1)!);
+    expect(screen.queryByLabelText('Quantidade de questões')).not.toBeInTheDocument();
 
     const select = await screen.findByLabelText('Matéria');
     await waitFor(() => expect(select).toBeEnabled());
@@ -51,6 +94,7 @@ it('o tempo por matéria é proporcional às questões da matéria escolhida', a
     const user = userEvent.setup();
     renderWithProviders(<Home />);
     await user.click(screen.getByRole('button', { name: /Por matéria/ }));
+    await user.selectOptions(screen.getByLabelText('Edição da prova'), EDICOES.at(-1)!);
     const subject = await screen.findByLabelText('Matéria');
     await waitFor(() => expect(subject).toBeEnabled());
 
@@ -101,7 +145,7 @@ it('logado, a revisão mostra quantos erros há por matéria', async () => {
     renderWithProviders(<Home />, { route: '/?modo=revisao' });
 
     expect(await screen.findByText('Você tem 2 questões erradas para revisar.')).toBeInTheDocument();
-    expect(screen.getByRole('option', { name: 'Direito Penal (2)' })).toBeInTheDocument();
+    expect(await screen.findByRole('option', { name: 'Direito Penal (2)' })).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole('button', { name: 'Iniciar revisão' })).toBeEnabled());
     await user.click(screen.getByRole('button', { name: 'Iniciar revisão' }));
 });
@@ -152,4 +196,32 @@ it('cancelar simulado pede confirmação e descarta a prova salva', async () => 
 it('sem simulado salvo, não mostra o aviso', () => {
     renderWithProviders(<Home />);
     expect(screen.queryByRole('region', { name: 'Você tem um simulado em andamento' })).not.toBeInTheDocument();
+});
+
+function LogoutButton() {
+    const { logout } = useAuth();
+    return <button type="button" onClick={() => logout()}>Sair</button>;
+}
+
+it('ao sair da conta, o simulado em andamento dela some da tela e volta ao entrar de novo', async () => {
+    const user = userEvent.setup();
+    const token = `h.${btoa(JSON.stringify({ sub: '7' })).replace(/=+$/, '')}.s`;
+    login();
+    localStorage.setItem('token_oab', token);
+    const { examReducer } = await import('@/features/exam/examReducer');
+    const { saveExam, loadExam } = await import('@/features/exam/examStorage');
+    saveExam(examReducer(null, {
+        type: 'start', questions, mode: 'full', edition: '45', subject: null,
+        reviewQueue: [], timerDurationMinutes: null, now: Date.now(),
+    }));
+    renderWithProviders(<><LogoutButton /><Home /></>);
+    const bannerName = 'Você tem um simulado em andamento';
+    expect(screen.getByRole('region', { name: bannerName })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Sair' }));
+
+    await waitFor(() => expect(screen.queryByRole('region', { name: bannerName })).not.toBeInTheDocument());
+    expect(loadExam()).toBeNull();
+    localStorage.setItem('token_oab', token);
+    expect(loadExam()).not.toBeNull();
 });

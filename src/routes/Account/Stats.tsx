@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { getStats } from '@/api/exams';
 import { EvolutionChart } from '@/components/EvolutionChart/EvolutionChart';
+import { editionLabel } from '@/features/exam/exam';
 import { accuracyLevel, formatPercentage, mergeSubjects } from '@/features/stats/stats';
 import styles from './Account.module.css';
 import { formatDate, formatNumber } from './format';
@@ -19,7 +20,7 @@ export default function Stats() {
     const worst = reliable[reliable.length - 1];
     const points = (data.evolution ?? []).map((item, index) => ({
         percentage: Number(item.percentage) || 0,
-        label: `Simulado ${index + 1} · ${item.edition}º Exame · ${formatDate(item.submitted_at)}`,
+        label: `Simulado ${index + 1} · ${editionLabel(item.edition)} · ${formatDate(item.submitted_at)}`,
     }));
 
     return (

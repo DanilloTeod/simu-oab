@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react';
-import { deleteUser, editUser, setAdmin, type DeleteSimulationsChoice } from '@/api/admin';
-import { loadEditionQuestions } from '@/api/questions';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { clearUserHistory, deleteUser, editUser, setAdmin, type DeleteSimulationsChoice } from '@/api/admin';
+import { loadEditions } from '@/api/questions';
 import type { AdminDashboard, HistoryItem } from '@/api/types';
 import { Button } from '@/components/Button/Button';
+import { Icon } from '@/components/Icon/Icon';
 import { QuestionReview } from '@/components/QuestionReview/QuestionReview';
 import { useToast } from '@/components/Toast/ToastProvider';
-import { getSubjectLabel } from '@/features/exam/exam';
-import { formatDate } from '@/routes/Account/format';
+import { initials } from '@/features/auth/session';
+import { editionLabel, getSubjectLabel } from '@/features/exam/exam';
+import { answerEdition, findAnswerQuestion, formatDate, runEditions } from '@/routes/Account/format';
 import type { Question } from '@/types/question';
 import styles from './Admin.module.css';
+import { ClearHistoryDialog } from './ClearHistoryDialog';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { ThemeGrants } from './ThemeGrants';
 import { UserForm } from './UserForm';
@@ -22,17 +25,17 @@ function subjectsOf(run: HistoryItem): string {
 
 export function Simulation({ run }: { run: HistoryItem }) {
     const [open, setOpen] = useState(false);
-    const [questions, setQuestions] = useState<Question[] | null>(null);
+    const [questions, setQuestions] = useState<Map<string, Question[]> | null>(null);
 
     useEffect(() => {
         if (!open || questions) return;
-        loadEditionQuestions(String(run.edition)).then(setQuestions, () => setQuestions([]));
-    }, [open, questions, run.edition]);
+        loadEditions(runEditions(run)).then(setQuestions, () => setQuestions(new Map()));
+    }, [open, questions, run]);
 
     return (
         <li className={styles.simulation}>
             <button type="button" className={styles.simulationSummary} aria-expanded={open} onClick={() => setOpen(value => !value)}>
-                <span>{run.edition}º Exame · {formatDate(run.submitted_at)}</span>
+                <span>{editionLabel(run.edition)} · {formatDate(run.submitted_at)}</span>
                 <strong>{run.score} / {run.total_questions}</strong>
             </button>
             {open && (
@@ -44,10 +47,10 @@ export function Simulation({ run }: { run: HistoryItem }) {
                         <QuestionReview
                             key={`${answer.question_id}-${index}`}
                             heading={`Questão ${index + 1}`}
-                            question={questions.find(item => Number(item.id) === Number(answer.question_id) && (!answer.subject || item.materia === answer.subject))}
+                            question={findAnswerQuestion(run, answer, questions)}
                             answer={answer.selected_option}
                             savedCorrect={answer.is_correct}
-                            meta={`Questão original ${answer.question_id} · ${getSubjectLabel(answer.subject)}`}
+                            meta={`${editionLabel(answerEdition(run, answer))} · Questão original ${answer.question_id} · ${getSubjectLabel(answer.subject)}`}
                         />
                     ))}
                 </div>
@@ -56,20 +59,66 @@ export function Simulation({ run }: { run: HistoryItem }) {
     );
 }
 
+/** Bloco do detalhe do aluno: título e explicação à esquerda, conteúdo à direita. */
+function DetailGroup({ title, description, danger = false, children }: { title: string; description: ReactNode; danger?: boolean; children: ReactNode }) {
+    const id = useId();
+    return (
+        <section className={`${styles.detailGroup} ${danger ? styles.detailDanger : ''}`} aria-labelledby={id}>
+            <div className={styles.detailIntro}>
+                <h3 id={id} className={styles.detailTitle}>{title}</h3>
+                <p className={styles.detailDescription}>{description}</p>
+            </div>
+            <div className={styles.detailBody}>{children}</div>
+        </section>
+    );
+}
+
+function SimulationList({ runs, empty }: { runs: HistoryItem[]; empty: string }) {
+    if (runs.length === 0) return <p className={styles.muted}>{empty}</p>;
+    return (
+        <ul className={styles.simulations}>
+            {runs.map(simulation => <Simulation key={simulation.id} run={simulation} />)}
+        </ul>
+    );
+}
+
+function StudentSummary({ name, email, open, onToggle, count, children }: {
+    name: string; email?: string; open: boolean; onToggle(): void; count: number; children?: ReactNode;
+}) {
+    const countLabel = `${count} ${count === 1 ? 'simulado' : 'simulados'}`;
+    return (
+        <button type="button" className={styles.studentSummary} aria-expanded={open} onClick={onToggle}>
+            <span className={styles.avatar} aria-hidden="true">{initials(name)}</span>
+            <span className={styles.identity}>
+                <strong>{name}</strong>
+                {email && <span className={styles.muted}>{email}</span>}
+                {children}
+                <span className={styles.countInline}>{countLabel}</span>
+            </span>
+            <span className={styles.count}>{countLabel}</span>
+            <Icon name="chevron-down" size={18} className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`} />
+        </button>
+    );
+}
+
 function StudentRow({ student, onChanged }: { student: Student; onChanged(): void }) {
     const notify = useToast();
     const [open, setOpen] = useState(false);
-    const [editing, setEditing] = useState(false);
-    const [busy, setBusy] = useState<'role' | 'delete' | null>(null);
+    const [busy, setBusy] = useState<'role' | 'delete' | 'history' | null>(null);
     const [askingDelete, setAskingDelete] = useState(false);
+    const [askingHistory, setAskingHistory] = useState(false);
+    const simulationCount = student.simulations.length;
 
-    const run = async (action: 'role' | 'delete', simulations?: DeleteSimulationsChoice) => {
+    const run = async (action: 'role' | 'delete' | 'history', simulations?: DeleteSimulationsChoice) => {
         setBusy(action);
         try {
             if (action === 'role') {
                 const isAdmin = !student.is_admin;
                 await setAdmin(student.id, isAdmin);
                 notify(isAdmin ? 'Permissão de administrador concedida.' : 'Permissão de administrador removida.', 'success');
+            } else if (action === 'history') {
+                await clearUserHistory(student.id);
+                notify(`Histórico de ${student.name} apagado.`, 'success');
             } else {
                 await deleteUser(student.id, simulations ?? 'manter');
                 notify(
@@ -88,40 +137,17 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
     };
 
     return (
-        <li className={styles.student}>
-            <button type="button" className={styles.studentSummary} aria-expanded={open} onClick={() => setOpen(value => !value)}>
-                <span className={styles.identity}>
-                    <strong>{student.name}</strong>
-                    <span className={styles.muted}>{student.email}</span>
-                    <span className={styles.badges}>
-                        <span className={student.online ? styles.badgeOnline : styles.badge}>{student.online ? 'Online' : 'Offline'}</span>
-                        <span className={styles.badge}>{student.is_admin ? 'Administrador' : 'Estudante'}</span>
-                    </span>
+        <li className={`${styles.student} ${open ? styles.studentOpen : ''}`}>
+            <StudentSummary name={student.name} email={student.email} open={open} onToggle={() => setOpen(value => !value)} count={simulationCount}>
+                <span className={styles.badges}>
+                    <span className={student.online ? styles.badgeOnline : styles.badge}>{student.online ? 'Online' : 'Offline'}</span>
+                    <span className={student.is_admin ? styles.badgeAdmin : styles.badge}>{student.is_admin ? 'Administrador' : 'Estudante'}</span>
                     <span className={styles.lastAccess}>Último acesso: {student.last_access ? formatDate(student.last_access) : 'Nunca acessou'}</span>
                 </span>
-                <span className={styles.count}>{student.simulations.length} simulados</span>
-            </button>
+            </StudentSummary>
             {open && (
                 <div className={styles.studentContent}>
-                    <div className={styles.actions}>
-                        <Button variant="secondary" loading={busy === 'role'} loadingLabel="Salvando..." onClick={() => run('role')}>
-                            {student.is_admin ? 'Remover administrador' : 'Tornar administrador'}
-                        </Button>
-                        <Button variant="secondary" aria-expanded={editing} onClick={() => setEditing(value => !value)}>Editar conta</Button>
-                        <Button variant="danger" loading={busy === 'delete'} loadingLabel="Excluindo..." onClick={() => setAskingDelete(true)}>Excluir conta</Button>
-                    </div>
-                    {askingDelete && (
-                        <DeleteAccountDialog
-                            studentId={student.id}
-                            studentName={student.name}
-                            simulationCount={student.simulations.length}
-                            onFinish={choice => {
-                                setAskingDelete(false);
-                                if (choice) run('delete', choice);
-                            }}
-                        />
-                    )}
-                    {editing && (
+                    <DetailGroup title="Dados da conta" description="Nome e e-mail de acesso. Deixe a senha em branco para não trocá-la.">
                         <UserForm
                             mode="edit"
                             label={`Editar conta de ${student.name}`}
@@ -129,25 +155,69 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
                             onSubmit={async user => {
                                 await editUser(student.id, user);
                                 notify('Dados da conta atualizados.', 'success');
-                                setEditing(false);
                                 onChanged();
                             }}
                         />
+                    </DetailGroup>
+                    <DetailGroup title="Permissão" description="Administradores veem este painel e podem alterar outras contas.">
+                        <div className={styles.inlineRow}>
+                            <span>{student.is_admin ? 'Esta conta é administradora.' : 'Esta conta é de estudante.'}</span>
+                            <Button variant="secondary" loading={busy === 'role'} loadingLabel="Salvando..." onClick={() => run('role')}>
+                                {student.is_admin ? 'Remover administrador' : 'Tornar administrador'}
+                            </Button>
+                        </div>
+                    </DetailGroup>
+                    <DetailGroup title="Aparência" description="Opções de cores além das básicas para esta conta.">
+                        <ThemeGrants
+                            key={(student.extra_themes ?? []).join(',')}
+                            studentId={student.id}
+                            studentName={student.name}
+                            isAdmin={student.is_admin}
+                            granted={student.extra_themes ?? []}
+                            onChanged={onChanged}
+                        />
+                    </DetailGroup>
+                    <DetailGroup title="Simulados" description="Clique em um simulado para ver as respostas questão por questão.">
+                        <SimulationList runs={student.simulations} empty="Este aluno ainda não realizou simulados." />
+                    </DetailGroup>
+                    <DetailGroup title="Zona de perigo" danger description="Ações que não dá para desfazer. Cada uma pede confirmação.">
+                        <div className={styles.dangerList}>
+                            <div className={styles.dangerItem}>
+                                <span>
+                                    <strong>Apagar histórico</strong>
+                                    <span className={styles.muted}>Remove simulados e revisões, mas mantém a conta.</span>
+                                </span>
+                                <Button variant="danger" loading={busy === 'history'} loadingLabel="Apagando..." onClick={() => setAskingHistory(true)}>Apagar histórico</Button>
+                            </div>
+                            <div className={styles.dangerItem}>
+                                <span>
+                                    <strong>Excluir conta</strong>
+                                    <span className={styles.muted}>Você escolhe se os simulados ficam anônimos ou são apagados.</span>
+                                </span>
+                                <Button variant="danger" loading={busy === 'delete'} loadingLabel="Excluindo..." onClick={() => setAskingDelete(true)}>Excluir conta</Button>
+                            </div>
+                        </div>
+                    </DetailGroup>
+                    {askingHistory && (
+                        <ClearHistoryDialog
+                            studentName={student.name}
+                            simulationCount={simulationCount}
+                            onFinish={confirmed => {
+                                setAskingHistory(false);
+                                if (confirmed) run('history');
+                            }}
+                        />
                     )}
-                    <ThemeGrants
-                        key={(student.extra_themes ?? []).join(',')}
-                        studentId={student.id}
-                        studentName={student.name}
-                        isAdmin={student.is_admin}
-                        granted={student.extra_themes ?? []}
-                        onChanged={onChanged}
-                    />
-                    {student.simulations.length === 0 ? (
-                        <p className={styles.muted}>Este aluno ainda não realizou simulados.</p>
-                    ) : (
-                        <ul className={styles.simulations}>
-                            {student.simulations.map(simulation => <Simulation key={simulation.id} run={simulation} />)}
-                        </ul>
+                    {askingDelete && (
+                        <DeleteAccountDialog
+                            studentId={student.id}
+                            studentName={student.name}
+                            simulationCount={simulationCount}
+                            onFinish={choice => {
+                                setAskingDelete(false);
+                                if (choice) run('delete', choice);
+                            }}
+                        />
                     )}
                 </div>
             )}
@@ -155,18 +225,69 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
     );
 }
 
+type Filter = 'todos' | 'online' | 'admins';
+
+const FILTERS: { id: Filter; label: string }[] = [
+    { id: 'todos', label: 'Todos' },
+    { id: 'online', label: 'Online' },
+    { id: 'admins', label: 'Administradores' },
+];
+
+function normalize(text: string): string {
+    return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
 export function UserTable({ students, onChanged }: { students: Student[]; onChanged(): void }) {
+    const [query, setQuery] = useState('');
+    const [filter, setFilter] = useState<Filter>('todos');
+    const visible = useMemo(() => {
+        const term = normalize(query.trim());
+        return students.filter(student => {
+            if (filter === 'online' && !student.online) return false;
+            if (filter === 'admins' && !student.is_admin) return false;
+            return !term || normalize(`${student.name} ${student.email}`).includes(term);
+        });
+    }, [students, query, filter]);
+
     return (
-        <section className={styles.section} aria-labelledby="admin-students-title">
+        <section className={styles.listSection} aria-labelledby="admin-students-title">
             <div className={styles.sectionHeading}>
-                <h2 id="admin-students-title" className={styles.sectionTitle}>Alunos</h2>
-                <span className={styles.muted}>{students.length} cadastrados</span>
+                <div>
+                    <h2 id="admin-students-title" className={styles.sectionTitle}>Alunos</h2>
+                    <p className={styles.sectionHint}>Abra um aluno para editar a conta, ver os simulados ou excluir.</p>
+                </div>
+                <span className={styles.pill}>{students.length} cadastrados</span>
             </div>
+            {students.length > 0 && (
+                <div className={styles.toolbar}>
+                    <label className={styles.search}>
+                        <Icon name="search" size={17} />
+                        <span className="visually-hidden">Buscar aluno</span>
+                        <input type="search" placeholder="Buscar por nome ou e-mail" value={query} onChange={event => setQuery(event.target.value)} />
+                    </label>
+                    <div className={styles.filters} role="radiogroup" aria-label="Filtrar alunos">
+                        {FILTERS.map(item => (
+                            <button
+                                key={item.id}
+                                type="button"
+                                role="radio"
+                                aria-checked={filter === item.id}
+                                className={`${styles.filter} ${filter === item.id ? styles.filterActive : ''}`}
+                                onClick={() => setFilter(item.id)}
+                            >
+                                {item.label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            )}
             {students.length === 0 ? (
-                <p className={styles.muted}>Nenhum aluno cadastrado.</p>
+                <p className={styles.empty}>Nenhum aluno cadastrado.</p>
+            ) : visible.length === 0 ? (
+                <p className={styles.empty}>Nenhum aluno encontrado com esse filtro.</p>
             ) : (
                 <ul className={styles.students}>
-                    {students.map(student => <StudentRow key={student.id} student={student} onChanged={onChanged} />)}
+                    {visible.map(student => <StudentRow key={student.id} student={student} onChanged={onChanged} />)}
                 </ul>
             )}
         </section>
@@ -178,23 +299,13 @@ type DeletedStudent = NonNullable<AdminDashboard['deleted_students']>[number];
 function DeletedRow({ account }: { account: DeletedStudent }) {
     const [open, setOpen] = useState(false);
     return (
-        <li className={styles.student}>
-            <button type="button" className={styles.studentSummary} aria-expanded={open} onClick={() => setOpen(value => !value)}>
-                <span className={styles.identity}>
-                    <strong>{account.name}</strong>
-                    <span className={styles.badges}><span className={styles.badge}>Conta excluída</span></span>
-                </span>
-                <span className={styles.count}>{account.simulations.length} simulados</span>
-            </button>
+        <li className={`${styles.student} ${open ? styles.studentOpen : ''}`}>
+            <StudentSummary name={account.name} open={open} onToggle={() => setOpen(value => !value)} count={account.simulations.length}>
+                <span className={styles.badges}><span className={styles.badge}>Conta excluída</span></span>
+            </StudentSummary>
             {open && (
                 <div className={styles.studentContent}>
-                    {account.simulations.length === 0 ? (
-                        <p className={styles.muted}>Nenhum simulado mantido.</p>
-                    ) : (
-                        <ul className={styles.simulations}>
-                            {account.simulations.map(simulation => <Simulation key={simulation.id} run={simulation} />)}
-                        </ul>
-                    )}
+                    <SimulationList runs={account.simulations} empty="Nenhum simulado mantido." />
                 </div>
             )}
         </li>
@@ -203,16 +314,22 @@ function DeletedRow({ account }: { account: DeletedStudent }) {
 
 /** Contas excluídas, já anonimizadas, com os simulados mantidos (só leitura). */
 export function DeletedAccounts({ accounts }: { accounts: DeletedStudent[] }) {
-    if (accounts.length === 0) return null;
     return (
-        <section className={styles.section} aria-labelledby="admin-deleted-title">
+        <section className={styles.listSection} aria-labelledby="admin-deleted-title">
             <div className={styles.sectionHeading}>
-                <h2 id="admin-deleted-title" className={styles.sectionTitle}>Contas excluídas</h2>
-                <span className={styles.muted}>{accounts.length} {accounts.length === 1 ? 'conta' : 'contas'} · sem dados pessoais</span>
+                <div>
+                    <h2 id="admin-deleted-title" className={styles.sectionTitle}>Contas excluídas</h2>
+                    <p className={styles.sectionHint}>Contas apagadas, sem dados pessoais, e os simulados que foram mantidos. Só leitura.</p>
+                </div>
+                <span className={styles.pill}>{accounts.length}</span>
             </div>
-            <ul className={styles.students}>
-                {accounts.map(account => <DeletedRow key={account.id} account={account} />)}
-            </ul>
+            {accounts.length === 0 ? (
+                <p className={styles.empty}>Nenhuma conta excluída.</p>
+            ) : (
+                <ul className={styles.students}>
+                    {accounts.map(account => <DeletedRow key={account.id} account={account} />)}
+                </ul>
+            )}
         </section>
     );
 }

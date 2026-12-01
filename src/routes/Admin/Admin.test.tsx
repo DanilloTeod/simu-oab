@@ -1,7 +1,7 @@
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createUser, deleteUser, getAdminDashboard, setAdmin, setExtraThemes } from '@/api/admin';
+import { clearUserHistory, createUser, deleteUser, getAdminDashboard, setAdmin, setExtraThemes } from '@/api/admin';
 import type { AdminDashboard } from '@/api/types';
 import { renderWithProviders } from '@/test/renderApp';
 import Admin, { ADMIN_REFRESH_MS } from './Admin';
@@ -14,6 +14,7 @@ vi.mock('@/api/admin', () => ({
     setAdmin: vi.fn(async () => ({ is_admin: true })),
     editUser: vi.fn(async () => ({})),
     deleteUser: vi.fn(async () => ({})),
+    clearUserHistory: vi.fn(async () => ({ simulados_apagados: 0, revisoes_apagadas: 0 })),
     setExtraThemes: vi.fn(async (_id: number, themes: string[]) => ({ extra_themes: themes })),
 }));
 
@@ -37,6 +38,10 @@ beforeEach(() => {
 
 afterEach(() => vi.useRealTimers());
 
+async function openStudents(user: ReturnType<typeof userEvent.setup>) {
+    await user.click(await screen.findByRole('tab', { name: /Alunos/ }));
+}
+
 it('mostra o resumo e as contas online', async () => {
     renderWithProviders(<Admin />);
 
@@ -51,7 +56,8 @@ it('excluir pergunta o destino dos simulados e mantém por padrão', async () =>
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
-    await user.click(await screen.findByRole('button', { name: /Ana/ }));
+    await openStudents(user);
+    await user.click(screen.getByRole('button', { name: /Ana/ }));
     await user.click(screen.getByRole('button', { name: 'Excluir conta' }));
     let dialog = screen.getByRole('dialog', { name: 'Excluir a conta de Ana?' });
     expect(within(dialog).getByRole('radio', { name: /Manter os simulados/ })).toBeChecked();
@@ -66,11 +72,36 @@ it('excluir pergunta o destino dos simulados e mantém por padrão', async () =>
     expect(await screen.findByText('Conta excluída. Os simulados ficaram como userdeleted5.')).toBeInTheDocument();
 });
 
+it('apagar histórico só libera depois de digitar o nome do aluno', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    await openStudents(user);
+    await user.click(screen.getByRole('button', { name: /Ana/ }));
+    await user.click(screen.getByRole('button', { name: 'Apagar histórico' }));
+    const dialog = screen.getByRole('dialog', { name: 'Apagar o histórico de Ana?' });
+    expect(dialog).toHaveTextContent('Não dá para desfazer.');
+    const confirm = within(dialog).getByRole('button', { name: 'Apagar histórico' });
+    expect(confirm).toBeDisabled();
+
+    const input = within(dialog).getByLabelText('Digite Ana para confirmar');
+    await user.type(input, 'An');
+    expect(confirm).toBeDisabled();
+    await user.type(input, 'a');
+    expect(confirm).toBeEnabled();
+    await user.click(confirm);
+
+    expect(clearUserHistory).toHaveBeenCalledWith(5);
+    expect(deleteUser).not.toHaveBeenCalled();
+    expect(await screen.findByText('Histórico de Ana apagado.')).toBeInTheDocument();
+});
+
 it('excluir com a opção de apagar os simulados', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
-    await user.click(await screen.findByRole('button', { name: /Ana/ }));
+    await openStudents(user);
+    await user.click(screen.getByRole('button', { name: /Ana/ }));
     await user.click(screen.getByRole('button', { name: 'Excluir conta' }));
     const dialog = screen.getByRole('dialog', { name: 'Excluir a conta de Ana?' });
     await user.click(within(dialog).getByRole('radio', { name: /Apagar os simulados também/ }));
@@ -87,7 +118,10 @@ it('mostra as contas excluídas, mesmo sem simulados', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
-    const section = await screen.findByRole('region', { name: 'Contas excluídas' });
+    const tab = await screen.findByRole('tab', { name: /Contas excluídas/ });
+    expect(tab).toHaveTextContent('1');
+    await user.click(tab);
+    const section = screen.getByRole('region', { name: 'Contas excluídas' });
     await user.click(within(section).getByRole('button', { name: /userdeleted9/ }));
     expect(within(section).getByText('Nenhum simulado mantido.')).toBeInTheDocument();
 });
@@ -96,7 +130,8 @@ it('alternar administrador chama setAdmin com o valor invertido', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
-    await user.click(await screen.findByRole('button', { name: /Bruno/ }));
+    await openStudents(user);
+    await user.click(screen.getByRole('button', { name: /Bruno/ }));
     await user.click(screen.getByRole('button', { name: 'Remover administrador' }));
     expect(setAdmin).toHaveBeenCalledWith(6, false);
 });
@@ -105,7 +140,8 @@ it('criar conta envia os dados do formulário', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
-    const form = await screen.findByRole('form', { name: 'Criar conta' });
+    await user.click(await screen.findByRole('tab', { name: 'Nova conta' }));
+    const form = screen.getByRole('form', { name: 'Criar conta' });
     await user.type(within(form).getByLabelText('Nome'), 'Carla');
     await user.type(within(form).getByLabelText('E-mail'), 'carla@x.com');
     await user.type(within(form).getByLabelText('Senha inicial'), 'segredo123');
@@ -135,7 +171,8 @@ it('libera temas extras para um aluno', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
-    await user.click(await screen.findByRole('button', { name: /Ana/ }));
+    await openStudents(user);
+    await user.click(screen.getByRole('button', { name: /Ana/ }));
     const grants = screen.getByRole('group', { name: 'Temas extras de Ana' });
     expect(within(grants).getByRole('checkbox', { name: 'Floresta' })).toBeChecked();
     expect(within(grants).queryByRole('checkbox', { name: 'Oceano' })).not.toBeInTheDocument();
@@ -153,6 +190,34 @@ it('administrador não precisa de liberação de temas', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
-    await user.click(await screen.findByRole('button', { name: /Bruno/ }));
+    await openStudents(user);
+    await user.click(screen.getByRole('button', { name: /Bruno/ }));
     expect(screen.getByText('Administradores já têm todos os temas.')).toBeInTheDocument();
+});
+
+it('abre a aba indicada na URL e marca a aba atual', async () => {
+    renderWithProviders(<Admin />, { route: '/admin?aba=alunos' });
+
+    expect(await screen.findByRole('button', { name: /Ana/ })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Alunos/ })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.queryByRole('region', { name: 'Resumo' })).not.toBeInTheDocument();
+});
+
+it('busca e filtra a lista de alunos', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+    await openStudents(user);
+
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar aluno' }), 'BRU');
+    expect(screen.queryByRole('button', { name: /Ana/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Bruno/ })).toBeInTheDocument();
+
+    await user.clear(screen.getByRole('searchbox', { name: 'Buscar aluno' }));
+    await user.click(screen.getByRole('radio', { name: 'Online' }));
+    expect(screen.getByRole('button', { name: /Ana/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Bruno/ })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('radio', { name: 'Administradores' }));
+    expect(screen.queryByRole('button', { name: /Ana/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Bruno/ })).toBeInTheDocument();
 });

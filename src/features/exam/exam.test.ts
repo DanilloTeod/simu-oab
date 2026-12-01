@@ -3,7 +3,11 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { test } from 'vitest';
 import {
+    editionLabel,
     getExamSubjects,
+    getSubjectQuestionsAcrossEditions,
+    isQuestionAnnulled,
+    pickRandomQuestions,
     getQuestionsForSimulation,
     getSubjectLabel,
     getTimerOptions,
@@ -147,4 +151,33 @@ test('todas as questões da edição 47 têm comentário', async () => {
         .map(question => question.id);
 
     assert.deepEqual(semComentario, []);
+});
+
+test('treino com várias edições junta a matéria de todas as edições, sem as anuladas', async () => {
+    const banks = new Map(await Promise.all(EDITIONS.map(async edition => [edition, await loadExam(edition)] as const)));
+    const etica = getSubjectQuestionsAcrossEditions(banks, 'etica');
+    assert.ok(etica.length > 40, 'ética deve ter dezenas de questões somando as edições');
+    assert.ok(etica.every(question => question.edicao && normalizeSubject(question.materia) === 'etica'));
+    assert.ok(etica.every(question => !isQuestionAnnulled(question)));
+    assert.equal(new Set(etica.map(question => question.edicao)).size, EDITIONS.length);
+    // Ids se repetem entre edições, mas edição + id é único.
+    assert.equal(new Set(etica.map(question => `${question.edicao}:${question.id}`)).size, etica.length);
+});
+
+test('pickRandomQuestions sorteia sem repetir e respeita o limite', () => {
+    const questions = Array.from({ length: 10 }, (_, index) => q({ id: index + 1 }));
+    let seed = 1;
+    const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const picked = pickRandomQuestions(questions, 4, random);
+    assert.equal(picked.length, 4);
+    assert.equal(new Set(picked.map(question => question.id)).size, 4);
+    assert.equal(pickRandomQuestions(questions, null, random).length, 10);
+    assert.equal(pickRandomQuestions(questions, 40, random).length, 10);
+});
+
+test('editionLabel nomeia edição, várias edições e revisão', () => {
+    assert.equal(editionLabel('45'), '45º Exame');
+    assert.equal(editionLabel(0), 'Várias edições');
+    assert.equal(editionLabel('varias'), 'Várias edições');
+    assert.equal(editionLabel('revisao'), 'Revisão de erros');
 });

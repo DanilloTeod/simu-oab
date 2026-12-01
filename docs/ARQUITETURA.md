@@ -107,11 +107,13 @@ nunca o contrário. Assim a lógica da prova pode ser testada sem montar tela.
    `NomeDaTela.module.css` e `NomeDaTela.test.tsx`.
 2. Registre a rota em `src/routes/index.tsx`. Dentro de `<AppLayout>` ela ganha o
    menu lateral; se precisar de login, envolva com `<RequireAuth>`.
-3. Se precisar de um item no menu, adicione em
+3. Dê um título à aba em `src/routes/pageTitle.ts`; sem isso a tela aparece
+   como "Página não encontrada".
+4. Se precisar de um item no menu, adicione em
    `src/components/AppLayout/navigation.ts`.
-4. Chamadas ao backend vão em `src/api/` (com o tipo da resposta em
+5. Chamadas ao backend vão em `src/api/` (com o tipo da resposta em
    `api/types.ts`), nunca direto na tela.
-5. Teste com `renderWithProviders(<NomeDaTela />, { route: '/...' })` de
+6. Teste com `renderWithProviders(<NomeDaTela />, { route: '/...' })` de
    `src/test/renderApp.tsx`, que já monta todos os providers.
 
 ## Como adicionar uma edição

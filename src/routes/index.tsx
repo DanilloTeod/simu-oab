@@ -4,6 +4,7 @@ import { AppLayout } from '@/components/AppLayout/AppLayout';
 import AccountLayout from './Account/AccountLayout';
 import History from './Account/History';
 import Password from './Account/Password';
+import Preferences from './Account/Preferences';
 import Profile from './Account/Profile';
 import Stats from './Account/Stats';
 import Admin from './Admin/Admin';
@@ -15,6 +16,7 @@ import Exam from './Exam/Exam';
 import { LegacyResetRedirect, RequireAdmin, RequireAuth } from './guards';
 import Home from './Home/Home';
 import NotFound from './NotFound';
+import { pageTitle } from './pageTitle';
 import Result from './Result/Result';
 
 /** Cada tela nova começa do topo, como numa navegação comum. */
@@ -26,11 +28,21 @@ function ScrollToTop() {
     return null;
 }
 
+/** Atualiza o título da aba a cada troca de tela. */
+function DocumentTitle() {
+    const { pathname } = useLocation();
+    useEffect(() => {
+        document.title = pageTitle(pathname);
+    }, [pathname]);
+    return null;
+}
+
 /** Mapa de URLs do app. A prova usa layout próprio, fora do menu lateral. */
 export function AppRoutes() {
     return (
         <>
         <ScrollToTop />
+        <DocumentTitle />
         <Routes>
             <Route path="/simulado" element={<Exam />} />
             <Route element={<AppLayout />}>
@@ -45,6 +57,7 @@ export function AppRoutes() {
                     <Route path="estatisticas" element={<Stats />} />
                     <Route path="historico" element={<History />} />
                     <Route path="perfil" element={<Profile />} />
+                    <Route path="preferencias" element={<Preferences />} />
                     <Route path="senha" element={<Password />} />
                 </Route>
                 <Route path="admin" element={<RequireAdmin><Admin /></RequireAdmin>} />

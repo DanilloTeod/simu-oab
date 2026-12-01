@@ -5,6 +5,9 @@ const SUBJECT_ALIASES = new Map<string, string>([
     ['processotrabalhista', 'processualtrabalho'],
     ['processualdotrabalho', 'processualtrabalho'],
     ['estatutodacriancaedoadolescente', 'eca'],
+    // Uma edição separou Direito Internacional em privado e público (1 questão cada).
+    ['internacionalprivado', 'internacional'],
+    ['internacionalpublico', 'internacional'],
 ]);
 
 const SUBJECT_LABELS: Record<string, string> = {
@@ -122,4 +125,55 @@ export function isAnswerCorrect(question: Question | null | undefined, answer: u
     if (!question) return false;
     if (isQuestionAnnulled(question)) return true;
     return String(answer ?? '').trim().toLowerCase() === getCorrectOption(question);
+}
+
+// Treino por matéria com várias edições: a prova junta questões de todas as
+// edições disponíveis. No estado da prova a edição fica como "varias"; no
+// backend o simulado é salvo com edição 0 e cada resposta guarda a sua.
+export const MULTI_EDITION = 'varias';
+export const MULTI_EDITION_API = '0';
+
+/** Quantidades oferecidas no treino por matéria com várias edições (o backend aceita até 80). */
+export const SUBJECT_SIZE_OPTIONS: readonly number[] = [10, 20, 40, 80];
+
+export function isMultiEdition(edition: unknown): boolean {
+    const value = String(edition ?? '');
+    return value === MULTI_EDITION || value === MULTI_EDITION_API;
+}
+
+/** Nome curto da edição de um simulado: "45º Exame", "Várias edições" ou "Revisão de erros". */
+export function editionLabel(edition: unknown): string {
+    if (edition === 'revisao') return 'Revisão de erros';
+    if (isMultiEdition(edition)) return 'Várias edições';
+    return `${String(edition)}º Exame`;
+}
+
+/** Questões válidas de uma matéria em várias edições (sem as anuladas), cada uma com a sua edição. */
+export function getSubjectQuestionsAcrossEditions(
+    questionsByEdition: Map<string, Question[]>,
+    subject: string,
+): Question[] {
+    const subjectKey = normalizeSubject(subject);
+    const result: Question[] = [];
+    for (const [edition, questions] of questionsByEdition) {
+        for (const question of questions) {
+            if (normalizeSubject(question.materia) !== subjectKey || isQuestionAnnulled(question)) continue;
+            result.push({ ...question, edicao: edition });
+        }
+    }
+    return result;
+}
+
+/** Sorteia até `limit` questões (todas, se null), misturando as edições. */
+export function pickRandomQuestions(
+    questions: Question[],
+    limit: number | null,
+    random: () => number = Math.random,
+): Question[] {
+    const shuffled = [...questions];
+    for (let index = shuffled.length - 1; index > 0; index--) {
+        const other = Math.floor(random() * (index + 1));
+        [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+    }
+    return limit === null ? shuffled : shuffled.slice(0, limit);
 }
