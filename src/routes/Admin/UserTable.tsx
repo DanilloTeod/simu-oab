@@ -10,6 +10,7 @@ import { getSubjectLabel } from '@/features/exam/exam';
 import { formatDate } from '@/routes/Account/format';
 import type { Question } from '@/types/question';
 import styles from './Admin.module.css';
+import { ThemeGrants } from './ThemeGrants';
 import { UserForm } from './UserForm';
 
 type Student = AdminDashboard['students'][number];
@@ -126,6 +127,14 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
                             }}
                         />
                     )}
+                    <ThemeGrants
+                        key={(student.extra_themes ?? []).join(',')}
+                        studentId={student.id}
+                        studentName={student.name}
+                        isAdmin={student.is_admin}
+                        granted={student.extra_themes ?? []}
+                        onChanged={onChanged}
+                    />
                     {student.simulations.length === 0 ? (
                         <p className={styles.muted}>Este aluno ainda não realizou simulados.</p>
                     ) : (

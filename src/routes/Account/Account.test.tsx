@@ -134,8 +134,8 @@ it('perfil mostra a escolha de tema', async () => {
     renderWithProviders(<Profile />);
 
     const group = await screen.findByRole('radiogroup', { name: 'Tema do site' });
-    await user.click(within(group).getByRole('radio', { name: 'Floresta' }));
-    expect(document.documentElement.dataset.theme).toBe('forest');
+    await user.click(within(group).getByRole('radio', { name: 'Pôr do sol noturno' }));
+    expect(document.documentElement.dataset.theme).toBe('sunset-dark');
 });
 
 it('trocar senha valida a confirmação e a senha nova', async () => {

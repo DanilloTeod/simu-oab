@@ -13,10 +13,15 @@ export interface ThemeInfo {
     swatch: [string, string];
 }
 
-/** Tema liberado pelo backend (can_use_personal_theme) para contas específicas. */
-export const PERSONAL_THEME: ThemeId = 'personal';
 export const DEFAULT_THEME: ThemeId = 'ocean';
 const STORAGE_KEY = 'site_theme';
+/** Lista (JSON) dos temas extras liberados para a conta, vinda do backend. */
+export const EXTRA_THEMES_KEY = 'extra_themes';
+
+/** Temas que qualquer pessoa pode usar, com ou sem conta. */
+export const BASE_THEME_IDS: readonly ThemeId[] = [
+    'paper', 'paper-dark', 'ocean', 'ocean-dark', 'sunset', 'sunset-dark',
+];
 
 export const THEMES: readonly ThemeInfo[] = [
     { id: 'paper', label: 'Papel', swatch: ['#fafafa', '#171717'] },
@@ -39,24 +44,51 @@ export function isThemeId(value: unknown): value is ThemeId {
     return typeof value === 'string' && THEME_IDS.has(value);
 }
 
-export function canUsePersonalTheme(): boolean {
-    return Boolean(localStorage.getItem('token_oab'))
-        && localStorage.getItem('can_use_personal_theme') === 'true';
+export function isBaseTheme(id: ThemeId): boolean {
+    return BASE_THEME_IDS.includes(id);
 }
+
+/** Temas extras liberados no backend para a conta logada. */
+export function unlockedThemes(): ThemeId[] {
+    if (!localStorage.getItem('token_oab')) return [];
+    let saved: unknown;
+    try {
+        saved = JSON.parse(localStorage.getItem(EXTRA_THEMES_KEY) ?? 'null');
+    } catch {
+        saved = null;
+    }
+    const ids = Array.isArray(saved) ? saved.filter(isThemeId) : [];
+    // Sessões salvas antes da lista de temas extras só tinham esta permissão.
+    if (localStorage.getItem('can_use_personal_theme') === 'true' && !ids.includes('personal')) ids.push('personal');
+    return ids;
+}
+
+export function canUseTheme(id: ThemeId): boolean {
+    return isBaseTheme(id) || unlockedThemes().includes(id);
+}
+
+/** Temas que aparecem no seletor para a conta atual. */
+export function availableThemes(): readonly ThemeInfo[] {
+    const unlocked = new Set(unlockedThemes());
+    return THEMES.filter(theme => isBaseTheme(theme.id) || unlocked.has(theme.id));
+}
+
+/** Temas que só aparecem quando liberados pelo painel admin. */
+export const EXTRA_THEMES: readonly ThemeInfo[] = THEMES.filter(theme => !isBaseTheme(theme.id));
 
 /** Lê o tema salvo, corrige valores antigos ou não permitidos e aplica no <html>. */
 export function applySavedTheme(): ThemeId {
     const saved = localStorage.getItem(STORAGE_KEY);
     const migrated = saved === 'purple' ? 'plum' : saved;
     let theme: ThemeId = isThemeId(migrated) ? migrated : DEFAULT_THEME;
-    if (theme === PERSONAL_THEME && !canUsePersonalTheme()) theme = DEFAULT_THEME;
+    if (!canUseTheme(theme)) theme = DEFAULT_THEME;
 
     document.documentElement.dataset.theme = theme;
     return theme;
 }
 
 export function setSiteTheme(theme: string): boolean {
-    if (!isThemeId(theme) || (theme === PERSONAL_THEME && !canUsePersonalTheme())) {
+    if (!isThemeId(theme) || !canUseTheme(theme)) {
         return false;
     }
     localStorage.setItem(STORAGE_KEY, theme);

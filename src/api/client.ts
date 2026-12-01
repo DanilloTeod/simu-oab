@@ -11,6 +11,7 @@ export const STORAGE_KEYS = {
     userName: 'user_name',
     isAdmin: 'is_admin',
     canUsePersonalTheme: 'can_use_personal_theme',
+    extraThemes: 'extra_themes',
     lastActivity: 'account_last_activity_at',
     presenceSession: 'presence_session_id',
 } as const;
@@ -38,6 +39,7 @@ export function clearSession(): void {
     localStorage.removeItem(STORAGE_KEYS.userName);
     localStorage.removeItem(STORAGE_KEYS.isAdmin);
     localStorage.removeItem(STORAGE_KEYS.canUsePersonalTheme);
+    localStorage.removeItem(STORAGE_KEYS.extraThemes);
     localStorage.removeItem(STORAGE_KEYS.lastActivity);
 }
 

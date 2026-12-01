@@ -2,11 +2,17 @@ import { ApiError, clearSession, request, STORAGE_KEYS } from './client';
 import { updatePresence } from './presence';
 import type { LoginResponse, Profile, ProfileUpdate, ProfileUpdateResponse } from './types';
 
+function storeExtraThemes(themes: unknown): void {
+    const list = Array.isArray(themes) ? themes.filter(item => typeof item === 'string') : [];
+    localStorage.setItem(STORAGE_KEYS.extraThemes, JSON.stringify(list));
+}
+
 function storeLogin(data: LoginResponse): void {
     localStorage.setItem(STORAGE_KEYS.token, data.token);
     localStorage.setItem(STORAGE_KEYS.userName, data.estudante.nome);
     localStorage.setItem(STORAGE_KEYS.isAdmin, String(data.is_admin === true));
     localStorage.setItem(STORAGE_KEYS.canUsePersonalTheme, String(data.can_use_personal_theme === true));
+    storeExtraThemes(data.extra_themes);
     localStorage.setItem(STORAGE_KEYS.lastActivity, String(Date.now()));
 }
 
@@ -49,6 +55,7 @@ export async function resetPassword(token: string, senha: string): Promise<{ men
 export async function getProfile(): Promise<Profile> {
     const data = await request<Profile>('/api/perfil', { auth: true });
     localStorage.setItem(STORAGE_KEYS.canUsePersonalTheme, String(data.can_use_personal_theme === true));
+    storeExtraThemes(data.extra_themes);
     localStorage.setItem(STORAGE_KEYS.isAdmin, String(data.is_admin === true));
     if (data.nome) localStorage.setItem(STORAGE_KEYS.userName, data.nome);
     return data;

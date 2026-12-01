@@ -1,10 +1,10 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { applySavedFont, FONTS, setSiteFont, type FontId, type FontInfo } from './fonts';
-import { applySavedTheme, canUsePersonalTheme, PERSONAL_THEME, setSiteTheme, THEMES, type ThemeId, type ThemeInfo } from './themes';
+import { applySavedTheme, availableThemes, setSiteTheme, type ThemeId, type ThemeInfo } from './themes';
 
 interface ThemeContextValue {
     theme: ThemeId;
-    /** Temas que esta conta pode escolher (o pessoal só com permissão do backend). */
+    /** Temas que esta conta pode escolher (os básicos e os liberados pelo backend). */
     available: readonly ThemeInfo[];
     setTheme(id: ThemeId): boolean;
     font: FontId;
@@ -18,7 +18,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
     const [theme, setThemeState] = useState<ThemeId>(() => applySavedTheme());
-    const [personalAllowed, setPersonalAllowed] = useState(canUsePersonalTheme);
+    const [available, setAvailable] = useState(availableThemes);
 
     const [font, setFontState] = useState<FontId>(() => applySavedFont());
     const setFont = useCallback((id: FontId) => {
@@ -26,7 +26,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const refresh = useCallback(() => {
-        setPersonalAllowed(canUsePersonalTheme());
+        setAvailable(availableThemes());
         setThemeState(applySavedTheme());
     }, []);
 
@@ -38,13 +38,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     const value = useMemo<ThemeContextValue>(() => ({
         theme,
-        available: personalAllowed ? THEMES : THEMES.filter(item => item.id !== PERSONAL_THEME),
+        available,
         setTheme,
         font,
         fonts: FONTS,
         setFont,
         refresh,
-    }), [theme, personalAllowed, setTheme, font, setFont, refresh]);
+    }), [theme, available, setTheme, font, setFont, refresh]);
 
     return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
