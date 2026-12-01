@@ -47,22 +47,47 @@ it('mostra o resumo e as contas online', async () => {
     expect(within(online).getByText('Ana')).toBeInTheDocument();
 });
 
-it('excluir pede confirmação e só chama deleteUser se confirmado', async () => {
+it('excluir pergunta o destino dos simulados e mantém por padrão', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
     await user.click(await screen.findByRole('button', { name: /Ana/ }));
     await user.click(screen.getByRole('button', { name: 'Excluir conta' }));
     let dialog = screen.getByRole('dialog', { name: 'Excluir a conta de Ana?' });
-    expect(dialog).toHaveTextContent('Os dados pessoais serão removidos. Os simulados serão mantidos anonimizados, e a conta não poderá mais entrar.');
+    expect(within(dialog).getByRole('radio', { name: /Manter os simulados/ })).toBeChecked();
+    expect(dialog).toHaveTextContent('userdeleted5');
     await user.click(within(dialog).getByRole('button', { name: 'Cancelar' }));
     expect(deleteUser).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole('button', { name: 'Excluir conta' }));
     dialog = screen.getByRole('dialog', { name: 'Excluir a conta de Ana?' });
     await user.click(within(dialog).getByRole('button', { name: 'Excluir conta' }));
-    expect(deleteUser).toHaveBeenCalledWith(5);
-    expect(await screen.findByText('Conta excluída e dados pessoais anonimizados.')).toBeInTheDocument();
+    expect(deleteUser).toHaveBeenCalledWith(5, 'manter');
+    expect(await screen.findByText('Conta excluída. Os simulados ficaram como userdeleted5.')).toBeInTheDocument();
+});
+
+it('excluir com a opção de apagar os simulados', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    await user.click(await screen.findByRole('button', { name: /Ana/ }));
+    await user.click(screen.getByRole('button', { name: 'Excluir conta' }));
+    const dialog = screen.getByRole('dialog', { name: 'Excluir a conta de Ana?' });
+    await user.click(within(dialog).getByRole('radio', { name: /Apagar os simulados também/ }));
+    await user.click(within(dialog).getByRole('button', { name: 'Excluir conta e simulados' }));
+    expect(deleteUser).toHaveBeenCalledWith(5, 'apagar');
+    expect(await screen.findByText('Conta e simulados excluídos.')).toBeInTheDocument();
+});
+
+it('mostra as contas excluídas que mantiveram simulados', async () => {
+    vi.mocked(getAdminDashboard).mockResolvedValue({
+        ...DASHBOARD,
+        deleted_students: [{ id: 9, name: 'userdeleted9', simulations: [] }],
+    });
+    renderWithProviders(<Admin />);
+
+    const section = await screen.findByRole('region', { name: 'Contas excluídas' });
+    expect(within(section).getByText('userdeleted9')).toBeInTheDocument();
 });
 
 it('alternar administrador chama setAdmin com o valor invertido', async () => {

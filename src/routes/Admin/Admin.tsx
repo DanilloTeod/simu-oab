@@ -8,7 +8,7 @@ import { useAuth } from '@/features/auth/AuthContext';
 import styles from './Admin.module.css';
 import { OnlineUsers } from './OnlineUsers';
 import { UserForm } from './UserForm';
-import { UserTable } from './UserTable';
+import { DeletedAccounts, UserTable } from './UserTable';
 
 /** Mesmo intervalo da versão antiga (agendarAtualizacaoResumoAdmin). */
 export const ADMIN_REFRESH_MS = 30_000;
@@ -113,6 +113,7 @@ export default function Admin() {
                         </section>
                     </div>
                     <UserTable students={state.data.students} onChanged={reload} />
+                    <DeletedAccounts accounts={state.data.deleted_students ?? []} />
                 </>
             )}
         </div>
