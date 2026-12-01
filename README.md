@@ -89,6 +89,8 @@ O login guarda o token JWT no localStorage na chave token_oab e o nome do estuda
 
 Para executar a API localmente, siga as instruções no [README do backend](https://github.com/DanilloTeod/simu-oab-backend). O backend precisa permitir a origem local do Vite e o domínio Vercel em `FRONTEND_ORIGINS`. Para o primeiro acesso administrativo, configure o email em `ADMIN_EMAILS`, garanta que a conta existe e faça login novamente. Depois, use o painel para conceder permissões a outras contas. O backend verifica a permissão em cada requisição administrativa.
 
+**Login com Google.** O botão "Continuar com o Google" da tela de login só aparece quando a variável `VITE_GOOGLE_CLIENT_ID` existe no build (na Vercel, em Settings > Environment Variables; localmente, num `.env.local`). Ela recebe o mesmo ID de cliente OAuth configurado em `GOOGLE_CLIENT_ID` no backend. O Google só aceita origens cadastradas no ID de cliente, então o botão funciona no endereço principal e em `http://localhost:5173`, mas não nas prévias da Vercel, que mudam de endereço.
+
 O cadastro não autentica automaticamente: depois de criar a conta, entre usando o formulário de login.
 
 Para habilitar a recuperação de senha em produção, configure `SMTP_HOST`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` e `FRONTEND_URL` no ambiente do backend. `SMTP_PORT` assume `587` e `SMTP_USE_TLS` assume `true`. A mensagem de solicitação não revela se o endereço está cadastrado. Nunca coloque as credenciais SMTP no frontend.

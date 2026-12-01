@@ -78,3 +78,40 @@
     padding: var(--space-5);
   }
 }
+
+.google {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 13px;
+  color: var(--theme-muted);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--theme-border);
+}
+
+.googleButton {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  color-scheme: light;
+}
+
+.googleStatus {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--theme-muted);
+}

@@ -75,3 +75,11 @@ export async function updateProfile(changes: ProfileUpdate): Promise<ProfileUpda
     }
     return data;
 }
+
+/** Entra (ou cria a conta) com o ID token do botão do Google. */
+export async function loginWithGoogle(credential: string): Promise<LoginResponse> {
+    const data = await request<LoginResponse>('/api/login/google', { method: 'POST', json: { credential } });
+    storeLogin(data);
+    await updatePresence().catch(() => undefined);
+    return data;
+}
