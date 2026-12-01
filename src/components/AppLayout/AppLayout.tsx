@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Icon } from '@/components/Icon/Icon';
 import { ThemePicker } from '@/components/ThemePicker/ThemePicker';
 import { useAuth } from '@/features/auth/AuthContext';
+import { initials } from '@/features/auth/session';
 import styles from './AppLayout.module.css';
 import { NAV_ITEMS, type NavItem } from './navigation';
 import { OnlineCounter } from './OnlineCounter';
@@ -10,10 +11,6 @@ function visible(item: NavItem, user: ReturnType<typeof useAuth>['user']) {
     if (item.requires === 'admin') return Boolean(user?.isAdmin);
     if (item.requires === 'user') return Boolean(user);
     return true;
-}
-
-function initials(name: string) {
-    return name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]?.toUpperCase()).join('') || 'A';
 }
 
 /** O item "Início" fica ativo só em "/" sem o filtro de revisão. */

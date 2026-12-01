@@ -6,7 +6,7 @@ import { useToast } from '@/components/Toast/ToastProvider';
 import { ShowPasswords } from '@/routes/Auth/AuthCard';
 import { useFormErrors } from '@/routes/Auth/formError';
 import styles from './Account.module.css';
-import { PanelHeading } from './SectionStatus';
+import { SettingsGroup } from './SettingsGroup';
 
 const FIELDS = ['senhaAtual' as const, 'senha' as const];
 const EMPTY = { atual: '', nova: '', confirmacao: '' };
@@ -48,20 +48,24 @@ export default function Password() {
 
     const type = show ? 'text' : 'password';
     return (
-        <>
-            <PanelHeading
-                title="Alterar senha"
-                subtitle="Use pelo menos 8 caracteres e evite senhas óbvias. Ao trocar, os outros dispositivos precisarão entrar novamente."
-            />
-            <form className={styles.form} onSubmit={submit} onInput={clearErrors}>
+        <SettingsGroup
+            id="password-title"
+            title="Senha"
+            description="Use pelo menos 8 caracteres e evite senhas óbvias. Ao trocar, os outros dispositivos precisarão entrar novamente."
+        >
+            <form className={styles.inlineForm} onSubmit={submit} onInput={clearErrors}>
                 <TextField label="Senha atual" type={type} autoComplete="current-password" required {...field('atual')} error={errors.senhaAtual} />
-                <TextField label="Nova senha" type={type} autoComplete="new-password" minLength={8} maxLength={128} required {...field('nova')} error={errors.senha} />
-                <TextField label="Confirme a nova senha" type={type} autoComplete="new-password" minLength={8} maxLength={128} required
-                    {...field('confirmacao')} error={errors.confirmacao} />
+                <div className={styles.fieldPair}>
+                    <TextField label="Nova senha" type={type} autoComplete="new-password" minLength={8} maxLength={128} required {...field('nova')} error={errors.senha} />
+                    <TextField label="Confirme a nova senha" type={type} autoComplete="new-password" minLength={8} maxLength={128} required
+                        {...field('confirmacao')} error={errors.confirmacao} />
+                </div>
                 {errors.form && <p className={styles.formError} role="alert">{errors.form}</p>}
                 <ShowPasswords checked={show} onChange={setShow} />
-                <Button type="submit" loading={loading} loadingLabel="Salvando...">Alterar senha</Button>
+                <div className={styles.formActions}>
+                    <Button type="submit" loading={loading} loadingLabel="Salvando...">Alterar senha</Button>
+                </div>
             </form>
-        </>
+        </SettingsGroup>
     );
 }

@@ -11,6 +11,7 @@ import { makeQuestion } from '@/features/exam/testQuestions';
 import { renderWithProviders } from '@/test/renderApp';
 import History from './History';
 import Password from './Password';
+import Preferences from './Preferences';
 import Profile from './Profile';
 import Stats from './Stats';
 
@@ -113,25 +114,56 @@ it('o gráfico de evolução desenha um ponto por simulado', () => {
     expect(svg.querySelectorAll('circle')).toHaveLength(3);
 });
 
-it('senha atual errada no perfil aparece no campo e não desloga', async () => {
-    vi.mocked(authApi.getProfile).mockResolvedValue({ id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false });
+const PROFILE = { id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false };
+
+it('trocar só o nome não pede senha e atualiza o nome do menu', async () => {
+    vi.mocked(authApi.getProfile).mockResolvedValue(PROFILE);
+    vi.mocked(authApi.updateProfile).mockImplementation(async () => {
+        localStorage.setItem('user_name', 'Aluno Novo');
+        return { estudante: { id: 1, nome: 'Aluno Novo', email: 'a@b.c', is_admin: false } };
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<Profile />);
+
+    const nome = await screen.findByRole('textbox', { name: 'Nome' });
+    expect(screen.getByRole('button', { name: 'Salvar nome' })).toBeDisabled();
+    expect(screen.queryByLabelText('Senha atual')).not.toBeInTheDocument();
+
+    await user.clear(nome);
+    await user.type(nome, 'Aluno Novo');
+    await user.click(screen.getByRole('button', { name: 'Salvar nome' }));
+
+    expect(authApi.updateProfile).toHaveBeenCalledWith({ nome: 'Aluno Novo' });
+    expect(await screen.findByText('Nome atualizado.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Salvar nome' })).toBeDisabled();
+});
+
+it('trocar o e-mail pede a senha atual; senha errada aparece no campo e não desloga', async () => {
+    vi.mocked(authApi.getProfile).mockResolvedValue(PROFILE);
     vi.mocked(authApi.updateProfile).mockRejectedValue(new ApiError('Senha atual incorreta.', 401));
     const user = userEvent.setup();
     renderWithProviders(<Profile />);
 
-    expect(await screen.findByLabelText('Nome')).toHaveValue('Aluno');
+    const email = await screen.findByRole('textbox', { name: 'E-mail' });
+    expect(screen.queryByLabelText('Senha atual')).not.toBeInTheDocument();
+    await user.clear(email);
+    await user.type(email, 'novo@b.c');
     await user.type(screen.getByLabelText('Senha atual'), 'errada');
-    await user.click(screen.getByRole('button', { name: 'Salvar alterações' }));
+    await user.click(screen.getByRole('button', { name: 'Salvar e-mail' }));
 
+    expect(authApi.updateProfile).toHaveBeenCalledWith({ email: 'novo@b.c', senha_atual: 'errada' });
     expect(await screen.findByText('Senha atual incorreta.')).toBeInTheDocument();
-    expect(screen.getByLabelText('Senha atual')).toHaveAccessibleDescription('Senha atual incorreta.');
+    expect(screen.getByLabelText('Senha atual')).toHaveAccessibleDescription(expect.stringContaining('Senha atual incorreta.'));
     expect(localStorage.getItem('token_oab')).toBe('t');
+
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
+    expect(screen.getByRole('textbox', { name: 'E-mail' })).toHaveValue('a@b.c');
+    expect(screen.queryByLabelText('Senha atual')).not.toBeInTheDocument();
 });
 
-it('perfil mostra a escolha de tema', async () => {
-    vi.mocked(authApi.getProfile).mockResolvedValue({ id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false });
+it('preferências mostram a escolha de tema', async () => {
     const user = userEvent.setup();
-    renderWithProviders(<Profile />);
+    renderWithProviders(<Preferences />);
 
     const group = await screen.findByRole('radiogroup', { name: 'Tema do site' });
     await user.click(within(group).getByRole('radio', { name: 'Pôr do sol noturno' }));
@@ -172,21 +204,19 @@ it('trocar senha com sucesso avisa e limpa o formulário', async () => {
     expect(screen.getByLabelText('Senha atual')).toHaveValue('');
 });
 
-it('perfil deixa escolher a fonte do site', async () => {
-    vi.mocked(authApi.getProfile).mockResolvedValue({ id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false });
+it('preferências deixam escolher a fonte do site', async () => {
     const user = userEvent.setup();
-    renderWithProviders(<Profile />);
+    renderWithProviders(<Preferences />);
 
     const group = await screen.findByRole('radiogroup', { name: 'Fonte do texto' });
     await user.click(within(group).getByRole('radio', { name: /Serifada/ }));
     expect(document.documentElement.dataset.font).toBe('serif');
 });
 
-it('perfil tem interruptor para desativar as notificações, salvo no navegador', async () => {
+it('preferências têm interruptor para desativar as notificações, salvo no navegador', async () => {
     localStorage.removeItem('site_notifications');
-    vi.mocked(authApi.getProfile).mockResolvedValue({ id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false });
     const user = userEvent.setup();
-    renderWithProviders(<Profile />);
+    renderWithProviders(<Preferences />);
 
     const toggle = await screen.findByRole('switch', { name: /Notificações do site/ });
     expect(toggle).toBeChecked();
