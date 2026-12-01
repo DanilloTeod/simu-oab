@@ -1,9 +1,10 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { loadEditionQuestions, loadReviewQuestions } from '@/api/questions';
+import { EDICOES } from 'virtual:edicoes';
+import { loadEditionQuestions, loadEditions, loadReviewQuestions } from '@/api/questions';
 import type { ReviewItem } from '@/features/review/review';
 import type { SimulationMode } from '@/types/question';
-import { getQuestionsForSimulation } from './exam';
+import { getQuestionsForSimulation, getSubjectQuestionsAcrossEditions, isMultiEdition, pickRandomQuestions } from './exam';
 import { useExam } from './ExamContext';
 import { clearExam } from './examStorage';
 
@@ -13,6 +14,17 @@ export interface StartConfig {
     subject: string | null;
     reviewQueue: ReviewItem[];
     timerDurationMinutes: number | null;
+    /** Treino por matéria com várias edições: quantas questões sortear (null = todas). */
+    size?: number | null;
+}
+
+async function loadQuestions(config: StartConfig) {
+    if (config.mode === 'review') return loadReviewQuestions(config.reviewQueue);
+    if (config.mode === 'subject' && isMultiEdition(config.edition)) {
+        const all = getSubjectQuestionsAcrossEditions(await loadEditions(EDICOES), config.subject ?? '');
+        return pickRandomQuestions(all, config.size ?? null);
+    }
+    return getQuestionsForSimulation(await loadEditionQuestions(config.edition), config.mode, config.subject);
 }
 
 /** Carrega as questões, inicia a prova e abre /simulado. Lança erro se não houver questões. */
@@ -21,9 +33,7 @@ export function useStartExam(): (config: StartConfig) => Promise<void> {
     const navigate = useNavigate();
 
     return useCallback(async config => {
-        const questions = config.mode === 'review'
-            ? await loadReviewQuestions(config.reviewQueue)
-            : getQuestionsForSimulation(await loadEditionQuestions(config.edition), config.mode, config.subject);
+        const questions = await loadQuestions(config);
 
         if (questions.length === 0) {
             throw new Error(config.mode === 'review'

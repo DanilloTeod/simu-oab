@@ -29,10 +29,15 @@ async function fetchEdition(edition: string): Promise<Question[]> {
 /** Carrega as questões da fila de revisão, que podem vir de várias edições. */
 export async function loadReviewQuestions(queue: ReviewItem[]): Promise<Question[]> {
     const editions = [...new Set(queue.map(item => String(item.edition)))];
+    return resolveReviewQuestions(queue, await loadEditions(editions));
+}
+
+/** Carrega várias edições de uma vez. Devolve Map(edição → questões). */
+export async function loadEditions(editions: readonly string[]): Promise<Map<string, Question[]>> {
     const loaded = await Promise.all(
         editions.map(async edition => [edition, await loadEditionQuestions(edition)] as const),
     );
-    return resolveReviewQuestions(queue, new Map(loaded));
+    return new Map(loaded);
 }
 
 /** Só para testes. */

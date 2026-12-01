@@ -4,15 +4,15 @@ import { loadEditionQuestions } from '@/api/questions';
 import type { HistoryItem } from '@/api/types';
 import { Button } from '@/components/Button/Button';
 import { QuestionReview } from '@/components/QuestionReview/QuestionReview';
-import { getSubjectLabel } from '@/features/exam/exam';
+import { editionLabel, getSubjectLabel, isMultiEdition } from '@/features/exam/exam';
 import type { Question } from '@/types/question';
 import styles from './Account.module.css';
-import { formatDate } from './format';
+import { answerEdition, findAnswerQuestion, formatDate, runEditions } from './format';
 import { PanelHeading, SectionError, SectionLoading } from './SectionStatus';
 import { useSection } from './useSection';
 
 async function loadQuestionBanks(items: HistoryItem[]): Promise<Map<string, Question[]>> {
-    const editions = [...new Set(items.map(item => String(item.edition)))];
+    const editions = [...new Set(items.flatMap(runEditions))];
     // Uma edição que falha não impede o resto do histórico: só fica sem enunciado.
     const banks = await Promise.all(editions.map(async edition => {
         const questions = await loadEditionQuestions(edition).catch(() => [] as Question[]);
@@ -26,7 +26,7 @@ function subjectsOf(item: HistoryItem): string {
     return subjects.length ? subjects.map(getSubjectLabel).join(' · ') : 'Matéria não identificada';
 }
 
-function HistoryRun({ item, questions }: { item: HistoryItem; questions: Question[] }) {
+function HistoryRun({ item, banks }: { item: HistoryItem; banks: Map<string, Question[]> }) {
     const [open, setOpen] = useState(false);
     const contentId = `history-run-${item.id}`;
     return (
@@ -34,7 +34,7 @@ function HistoryRun({ item, questions }: { item: HistoryItem; questions: Questio
             <button type="button" className={styles.runSummary} aria-expanded={open} aria-controls={contentId} onClick={() => setOpen(value => !value)}>
                 <span className={styles.runMain}>
                     <span className={styles.runLabel}>Simulado {item.id}</span>
-                    <span className={styles.runTitle}>{item.edition}º Exame de Ordem</span>
+                    <span className={styles.runTitle}>{isMultiEdition(item.edition) ? 'Treino com várias edições' : `${item.edition}º Exame de Ordem`}</span>
                     <span className={styles.runMeta}>{subjectsOf(item)}</span>
                     <span className={styles.runMeta}>{formatDate(item.submitted_at)}</span>
                 </span>
@@ -48,8 +48,7 @@ function HistoryRun({ item, questions }: { item: HistoryItem; questions: Questio
                 <div id={contentId} className={styles.runContent}>
                     {item.answers.length === 0 && <p className={styles.muted}>Este simulado não possui respostas registradas.</p>}
                     {item.answers.map((answer, index) => {
-                        const question = questions.find(candidate =>
-                            Number(candidate.id) === Number(answer.question_id) && (!answer.subject || candidate.materia === answer.subject));
+                        const question = findAnswerQuestion(item, answer, banks);
                         return (
                             <QuestionReview
                                 key={`${answer.question_id}-${index}`}
@@ -57,7 +56,7 @@ function HistoryRun({ item, questions }: { item: HistoryItem; questions: Questio
                                 question={question}
                                 answer={answer.selected_option}
                                 savedCorrect={answer.is_correct}
-                                meta={`${item.edition}º Exame OAB · Questão original ${answer.question_id} · ${getSubjectLabel(answer.subject)}`}
+                                meta={`${editionLabel(answerEdition(item, answer))} OAB · Questão original ${answer.question_id} · ${getSubjectLabel(answer.subject)}`}
                             />
                         );
                     })}
@@ -96,7 +95,7 @@ export default function History() {
                 </div>
             ) : (
                 <ul className={styles.runs}>
-                    {items.map(item => <HistoryRun key={item.id} item={item} questions={banks.get(String(item.edition)) ?? []} />)}
+                    {items.map(item => <HistoryRun key={item.id} item={item} banks={banks} />)}
                 </ul>
             )}
             {totalPages > 1 && (

@@ -138,3 +138,22 @@ describe('questionStatus', () => {
         expect(questionStatus(examReducer(started(), { type: 'goTo', index: 2 }), 1)).toBe('blank');
     });
 });
+
+describe('summarize com várias edições', () => {
+    it('cada resposta leva a edição da questão', () => {
+        let state: ExamState = {
+            ...started([makeQuestion(1, 'a', { edicao: '45' }), makeQuestion(1, 'b', { edicao: '46' })]),
+            mode: 'subject',
+            edition: 'varias',
+            subject: 'etica',
+        };
+        state = examReducer(state, { type: 'answer', option: 'a' });
+        state = examReducer(state, { type: 'next' });
+        state = examReducer(state, { type: 'answer', option: 'c' });
+
+        expect(summarize(state).payloadAnswers).toEqual([
+            { edition: '45', question_id: 1, selected_option: 'a' },
+            { edition: '46', question_id: 1, selected_option: 'c' },
+        ]);
+    });
+});

@@ -4,7 +4,7 @@
 import type { AnswerPayload, ReviewAnswerPayload } from '@/api/types';
 import type { ReviewItem } from '@/features/review/review';
 import type { Option, Question, SimulationMode } from '@/types/question';
-import { isAnswerCorrect } from './exam';
+import { isAnswerCorrect, isMultiEdition } from './exam';
 
 export interface ExamState {
     mode: SimulationMode;
@@ -116,7 +116,9 @@ export function summarize(state: ExamState): ExamSummary {
         const option = state.answers[index];
         if (!option) return;
         if (isAnswerCorrect(question, option)) correct++;
-        payloadAnswers.push({ question_id: question.id, selected_option: option });
+        payloadAnswers.push(isMultiEdition(state.edition)
+            ? { edition: question.edicao, question_id: question.id, selected_option: option }
+            : { question_id: question.id, selected_option: option });
         reviewAnswers.push({ edition: question.edicao ?? state.edition, question_id: question.id, selected_option: option });
     });
 
