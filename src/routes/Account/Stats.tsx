@@ -4,7 +4,6 @@ import { getAllHistory, getStats } from '@/api/exams';
 import type { HistoryItem, StatsResponse } from '@/api/types';
 import { ActivityMap } from '@/components/ActivityMap/ActivityMap';
 import { EvolutionChart } from '@/components/EvolutionChart/EvolutionChart';
-import { Select } from '@/components/Select/Select';
 import {
     activityCalendar,
     CHART_VIEWS,
@@ -53,23 +52,33 @@ function Segmented<T extends string>({ label, value, options, onChange }: {
     onChange(value: T): void;
 }) {
     return (
-        <div className={styles.control}>
-            <span className={styles.controlLabel} aria-hidden="true">{label}</span>
-            <div className={styles.segmented} role="radiogroup" aria-label={label}>
-                {options.map(option => (
-                    <button
-                        key={option.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={value === option.id}
-                        className={`${styles.segment} ${value === option.id ? styles.segmentActive : ''}`}
-                        onClick={() => onChange(option.id)}
-                    >
-                        {option.label}
-                    </button>
-                ))}
-            </div>
+        <div className={styles.segmented} role="radiogroup" aria-label={label}>
+            {options.map(option => (
+                <button
+                    key={option.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={value === option.id}
+                    className={`${styles.segment} ${value === option.id ? styles.segmentActive : ''}`}
+                    onClick={() => onChange(option.id)}
+                >
+                    {option.label}
+                </button>
+            ))}
         </div>
+    );
+}
+
+function CompactSelect({ label, value, options, onChange }: {
+    label: string;
+    value: string;
+    options: { value: string; label: string }[];
+    onChange(value: string): void;
+}) {
+    return (
+        <select className={styles.compactSelect} aria-label={label} value={value} onChange={event => onChange(event.target.value)}>
+            {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+        </select>
     );
 }
 
@@ -150,34 +159,42 @@ function StatsView({ data: { stats, history } }: { data: StatsData }) {
                         <p className={styles.motivation}>Você já resolveu {formatNumber(stats.questions_answered)} questões — continue assim!</p>
                     )}
 
-                    <div className={styles.periodBar}>
-                        <Segmented label="Período" value={prefs.period} options={PERIODS} onChange={period => setPrefs({ period })} />
-                    </div>
-
                     <section className={styles.block} aria-labelledby="stats-evolution-title">
-                        <h3 id="stats-evolution-title" className={styles.blockTitle}>Evolução do seu desempenho</h3>
-                        <div className={styles.controls}>
-                            <Segmented label="Ver por" value={view} options={views} onChange={next => setPrefs({ view: next })} />
-                            {view === 'materia' && subjectsList.length > 0 && (
-                                <Select
-                                    className={styles.controlSelect}
-                                    label="Matéria"
-                                    value={subject}
-                                    options={subjectsList}
-                                    onChange={event => setPrefs({ subject: event.target.value })}
+                        <div className={styles.blockHeading}>
+                            <h3 id="stats-evolution-title" className={styles.blockTitle}>Evolução do seu desempenho</h3>
+                            <Segmented label="Período" value={prefs.period} options={PERIODS} onChange={period => setPrefs({ period })} />
+                        </div>
+                        <div className={styles.toolbar} role="group" aria-label="Opções do gráfico">
+                            <div className={styles.toolGroup}>
+                                <span className={styles.toolLabel} aria-hidden="true">Ver por</span>
+                                <Segmented label="Ver por" value={view} options={views} onChange={next => setPrefs({ view: next })} />
+                                {view === 'materia' && subjectsList.length > 0 && (
+                                    <CompactSelect
+                                        label="Matéria"
+                                        value={subject}
+                                        options={subjectsList}
+                                        onChange={value => setPrefs({ subject: value })}
+                                    />
+                                )}
+                            </div>
+                            <div className={styles.toolGroup}>
+                                <span className={styles.toolLabel} aria-hidden="true">Meta</span>
+                                <CompactSelect
+                                    label="Sua meta"
+                                    value={prefs.goal === null ? '' : String(prefs.goal)}
+                                    options={[{ value: '', label: 'Sem meta' }, ...GOAL_OPTIONS.map(goal => ({ value: String(goal), label: `${goal}%` }))]}
+                                    onChange={value => setPrefs({ goal: value ? Number(value) : null })}
                                 />
-                            )}
-                            <Select
-                                className={styles.controlSelect}
-                                label="Sua meta"
-                                value={prefs.goal === null ? '' : String(prefs.goal)}
-                                options={[{ value: '', label: 'Sem meta' }, ...GOAL_OPTIONS.map(goal => ({ value: String(goal), label: `${goal}%` }))]}
-                                onChange={event => setPrefs({ goal: event.target.value ? Number(event.target.value) : null })}
-                            />
-                            <label className={styles.toggle}>
-                                <input type="checkbox" checked={prefs.trend} onChange={event => setPrefs({ trend: event.target.checked })} />
-                                Linha de tendência
-                            </label>
+                                <button
+                                    type="button"
+                                    className={`${styles.chip} ${prefs.trend ? styles.chipActive : ''}`}
+                                    aria-pressed={prefs.trend}
+                                    onClick={() => setPrefs({ trend: !prefs.trend })}
+                                >
+                                    <span className={styles.chipIcon} aria-hidden="true">↗</span>
+                                    Tendência
+                                </button>
+                            </div>
                         </div>
                         <p className={styles.hint}>{VIEW_HINT[view]}</p>
                         {points.length ? (
@@ -189,7 +206,9 @@ function StatsView({ data: { stats, history } }: { data: StatsData }) {
 
                     <section className={styles.block} aria-labelledby="stats-subjects-title">
                             <div className={styles.blockHeading}>
-                                <h3 id="stats-subjects-title" className={styles.blockTitle}>Taxa de acerto por disciplina</h3>
+                                <h3 id="stats-subjects-title" className={styles.blockTitle}>
+                                    Taxa de acerto por disciplina <small className={styles.titleNote}>{periodLabel}</small>
+                                </h3>
                                 <Segmented
                                     label="Ordem"
                                     value={prefs.order}

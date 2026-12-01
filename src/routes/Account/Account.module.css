@@ -637,52 +637,45 @@
   }
 }
 
-/* Estatísticas: período, controles do gráfico e animações */
-.periodBar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: 1px solid var(--theme-border);
-  border-radius: var(--radius-lg);
-  background: var(--theme-soft);
-}
-
+/* Estatísticas: barra de opções do gráfico e animações */
 .blockHeading {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
 }
 
-.controls {
+.titleNote {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--theme-muted);
+}
+
+.toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-3) var(--space-4);
-}
-
-.control {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.controlLabel {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.periodBar .control {
-  flex-direction: row;
+  justify-content: space-between;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-lg);
+  background: var(--theme-soft);
 }
 
-.blockHeading .controlLabel {
-  display: none;
+.toolGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toolLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--theme-muted);
 }
 
 .segmented {
@@ -696,14 +689,14 @@
 }
 
 .segment {
-  min-height: 34px;
+  min-height: 32px;
   padding: 0 var(--space-3);
   border: 0;
   border-radius: calc(var(--radius-md) - 3px);
   background: transparent;
   color: var(--theme-muted);
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -727,23 +720,64 @@
   color: var(--theme-accent-contrast);
 }
 
-.controlSelect {
-  min-width: 150px;
-}
-
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--touch);
-  font-size: 14px;
+.compactSelect {
+  min-height: 34px;
+  max-width: 220px;
+  padding: 0 28px 0 var(--space-3);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background-color: var(--theme-input-bg);
+  background-image: linear-gradient(45deg, transparent 50%, var(--theme-muted) 50%), linear-gradient(135deg, var(--theme-muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--theme-input-text);
+  font: inherit;
+  font-size: 13px;
+  appearance: none;
   cursor: pointer;
 }
 
-.toggle input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--theme-accent);
+.compactSelect:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 1px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  background: var(--theme-surface);
+  color: var(--theme-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+  color: var(--theme-text);
+}
+
+.chipActive {
+  border-color: var(--theme-accent);
+  background: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+  font-weight: 600;
+}
+
+.chipActive:hover {
+  color: var(--theme-accent-contrast);
+}
+
+.chipIcon {
+  font-size: 14px;
+  line-height: 1;
 }
 
 .hint {
@@ -773,24 +807,38 @@
 
 @media (prefers-reduced-motion: reduce) {
   .barFill,
-  .segment {
+  .segment,
+  .chip {
     animation: none;
     transition: none;
   }
 }
 
 @media (max-width: 560px) {
-  .periodBar .control {
-    flex-direction: column;
-    align-items: flex-start;
+  .toolbar,
+  .toolGroup {
+    width: 100%;
   }
 
-  .controls {
+  .toolbar {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .controlSelect {
+  .compactSelect {
+    flex: 1;
+    max-width: none;
+  }
+
+  .toolGroup .segmented,
+  .blockHeading .segmented {
+    display: flex;
     width: 100%;
+  }
+
+  .toolGroup .segment,
+  .blockHeading .segment {
+    flex: 1;
+    padding: 0 var(--space-2);
   }
 }
