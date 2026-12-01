@@ -1,13 +1,13 @@
 import { formatTime } from '@/features/exam/timer';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/Button/Button';
-import { getSubjectLabel } from '@/features/exam/exam';
+import { editionLabel, getSubjectLabel } from '@/features/exam/exam';
 import type { ExamState } from '@/features/exam/examReducer';
 import styles from './Exam.module.css';
 
 export function examTitle(state: Pick<ExamState, 'mode' | 'edition' | 'subject'>): string {
     if (state.mode === 'review') return 'Revisão de erros';
-    if (state.mode === 'subject' && state.subject) return `${state.edition}º Exame · ${getSubjectLabel(state.subject)}`;
+    if (state.mode === 'subject' && state.subject) return `${editionLabel(state.edition)} · ${getSubjectLabel(state.subject)}`;
     return `${state.edition}º Exame · Prova completa`;
 }
 

@@ -43,6 +43,8 @@ export interface ProfileUpdateResponse {
 export interface AnswerPayload {
     question_id: number;
     selected_option: Option;
+    /** Só no simulado com várias edições: a edição de origem da questão. */
+    edition?: string | number;
 }
 
 export interface ExamSubmission {
@@ -59,7 +61,8 @@ export interface SavedAnswer extends AnswerPayload {
 
 export interface HistoryItem {
     id: number;
-    edition: string;
+    /** 0 quando o simulado mistura edições (cada resposta traz a sua). */
+    edition: string | number;
     total_questions: number;
     score: number;
     answers: SavedAnswer[];

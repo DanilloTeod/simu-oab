@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import { getHistory, getStats } from '@/api/exams';
 import type { HistoryItem, StatsResponse } from '@/api/types';
 import { Card } from '@/components/Card/Card';
+import { editionLabel } from '@/features/exam/exam';
 import { accuracyLevel, formatPercentage, mergeSubjects } from '@/features/stats/stats';
 import styles from './Home.module.css';
 
 type Load<T> = { status: 'loading' } | { status: 'ready'; data: T } | { status: 'error' };
 
 function examTitle(item: HistoryItem) {
-    return item.edition === 'revisao' ? 'Revisão de erros' : `${item.edition}º Exame`;
+    return editionLabel(item.edition);
 }
 
 export function DashboardPanels() {

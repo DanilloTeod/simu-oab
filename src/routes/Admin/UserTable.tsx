@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { deleteUser, editUser, setAdmin, type DeleteSimulationsChoice } from '@/api/admin';
-import { loadEditionQuestions } from '@/api/questions';
+import { loadEditions } from '@/api/questions';
 import type { AdminDashboard, HistoryItem } from '@/api/types';
 import { Button } from '@/components/Button/Button';
 import { QuestionReview } from '@/components/QuestionReview/QuestionReview';
 import { useToast } from '@/components/Toast/ToastProvider';
-import { getSubjectLabel } from '@/features/exam/exam';
-import { formatDate } from '@/routes/Account/format';
+import { editionLabel, getSubjectLabel } from '@/features/exam/exam';
+import { answerEdition, findAnswerQuestion, formatDate, runEditions } from '@/routes/Account/format';
 import type { Question } from '@/types/question';
 import styles from './Admin.module.css';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
@@ -22,17 +22,17 @@ function subjectsOf(run: HistoryItem): string {
 
 export function Simulation({ run }: { run: HistoryItem }) {
     const [open, setOpen] = useState(false);
-    const [questions, setQuestions] = useState<Question[] | null>(null);
+    const [questions, setQuestions] = useState<Map<string, Question[]> | null>(null);
 
     useEffect(() => {
         if (!open || questions) return;
-        loadEditionQuestions(String(run.edition)).then(setQuestions, () => setQuestions([]));
-    }, [open, questions, run.edition]);
+        loadEditions(runEditions(run)).then(setQuestions, () => setQuestions(new Map()));
+    }, [open, questions, run]);
 
     return (
         <li className={styles.simulation}>
             <button type="button" className={styles.simulationSummary} aria-expanded={open} onClick={() => setOpen(value => !value)}>
-                <span>{run.edition}º Exame · {formatDate(run.submitted_at)}</span>
+                <span>{editionLabel(run.edition)} · {formatDate(run.submitted_at)}</span>
                 <strong>{run.score} / {run.total_questions}</strong>
             </button>
             {open && (
@@ -44,10 +44,10 @@ export function Simulation({ run }: { run: HistoryItem }) {
                         <QuestionReview
                             key={`${answer.question_id}-${index}`}
                             heading={`Questão ${index + 1}`}
-                            question={questions.find(item => Number(item.id) === Number(answer.question_id) && (!answer.subject || item.materia === answer.subject))}
+                            question={findAnswerQuestion(run, answer, questions)}
                             answer={answer.selected_option}
                             savedCorrect={answer.is_correct}
-                            meta={`Questão original ${answer.question_id} · ${getSubjectLabel(answer.subject)}`}
+                            meta={`${editionLabel(answerEdition(run, answer))} · Questão original ${answer.question_id} · ${getSubjectLabel(answer.subject)}`}
                         />
                     ))}
                 </div>

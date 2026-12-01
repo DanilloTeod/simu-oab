@@ -68,6 +68,14 @@ function questionKey(question: ExamState['questions'][number], edition: string):
     return `${question.edicao ?? edition}:${question.id}`;
 }
 
+/** Converte as chaves "edição:id" de volta em referências, para recarregar as questões. */
+export function questionRefsFromKeys(keys: string[]): ReviewItem[] {
+    return keys.map(key => {
+        const [edition, id] = key.split(':');
+        return { edition, question_id: Number(id) };
+    });
+}
+
 export function saveExam(state: ExamState): void {
     if (state.status !== 'in_progress') return;
     const stored: StoredExam = {

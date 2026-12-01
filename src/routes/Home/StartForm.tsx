@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EDICOES } from 'virtual:edicoes';
-import { loadEditionQuestions } from '@/api/questions';
+import { loadEditionQuestions, loadEditions } from '@/api/questions';
 import { getPendingErrors } from '@/api/review';
 import type { PendingErrorsResponse } from '@/api/types';
 import { Button } from '@/components/Button/Button';
@@ -9,7 +9,17 @@ import { Card } from '@/components/Card/Card';
 import { Select } from '@/components/Select/Select';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { useAuth } from '@/features/auth/AuthContext';
-import { getExamSubjects, getQuestionsForSimulation, getSubjectLabel, getTimerOptions, proportionalMinutes } from '@/features/exam/exam';
+import {
+    getExamSubjects,
+    getQuestionsForSimulation,
+    getSubjectLabel,
+    getSubjectQuestionsAcrossEditions,
+    getTimerOptions,
+    isMultiEdition,
+    MULTI_EDITION,
+    proportionalMinutes,
+    SUBJECT_SIZE_OPTIONS,
+} from '@/features/exam/exam';
 import { useStartExam } from '@/features/exam/useStartExam';
 import { buildReviewQueue, groupPendingSubjects, REVIEW_SIZE_OPTIONS } from '@/features/review/review';
 import type { SimulationMode } from '@/types/question';
@@ -17,16 +27,26 @@ import styles from './Home.module.css';
 
 const MODE_HELP: Record<SimulationMode, string> = {
     full: 'Responda às 80 questões da edição escolhida, na ordem original da prova.',
-    subject: 'Escolha uma das matérias disponíveis nesta edição para responder às questões correspondentes.',
+    subject: 'Treine uma matéria com questões de todas as edições, sorteadas e misturadas, ou só com as de uma edição.',
     review: 'Refaça as questões que você errou nos simulados, começando pelas matérias com menor taxa de acerto. Acertou na revisão? A questão sai da lista.',
 };
 
 const FULL_TIMER_HELP = 'A prova oficial tem 80 questões e duração de até 5 horas.';
 
-function subjectTimerHelp(subject: string, count: number) {
+const LATEST_EDITION = EDICOES.at(-1) ?? '';
+const ALL_EDITIONS_LABEL = EDICOES.length > 1
+    ? `Todas as edições (${EDICOES[0]}º ao ${LATEST_EDITION}º)`
+    : 'Todas as edições';
+
+const plural = (count: number) => (count === 1 ? '1 questão' : `${count} questões`);
+
+function subjectTimerHelp(subject: string, count: number, available: number, multi: boolean) {
     if (!subject || count <= 0) return 'Escolha a matéria para ver o tempo proporcional ao número de questões.';
-    const questions = count === 1 ? '1 questão' : `${count} questões`;
-    return `${getSubjectLabel(subject)} tem ${questions} nesta edição: ${proportionalMinutes(count)} minutos no ritmo da prova oficial (5 horas para 80 questões). Você pode somar até 30 minutos.`;
+    const pace = `${proportionalMinutes(count)} minutos no ritmo da prova oficial (5 horas para 80 questões). Você pode somar até 30 minutos.`;
+    if (multi) {
+        return `${getSubjectLabel(subject)} tem ${plural(available)} nas edições disponíveis. Serão sorteadas ${plural(count)}: ${pace}`;
+    }
+    return `${getSubjectLabel(subject)} tem ${plural(count)} nesta edição: ${pace}`;
 }
 
 const minutesValue = (minutes: number | null) => (minutes === null ? 'none' : String(minutes));
@@ -42,7 +62,8 @@ export function StartForm({ mode }: { mode: SimulationMode }) {
     const { user } = useAuth();
     const notify = useToast();
     const startExam = useStartExam();
-    const [edition, setEdition] = useState(EDICOES.at(-1) ?? '');
+    const [edition, setEdition] = useState(mode === 'subject' ? MULTI_EDITION : LATEST_EDITION);
+    const [subjectSize, setSubjectSize] = useState('20');
     const [subject, setSubject] = useState('');
     const [timer, setTimer] = useState(() => minutesValue(getTimerOptions(mode)[0].minutes));
     const [reviewSubject, setReviewSubject] = useState('');
@@ -51,7 +72,10 @@ export function StartForm({ mode }: { mode: SimulationMode }) {
     const [review, setReview] = useState<ReviewState>({ status: 'loading' });
     const [starting, setStarting] = useState(false);
 
-    const subjectCount = mode === 'subject' && subjects.status === 'ready' ? subjects.counts[subject] ?? 0 : 0;
+    const multi = mode === 'subject' && isMultiEdition(edition);
+    const available = mode === 'subject' && subjects.status === 'ready' ? subjects.counts[subject] ?? 0 : 0;
+    const chosenSize = subjectSize === 'all' ? null : Number(subjectSize);
+    const subjectCount = multi && chosenSize !== null ? Math.min(available, chosenSize) : available;
     const timerOptions = useMemo(() => getTimerOptions(mode, subjectCount), [mode, subjectCount]);
 
     // Trocar de matéria muda os tempos: se o escolhido sumiu da lista, volta para o primeiro.
@@ -61,20 +85,33 @@ export function StartForm({ mode }: { mode: SimulationMode }) {
             : minutesValue(timerOptions[0].minutes)));
     }, [timerOptions]);
 
-    // Ao trocar de modo, volta para o tempo padrão do modo.
+    // Ao trocar de modo, volta para o tempo padrão do modo. "Todas as edições"
+    // só existe no modo matéria, e é o padrão dele.
     useEffect(() => {
         setTimer(minutesValue(getTimerOptions(mode)[0].minutes));
+        setEdition(current => {
+            if (mode === 'subject') return MULTI_EDITION;
+            return isMultiEdition(current) ? LATEST_EDITION : current;
+        });
     }, [mode]);
 
     useEffect(() => {
         if (mode !== 'subject') return;
         let active = true;
         setSubjects({ status: 'loading' });
-        loadEditionQuestions(edition)
-            .then(questions => {
+        const load = isMultiEdition(edition)
+            ? loadEditions(EDICOES).then(banks => {
+                const list = getExamSubjects([...banks.values()].flat());
+                return { list, count: (item: string) => getSubjectQuestionsAcrossEditions(banks, item).length };
+            })
+            : loadEditionQuestions(edition).then(questions => ({
+                list: getExamSubjects(questions),
+                count: (item: string) => getQuestionsForSimulation(questions, 'subject', item).length,
+            }));
+        load
+            .then(({ list, count }) => {
                 if (!active) return;
-                const list = getExamSubjects(questions);
-                const counts = Object.fromEntries(list.map(item => [item, getQuestionsForSimulation(questions, 'subject', item).length]));
+                const counts = Object.fromEntries(list.map(item => [item, count(item)]));
                 setSubjects({ status: 'ready', subjects: list, counts });
                 setSubject(current => (list.includes(current) ? current : ''));
             })
@@ -116,12 +153,14 @@ export function StartForm({ mode }: { mode: SimulationMode }) {
         setStarting(true);
         try {
             const size = reviewSize === 'all' ? null : Number(reviewSize);
+            const isMulti = mode === 'subject' && isMultiEdition(edition);
             await startExam({
                 mode,
                 edition,
                 subject: mode === 'subject' ? subject : mode === 'review' ? reviewSubject || null : null,
                 reviewQueue: mode === 'review' ? buildReviewQueue(pendingQuestions, reviewSubject || null, size) : [],
                 timerDurationMinutes: timer === 'none' ? null : Number(timer),
+                size: isMulti ? chosenSize : null,
             });
         } catch (erro) {
             notify(erro instanceof Error ? erro.message : 'Não foi possível iniciar o simulado.', 'error');
@@ -140,7 +179,10 @@ export function StartForm({ mode }: { mode: SimulationMode }) {
                         label="Edição da prova"
                         value={edition}
                         onChange={event => setEdition(event.target.value)}
-                        options={[...EDICOES].reverse().map(ed => ({ value: ed, label: `${ed}º Exame de Ordem Unificado` }))}
+                        options={[
+                            ...(mode === 'subject' ? [{ value: MULTI_EDITION, label: ALL_EDITIONS_LABEL }] : []),
+                            ...[...EDICOES].reverse().map(ed => ({ value: ed, label: `${ed}º Exame de Ordem Unificado` })),
+                        ]}
                     />
                     {mode === 'subject' && (
                         <Select
@@ -149,15 +191,23 @@ export function StartForm({ mode }: { mode: SimulationMode }) {
                             disabled={subjects.status !== 'ready'}
                             onChange={event => setSubject(event.target.value)}
                             options={subjects.status === 'ready'
-                                ? [{ value: '', label: 'Selecione uma matéria' }, ...subjects.subjects.map(item => ({ value: item, label: getSubjectLabel(item) }))]
+                                ? [{ value: '', label: 'Selecione uma matéria' }, ...subjects.subjects.map(item => ({ value: item, label: multi ? `${getSubjectLabel(item)} (${subjects.counts[item]})` : getSubjectLabel(item) }))]
                                 : [{ value: '', label: subjects.status === 'loading' ? 'Carregando matérias...' : 'Não foi possível carregar as matérias' }]}
+                        />
+                    )}
+                    {multi && (
+                        <Select
+                            label="Quantidade de questões"
+                            value={subjectSize}
+                            onChange={event => setSubjectSize(event.target.value)}
+                            options={SUBJECT_SIZE_OPTIONS.map(size => ({ value: String(size), label: `Até ${size} questões` }))}
                         />
                     )}
                     <Select
                         label="Tempo do simulado"
                         value={timer}
                         onChange={event => setTimer(event.target.value)}
-                        hint={mode === 'full' ? FULL_TIMER_HELP : subjectTimerHelp(subject, subjectCount)}
+                        hint={mode === 'full' ? FULL_TIMER_HELP : subjectTimerHelp(subject, subjectCount, available, multi)}
                         options={timerOptions.map(option => ({ value: minutesValue(option.minutes), label: option.label }))}
                     />
                 </div>
