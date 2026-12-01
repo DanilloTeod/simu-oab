@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type Dispatch, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type Dispatch, type ReactNode } from 'react';
 import { examReducer, type ExamAction, type ExamState } from './examReducer';
-import { clearExam, saveExam } from './examStorage';
+import { useAuth } from '@/features/auth/AuthContext';
+import { clearExam, currentExamOwner, saveExam } from './examStorage';
 
 interface ExamContextValue {
     /** Prova em andamento ou recém-finalizada (o resultado lê daqui). */
@@ -19,10 +20,21 @@ function reducer(state: ExamState | null, action: ExamAction | { type: 'clear' }
 
 export function ExamProvider({ children }: { children: ReactNode }) {
     const [state, dispatch] = useReducer(reducer, null);
+    const { user } = useAuth();
+    const owner = useRef(currentExamOwner());
+
+    // Trocou de conta (saiu, entrou ou outra pessoa entrou): a prova da memória era
+    // de quem estava antes e continua salva só na chave dele.
+    useEffect(() => {
+        const next = currentExamOwner();
+        if (next === owner.current) return;
+        owner.current = next;
+        dispatch({ type: 'clear' });
+    }, [user]);
 
     // Cada mudança da prova em andamento é salva para sobreviver a um recarregamento.
     useEffect(() => {
-        if (state?.status === 'in_progress') saveExam(state);
+        if (state?.status === 'in_progress' && owner.current === currentExamOwner()) saveExam(state);
     }, [state]);
 
     const discard = useCallback(() => {

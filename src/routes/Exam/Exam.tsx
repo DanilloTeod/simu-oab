@@ -41,7 +41,12 @@ function useRestoreExam(active: boolean) {
     const started = useRef(false);
 
     useEffect(() => {
-        if (!active || started.current) return;
+        // Ficou sem prova depois de ter uma (ex.: saiu da conta): tenta de novo.
+        if (!active) {
+            started.current = false;
+            return;
+        }
+        if (started.current) return;
         started.current = true;
         const stored = loadExam();
         if (!stored) {

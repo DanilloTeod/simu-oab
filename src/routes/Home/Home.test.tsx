@@ -5,6 +5,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { loadEditionQuestions } from '@/api/questions';
 import { getPendingErrors } from '@/api/review';
 import { makeQuestion } from '@/features/exam/testQuestions';
+import { useAuth } from '@/features/auth/AuthContext';
 import { LocationDisplay, renderWithProviders } from '@/test/renderApp';
 import Home from './Home';
 
@@ -152,4 +153,32 @@ it('cancelar simulado pede confirmação e descarta a prova salva', async () => 
 it('sem simulado salvo, não mostra o aviso', () => {
     renderWithProviders(<Home />);
     expect(screen.queryByRole('region', { name: 'Você tem um simulado em andamento' })).not.toBeInTheDocument();
+});
+
+function LogoutButton() {
+    const { logout } = useAuth();
+    return <button type="button" onClick={() => logout()}>Sair</button>;
+}
+
+it('ao sair da conta, o simulado em andamento dela some da tela e volta ao entrar de novo', async () => {
+    const user = userEvent.setup();
+    const token = `h.${btoa(JSON.stringify({ sub: '7' })).replace(/=+$/, '')}.s`;
+    login();
+    localStorage.setItem('token_oab', token);
+    const { examReducer } = await import('@/features/exam/examReducer');
+    const { saveExam, loadExam } = await import('@/features/exam/examStorage');
+    saveExam(examReducer(null, {
+        type: 'start', questions, mode: 'full', edition: '45', subject: null,
+        reviewQueue: [], timerDurationMinutes: null, now: Date.now(),
+    }));
+    renderWithProviders(<><LogoutButton /><Home /></>);
+    const bannerName = 'Você tem um simulado em andamento';
+    expect(screen.getByRole('region', { name: bannerName })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Sair' }));
+
+    await waitFor(() => expect(screen.queryByRole('region', { name: bannerName })).not.toBeInTheDocument());
+    expect(loadExam()).toBeNull();
+    localStorage.setItem('token_oab', token);
+    expect(loadExam()).not.toBeNull();
 });

@@ -6,7 +6,9 @@ import { submitExam } from '@/api/exams';
 import { loadEditionQuestions } from '@/api/questions';
 import { useExam } from '@/features/exam/ExamContext';
 import { examReducer } from '@/features/exam/examReducer';
-import { saveExam, STORAGE_KEY } from '@/features/exam/examStorage';
+import { saveExam, storageKeyFor, GUEST_OWNER } from '@/features/exam/examStorage';
+
+const KEY = storageKeyFor(GUEST_OWNER);
 import { makeQuestion } from '@/features/exam/testQuestions';
 import { LocationDisplay, renderWithProviders } from '@/test/renderApp';
 import Exam from './Exam';
@@ -98,7 +100,7 @@ it('finalizar sem questões em branco só pede confirmação e vai para o result
     await user.click(screen.getByRole('button', { name: 'Finalizar' }));
 
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/resultado'));
-    expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull();
+    expect(sessionStorage.getItem(KEY)).toBeNull();
 });
 
 it('atalho de teclado responde a questão', async () => {
