@@ -26,3 +26,14 @@ export async function getHistory(page = 1, perPage = 20): Promise<HistoryPage> {
 export async function getStats(): Promise<StatsResponse> {
     return request('/api/estatisticas', { auth: true });
 }
+
+/** Todo o histórico do aluno (páginas de 100, até `maxPages`), para as análises da tela de estatísticas. */
+export async function getAllHistory(maxPages = 10): Promise<HistoryItem[]> {
+    const items: HistoryItem[] = [];
+    for (let page = 1; page <= maxPages; page++) {
+        const result = await getHistory(page, 100);
+        items.push(...result.items);
+        if (page >= result.totalPages || !result.items.length) break;
+    }
+    return items;
+}

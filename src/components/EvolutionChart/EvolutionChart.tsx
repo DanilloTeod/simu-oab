@@ -25,6 +25,12 @@ function useWidth() {
     return [ref, width] as const;
 }
 
+function trendText(slope: number) {
+    if (slope > 0.5) return 'subindo';
+    if (slope < -0.5) return 'caindo';
+    return 'estável';
+}
+
 function formatChange(change: number) {
     const sign = change > 0 ? '+' : change < 0 ? '−' : '';
     return `${sign}${Math.abs(change).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} p.p.`;
@@ -35,13 +41,21 @@ function formatChange(change: number) {
  * pontos verdes (≥ 50%) ou vermelhos (< 50%), linha de aprovação e dica ao passar o mouse,
  * tocar ou navegar com as setas do teclado.
  */
-export function EvolutionChart({ points }: { points: ChartPointInput[] }) {
+export interface EvolutionChartProps {
+    points: ChartPointInput[];
+    /** Meta pessoal (%), ou null para não mostrar. */
+    goal?: number | null;
+    /** Mostra a linha de tendência. */
+    trend?: boolean;
+}
+
+export function EvolutionChart({ points, goal = null, trend = false }: EvolutionChartProps) {
     const id = useId();
     const [plotRef, measured] = useWidth();
     const [active, setActive] = useState<number | null>(null);
     const width = measured ?? 640;
-    const chart = evolutionChartGeometry(points, { width, height: width < 480 ? 220 : 260 });
-    const summary = evolutionSummary(points);
+    const chart = evolutionChartGeometry(points, { width, height: width < 480 ? 220 : 260 }, { goal, trend });
+    const summary = evolutionSummary(points, goal);
     const left = chart.margin.left;
     const right = chart.width - chart.margin.right;
     const description = points.map(point => `${point.label}: ${formatPercentage(point.percentage)}`).join('; ');
@@ -107,6 +121,12 @@ export function EvolutionChart({ points }: { points: ChartPointInput[] }) {
                         <dt>Acima de {PASSING_PERCENTAGE}%</dt>
                         <dd>{summary.passed} <small>de {summary.total}</small></dd>
                     </div>
+                    {goal !== null && summary.reachedGoal !== null && (
+                        <div className={styles.stat}>
+                            <dt>Na meta ({goal}%)</dt>
+                            <dd>{summary.reachedGoal} <small>de {summary.total}</small></dd>
+                        </div>
+                    )}
                 </dl>
             )}
 
@@ -150,15 +170,32 @@ export function EvolutionChart({ points }: { points: ChartPointInput[] }) {
                         </g>
                     ))}
                     <line className={styles.pass} x1={left} x2={right} y1={chart.passY} y2={chart.passY} />
+                    {chart.goalY !== null && goal !== null && (
+                        <g>
+                            <line className={styles.goal} x1={left} x2={right} y1={chart.goalY} y2={chart.goalY} />
+                            {goal !== PASSING_PERCENTAGE && goal % 25 !== 0 && (
+                                <text className={styles.axisGoal} x={left - 10} y={chart.goalY + 4} textAnchor="end">{goal}%</text>
+                            )}
+                        </g>
+                    )}
 
                     {chart.areaPath && <path className={styles.area} d={chart.areaPath} fill={`url(#${id}-area)`} />}
                     {chart.points.length > 1 && <path className={styles.line} d={chart.linePath} pathLength={1} />}
+                    {chart.trendLine && (
+                        <line
+                            className={styles.trend}
+                            x1={chart.trendLine.x1}
+                            y1={chart.trendLine.y1}
+                            x2={chart.trendLine.x2}
+                            y2={chart.trendLine.y2}
+                        />
+                    )}
 
                     {activePoint && (
                         <line className={styles.cursor} x1={activePoint.x} x2={activePoint.x} y1={chart.margin.top} y2={chart.baseY} />
                     )}
                     {chart.points.map((point, index) => point.showAxisLabel && (
-                        <text key={index} className={styles.axis} x={point.x} y={chart.height - 12} textAnchor="middle">{index + 1}</text>
+                        <text key={index} className={styles.axis} x={point.x} y={chart.height - 12} textAnchor="middle">{points[index].axisLabel ?? index + 1}</text>
                     ))}
                     {chart.points.map((point, index) => (
                         <circle
@@ -177,9 +214,9 @@ export function EvolutionChart({ points }: { points: ChartPointInput[] }) {
                         style={{ left: `${(activePoint.x / chart.width) * 100}%`, top: `${(activePoint.y / chart.height) * 100}%` }}
                         aria-live="polite"
                     >
-                        <span className={styles.tipTitle}>Simulado {active! + 1}</span>
+                        <span className={styles.tipTitle}>{activeInput.title ?? `Simulado ${active! + 1}`}</span>
                         <strong className={activePoint.passed ? styles.up : styles.down}>{formatPercentage(activeInput.percentage)}</strong>
-                        {activeInput.edition && <span>{activeInput.edition}</span>}
+                        {activeInput.detail && <span>{activeInput.detail}</span>}
                         {activeInput.date && <span className={styles.tipDate}>{activeInput.date}</span>}
                     </div>
                 )}
@@ -189,7 +226,14 @@ export function EvolutionChart({ points }: { points: ChartPointInput[] }) {
                 <span className={styles.legendItem}><span className={`${styles.legendDot} ${styles.dotPass}`} aria-hidden="true" /> acima de {PASSING_PERCENTAGE}%</span>
                 <span className={styles.legendItem}><span className={`${styles.legendDot} ${styles.dotFail}`} aria-hidden="true" /> abaixo de {PASSING_PERCENTAGE}%</span>
                 <span className={styles.legendItem}><span className={styles.legendPass} aria-hidden="true" /> aprovação ({PASSING_PERCENTAGE}%)</span>
-                <span className={styles.legendHint}>eixo horizontal: ordem dos simulados</span>
+                {goal !== null && (
+                    <span className={styles.legendItem}><span className={styles.legendGoal} aria-hidden="true" /> sua meta ({goal}%)</span>
+                )}
+                {chart.trendLine && (
+                    <span className={styles.legendItem}>
+                        <span className={styles.legendTrend} aria-hidden="true" /> tendência: {trendText(chart.trendLine.slope)}
+                    </span>
+                )}
             </figcaption>
         </figure>
     );

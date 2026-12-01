@@ -4,6 +4,7 @@ import {
     accuracyLevel,
     evolutionChartGeometry,
     evolutionSummary,
+    linearTrend,
     smoothPath,
     formatPercentage,
     mergeSubjects,
@@ -89,5 +90,22 @@ test('evolutionSummary calcula último, variação, média e aprovações', () =
         { percentage: 40, label: 'a' },
         { percentage: 60, label: 'b' },
         { percentage: 50, label: 'c' },
-    ]), { last: 50, change: -10, average: 50, best: 60, passed: 2, total: 3 });
+    ]), { last: 50, change: -10, average: 50, best: 60, passed: 2, reachedGoal: null, total: 3 });
+});
+
+test('linearTrend acha a reta dos valores e precisa de 3 pontos', () => {
+    assert.equal(linearTrend([10, 20]), null);
+    assert.deepEqual(linearTrend([10, 20, 30]), { slope: 10, intercept: 10 });
+});
+
+test('evolutionChartGeometry desenha meta e tendência quando pedidas', () => {
+    const points = [40, 50, 60].map(percentage => ({ percentage, label: 'x' }));
+    const plain = evolutionChartGeometry(points);
+    assert.equal(plain.goalY, null);
+    assert.equal(plain.trendLine, null);
+    const chart = evolutionChartGeometry(points, {}, { goal: 70, trend: true });
+    assert.ok(chart.goalY! < chart.passY);
+    assert.ok(chart.trendLine!.slope > 0);
+    assert.ok(chart.trendLine!.y2 < chart.trendLine!.y1);
+    assert.equal(evolutionSummary(points, 50)!.reachedGoal, 2);
 });
