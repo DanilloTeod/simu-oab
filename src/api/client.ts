@@ -2,9 +2,12 @@
 // Toda chamada ao servidor passa por `request`, que cuida da URL base,
 // do token JWT e da limpeza da sessão quando o servidor recusa o token.
 
-export const API_BASE_URL = import.meta.env.DEV
-    ? 'http://127.0.0.1:5000'
-    : 'https://danilloteod.pythonanywhere.com';
+// VITE_API_URL troca o servidor sem mexer no código (ex.: uma prévia apontando
+// para outro backend). Sem ela: servidor local no `npm run dev`, PythonAnywhere no build.
+export const API_BASE_URL = (
+    import.meta.env.VITE_API_URL
+    || (import.meta.env.DEV ? 'http://127.0.0.1:5000' : 'https://danilloteod.pythonanywhere.com')
+).replace(/\/+$/, '');
 
 export const STORAGE_KEYS = {
     token: 'token_oab',

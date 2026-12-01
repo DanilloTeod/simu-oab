@@ -5,6 +5,8 @@ Aplicação web para praticar questões da 1ª fase do Exame de Ordem da OAB. O 
 - **Aplicação publicada:** [simu-oab.vercel.app](https://simu-oab.vercel.app/)
 - **Backend publicado:** `https://danilloteod.pythonanywhere.com`
 
+![Tela inicial do Simu OAB](public/og-image.jpg)
+
 ## Funcionalidades
 
 - Simulado completo com as 80 questões de uma edição ou prática por matéria.
@@ -18,13 +20,13 @@ Aplicação web para praticar questões da 1ª fase do Exame de Ordem da OAB. O 
 - Cronômetro opcional: 5 horas ou sem limite na prova completa; de 30 a 60 minutos ou sem limite por matéria.
 - Confirmação do navegador ao tentar sair durante o simulado, restauração do progresso após recarregar a página e aviso para continuar o simulado na tela inicial.
 - Resultado com percentual, linha de aprovação (50%) e correção questão a questão, com filtro "Só erros". Questões em branco contam como erro.
-- Cadastro e login de estudantes.
+- Cadastro com código de confirmação enviado por email, login com email e senha ou com a conta Google.
 - Encerramento automático da sessão após uma hora sem atividade, com manutenção da sessão durante o uso ativo.
-- Recuperação de senha por email e gerenciamento dos próprios dados e senha.
+- Recuperação de senha por email. Em Minha conta, o aluno troca o nome (sem pedir a senha), o email e a senha, e escolhe tema, fonte e notificações.
 - Salvamento do resultado e das respostas no backend para usuários autenticados.
 - Minha conta: estatísticas por matéria, gráfico de evolução e histórico com a revisão das questões.
 - Painel administrativo com contas online, criação e edição de usuários.
-- Gestão de permissões de administrador e exclusão com anonimização de dados pessoais.
+- Gestão de permissões de administrador e exclusão de contas, escolhendo entre manter os simulados anonimizados ou apagá-los.
 - 11 temas de cores (claros e escuros), todos com contraste conferido por teste automatizado.
 - Notificações acessíveis, mensagens de validação junto aos campos e confirmações para ações destrutivas.
 - Layout responsivo: menu lateral no computador e barra inferior no celular.
@@ -40,7 +42,7 @@ Aplicação web para praticar questões da 1ª fase do Exame de Ordem da OAB. O 
 
 ## Executar localmente
 
-Requer Node.js e npm. Na raiz do frontend:
+Requer Node.js 22 ou mais novo (há um `.nvmrc`) e npm. Na raiz do frontend:
 
 ```bash
 npm install
@@ -58,42 +60,17 @@ npm run preview
 
 ## Integração com o backend
 
-O histórico é carregado em páginas de 20 resultados. `vercel.json` configura
-CSP e headers de segurança para o frontend; o backend adiciona headers próprios
-às respostas da API. Como o JWT permanece no `localStorage`, uma CSP restritiva
-reduz o impacto de injeções, mas não elimina o risco de XSS nem substitui
-práticas seguras de renderização.
+O cliente HTTP fica em [`src/api/`](src/api/) (o núcleo é [`src/api/client.ts`](src/api/client.ts)). A lista completa de rotas, com exemplos de requisição e resposta, está no [README do backend](https://github.com/DanilloTeod/simu-oab-backend#api), para não manter duas cópias.
 
-O cliente HTTP do frontend está em [`src/api/`](src/api/) (o núcleo é [`src/api/client.ts`](src/api/client.ts)). Ele usa `http://127.0.0.1:5000` durante o desenvolvimento e `https://danilloteod.pythonanywhere.com` no build de produção:
+**Endereço da API.** Por padrão o `npm run dev` usa `http://127.0.0.1:5000` e o build de produção usa o PythonAnywhere. A variável `VITE_API_URL` troca esse endereço sem mexer no código (por exemplo, uma prévia apontando para outro backend). Se for outro domínio, ele também precisa entrar no `connect-src` do [`vercel.json`](vercel.json). As variáveis do front estão em [`.env.example`](.env.example): copie para `.env.local` e preencha o que usar.
 
-| Ação | Endpoint | Autenticação |
-| --- | --- | --- |
-| Criar conta | `POST /api/cadastro` | Não |
-| Entrar | `POST /api/login` | Não |
-| Renovar atividade da sessão autenticada | `POST /api/sessao/atividade` | JWT |
-| Solicitar recuperação de senha | `POST /api/senha/recuperar` | Não |
-| Redefinir senha por token | `POST /api/senha/redefinir` | Não |
-| Consultar ou atualizar o próprio perfil | `GET/PATCH /api/perfil` | JWT |
-| Consultar histórico | `GET /api/simulados/historico` | JWT |
-| Consultar estatísticas | `GET /api/estatisticas` | JWT |
-| Listar erros pendentes / salvar revisão | `GET /api/revisao/erros`, `POST /api/revisao/salvar` | JWT |
-| Registrar presença / contador online | `POST /api/presenca` | Opcional |
-| Consultar painel administrativo e contas online | `GET /api/admin/dashboard` | JWT de administrador |
-| Criar conta no painel | `POST /api/admin/users` | JWT de administrador |
-| Editar dados ou redefinir senha | `PATCH /api/admin/users/<id>` | JWT de administrador |
-| Alterar permissão de administrador | `PATCH /api/admin/users/<id>/role` | JWT de administrador |
-| Excluir conta e anonimizar simulados | `DELETE /api/admin/users/<id>` | JWT de administrador |
-| Salvar resultado do simulado | `POST /api/simulados/salvar` | JWT Bearer |
+**Sessão.** O login guarda o JWT no `localStorage` (chave `token_oab`). A sessão termina após uma hora sem atividade; enquanto o aluno usa o site, o front avisa a API e renova o token. Alterações na conta revogam as sessões anteriores e devolvem um token novo para a sessão atual. Como o token fica no `localStorage`, o [`vercel.json`](vercel.json) aplica uma CSP restritiva e headers de segurança, o que reduz o impacto de uma injeção de script, mas não substitui práticas seguras de renderização.
 
-O login guarda o token JWT no localStorage na chave token_oab e o nome do estudante em user_name. A sessão termina após uma hora sem atividade; enquanto o usuário interage com o site, o frontend sincroniza essa atividade com a API e renova o JWT quando necessário. Alterações na conta revogam sessões anteriores e retornam um novo token para manter a sessão atual. O histórico autenticado já pode ser consultado e revisado no site.
+**Cadastro.** Acontece em duas etapas: o aluno envia nome, email e senha, recebe um código de 6 dígitos por email e confirma na mesma tela. A confirmação já entra na conta.
 
-Para executar a API localmente, siga as instruções no [README do backend](https://github.com/DanilloTeod/simu-oab-backend). O backend precisa permitir a origem local do Vite e o domínio Vercel em `FRONTEND_ORIGINS`. Para o primeiro acesso administrativo, configure o email em `ADMIN_EMAILS`, garanta que a conta existe e faça login novamente. Depois, use o painel para conceder permissões a outras contas. O backend verifica a permissão em cada requisição administrativa.
+**Login com Google.** O botão "Continuar com o Google" só aparece quando `VITE_GOOGLE_CLIENT_ID` existe no build (na Vercel, em Settings > Environment Variables; localmente, no `.env.local`). Ela recebe o mesmo ID de cliente OAuth configurado em `GOOGLE_CLIENT_ID` no backend. O Google só aceita origens cadastradas no ID de cliente, então o botão funciona no endereço principal e em `http://localhost:5173`, mas não nas prévias da Vercel, que mudam de endereço.
 
-**Login com Google.** O botão "Continuar com o Google" da tela de login só aparece quando a variável `VITE_GOOGLE_CLIENT_ID` existe no build (na Vercel, em Settings > Environment Variables; localmente, num `.env.local`). Ela recebe o mesmo ID de cliente OAuth configurado em `GOOGLE_CLIENT_ID` no backend. O Google só aceita origens cadastradas no ID de cliente, então o botão funciona no endereço principal e em `http://localhost:5173`, mas não nas prévias da Vercel, que mudam de endereço.
-
-O cadastro não autentica automaticamente: depois de criar a conta, entre usando o formulário de login.
-
-Para habilitar a recuperação de senha em produção, configure `SMTP_HOST`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `MAIL_FROM` e `FRONTEND_URL` no ambiente do backend. `SMTP_PORT` assume `587` e `SMTP_USE_TLS` assume `true`. A mensagem de solicitação não revela se o endereço está cadastrado. Nunca coloque as credenciais SMTP no frontend.
+**Configuração do backend.** Para rodar a API localmente, siga o [README do backend](https://github.com/DanilloTeod/simu-oab-backend). Ele precisa permitir a origem do Vite e o domínio da Vercel em `FRONTEND_ORIGINS` (as prévias da Vercel também, para o login funcionar nelas). O email de confirmação e o de recuperação de senha dependem das variáveis de email do backend, que nunca vão no front. Para o primeiro acesso administrativo, configure o email em `ADMIN_EMAILS`, crie a conta e entre de novo; depois, use o painel para conceder permissões a outras contas.
 
 ## Questões
 
@@ -117,6 +94,7 @@ Depois faça commit do arquivo gerado, `app/data/gabaritos.json`, no backend.
 
 ```bash
 npm test            # Vitest: lógica, telas e contraste dos temas
+npm run coverage    # Vitest com relatório de cobertura (coverage/index.html)
 npm run lint        # ESLint
 npm run typecheck   # TypeScript
 npm run build       # typecheck + build de produção
