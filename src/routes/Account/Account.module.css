@@ -636,3 +636,161 @@
     transition: none;
   }
 }
+
+/* Estatísticas: período, controles do gráfico e animações */
+.periodBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-lg);
+  background: var(--theme-soft);
+}
+
+.blockHeading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.controlLabel {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.periodBar .control {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.blockHeading .controlLabel {
+  display: none;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-surface);
+}
+
+.segment {
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: calc(var(--radius-md) - 3px);
+  background: transparent;
+  color: var(--theme-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.segment:hover {
+  color: var(--theme-text);
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 1px;
+}
+
+.segmentActive {
+  background: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+  font-weight: 600;
+}
+
+.segmentActive:hover {
+  color: var(--theme-accent-contrast);
+}
+
+.controlSelect {
+  min-width: 150px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--theme-accent);
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--theme-muted);
+}
+
+.chartEmpty {
+  margin: 0;
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--theme-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  color: var(--theme-muted);
+}
+
+.barFill {
+  transform-origin: left center;
+  animation: barGrow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barFill,
+  .segment {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .periodBar .control {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controlSelect {
+    width: 100%;
+  }
+}

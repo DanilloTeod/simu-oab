@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it, vi } from 'vitest';
 import * as authApi from '@/api/auth';
 import { ApiError } from '@/api/client';
-import { getHistory, getStats } from '@/api/exams';
+import { getAllHistory, getHistory, getStats } from '@/api/exams';
 import { loadEditionQuestions } from '@/api/questions';
 import type { HistoryItem, StatsResponse } from '@/api/types';
 import { EvolutionChart } from '@/components/EvolutionChart/EvolutionChart';
@@ -16,7 +16,7 @@ import Profile from './Profile';
 import Stats from './Stats';
 
 vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
-vi.mock('@/api/exams', () => ({ getStats: vi.fn(), getHistory: vi.fn() }));
+vi.mock('@/api/exams', () => ({ getStats: vi.fn(), getHistory: vi.fn(), getAllHistory: vi.fn(async () => []) }));
 vi.mock('@/api/questions', () => ({ loadEditionQuestions: vi.fn() }));
 vi.mock('@/api/auth', async importOriginal => ({
     ...(await importOriginal<typeof import('@/api/auth')>()),
@@ -104,6 +104,39 @@ it('Estatísticas mostra o acerto por matéria e o gráfico', async () => {
     expect(screen.getByRole('img', { name: /Evolução do percentual de acertos/ })).toBeInTheDocument();
 });
 
+it('Estatísticas deixa escolher a visão do gráfico e guarda a meta', async () => {
+    const recent = new Date(Date.now() - 2 * 86400000).toISOString();
+    vi.mocked(getStats).mockResolvedValue({
+        completed_simulations: 2, questions_answered: 4, correct_answers: 3, overall_accuracy: 75,
+        subjects: [], evolution: [],
+    } as StatsResponse);
+    vi.mocked(getAllHistory).mockResolvedValue([
+        { id: 1, edition: '45', total_questions: 2, score: 1, submitted_at: recent, answers: [
+            { question_id: 1, selected_option: 'a', subject: 'penal', is_correct: true },
+            { question_id: 2, selected_option: 'b', subject: 'etica', is_correct: false },
+        ] },
+        { id: 2, edition: '46', total_questions: 2, score: 2, submitted_at: recent, answers: [
+            { question_id: 1, selected_option: 'a', subject: 'penal', is_correct: true },
+            { question_id: 2, selected_option: 'b', subject: 'etica', is_correct: true },
+        ] },
+    ] as HistoryItem[]);
+    const user = userEvent.setup();
+    renderWithProviders(<Stats />);
+
+    const views = await screen.findByRole('radiogroup', { name: 'Ver por' });
+    await user.click(within(views).getByRole('radio', { name: 'Matéria' }));
+    expect(screen.getByRole('combobox', { name: 'Matéria' })).toBeInTheDocument();
+    expect(screen.getByText(/Cada ponto é o seu acerto na matéria/)).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Sua meta' }), '70');
+    expect(screen.getByText('sua meta (70%)')).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('stats_prefs')!)).toMatchObject({ view: 'materia', goal: 70 });
+
+    const bars = screen.getAllByRole('img', { name: /de acertos$/ });
+    expect(bars[0]).toHaveAccessibleName(/Ética|etica/i);
+    expect(screen.getByRole('img', { name: /Mapa de constância/ })).toBeInTheDocument();
+});
+
 it('o gráfico de evolução desenha um ponto por simulado', () => {
     render(<EvolutionChart points={[
         { percentage: 40, label: 'Simulado 1' },
@@ -118,8 +151,8 @@ it('o gráfico de evolução desenha um ponto por simulado', () => {
 it('o gráfico de evolução resume os simulados e mostra a dica pelo teclado', async () => {
     const user = userEvent.setup();
     render(<EvolutionChart points={[
-        { percentage: 40, label: 'Simulado 1', edition: '45º Exame', date: '1 de novembro' },
-        { percentage: 70, label: 'Simulado 2', edition: '46º Exame', date: '10 de novembro' },
+        { percentage: 40, label: 'Simulado 1', detail: '45º Exame', date: '1 de novembro' },
+        { percentage: 70, label: 'Simulado 2', detail: '46º Exame', date: '10 de novembro' },
     ]} />);
     expect(screen.getByText('Média').nextElementSibling).toHaveTextContent('55%');
     expect(screen.getByText('Último').nextElementSibling).toHaveTextContent('+30 p.p.');

@@ -57,8 +57,12 @@ export interface ChartPointInput {
     percentage: number;
     /** Texto completo do ponto (leitores de tela). */
     label: string;
+    /** Título da dica (ex.: "Simulado 3"); sem ele, "Simulado N". */
+    title?: string;
+    /** Rótulo no eixo horizontal; sem ele, a posição (1, 2, 3...). */
+    axisLabel?: string;
     /** Linha secundária da dica (ex.: "45º Exame"). */
-    edition?: string;
+    detail?: string;
     /** Data já formatada para a dica. */
     date?: string;
 }
@@ -84,6 +88,8 @@ export interface ChartGeometry {
     linePath: string;
     /** Mesma curva fechada até o eixo de 0%, para a área com gradiente. */
     areaPath: string;
+    goalY: number | null;
+    trendLine: { x1: number; y1: number; x2: number; y2: number; slope: number } | null;
 }
 
 export interface ChartSize {
@@ -91,9 +97,16 @@ export interface ChartSize {
     height?: number;
 }
 
+export interface ChartOptions {
+    /** Meta pessoal do aluno (0 a 100), desenhada como uma segunda linha. */
+    goal?: number | null;
+    /** Desenha a linha de tendência (mínimos quadrados) quando há 3 pontos ou mais. */
+    trend?: boolean;
+}
+
 // Coordenadas do gráfico de evolução; o SVG é desenhado pelo componente EvolutionChart.
 // `size` vem da largura real do gráfico na tela, para o texto não encolher no celular.
-export function evolutionChartGeometry(points: ChartPointInput[], size: ChartSize = {}): ChartGeometry {
+export function evolutionChartGeometry(points: ChartPointInput[], size: ChartSize = {}, options: ChartOptions = {}): ChartGeometry {
     const width = Math.max(240, Math.round(size.width ?? 640));
     const height = Math.max(160, Math.round(size.height ?? 280));
     const margin = { top: 16, right: 20, bottom: 36, left: 44 };
@@ -133,7 +146,33 @@ export function evolutionChartGeometry(points: ChartPointInput[], size: ChartSiz
         points: chartPoints,
         linePath,
         areaPath,
+        goalY: options.goal ? y(options.goal) : null,
+        trendLine: trendGeometry(),
     };
+
+    function trendGeometry() {
+        if (!options.trend) return null;
+        const fit = linearTrend(points.map(point => point.percentage));
+        if (!fit) return null;
+        const last = points.length - 1;
+        return { x1: x(0), y1: y(fit.intercept), x2: x(last), y2: y(fit.intercept + fit.slope * last), slope: fit.slope };
+    }
+}
+
+/** Reta de mínimos quadrados sobre os valores na ordem (x = 0, 1, 2...). Precisa de 3 pontos. */
+export function linearTrend(values: number[]): { slope: number; intercept: number } | null {
+    const n = values.length;
+    if (n < 3) return null;
+    const meanX = (n - 1) / 2;
+    const meanY = values.reduce((sum, value) => sum + value, 0) / n;
+    let numerator = 0;
+    let denominator = 0;
+    values.forEach((value, index) => {
+        numerator += (index - meanX) * (value - meanY);
+        denominator += (index - meanX) ** 2;
+    });
+    const slope = denominator ? numerator / denominator : 0;
+    return { slope, intercept: meanY - slope * meanX };
 }
 
 const fmt = (value: number) => (Math.round(value * 10) / 10).toString();
@@ -185,7 +224,7 @@ export function smoothPath(points: { x: number; y: number }[]): string {
 }
 
 /** Resumo mostrado acima do gráfico. */
-export function evolutionSummary(points: ChartPointInput[]) {
+export function evolutionSummary(points: ChartPointInput[], goal: number | null = null) {
     if (!points.length) return null;
     const values = points.map(point => Number(point.percentage) || 0);
     const last = values[values.length - 1];
@@ -196,6 +235,7 @@ export function evolutionSummary(points: ChartPointInput[]) {
         average: Math.round((10 * values.reduce((sum, value) => sum + value, 0)) / values.length) / 10,
         best: Math.max(...values),
         passed: values.filter(value => value >= PASSING_PERCENTAGE).length,
+        reachedGoal: goal ? values.filter(value => value >= goal).length : null,
         total: values.length,
     };
 }
