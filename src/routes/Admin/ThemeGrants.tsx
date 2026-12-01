@@ -40,7 +40,7 @@ export function ThemeGrants({ studentId, studentName, isAdmin, granted, onChange
 
     return (
         <fieldset className={styles.themeGrants}>
-            <legend className={styles.themeGrantsTitle}>Temas extras de {studentName}</legend>
+            <legend className="visually-hidden">Temas extras de {studentName}</legend>
             {isAdmin ? (
                 <p className={styles.muted}>Administradores já têm todos os temas.</p>
             ) : (
