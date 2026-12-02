@@ -5,6 +5,7 @@ import { ConfirmProvider } from '@/components/ConfirmDialog/ConfirmProvider';
 import { ToastProvider } from '@/components/Toast/ToastProvider';
 import { AuthProvider } from '@/features/auth/AuthContext';
 import { PresenceProvider } from '@/features/auth/PresenceContext';
+import { OutboxProvider } from '@/features/outbox/OutboxContext';
 import { ExamProvider } from '@/features/exam/ExamContext';
 import { ThemeProvider } from '@/features/themes/ThemeContext';
 
@@ -16,7 +17,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
                 <ConfirmProvider>
                     <AuthProvider>
                         <PresenceProvider>
-                            <ExamProvider>{children}</ExamProvider>
+                            <OutboxProvider>
+                                <ExamProvider>{children}</ExamProvider>
+                            </OutboxProvider>
                         </PresenceProvider>
                     </AuthProvider>
                 </ConfirmProvider>

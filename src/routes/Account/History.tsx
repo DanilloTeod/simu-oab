@@ -10,6 +10,7 @@ import styles from './Account.module.css';
 import { answerEdition, findAnswerQuestion, formatDate, runEditions } from './format';
 import { PanelHeading, SectionError, SectionLoading } from './SectionStatus';
 import { useSection } from './useSection';
+import { useOutbox } from '@/features/outbox/OutboxContext';
 
 async function loadQuestionBanks(items: HistoryItem[]): Promise<Map<string, Question[]>> {
     const editions = [...new Set(items.flatMap(runEditions))];
@@ -68,10 +69,13 @@ function HistoryRun({ item, banks }: { item: HistoryItem; banks: Map<string, Que
 
 export default function History() {
     const [page, setPage] = useState(1);
+    // Recarrega quando um simulado guardado na fila do navegador é salvo depois.
+    const { savedVersion } = useOutbox();
     const load = useCallback(async () => {
+        void savedVersion;
         const result = await getHistory(page);
         return { ...result, banks: await loadQuestionBanks(result.items) };
-    }, [page]);
+    }, [page, savedVersion]);
     const [state, retry] = useSection(load);
 
     if (state.status === 'loading') return <SectionLoading text="Carregando seu histórico..." />;

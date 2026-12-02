@@ -1,8 +1,15 @@
 import { request, requestWithHeaders } from './client';
 import type { ExamSubmission, HistoryItem, HistoryPage, StatsResponse } from './types';
 
-export async function submitExam(submission: ExamSubmission): Promise<void> {
-    await request('/api/simulados/salvar', { method: 'POST', auth: true, json: submission });
+/**
+ * Salva um simulado. Com `idempotencyKey`, o mesmo envio repetido (reenvio da
+ * fila, resposta perdida) é salvo uma vez só, e as tentativas são automáticas.
+ */
+export async function submitExam(
+    submission: ExamSubmission,
+    options: { idempotencyKey?: string; retry?: boolean } = {},
+): Promise<void> {
+    await request('/api/simulados/salvar', { method: 'POST', auth: true, json: submission, ...options });
 }
 
 export async function getHistory(page = 1, perPage = 20): Promise<HistoryPage> {

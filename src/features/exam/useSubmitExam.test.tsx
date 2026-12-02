@@ -57,8 +57,9 @@ it('envia a prova com o total de questões, os acertos e só as respostas dadas'
         total_questions: 2,
         score: 1,
         answers: [{ question_id: 1, selected_option: 'a' }],
-    });
+    }, { idempotencyKey: expect.any(String), retry: true });
     expect(document.body).toHaveTextContent('Resultado salvo no seu histórico.');
+    expect(localStorage.getItem('simu-oab-outbox:aluno-desconhecido')).toBeNull();
 });
 
 it('revisão vai para /api/revisao/salvar com a edição de cada questão', async () => {
@@ -67,7 +68,10 @@ it('revisão vai para /api/revisao/salvar com a edição de cada questão', asyn
 
     await act(() => result.current(finished('review')));
 
-    expect(submitReview).toHaveBeenCalledWith([{ edition: '45', question_id: 1, selected_option: 'a' }]);
+    expect(submitReview).toHaveBeenCalledWith(
+        [{ edition: '45', question_id: 1, selected_option: 'a' }],
+        { idempotencyKey: expect.any(String), retry: true },
+    );
     expect(submitExam).not.toHaveBeenCalled();
 });
 
@@ -92,7 +96,7 @@ it('o resultado guardado do visitante vai para o histórico quando ele entra na 
 
     await waitFor(() => expect(submitExam).toHaveBeenCalledWith({
         edition: '47', total_questions: 2, score: 1, answers: [{ question_id: 1, selected_option: 'a' }],
-    }));
+    }, expect.objectContaining({ idempotencyKey: expect.any(String) })));
     expect(localStorage.getItem(PENDING_RESULT_KEY)).toBeNull();
     expect(await screen.findByText('O simulado que você fez sem conta foi salvo no seu histórico.')).toBeInTheDocument();
 });
@@ -126,15 +130,50 @@ it('sessão expirada (401) avisa, limpa a sessão e não lança erro', async () 
 
     await act(() => result.current(finished()));
 
-    expect(document.body).toHaveTextContent('Sua sessão expirou. Entre novamente para salvar seus próximos simulados.');
+    expect(document.body).toHaveTextContent('Sua sessão expirou. Entre de novo: este resultado ficou guardado');
 });
 
-it('erro do servidor mostra a mensagem e não lança', async () => {
+it('dados recusados pelo servidor (400) mostram a mensagem e saem da fila', async () => {
+    login();
+    vi.mocked(submitExam).mockRejectedValue(new ApiError('Edição inválida.', 400));
+    const { result } = renderHook(() => useSubmitExam(), { wrapper });
+
+    await act(() => result.current(finished()));
+
+    expect(document.body).toHaveTextContent('Edição inválida.');
+    expect(localStorage.getItem('simu-oab-outbox:aluno-desconhecido')).toBeNull();
+});
+
+it('servidor fora: o resultado fica na fila e é reenviado com a mesma chave quando ele volta', async () => {
+    login();
+    vi.mocked(submitExam).mockRejectedValueOnce(new ApiError('Não foi possível conectar ao servidor.', 0));
+    const { result } = renderHook(() => useSubmitExam(), { wrapper });
+
+    await act(() => result.current(finished()));
+
+    expect(document.body).toHaveTextContent('Seu resultado ficou guardado neste navegador');
+    const fila = JSON.parse(localStorage.getItem('simu-oab-outbox:aluno-desconhecido') ?? '[]');
+    expect(fila).toHaveLength(1);
+    expect(await screen.findByText(/será salvo sozinho quando o servidor voltar/)).toBeInTheDocument();
+
+    // A internet/servidor voltou.
+    await act(async () => { window.dispatchEvent(new Event('online')); });
+
+    await waitFor(() => expect(submitExam).toHaveBeenCalledTimes(2));
+    const [primeira, segunda] = vi.mocked(submitExam).mock.calls;
+    expect(segunda[1]?.idempotencyKey).toBe(primeira[1]?.idempotencyKey);
+    expect(segunda[1]?.retry).toBe(false);
+    await waitFor(() => expect(localStorage.getItem('simu-oab-outbox:aluno-desconhecido')).toBeNull());
+    expect(await screen.findByText('O envio que estava guardado neste navegador foi salvo na sua conta.')).toBeInTheDocument();
+});
+
+it('erro 500 também fica na fila (o reenvio não duplica)', async () => {
     login();
     vi.mocked(submitExam).mockRejectedValue(new ApiError('Falha ao salvar.', 500));
     const { result } = renderHook(() => useSubmitExam(), { wrapper });
 
     await act(() => result.current(finished()));
 
-    expect(document.body).toHaveTextContent('Falha ao salvar.');
+    expect(document.body).toHaveTextContent('Seu resultado ficou guardado neste navegador');
+    expect(JSON.parse(localStorage.getItem('simu-oab-outbox:aluno-desconhecido') ?? '[]')).toHaveLength(1);
 });

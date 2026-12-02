@@ -84,3 +84,48 @@ it('keepSessionOn401 não limpa a sessão (ex.: senha atual incorreta no perfil)
     expect(erro.status).toBe(401);
     expect(localStorage.getItem('token_oab')).toBe('abc');
 });
+
+it('GET tenta de novo quando o servidor está fora e avisa enquanto espera', async () => {
+    const { serverStatus } = await import('./serverStatus');
+    fetchMock
+        .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+        .mockResolvedValueOnce(jsonResponse({}, 503))
+        .mockResolvedValueOnce(jsonResponse({ ok: true }));
+    const vistos: boolean[] = [];
+    const parar = serverStatus.subscribe(() => vistos.push(serverStatus.isWaiting()));
+
+    const data = await request<{ ok: boolean }>('/api/qualquer', { retry: [1, 1, 1] });
+
+    parar();
+    expect(data).toEqual({ ok: true });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(vistos).toEqual([true, false]);
+});
+
+it('desiste depois das tentativas e devolve o último erro', async () => {
+    fetchMock.mockResolvedValue(jsonResponse({}, 502));
+
+    const erro = (await request('/api/qualquer', { retry: [1, 1] }).catch((e: unknown) => e)) as ApiError;
+
+    expect(erro.status).toBe(502);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+});
+
+it('POST comum não repete (poderia duplicar), mas POST com chave repete e manda o header', async () => {
+    fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
+    await request('/api/cadastro', { method: 'POST', json: {} }).catch(() => undefined);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    fetchMock.mockReset().mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValueOnce(jsonResponse({ ok: true }, 201));
+    await request('/api/simulados/salvar', {
+        method: 'POST', json: {}, idempotencyKey: 'chave-de-teste-1', retry: [1],
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(new Headers(fetchMock.mock.calls[1][1].headers).get('Idempotency-Key')).toBe('chave-de-teste-1');
+});
+
+it('erro 400 não é repetido', async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ erro: 'Inválido' }, 400));
+    await expect(request('/api/qualquer', { retry: [1, 1] })).rejects.toThrow('Inválido');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+});

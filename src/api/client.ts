@@ -1,6 +1,10 @@
 // Cliente HTTP da API Flask (simu-oab-backend).
 // Toda chamada ao servidor passa por `request`, que cuida da URL base,
 // do token JWT e da limpeza da sessão quando o servidor recusa o token.
+// Quando o servidor está fora por alguns segundos (Reload do PythonAnywhere,
+// rede instável), leituras e envios com chave de idempotência tentam de novo
+// sozinhos, esperando cada vez mais entre as tentativas (backoff exponencial).
+import { serverStatus } from './serverStatus';
 
 // VITE_API_URL troca o servidor sem mexer no código (ex.: uma prévia apontando
 // para outro backend). Sem ela: servidor local no `npm run dev`, PythonAnywhere no build.
@@ -47,6 +51,20 @@ export function clearSession(): void {
     localStorage.removeItem(STORAGE_KEYS.lastActivity);
 }
 
+/**
+ * Espera antes de cada nova tentativa: 1 s, 2 s, 4 s, 8 s e 15 s (~30 s no total,
+ * o tempo de um Reload). Cada espera ganha até 30% a mais ao acaso ("jitter")
+ * para que vários alunos não voltem todos no mesmo segundo.
+ */
+export const RETRY_DELAYS_MS = [1000, 2000, 4000, 8000, 15000] as const;
+
+/** Falhas que costumam passar sozinhas: sem resposta (rede/CORS de página de erro) e 502/503/504. */
+export function isTransientError(erro: unknown): boolean {
+    return erro instanceof ApiError && (erro.status === 0 || erro.status === 502 || erro.status === 503 || erro.status === 504);
+}
+
+const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
+
 export interface RequestOptions extends Omit<RequestInit, 'body'> {
     /** Envia o token JWT; sem token, falha com 401 antes de chamar o servidor. */
     auth?: boolean;
@@ -57,6 +75,17 @@ export interface RequestOptions extends Omit<RequestInit, 'body'> {
      * 401 quando a senha atual está errada.
      */
     keepSessionOn401?: boolean;
+    /**
+     * Chave única do envio (header Idempotency-Key). Repetir a mesma chave não
+     * salva de novo no servidor, então o envio pode ser repetido com segurança.
+     */
+    idempotencyKey?: string;
+    /**
+     * Tentar de novo quando o servidor está fora. Padrão: sim para GET e para
+     * envios com idempotencyKey; não para o resto (um POST comum repetido pode
+     * duplicar algo). Uma lista troca os tempos de espera.
+     */
+    retry?: boolean | readonly number[];
 }
 
 export interface ApiResponse<T> {
@@ -66,7 +95,29 @@ export interface ApiResponse<T> {
 
 /** Igual a `request`, mas devolve também os headers da resposta. */
 export async function requestWithHeaders<T>(path: string, options: RequestOptions = {}): Promise<ApiResponse<T>> {
-    const { auth = false, json, keepSessionOn401 = false, headers: extraHeaders, ...init } = options;
+    const { retry, ...rest } = options;
+    const method = (options.method ?? 'GET').toUpperCase();
+    const safeToRepeat = method === 'GET' || method === 'HEAD' || Boolean(options.idempotencyKey);
+    const delays = Array.isArray(retry) ? retry : (retry ?? safeToRepeat) ? RETRY_DELAYS_MS : [];
+
+    let stopWaiting: (() => void) | null = null;
+    try {
+        for (let attempt = 0; ; attempt++) {
+            try {
+                return await requestOnce<T>(path, rest);
+            } catch (erro) {
+                if (attempt >= delays.length || !isTransientError(erro)) throw erro;
+                stopWaiting ??= serverStatus.startWaiting();
+                await wait(delays[attempt] * (1 + Math.random() * 0.3));
+            }
+        }
+    } finally {
+        stopWaiting?.();
+    }
+}
+
+async function requestOnce<T>(path: string, options: Omit<RequestOptions, 'retry'>): Promise<ApiResponse<T>> {
+    const { auth = false, json, keepSessionOn401 = false, idempotencyKey, headers: extraHeaders, ...init } = options;
     const headers = new Headers(extraHeaders);
     const token = getToken();
 
@@ -75,6 +126,7 @@ export async function requestWithHeaders<T>(path: string, options: RequestOption
         headers.set('Authorization', `Bearer ${token}`);
     }
     if (json !== undefined) headers.set('Content-Type', 'application/json');
+    if (idempotencyKey) headers.set('Idempotency-Key', idempotencyKey);
 
     let response: Response;
     try {
