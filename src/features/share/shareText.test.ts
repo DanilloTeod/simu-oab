@@ -8,7 +8,7 @@ it('prova completa com nota de aprovação ganha o selo', () => {
     expect(content.percentage).toBe(58);
     expect(content.message).toBe(
         'Fiz 46/80 no 47º Exame no Simu OAB: nota de aprovação na 1ª fase!\n'
-        + 'Duvido você fazer melhor! Treine grátis com provas reais da OAB e gabarito comentado: https://simu-oab.vercel.app',
+        + 'Nível Prata. Consegue bater minha nota? Treine grátis com provas reais da OAB e gabarito comentado: https://simu-oab.vercel.app',
     );
 });
 
@@ -25,4 +25,13 @@ it('simulado rápido e por matéria nunca falam em aprovação', () => {
     const subject = buildShareContent({ mode: 'subject', edition: 'varias', subject: 'penal', correct: 7, total: 10 });
     expect(subject.headline).toMatch(/^Acertei 7 de 10 em /);
     expect(subject.context).toMatch(/Várias edições$/);
+});
+
+it('a faixa da nota escolhe a frase do cartão', () => {
+    const at = (correct: number) => buildShareContent({ mode: 'quick', edition: 'varias', subject: null, correct, total: 10 });
+    expect([at(8).title, at(5).title, at(3).title, at(1).title])
+        .toEqual(['Consegue me bater?', 'Duvido você bater.', 'Quase lá. E você?', 'Bora treinar junto?']);
+    expect([at(8).level, at(5).level, at(3).level, at(1).level])
+        .toEqual(['Nível Ouro', 'Nível Prata', 'Nível Bronze', 'Nível Iniciante']);
+    expect(at(8).stats).toEqual([{ label: 'Acertos', value: '8/10' }, { label: 'Modo', value: 'Simulado rápido' }]);
 });

@@ -113,6 +113,8 @@ it('com conta não mostra o convite, e todo simulado tem o cartão para comparti
     expect(screen.queryByRole('link', { name: 'Criar conta grátis' })).not.toBeInTheDocument();
     const share = screen.getByRole('region', { name: 'Desafie seus amigos' });
     expect(share).toHaveTextContent('Fiz 46/80 no 47º Exame no Simu OAB: nota de aprovação na 1ª fase!');
+    expect(share).toHaveTextContent('Nível Prata');
+    expect(share).toHaveTextContent('Faça 70% ou mais no próximo para chegar ao Nível Ouro.');
     expect(within(share).getByRole('link', { name: /WhatsApp/ }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\/\?text=Fiz%2046%2F80/);
 });
 

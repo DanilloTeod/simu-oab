@@ -4,7 +4,7 @@ import { copyText } from '@/components/Donation/clipboard';
 import { Icon } from '@/components/Icon/Icon';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { renderShareImage } from '@/features/share/shareImage';
-import { buildShareContent, type ShareInput } from '@/features/share/shareText';
+import { buildShareContent, nextLevelHint, type ShareInput } from '@/features/share/shareText';
 import styles from './Result.module.css';
 
 const FILE_NAME = 'resultado-simu-oab.png';
@@ -94,9 +94,10 @@ export function ShareResult(input: ShareInput) {
                 />
             )}
             <div className={styles.shareText}>
+                <p className={`${styles.level} ${styles[`level_${content.band}`]}`}>★ {content.level}</p>
                 <h2 id="share-title" className={styles.sideTitle}>Desafie seus amigos</h2>
                 <p className={styles.muted}>
-                    Mande seu resultado para a turma da faculdade e veja quem acerta mais. O cartão sai no formato dos Stories.
+                    {nextLevelHint(content.band)} Mande o cartão para a turma e veja quem consegue bater a sua nota.
                 </p>
                 <p className={styles.shareMessage}>{content.message}</p>
                 <div className={styles.shareActions}>

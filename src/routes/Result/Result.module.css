@@ -294,6 +294,23 @@
   font-size: 19px;
 }
 
+.level {
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #170a1f;
+}
+
+.level_top { background: linear-gradient(135deg, #d7ff3a, #35e0b0); }
+.level_pass { background: linear-gradient(135deg, #ff5fa2, #ffb13b); }
+.level_almost { background: linear-gradient(135deg, #3b4bff, #1fc8e8); color: #ffffff; }
+.level_start { background: linear-gradient(135deg, #2a0b5c, #c026d3); color: #ffffff; }
+
 .shareMessage {
   margin: var(--space-1) 0;
   padding: var(--space-3);
