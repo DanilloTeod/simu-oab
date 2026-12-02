@@ -1015,3 +1015,457 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Aba Emails: atalhos, escrever email e envios ---------- */
+.emailsHub {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.emailsCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-5);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-lg);
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.emailsCard:hover {
+  border-color: var(--theme-accent);
+  box-shadow: var(--shadow-pop);
+  transform: translateY(-2px);
+}
+
+.emailsCard:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+.emailsCardIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--theme-accent) 12%, var(--theme-surface));
+  color: var(--theme-accent);
+}
+
+.emailsCardMain .emailsCardIcon {
+  background: linear-gradient(135deg, var(--theme-accent), color-mix(in srgb, var(--theme-accent) 60%, #7c3aed));
+  color: var(--theme-accent-contrast);
+}
+
+.emailsCardText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.emailsCardText strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+
+.emailsCardText span {
+  color: var(--theme-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.emailsCardArrow {
+  flex: none;
+  color: var(--theme-muted);
+}
+
+.emailsView {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.emailsCrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--theme-muted);
+  font-size: 14px;
+}
+
+.emailsCrumb [aria-current] {
+  color: var(--theme-text);
+  font-weight: 600;
+}
+
+.emailsBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 36px;
+  padding: 0 var(--space-2) 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--theme-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emailsBack:hover {
+  background: var(--theme-soft);
+}
+
+.composeLayout {
+  display: grid;
+  grid-template-columns: minmax(300px, 460px) 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.composeForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.composeGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-lg);
+  background: var(--theme-surface);
+}
+
+.composeGroup legend {
+  padding: 0 var(--space-1);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.composeGroup > .muted {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--theme-soft);
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: calc(var(--radius-md) - 2px);
+  background: transparent;
+  color: var(--theme-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmentActive {
+  background: var(--theme-surface);
+  color: var(--theme-accent);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.pickStudents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-accent) 10%, var(--theme-surface));
+  color: var(--theme-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pickList {
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  list-style: none;
+}
+
+.pickList > li + li {
+  border-top: 1px solid var(--theme-border);
+}
+
+.pickList > li.muted {
+  padding: var(--space-3);
+}
+
+.pickItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+}
+
+.pickItem:hover {
+  background: var(--theme-soft);
+}
+
+.pickItem input,
+.checkRow input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--theme-accent);
+}
+
+.pickText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.pickText span {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checkRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.composeText {
+  min-height: 180px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.composeText + p code,
+.composeForm code {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--theme-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.counter {
+  float: right;
+  margin-left: var(--space-2);
+}
+
+.composeButtonRow {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-3);
+}
+
+.composeActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.composeForm > .muted {
+  font-size: 13px;
+  text-align: right;
+}
+
+.previewEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 320px;
+  padding: var(--space-5);
+  border: 1px dashed var(--theme-border);
+  border-radius: var(--radius-md);
+  color: var(--theme-muted);
+  text-align: center;
+}
+
+.previewEmpty p {
+  max-width: 280px;
+  margin: 0;
+}
+
+.sendStatus {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 40%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--theme-accent) 8%, var(--theme-surface));
+}
+
+.sendStatus > p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.composeNotice {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--theme-warning-text) 12%, var(--theme-surface));
+  color: var(--theme-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sendProgress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sendProgress .muted {
+  font-size: 13px;
+}
+
+.sendBar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--theme-soft);
+}
+
+.sendBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--theme-accent);
+  transition: width 0.3s ease;
+}
+
+.sentList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sentItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: var(--theme-surface);
+}
+
+.sentItem > .muted {
+  font-size: 13px;
+}
+
+.sentHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sentActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 960px) {
+  .composeLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .composeButtonRow {
+    grid-template-columns: 1fr;
+  }
+
+  .composeActions > * {
+    flex: 1 1 100%;
+  }
+
+  .emailsCard {
+    padding: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emailsCard,
+  .sendBar span {
+    transition: none;
+  }
+
+  .emailsCard:hover {
+    transform: none;
+  }
+}
+
+.pickStudents .search {
+  flex: none;
+}

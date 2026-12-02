@@ -91,6 +91,14 @@ export default function Privacy() {
                 </li>
                 <li><strong>Responder ao suporte</strong>: atender a um pedido seu (art. 7º, V).</li>
                 <li>
+                    <strong>Avisos por email</strong> (novidades do site, como edições novas, e mensagens do suporte sobre a
+                    sua conta): legítimo interesse em informar quem usa o site (art. 7º, IX). Cada email diz por que você o
+                    recebeu e traz o link para parar de receber; você também pode desligar em{' '}
+                    <Link to="/conta/preferencias">Minha conta › Preferências</Link>. Emails da conta (código de cadastro e
+                    nova senha) continuam chegando. Cada aluno recebe o seu email, sem ver o endereço dos outros, e não
+                    usamos rastreamento de abertura.
+                </li>
+                <li>
                     <strong>Agradecer quem apoiou via Pix</strong>: seu consentimento ao preencher o aviso (art. 7º, I). Não
                     usamos esse email para mais nada, nem para propaganda.
                 </li>
@@ -140,6 +148,10 @@ export default function Privacy() {
                 </li>
                 <li><strong>Cadastro não confirmado</strong>: o código expira em 15 minutos.</li>
                 <li><strong>Presença online</strong>: até um dia.</li>
+                <li>
+                    <strong>Registro dos avisos por email</strong>: o texto enviado e, para cada conta, se o email saiu ou
+                    falhou, para não mandar duas vezes e respeitar o limite diário de envio.
+                </li>
                 <li><strong>Mensagens ao suporte</strong>: pelo tempo necessário para atender, e você pode pedir a exclusão.</li>
                 <li>
                     <strong>Avisos de apoio via Pix</strong>: até você pedir a exclusão pelo suporte. Se o aviso estiver ligado à

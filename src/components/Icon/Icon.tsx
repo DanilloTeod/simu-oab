@@ -30,6 +30,8 @@ const PATHS = {
     help: <><circle cx="12" cy="12" r="8" /><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.2" strokeLinecap="round" /></>,
     copy: <><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></>,
     mail: <><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4.5 7.5l7.5 5.5 7.5-5.5" strokeLinejoin="round" /></>,
+    pencil: <path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17zM14.5 7.5l3 3" strokeLinejoin="round" strokeLinecap="round" />,
+    flask: <path d="M9.5 3.5h5M10.5 3.5v6L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3l-5.3-8.5v-6M7.6 14.5h8.8" strokeLinejoin="round" strokeLinecap="round" />,
     send: <path d="M20.5 3.5L10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z" strokeLinejoin="round" strokeLinecap="round" />,
     share: <><circle cx="17.5" cy="5.5" r="2.5" /><circle cx="6.5" cy="12" r="2.5" /><circle cx="17.5" cy="18.5" r="2.5" /><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9" /></>,
     download: <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14" strokeLinecap="round" strokeLinejoin="round" />,

@@ -20,6 +20,7 @@ const TITLES: Record<string, string> = {
     '/admin': 'Painel administrativo',
     '/privacidade': 'Política de privacidade',
     '/termos': 'Termos de uso',
+    '/avisos': 'Avisos por email',
 };
 
 /** Título da aba para um caminho (sem query string). Caminho desconhecido = página 404. */

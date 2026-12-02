@@ -11,7 +11,7 @@ import { useAuth } from '@/features/auth/AuthContext';
 import { SettingsGroup } from '@/routes/Account/SettingsGroup';
 import styles from './Admin.module.css';
 import { DonationSettings } from './DonationSettings';
-import { EmailTemplates } from './EmailTemplates';
+import { EmailsTab } from './EmailsTab';
 import { OnlineUsers } from './OnlineUsers';
 import { Supporters } from './Supporters';
 import { UserForm } from './UserForm';
@@ -201,7 +201,7 @@ export default function Admin() {
                 )}
                 {tab === 'apoio' && <DonationSettings />}
                 {tab === 'apoiadores' && <Supporters onPendingChange={setPendingSupporters} />}
-                {tab === 'emails' && <EmailTemplates />}
+                {tab === 'emails' && <EmailsTab students={state.status === 'ready' ? state.data.students : null} />}
                 {state.status === 'ready' && tab === 'excluidas' && <DeletedAccounts accounts={state.data.deleted_students ?? []} />}
             </div>
         </div>
