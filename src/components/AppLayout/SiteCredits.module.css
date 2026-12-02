@@ -55,16 +55,18 @@
     place-items: center;
     width: 40px;
     height: 40px;
-    border: 1px solid var(--theme-border);
     border-radius: var(--radius-md);
-    color: var(--theme-muted);
-    transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+    background: var(--theme-accent);
+    color: var(--theme-accent-contrast);
+    box-shadow: 0 1px 2px rgba(14, 23, 38, 0.12);
+    transition: filter 120ms ease, transform 120ms ease, box-shadow 120ms ease;
 }
 
-.social a:hover {
-    border-color: var(--theme-accent);
-    background: color-mix(in srgb, var(--theme-accent) 8%, transparent);
-    color: var(--theme-accent);
+.social a:hover,
+.social a:focus-visible {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--theme-accent) 35%, transparent);
 }
 
 .heading {
