@@ -8,6 +8,7 @@ import styles from './Donation.module.css';
 import { PixQrCode } from './PixQrCode';
 
 type ActiveDonation = Extract<PublicDonation, { ativo: true }>;
+type CopyTarget = 'codigo' | 'chave';
 
 export const KEY_TYPE_LABEL: Record<PixKeyType, string> = {
     cpf: 'CPF',
@@ -39,7 +40,12 @@ export function DonationDialog({ donation, onClose }: { donation: ActiveDonation
     const dialogRef = useRef<HTMLDivElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
     const [selected, setSelected] = useState(0);
+    // Botões que acabaram de copiar; cada um volta ao normal sozinho depois de 3 s.
+    const [copied, setCopied] = useState<Record<CopyTarget, boolean>>({ codigo: false, chave: false });
+    const copiedTimers = useRef<Partial<Record<CopyTarget, number>>>({});
     const option = donation.opcoes[selected] ?? donation.opcoes[0];
+
+    useEffect(() => () => Object.values(copiedTimers.current).forEach(id => window.clearTimeout(id)), []);
 
     useEffect(() => {
         const previousFocus = document.activeElement as HTMLElement | null;
@@ -68,9 +74,15 @@ export function DonationDialog({ donation, onClose }: { donation: ActiveDonation
         }
     };
 
-    const copy = async (text: string, done: string) => {
-        if (await copyText(text)) notify(done, 'success');
-        else notify('Não foi possível copiar. Selecione o texto e copie manualmente.', 'error');
+    const copy = async (what: CopyTarget, text: string, done: string) => {
+        if (!(await copyText(text))) {
+            notify('Não foi possível copiar. Selecione o texto e copie manualmente.', 'error');
+            return;
+        }
+        notify(done, 'success');
+        setCopied(current => ({ ...current, [what]: true }));
+        window.clearTimeout(copiedTimers.current[what]);
+        copiedTimers.current[what] = window.setTimeout(() => setCopied(current => ({ ...current, [what]: false })), 3000);
     };
 
     return (
@@ -117,8 +129,14 @@ export function DonationDialog({ donation, onClose }: { donation: ActiveDonation
                     <p className={styles.qrHint}>Abra o app do banco, escolha Pix e leia o QR code.</p>
                 </div>
 
-                <Button block onClick={() => copy(option.payload, 'Código Pix copiado. Cole no app do banco em "Pix copia e cola".')}>
-                    <Icon name="copy" size={16} /> Copiar código Pix (copia e cola)
+                <Button
+                    block
+                    className={copied.codigo ? styles.copiedButton : undefined}
+                    onClick={() => copy('codigo', option.payload, 'Código Pix copiado. Cole no app do banco em "Pix copia e cola".')}
+                >
+                    {copied.codigo
+                        ? <><Icon name="check" size={16} /> Código copiado</>
+                        : <><Icon name="copy" size={16} /> Copiar código Pix (copia e cola)</>}
                 </Button>
 
                 <dl className={styles.details}>
@@ -128,10 +146,12 @@ export function DonationDialog({ donation, onClose }: { donation: ActiveDonation
                             <span className={styles.key}>{displayKey(donation.tipo_chave, donation.chave)}</span>
                             <button
                                 type="button"
-                                className={styles.copyKey}
-                                onClick={() => copy(donation.chave, 'Chave Pix copiada.')}
+                                className={`${styles.copyKey} ${copied.chave ? styles.copyKeyDone : ''}`}
+                                onClick={() => copy('chave', donation.chave, 'Chave Pix copiada.')}
                             >
-                                <Icon name="copy" size={14} /> Copiar chave
+                                {copied.chave
+                                    ? <><Icon name="check" size={14} /> Chave copiada</>
+                                    : <><Icon name="copy" size={14} /> Copiar chave</>}
                             </button>
                         </dd>
                     </div>
@@ -140,6 +160,9 @@ export function DonationDialog({ donation, onClose }: { donation: ActiveDonation
                         <dd>{donation.nome_recebedor} · {donation.cidade}</dd>
                     </div>
                 </dl>
+                <p className="visually-hidden" role="status" aria-live="polite">
+                    {copied.codigo ? 'Código Pix copiado. ' : ''}{copied.chave ? 'Chave Pix copiada.' : ''}
+                </p>
                 <p className={styles.safety}>
                     Antes de confirmar, confira no app do banco se o nome de quem recebe é o mesmo daqui.
                 </p>

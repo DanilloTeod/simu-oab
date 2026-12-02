@@ -69,8 +69,11 @@ it('abre a caixa com QR code, valores e chave; a mensagem é texto puro', async 
     expect(screen.getByRole('img', { name: 'QR code do Pix de R$ 10' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /copiar código pix/i }));
     expect(writeText).toHaveBeenLastCalledWith(ACTIVE.ativo && ACTIVE.opcoes[1].payload);
+    expect(screen.getByRole('button', { name: /código copiado/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /copiar chave/i }));
     expect(writeText).toHaveBeenLastCalledWith('52998224725');
+    expect(screen.getByRole('button', { name: /chave copiada/i })).toBeInTheDocument();
+    expect(screen.getAllByText('Chave Pix copiada.').length).toBeGreaterThan(0);
 
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
