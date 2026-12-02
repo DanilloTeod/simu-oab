@@ -642,6 +642,13 @@
   gap: 0 var(--space-3);
 }
 
+.grantGroup {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--theme-muted);
+}
+
 .themeSwatch {
   width: 18px;
   height: 18px;

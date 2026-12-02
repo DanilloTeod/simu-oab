@@ -197,9 +197,10 @@ it('libera temas extras para um aluno', async () => {
     expect(save).toBeDisabled();
 
     await user.click(within(grants).getByRole('checkbox', { name: 'Ameixa' }));
+    await user.click(within(grants).getByRole('checkbox', { name: 'Roxo e preto' }));
     await user.click(save);
 
-    expect(setExtraThemes).toHaveBeenCalledWith(5, ['forest', 'plum']);
+    expect(setExtraThemes).toHaveBeenCalledWith(5, ['forest', 'plum', 'card-purple-black']);
     expect(await screen.findByText('Temas atualizados.')).toBeInTheDocument();
 });
 
@@ -209,7 +210,7 @@ it('administrador não precisa de liberação de temas', async () => {
 
     await openStudents(user);
     await user.click(screen.getByRole('button', { name: /Bruno/ }));
-    expect(screen.getByText('Administradores já têm todos os temas.')).toBeInTheDocument();
+    expect(screen.getByText('Administradores já têm todos os temas e cores do cartão.')).toBeInTheDocument();
 });
 
 it('abre a aba indicada na URL e marca a aba atual', async () => {
