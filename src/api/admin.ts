@@ -40,3 +40,36 @@ export async function setExtraThemes(id: number, themes: string[]): Promise<{ me
         json: { themes },
     });
 }
+
+export interface EmailTemplate {
+    id: string;
+    nome: string;
+    /** Quem recebe este email no uso real. */
+    destinatario: string;
+    assunto: string;
+}
+
+export interface EmailTemplateList {
+    modelos: EmailTemplate[];
+    email_configurado: boolean;
+    /** Para onde vão os testes: o email da conta do admin. */
+    seu_email: string;
+}
+
+export interface EmailPreview {
+    assunto: string;
+    html: string;
+    texto: string;
+}
+
+export async function getEmailTemplates(): Promise<EmailTemplateList> {
+    return request('/api/admin/emails', { auth: true });
+}
+
+export async function getEmailTemplatePreview(id: string): Promise<EmailPreview> {
+    return request(`/api/admin/emails/${encodeURIComponent(id)}/previa`, { auth: true });
+}
+
+export async function sendTestEmail(id: string): Promise<{ mensagem?: string }> {
+    return request(`/api/admin/emails/${encodeURIComponent(id)}/teste`, { method: 'POST', auth: true });
+}

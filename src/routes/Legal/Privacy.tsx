@@ -62,6 +62,17 @@ export default function Privacy() {
                     questão reportada e o endereço IP. Tudo chega por email à caixa do suporte.
                 </li>
             </ul>
+            <h3>Quando você avisa que apoiou o projeto via Pix</h3>
+            <ul>
+                <li>
+                    Se você clicar em &quot;Já fiz meu Pix&quot;: o nome e o email que você digitar, o valor e o recado (se
+                    informar), a data do aviso e o id da sua conta (se estiver logado). Isso é opcional e serve só para
+                    conferir o Pix no extrato e mandar um email de agradecimento.
+                </li>
+                <li>
+                    O Pix em si é feito no app do seu banco: o site não recebe dados bancários nem confirma pagamentos.
+                </li>
+            </ul>
             <p>Não pedimos CPF, endereço, telefone, dados de pagamento nem dados sensíveis.</p>
 
             <h2>3. Para que usamos e com qual base legal</h2>
@@ -79,6 +90,10 @@ export default function Privacy() {
                     interesse em manter o site seguro e entender como ele é usado, sempre com o mínimo de dados (art. 7º, IX).
                 </li>
                 <li><strong>Responder ao suporte</strong>: atender a um pedido seu (art. 7º, V).</li>
+                <li>
+                    <strong>Agradecer quem apoiou via Pix</strong>: seu consentimento ao preencher o aviso (art. 7º, I). Não
+                    usamos esse email para mais nada, nem para propaganda.
+                </li>
             </ul>
             <p>Não usamos seus dados para publicidade, perfilamento comercial ou decisões automatizadas que afetem você.</p>
 
@@ -126,6 +141,10 @@ export default function Privacy() {
                 <li><strong>Cadastro não confirmado</strong>: o código expira em 15 minutos.</li>
                 <li><strong>Presença online</strong>: até um dia.</li>
                 <li><strong>Mensagens ao suporte</strong>: pelo tempo necessário para atender, e você pode pedir a exclusão.</li>
+                <li>
+                    <strong>Avisos de apoio via Pix</strong>: até você pedir a exclusão pelo suporte. Se o aviso estiver ligado à
+                    sua conta ou ao email dela, ele sai junto quando você exclui a conta e aparece em &quot;Baixar meus dados&quot;.
+                </li>
             </ul>
 
             <h2>8. Seus direitos</h2>
