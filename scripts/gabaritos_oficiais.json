@@ -1,0 +1,57 @@
+{
+  "_sobre": "Gabaritos oficiais da prova Tipo 1 (FGV/OAB), questão -> letra; \"*\" = anulada. Conferir com: python scripts/conferir_gabaritos.py",
+  "39": {
+    "versao": "preliminar",
+    "fonte": "https://oab.estrategia.com/portal/wp-content/uploads/2023/11/20064124/d87daf01-124f-4643-9783-43271f3c1bee-1.pdf",
+    "respostas": "addcadbaddcbacabbcacbacacdadcdadcabccdbdcdbbcbabdabdcdddabbbdaccdaaccbdbbabcbaac"
+  },
+  "40": {
+    "versao": "definitivo",
+    "fonte": "https://s.oab.org.br/arquivos/2024/04/b64dd2cd-94fb-47fa-90b6-459e2d375a69.pdf",
+    "respostas": "bcac*cdabcbdbbbdabdadbacacddbcdbddacbccbcadcdcbaacbdbadcabdadaccababcabacdddccba"
+  },
+  "41": {
+    "versao": "preliminar",
+    "fonte": "https://oab.fgv.br/arq/644/255635_OAB41%20Gabaritos%20para%20publica%C3%A7%C3%A3o%20-%20v20240728.pdf",
+    "respostas": "babdabccbbbcbbbaabcbabacdcdcbcdadccddbdaddabaacdabddbbcadcdadcaacaccdaacdcbcdbaa"
+  },
+  "42": {
+    "versao": "preliminar",
+    "fonte": "https://oab.fgv.br/arq/645/248724_OAB42%20-%20GABARITO%20PUBLICACAO%20-%20V20241201.pdf",
+    "respostas": "dbdadbcadabadaddabbdbdcbdcaacbcaadcadbcbdcbccbcaadbcdbcbcaccacbabadcabccdbcadadb"
+  },
+  "43": {
+    "versao": "preliminar",
+    "fonte": "https://oab.fgv.br/arq/646/410294_OAB43%20Gabaritos%20para%20publica%c3%a7%c3%a3o%20-%20V20250430.pdf",
+    "respostas": "*caacbdcbddbbabccaddccdbcbabadcaacdbbabacbbdadabdacdcabbcdcadcdbadabbdcba*dccada"
+  },
+  "44": {
+    "versao": "definitivo",
+    "fonte": "https://s.oab.org.br/arquivos/2025/09/b6fb7503-e2cf-4e9b-8b0a-9b822df591fe.pdf",
+    "respostas": "cbbacbccadcdcddbdadcdabcccdbadaadcbadccadbaabacbbacdaabdddbcdcbdcbabaadcbacadbba"
+  },
+  "45": {
+    "versao": "preliminar",
+    "fonte": "https://s.oab.org.br/arquivos/2025/12/7832bbd5-93be-4385-bd0a-0b370028f37b.pdf",
+    "respostas": "aaccbadbbccdbadabacadcadbcbbdbdaaddccdaabddcbdbcacbcdabddcdcabcabcbdadaddbdcbbaa"
+  },
+  "46": {
+    "versao": "preliminar",
+    "fonte": "https://oab.fgv.br/arq/649/402132_OAB46%20Gabaritos%20para%20publica%c3%a7%c3%a3o%20v20260504%20(1).pdf",
+    "respostas": "cdcadacdbccbbdcdbdaadcacbdbcddabbacaadbbabdcbdabccbcccabbdaabcdbdbabbaddaaccdadb"
+  },
+  "47": {
+    "versao": "preliminar",
+    "fonte": "https://oab.fgv.br/arq/650/338483_OAB46%20Gabaritos%20para%20publicacao%20v20260907.pdf",
+    "respostas": "abdccdbbdccadccadacbacacbbabdcbccdcdcadadadbadccadbbcdbdbbdaacbddcbbbdadbadaabdc",
+    "conferir_manualmente": {
+      "questoes": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "motivo": "As letras do site batem com o oficial se as questões 77-80 estiverem fora de ordem (77->78, 78->79, 79->80, 80->77). Falta conferir no caderno Tipo 1 qual enunciado é cada número."
+    }
+  }
+}
