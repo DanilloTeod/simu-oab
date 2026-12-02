@@ -119,13 +119,9 @@ export function AppLayout() {
 
             <main className={styles.main} id="conteudo">
                 <Outlet />
-                {/* No celular o menu lateral some: contador e link do código vão para o fim da página. */}
+                {/* No celular o menu lateral some: o contador vai para o fim da página. Apoio e GitHub já estão no rodapé. */}
                 <div className={styles.mobileMeta}>
                     <OnlineCounter />
-                    <DonationButton place="menu" />
-                    <a href="https://github.com/DanilloTeod/simu-oab" target="_blank" rel="noopener noreferrer">
-                        <Icon name="github" size={16} /> Código no GitHub
-                    </a>
                 </div>
             </main>
 

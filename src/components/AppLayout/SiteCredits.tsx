@@ -33,7 +33,7 @@ export function SiteCredits() {
                         {SOCIAL_LINKS.filter(link => link.url).map(link => (
                             <li key={link.icon}>
                                 <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}>
-                                    <Icon name={link.icon} size={20} />
+                                    <Icon name={link.icon} size={17} />
                                 </a>
                             </li>
                         ))}
