@@ -25,6 +25,8 @@ export interface Profile {
     can_use_personal_theme: boolean;
     /** Temas extras liberados para a conta (ids de src/features/themes). */
     extra_themes?: string[];
+    /** Recebe os avisos que o suporte manda para todos os alunos. */
+    aceita_avisos?: boolean;
 }
 
 export interface ProfileUpdate {
@@ -32,6 +34,7 @@ export interface ProfileUpdate {
     email?: string;
     senha_atual?: string;
     nova_senha?: string;
+    aceita_avisos?: boolean;
 }
 
 export interface ProfileUpdateResponse {
@@ -131,6 +134,8 @@ export interface AdminDashboard {
         online: boolean;
         last_access: string | null;
         extra_themes?: string[];
+        /** Recebe os avisos do suporte para todos os alunos. */
+        accepts_notices?: boolean;
         simulations: HistoryItem[];
     })[];
     /**

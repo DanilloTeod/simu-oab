@@ -13,6 +13,7 @@ import ForgotPassword from './Auth/ForgotPassword';
 import Login from './Auth/Login';
 import Register from './Auth/Register';
 import ResetPassword from './Auth/ResetPassword';
+import EmailNotices from './EmailNotices';
 import Exam from './Exam/Exam';
 import { LegacyResetRedirect, RequireAdmin, RequireAuth } from './guards';
 import Home from './Home/Home';
@@ -64,6 +65,7 @@ export function AppRoutes() {
                     <Route path="senha" element={<><Password /><MyData /></>} />
                 </Route>
                 <Route path="privacidade" element={<Privacy />} />
+                <Route path="avisos" element={<EmailNotices />} />
                 <Route path="termos" element={<Terms />} />
                 <Route path="admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
                 <Route path="*" element={<NotFound />} />

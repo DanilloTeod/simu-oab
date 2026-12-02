@@ -1,5 +1,6 @@
 import { useTheme } from '@/features/themes/ThemeContext';
 import styles from './Account.module.css';
+import { EmailNoticeSettings } from './EmailNoticeSettings';
 import { NotificationSettings } from './NotificationSettings';
 import { SettingsGroup } from './SettingsGroup';
 
@@ -47,6 +48,9 @@ export default function Preferences() {
             </SettingsGroup>
             <SettingsGroup id="notifications-title" title="Notificações" description="Avisos no canto da tela. Fica salvo neste navegador.">
                 <NotificationSettings />
+            </SettingsGroup>
+            <SettingsGroup id="email-notices-title" title="Emails" description="Fica salvo na sua conta.">
+                <EmailNoticeSettings />
             </SettingsGroup>
         </>
     );

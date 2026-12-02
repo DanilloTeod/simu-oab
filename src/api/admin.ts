@@ -74,3 +74,88 @@ export async function getEmailTemplatePreview(id: string): Promise<EmailPreview>
 export async function sendTestEmail(id: string, to?: string): Promise<{ mensagem?: string }> {
     return request(`/api/admin/emails/${encodeURIComponent(id)}/teste`, { method: 'POST', auth: true, json: to ? { para: to } : {} });
 }
+
+// ---------- Escrever email (Admin → Emails) ----------
+
+export interface CustomEmailContent {
+    assunto: string;
+    titulo: string;
+    corpo: string;
+    botao_texto: string;
+    botao_url: string;
+}
+
+export interface CustomEmailAudience {
+    publico: 'todos' | 'selecionados';
+    estudante_ids?: number[];
+    /** Só para alunos escolhidos: manda também para quem desligou os avisos. */
+    incluir_sem_avisos?: boolean;
+}
+
+export interface EmailQuota {
+    limite_24h: number;
+    usados_24h: number;
+    disponiveis: number;
+    /** Quando abre vaga de novo (só quando o limite foi atingido). */
+    libera_em: string | null;
+}
+
+export interface CustomEmailPreview {
+    assunto: string;
+    html: string;
+    destinatarios?: number;
+    ignorados?: number;
+    cota: EmailQuota;
+}
+
+export interface CustomEmail {
+    id: number;
+    assunto: string;
+    titulo: string;
+    corpo: string;
+    botao_texto: string;
+    botao_url: string;
+    publico: 'todos' | 'selecionados';
+    status: 'pendente' | 'concluido' | 'cancelado';
+    total: number;
+    enviados: number;
+    falhas: number;
+    ignorados: number;
+    pendentes: number;
+    criado_em: string | null;
+    concluido_em: string | null;
+}
+
+export interface CustomEmailBatch {
+    comunicado: CustomEmail;
+    cota: EmailQuota;
+    situacao: 'continua' | 'fim' | 'limite';
+}
+
+type CustomEmailBody = CustomEmailContent & CustomEmailAudience;
+
+export async function previewCustomEmail(body: CustomEmailBody): Promise<CustomEmailPreview> {
+    return request('/api/admin/comunicados/previa', { method: 'POST', auth: true, json: body });
+}
+
+export async function sendCustomEmailTest(body: CustomEmailBody): Promise<{ mensagem?: string }> {
+    return request('/api/admin/comunicados/teste', { method: 'POST', auth: true, json: body });
+}
+
+export async function getCustomEmails(): Promise<{ comunicados: CustomEmail[]; cota: EmailQuota; email_configurado: boolean }> {
+    return request('/api/admin/comunicados', { auth: true });
+}
+
+/** Cria o envio; `total` é o número de destinatários que o admin confirmou. */
+export async function createCustomEmail(body: CustomEmailBody, total: number): Promise<{ comunicado: CustomEmail; cota: EmailQuota }> {
+    return request('/api/admin/comunicados', { method: 'POST', auth: true, json: { ...body, confirmar_total: total } });
+}
+
+/** Manda o próximo lote (até 10 emails) e devolve o progresso. */
+export async function sendCustomEmailBatch(id: number): Promise<CustomEmailBatch> {
+    return request(`/api/admin/comunicados/${encodeURIComponent(id)}/lote`, { method: 'POST', auth: true });
+}
+
+export async function cancelCustomEmail(id: number): Promise<{ comunicado: CustomEmail }> {
+    return request(`/api/admin/comunicados/${encodeURIComponent(id)}/cancelar`, { method: 'POST', auth: true });
+}

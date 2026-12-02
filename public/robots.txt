@@ -6,5 +6,6 @@ Disallow: /conta
 Disallow: /simulado
 Disallow: /resultado
 Disallow: /redefinir-senha
+Disallow: /avisos
 
 Sitemap: https://simu-oab.vercel.app/sitemap.xml
