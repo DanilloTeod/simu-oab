@@ -113,7 +113,7 @@ export function renderHomeSnapshot(catalog: Catalog): string {
         .join('');
     return `<div class="seo-snapshot">
 <header>
-<p class="seo-brand">${SITE_NAME}</p>
+<p class="seo-brand"><img src="/favicon.svg" width="32" height="32" alt="">${SITE_NAME}</p>
 <h1>Simulado OAB 1ª Fase grátis</h1>
 <p>Treine para a 1ª fase do Exame de Ordem com provas reais dos últimos exames (${escapeHtml(range)}), com gabarito oficial e comentário em cada questão. São ${catalog.totalQuestions} questões, sem custo.</p>
 </header>
@@ -145,7 +145,7 @@ body{margin:0;background:var(--page);color:var(--text);font:16px/1.6 Inter,syste
 a{color:var(--accent)}
 .top{background:var(--surface);border-bottom:1px solid var(--border)}
 .top div{max-width:860px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.top a.brand{font-weight:700;text-decoration:none;color:var(--text)}
+.top a.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--text)}
 main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
 h1{font-size:28px;line-height:1.25;margin:8px 0 12px}
 h2{font-size:20px;margin:32px 0 12px}
@@ -191,6 +191,8 @@ function renderPage({ path, title, description, body, jsonLd = [] }: PageOptions
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="${url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="${SITE_NAME}">
@@ -203,7 +205,7 @@ function renderPage({ path, title, description, body, jsonLd = [] }: PageOptions
 ${scripts}
 </head>
 <body>
-<nav class="top" aria-label="Site"><div><a class="brand" href="/">${SITE_NAME}</a><a href="/">Fazer um simulado grátis</a></div></nav>
+<nav class="top" aria-label="Site"><div><a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">${SITE_NAME}</a><a href="/">Fazer um simulado grátis</a></div></nav>
 <main>
 ${body}
 </main>

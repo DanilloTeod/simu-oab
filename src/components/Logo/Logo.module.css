@@ -1,0 +1,33 @@
+.mark {
+    display: block;
+    flex: none;
+}
+
+.tile {
+    fill: var(--theme-accent);
+}
+
+/* Contorno sutil na cor do texto: no tema Papel o destaque tem a mesma cor do menu. */
+.edge {
+    fill: none;
+    stroke: currentColor;
+    stroke-opacity: 0.16;
+    stroke-width: 2;
+}
+
+.glyph {
+    fill: var(--theme-accent-contrast);
+    stroke: var(--theme-accent-contrast);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.name {
+    white-space: nowrap;
+}

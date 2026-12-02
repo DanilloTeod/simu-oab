@@ -28,19 +28,6 @@
     text-decoration: none;
 }
 
-.logo {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    background: var(--theme-accent);
-    color: var(--theme-accent-contrast);
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 700;
-}
-
 .nav {
     display: flex;
     flex-direction: column;
