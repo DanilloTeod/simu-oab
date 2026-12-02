@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type Dispatch, type ReactNode } from 'react';
 import { examReducer, type ExamAction, type ExamState } from './examReducer';
 import { useAuth } from '@/features/auth/AuthContext';
-import { submitExam } from '@/api/exams';
 import { useToast } from '@/components/Toast/ToastProvider';
+import { useOutbox } from '@/features/outbox/OutboxContext';
 import { clearExam, currentExamOwner, GUEST_OWNER, saveExam } from './examStorage';
 import { takePendingResult } from './pendingResult';
 
@@ -26,6 +26,7 @@ export function ExamProvider({ children }: { children: ReactNode }) {
     const { user } = useAuth();
     const owner = useRef(currentExamOwner());
     const notify = useToast();
+    const { send } = useOutbox();
     const stateRef = useRef(state);
     stateRef.current = state;
 
@@ -47,10 +48,13 @@ export function ExamProvider({ children }: { children: ReactNode }) {
         if (!user) return;
         const pending = takePendingResult();
         if (!pending) return;
-        submitExam(pending)
-            .then(() => notify('O simulado que você fez sem conta foi salvo no seu histórico.', 'success'))
+        // Vai pela fila: se o servidor estiver fora, é salvo sozinho quando voltar.
+        send({ kind: 'exam', payload: pending })
+            .then(result => {
+                if (result === 'saved') notify('O simulado que você fez sem conta foi salvo no seu histórico.', 'success');
+            })
             .catch(() => notify('Não foi possível salvar no histórico o simulado feito sem conta.', 'error'));
-    }, [user, notify]);
+    }, [user, notify, send]);
 
     // Cada mudança da prova em andamento é salva para sobreviver a um recarregamento.
     useEffect(() => {

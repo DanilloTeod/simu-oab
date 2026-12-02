@@ -6,6 +6,7 @@ import { Card } from '@/components/Card/Card';
 import { editionLabel } from '@/features/exam/exam';
 import { accuracyLevel, formatPercentage, mergeSubjects } from '@/features/stats/stats';
 import styles from './Home.module.css';
+import { useOutbox } from '@/features/outbox/OutboxContext';
 
 type Load<T> = { status: 'loading' } | { status: 'ready'; data: T } | { status: 'error' };
 
@@ -17,12 +18,15 @@ export function DashboardPanels() {
     const [stats, setStats] = useState<Load<StatsResponse>>({ status: 'loading' });
     const [recent, setRecent] = useState<Load<HistoryItem[]>>({ status: 'loading' });
 
+    // Recarrega quando um envio guardado na fila é salvo depois.
+    const { savedVersion } = useOutbox();
+
     useEffect(() => {
         let active = true;
         getStats().then(data => active && setStats({ status: 'ready', data })).catch(() => active && setStats({ status: 'error' }));
         getHistory(1, 3).then(page => active && setRecent({ status: 'ready', data: page.items })).catch(() => active && setRecent({ status: 'error' }));
         return () => { active = false; };
-    }, []);
+    }, [savedVersion]);
 
     // As 5 matérias com menor acerto: é onde vale a pena estudar.
     const weakest = stats.status === 'ready' ? mergeSubjects(stats.data.subjects).slice(-5).reverse() : [];

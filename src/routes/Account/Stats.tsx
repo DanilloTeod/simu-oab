@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
+import { useOutbox } from '@/features/outbox/OutboxContext';
 import { Link } from 'react-router-dom';
 import { getAllHistory, getStats } from '@/api/exams';
 import type { HistoryItem, StatsResponse } from '@/api/types';
@@ -93,7 +94,11 @@ function Tile({ value, label, format, accent }: { value: number; label: string; 
 }
 
 export default function Stats() {
-    const [state, retry] = useSection(loadStats);
+    // Recarrega quando um simulado guardado na fila do navegador é salvo depois.
+    const { savedVersion } = useOutbox();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const load = useCallback(() => loadStats(), [savedVersion]);
+    const [state, retry] = useSection(load);
     if (state.status === 'loading') return <SectionLoading text="Calculando suas estatísticas..." />;
     if (state.status === 'error') return <SectionError message={state.message} onRetry={retry} />;
     return <StatsView data={state.data} />;
