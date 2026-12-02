@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Icon } from '@/components/Icon/Icon';
+import { Logo } from '@/components/Logo/Logo';
 import { ThemePicker } from '@/components/ThemePicker/ThemePicker';
 import { useAuth } from '@/features/auth/AuthContext';
 import { initials } from '@/features/auth/session';
@@ -33,8 +34,7 @@ export function AppLayout() {
         <div className={styles.shell}>
             <aside className={styles.sidebar} aria-label="Menu principal">
                 <Link to="/" className={styles.brand}>
-                    <span className={styles.logo} aria-hidden="true">S</span>
-                    <span>Simu OAB</span>
+                    <Logo />
                 </Link>
                 <nav className={styles.nav}>
                     {items.map(item => (
@@ -92,8 +92,7 @@ export function AppLayout() {
 
             <header className={styles.mobileHeader}>
                 <Link to="/" className={styles.brand}>
-                    <span className={styles.logo} aria-hidden="true">S</span>
-                    <span>Simu OAB</span>
+                    <Logo />
                 </Link>
                 <div className={styles.mobileActions}>
                     {!user && <Link to="/entrar" className={styles.mobileLogin}>Entrar</Link>}

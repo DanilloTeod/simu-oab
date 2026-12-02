@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { LogoMark } from '@/components/Logo/Logo';
 import { questionStatus, type ExamState } from '@/features/exam/examReducer';
 import { formatTime } from '@/features/exam/timer';
 import { examTitle } from './ExamHeader';
@@ -26,7 +27,7 @@ export function FocusLayout({ state, seconds, mapOpen, onToggleMap, onGo, onLeav
     return (
         <div className={styles.page}>
             <header className={styles.header}>
-                <span className={styles.brand} aria-hidden="true">simu<span className={styles.slash}>/</span>oab</span>
+                <span className={styles.brand} aria-hidden="true"><LogoMark size={20} />simu<span className={styles.slash}>/</span>oab</span>
                 <span className={styles.title}>{examTitle(state)}</span>
                 <span className={styles.spacer} />
                 <span className={styles.counter}>{pad(state.currentIndex + 1)}/{pad(total)}</span>
