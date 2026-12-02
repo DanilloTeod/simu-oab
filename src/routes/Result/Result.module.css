@@ -350,4 +350,12 @@
   .sharePreview {
     display: none;
   }
+
+  .invite {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inviteIcon {
+    display: none;
+  }
 }

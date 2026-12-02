@@ -5,11 +5,12 @@ Aplicação web para praticar questões da 1ª fase do Exame de Ordem da OAB. O 
 - **Aplicação publicada:** [simu-oab.vercel.app](https://simu-oab.vercel.app/)
 - **Backend publicado:** `https://danilloteod.pythonanywhere.com`
 
-![Tela inicial do Simu OAB](public/og-image.jpg)
+![Tela inicial do Simu OAB](docs/capturas/tela-inicial.png)
 
 ## Funcionalidades
 
-- Simulado completo com as 80 questões de uma edição ou prática por matéria.
+- Simulado rápido de 10 questões sorteadas (sem conta), simulado completo com as 80 questões de uma edição ou prática por matéria.
+- Cartão de resultado para compartilhar (imagem para Stories e texto para WhatsApp).
 - Seleção de todas as matérias disponíveis na edição escolhida.
 - Revisão de erros: refaça as questões que você errou, agrupadas por matéria.
 - Navegação livre pela prova, com mapa das questões (respondidas, conferidas, marcadas e em branco).
