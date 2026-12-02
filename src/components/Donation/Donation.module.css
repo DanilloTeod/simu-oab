@@ -235,6 +235,19 @@
     border-color: var(--theme-accent);
 }
 
+.copiedButton,
+.copiedButton:hover {
+    background: var(--theme-success-text, #15803d);
+    border-color: var(--theme-success-text, #15803d);
+    color: var(--theme-surface);
+}
+
+.copyKeyDone,
+.copyKeyDone:hover {
+    border-color: var(--theme-success-text, #15803d);
+    color: var(--theme-success-text, #15803d);
+}
+
 .safety {
     margin: calc(-1 * var(--space-2)) 0 0;
     color: var(--theme-muted);

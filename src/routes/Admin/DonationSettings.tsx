@@ -177,7 +177,7 @@ export function DonationSettings() {
                         onChange={event => setValuesText(event.target.value)}
                         inputMode="decimal"
                         placeholder="5 10 20"
-                        hint='Até 4, separados por espaço. "Qualquer valor" sempre aparece.'
+                        hint='Até 8, separados por espaço. "Qualquer valor" sempre aparece.'
                         error={parsedValues ? null : 'Use só números, ex.: 5 10 20.'}
                     />
                 </div>
@@ -220,6 +220,11 @@ export function DonationSettings() {
             </SettingsGroup>
 
             {error && <p className={styles.formError} role="alert">{error}</p>}
+            {dirty && !error && (
+                <p className={styles.unsaved} role="status">
+                    Há alterações não salvas. Clique em <strong>Salvar</strong> para o botão mudar no site.
+                </p>
+            )}
             <div className={styles.actions}>
                 <Button
                     variant="secondary"
