@@ -1,43 +1,59 @@
 /* Botão "Apoie o projeto" e a caixa do Pix. */
 .trigger {
+    --donation-red: #dc2626;
+    --donation-red-hover: #b91c1c;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-height: 36px;
-    padding: 0 12px;
-    border: 1px solid var(--theme-border);
+    padding: 0 14px 0 8px;
+    border: 1px solid var(--donation-red);
     border-radius: var(--radius-md);
-    background: transparent;
-    color: var(--theme-muted);
+    background: var(--donation-red);
+    color: #fff;
     font: inherit;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--donation-red) 35%, transparent);
+    transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
 }
 
 .trigger:hover {
-    border-color: var(--theme-accent);
-    background: color-mix(in srgb, var(--theme-accent) 8%, transparent);
-    color: var(--theme-accent);
+    border-color: var(--donation-red-hover);
+    background: var(--donation-red-hover);
+    transform: translateY(-1px);
 }
 
-.trigger svg {
-    color: var(--theme-accent);
+.trigger:focus-visible {
+    outline: 2px solid var(--donation-red);
+    outline-offset: 2px;
+}
+
+/* Coração vermelho preenchido num círculo branco, visível sobre o botão vermelho. */
+.heartBadge {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--donation-red);
+}
+
+.heartBadge svg {
+    fill: currentColor;
 }
 
 /* No menu lateral ocupa a largura toda, como os outros itens do rodapé do menu. */
 .menu {
     justify-content: center;
     width: 100%;
-    border-color: color-mix(in srgb, var(--theme-accent) 40%, var(--theme-border));
-    color: color-mix(in srgb, var(--theme-accent) 70%, var(--theme-text));
 }
 
 .inicio {
     flex-shrink: 0;
-    border-color: color-mix(in srgb, var(--theme-accent) 45%, var(--theme-border));
-    color: var(--theme-accent);
 }
 
 .homeStrip {
@@ -262,8 +278,6 @@
 /* No rodapé fica no mesmo estilo de "Falar com o suporte". */
 .rodape {
     min-height: 38px;
-    border-color: color-mix(in srgb, var(--theme-accent) 45%, var(--theme-border));
-    color: var(--theme-accent);
 }
 
 /* "Já fiz meu Pix" */

@@ -14,7 +14,7 @@ export function DonationTrigger({ donation, variant }: { donation: ActiveDonatio
     return (
         <>
             <button type="button" className={`${styles.trigger} ${styles[variant]}`} onClick={() => setOpen(true)}>
-                <Icon name="heart" size={16} />
+                <span className={styles.heartBadge} aria-hidden="true"><Icon name="heart" size={14} /></span>
                 {donation.texto_botao}
             </button>
             {open && <DonationDialog donation={donation} onClose={() => setOpen(false)} />}
