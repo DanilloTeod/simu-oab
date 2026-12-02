@@ -3,12 +3,15 @@ import { Link, Navigate } from 'react-router-dom';
 import { Button } from '@/components/Button/Button';
 import { Icon } from '@/components/Icon/Icon';
 import { OUTCOME_LABEL, QuestionReview, reviewOutcome } from '@/components/QuestionReview/QuestionReview';
+import { useAuth } from '@/features/auth/AuthContext';
 import { getSubjectLabel } from '@/features/exam/exam';
 import { useExam } from '@/features/exam/ExamContext';
 import { summarize, type ExamState } from '@/features/exam/examReducer';
 import { examTitle } from '@/routes/Exam/ExamHeader';
 import { formatPercentage, PASSING_PERCENTAGE } from '@/features/stats/stats';
+import { GuestInvite } from './GuestInvite';
 import styles from './Result.module.css';
+import { ShareResult } from './ShareResult';
 
 export default function Result() {
     const { state } = useExam();
@@ -17,6 +20,7 @@ export default function Result() {
 }
 
 function ResultView({ state }: { state: ExamState }) {
+    const { user } = useAuth();
     const { total, correct, blank } = summarize(state);
     const percentage = total ? Math.round((correct / total) * 1000) / 10 : 0;
     const passed = percentage >= PASSING_PERCENTAGE;
@@ -25,6 +29,7 @@ function ResultView({ state }: { state: ExamState }) {
         () => state.questions.map((question, index) => reviewOutcome(question, state.answers[index])),
         [state],
     );
+    const errors = outcomes.filter(outcome => outcome === 'wrong' || outcome === 'blank').length;
     const [onlyErrors, setOnlyErrors] = useState(false);
     const visible = useMemo(
         () => outcomes.flatMap((outcome, index) => (!onlyErrors || outcome === 'wrong' || outcome === 'blank' ? [index] : [])),
@@ -42,7 +47,7 @@ function ResultView({ state }: { state: ExamState }) {
                 <div className={styles.summaryText}>
                     <p className={styles.eyebrow}>{examTitle(state)}</p>
                     <h1 id="result-title" className={styles.title}>
-                        {state.mode === 'review' ? 'Revisão concluída' : 'Simulado concluído'}
+                        {state.mode === 'review' ? 'Revisão concluída' : state.mode === 'quick' ? 'Simulado rápido concluído' : 'Simulado concluído'}
                     </h1>
                     {state.finishedBy === 'timeout' && (
                         <p className={styles.timeout} role="note">O tempo acabou. As questões sem resposta contam como erro.</p>
@@ -66,6 +71,11 @@ function ResultView({ state }: { state: ExamState }) {
                     <Link className={styles.secondaryLink} to="/?modo=revisao">Revisar erros</Link>
                 </div>
             </section>
+
+            {!user && state.mode !== 'review' && <GuestInvite errors={errors} />}
+            {state.mode !== 'review' && (
+                <ShareResult mode={state.mode} edition={state.edition} subject={state.subject} correct={correct} total={total} />
+            )}
 
             <div className={styles.body}>
                 <aside className={styles.side}>

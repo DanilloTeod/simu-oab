@@ -62,7 +62,7 @@ export interface StoredExam {
     legacyQuestionIds?: number[];
 }
 
-const MODES: SimulationMode[] = ['full', 'subject', 'review'];
+const MODES: SimulationMode[] = ['full', 'subject', 'review', 'quick'];
 
 function questionKey(question: ExamState['questions'][number], edition: string): string {
     return `${question.edicao ?? edition}:${question.id}`;
@@ -152,7 +152,7 @@ function parseAnswers(value: unknown): Record<number, Option> | null {
 
 function validCommon(mode: unknown, subject: unknown, reviewQueue: unknown): mode is SimulationMode {
     if (!MODES.includes(mode as SimulationMode)) return false;
-    if (mode === 'full') return subject === null || subject === undefined;
+    if (mode === 'full' || mode === 'quick') return subject === null || subject === undefined;
     if (mode === 'subject') return typeof subject === 'string';
     return (subject === null || typeof subject === 'string') && isValidReviewQueue(reviewQueue) && reviewQueue.length > 0;
 }

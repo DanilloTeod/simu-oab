@@ -31,6 +31,9 @@ const PATHS = {
     copy: <><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></>,
     mail: <><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M4.5 7.5l7.5 5.5 7.5-5.5" strokeLinejoin="round" /></>,
     send: <path d="M20.5 3.5L10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z" strokeLinejoin="round" strokeLinecap="round" />,
+    share: <><circle cx="17.5" cy="5.5" r="2.5" /><circle cx="6.5" cy="12" r="2.5" /><circle cx="17.5" cy="18.5" r="2.5" /><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9" /></>,
+    download: <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14" strokeLinecap="round" strokeLinejoin="round" />,
+    bolt: <path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" strokeLinejoin="round" />,
     heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" strokeLinejoin="round" />,
     linkedin: <><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M8 10.5V16M8 7.8v.2M11.5 16v-5.5M11.5 13c0-1.5 1-2.6 2.4-2.6S16 11.3 16 13v3" strokeLinecap="round" /></>,
 } as const;

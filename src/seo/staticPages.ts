@@ -7,8 +7,9 @@
 // Sem imports com "@/": o vite.config.ts carrega este arquivo antes do alias existir.
 import { getSubjectLabel, normalizeSubject } from '../features/exam/subjects';
 
-export const SITE_URL = 'https://simu-oab.vercel.app';
-const SITE_NAME = 'Simu OAB';
+import { SITE_NAME, SITE_URL } from '../config/site';
+
+export { SITE_URL };
 const OPTION_KEYS = ['a', 'b', 'c', 'd'] as const;
 const MIN_SAMPLE = 5;
 

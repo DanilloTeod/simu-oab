@@ -13,6 +13,7 @@ import type { SimulationMode } from '@/types/question';
 import { DashboardPanels } from './DashboardPanels';
 import styles from './Home.module.css';
 import { ModeCards } from './ModeCards';
+import { QuickStart } from './QuickStart';
 import { StartForm } from './StartForm';
 
 const MODE_PARAM: Record<string, SimulationMode> = { revisao: 'review', materia: 'subject' };
@@ -79,6 +80,8 @@ export default function Home() {
             </div>
 
             <ResumeBanner />
+            <QuickStart />
+            <h2 className={styles.sectionTitle}>Ou monte o seu simulado</h2>
             <ModeCards value={mode} onChange={changeMode} />
             {/* key: o formulário recomeça limpo ao trocar de modo. */}
             <StartForm key={mode} mode={mode} />

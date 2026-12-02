@@ -91,6 +91,20 @@ export function isAnswerCorrect(question: Question | null | undefined, answer: u
 export const MULTI_EDITION = 'varias';
 export const MULTI_EDITION_API = '0';
 
+/** Simulado rápido: questões sorteadas de todas as matérias e edições, sem cronômetro. */
+export const QUICK_SIZE = 10;
+
+/** Todas as questões válidas (sem as anuladas) de várias edições, cada uma com a sua edição. */
+export function getAllQuestionsAcrossEditions(questionsByEdition: Map<string, Question[]>): Question[] {
+    const result: Question[] = [];
+    for (const [edition, questions] of questionsByEdition) {
+        for (const question of questions) {
+            if (!isQuestionAnnulled(question)) result.push({ ...question, edicao: edition });
+        }
+    }
+    return result;
+}
+
 /** Quantidades oferecidas no treino por matéria com várias edições (o backend aceita até 80). */
 export const SUBJECT_SIZE_OPTIONS: readonly number[] = [10, 20, 40, 80];
 

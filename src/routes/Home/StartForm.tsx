@@ -29,6 +29,7 @@ import styles from './Home.module.css';
 const MODE_HELP: Record<SimulationMode, string> = {
     full: 'Responda às 80 questões da edição escolhida, na ordem original da prova.',
     subject: 'Treine uma matéria com questões de todas as edições, sorteadas e misturadas, ou só com as de uma edição.',
+    quick: 'Responda a 10 questões sorteadas de todas as matérias e edições, sem cronômetro.',
     review: 'Refaça as questões que você errou nos simulados, começando pelas matérias com menor taxa de acerto. Acertou na revisão? A questão sai da lista.',
 };
 

@@ -4,7 +4,15 @@ import { EDICOES } from 'virtual:edicoes';
 import { loadEditionQuestions, loadEditions, loadReviewQuestions } from '@/api/questions';
 import type { ReviewItem } from '@/features/review/review';
 import type { SimulationMode } from '@/types/question';
-import { getQuestionsForSimulation, getSubjectQuestionsAcrossEditions, isMultiEdition, pickRandomQuestions } from './exam';
+import {
+    getAllQuestionsAcrossEditions,
+    getQuestionsForSimulation,
+    getSubjectQuestionsAcrossEditions,
+    isMultiEdition,
+    MULTI_EDITION,
+    pickRandomQuestions,
+    QUICK_SIZE,
+} from './exam';
 import { useExam } from './ExamContext';
 import { clearExam } from './examStorage';
 
@@ -20,6 +28,7 @@ export interface StartConfig {
 
 async function loadQuestions(config: StartConfig) {
     if (config.mode === 'review') return loadReviewQuestions(config.reviewQueue);
+    if (config.mode === 'quick') return pickRandomQuestions(getAllQuestionsAcrossEditions(await loadEditions(EDICOES)), QUICK_SIZE);
     if (config.mode === 'subject' && isMultiEdition(config.edition)) {
         const all = getSubjectQuestionsAcrossEditions(await loadEditions(EDICOES), config.subject ?? '');
         return pickRandomQuestions(all, config.size ?? null);
@@ -45,10 +54,10 @@ export function useStartExam(): (config: StartConfig) => Promise<void> {
             type: 'start',
             questions,
             mode: config.mode,
-            edition: config.mode === 'review' ? 'revisao' : config.edition,
+            edition: config.mode === 'review' ? 'revisao' : config.mode === 'quick' ? MULTI_EDITION : config.edition,
             subject: config.subject,
             reviewQueue: config.reviewQueue,
-            timerDurationMinutes: config.mode === 'review' ? null : config.timerDurationMinutes,
+            timerDurationMinutes: config.mode === 'review' || config.mode === 'quick' ? null : config.timerDurationMinutes,
             now: Date.now(),
         });
         navigate('/simulado');

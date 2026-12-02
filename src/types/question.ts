@@ -14,7 +14,8 @@ export interface Question {
     edicao?: string;
 }
 
-export type SimulationMode = 'full' | 'subject' | 'review';
+/** quick: simulado rápido com questões sorteadas de todas as matérias e edições. */
+export type SimulationMode = 'full' | 'subject' | 'review' | 'quick';
 
 export function isOption(value: unknown): value is Option {
     return typeof value === 'string' && (OPTIONS as readonly string[]).includes(value);
