@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Icon, type IconName } from '@/components/Icon/Icon';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -17,6 +18,18 @@ export default function AccountLayout() {
     const { pathname } = useLocation();
     const current = SECTIONS.find(section => pathname.endsWith(`/${section.to}`));
     const name = user?.name ?? 'Estudante';
+    const tabsRef = useRef<HTMLElement>(null);
+
+    // No celular as abas não cabem todas: a aba aberta rola para dentro da tela.
+    useEffect(() => {
+        const tabs = tabsRef.current;
+        const active = tabs?.querySelector<HTMLElement>('[aria-current="page"]');
+        if (!tabs || !active) return;
+        const left = active.offsetLeft - tabs.offsetLeft;
+        if (left < tabs.scrollLeft || left + active.offsetWidth > tabs.scrollLeft + tabs.clientWidth) {
+            tabs.scrollLeft = left - (tabs.clientWidth - active.offsetWidth) / 2;
+        }
+    }, [pathname]);
 
     return (
         <div className={styles.page}>
@@ -27,7 +40,7 @@ export default function AccountLayout() {
                     <p className={styles.subtitle}>{name}</p>
                 </div>
             </header>
-            <nav className={styles.tabs} aria-label="Seções da conta">
+            <nav ref={tabsRef} className={styles.tabs} aria-label="Seções da conta">
                 {SECTIONS.map(section => (
                     <NavLink key={section.to} to={section.to} className={({ isActive }) => `${styles.tab} ${isActive ? styles.tabActive : ''}`}>
                         <Icon name={section.icon} size={17} />

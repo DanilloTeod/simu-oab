@@ -1,5 +1,6 @@
 .shell {
     min-height: 100vh;
+    min-height: 100dvh;
 }
 
 .sidebar {
@@ -255,13 +256,18 @@
 }
 
 @media (max-width: 899px) {
+    /* Avisos que ficam presos embaixo (notificações) sobem acima da barra inferior. */
+    :global(:root):has(.bottomNav) {
+        --bottom-nav-space: calc(65px + var(--safe-bottom) + var(--browser-bottom));
+    }
+
     .sidebar {
         display: none;
     }
 
     .main {
         margin-left: 0;
-        padding: 20px 16px calc(88px + env(safe-area-inset-bottom));
+        padding: 20px calc(16px + var(--safe-right)) calc(88px + var(--safe-bottom) + var(--browser-bottom)) calc(16px + var(--safe-left));
     }
 
     .mobileHeader {
@@ -271,7 +277,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 8px 12px 8px 6px;
+        /* No app instalado no iPhone a barra de status fica por cima: o topo desce o necessário. */
+        padding: calc(8px + var(--safe-top)) calc(12px + var(--safe-right)) 8px calc(6px + var(--safe-left));
         background: var(--theme-nav-bg);
         color: var(--theme-nav-text);
     }
@@ -330,13 +337,18 @@
 
     .bottomNav {
         position: fixed;
-        inset: auto 0 0 0;
+        /* --browser-bottom sobe a barra quando a barra do navegador cobre o fim da tela. */
+        inset: auto 0 var(--browser-bottom) 0;
         z-index: 20;
         display: flex;
         justify-content: space-around;
-        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        padding: 6px calc(4px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(4px + var(--safe-left));
         border-top: 1px solid var(--theme-border);
         background: var(--theme-surface);
+        /* Camada própria: não "treme" junto com a rolagem no Safari. */
+        transform: translateZ(0);
+        -webkit-user-select: none;
+        user-select: none;
     }
 
     .bottomLink {

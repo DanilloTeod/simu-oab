@@ -70,6 +70,7 @@
 
 @media (max-width: 899px) {
     .region {
-        bottom: calc(72px + var(--space-3));
+        /* Acima da barra inferior quando ela existe; no simulado (sem barra), só a área segura. */
+        bottom: calc(var(--space-3) + max(var(--bottom-nav-space), var(--safe-bottom)));
     }
 }

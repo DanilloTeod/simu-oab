@@ -22,6 +22,9 @@ import { PresenceProvider } from './features/auth/PresenceContext';
 import { OutboxProvider } from './features/outbox/OutboxContext';
 import { ExamProvider } from './features/exam/ExamContext';
 import { ThemeProvider } from './features/themes/ThemeContext';
+import { watchBrowserBottomInset } from './features/pwa/viewport';
+
+watchBrowserBottomInset();
 
 createRoot(document.getElementById('app')!).render(
     <StrictMode>
