@@ -151,9 +151,6 @@ export function DonationThanks({ onClose }: { onClose(): void }) {
         <div className={styles.thanks} role="status">
             <span className={styles.thanksIcon} aria-hidden="true"><Icon name="heart" size={28} /></span>
             <h3 className={styles.thanksTitle}>Muito obrigado!</h3>
-            <p className={styles.message}>
-                Recebemos o seu aviso. Assim que o Pix for conferido, você recebe um email de agradecimento.
-            </p>
             <Button block onClick={onClose}>Fechar</Button>
         </div>
     );

@@ -137,6 +137,32 @@ it('cadastro pede o código enviado por email e entra ao confirmar', async () =>
     expect(await screen.findByTestId('location')).toHaveTextContent('/conta/historico');
 });
 
+it('o link do email abre a confirmação com o código preenchido e tira o código do endereço', async () => {
+    vi.mocked(authApi.confirmRegistration).mockResolvedValue({} as never);
+    window.history.replaceState(null, '', '/cadastro#email=aluno%40b.c&codigo=654321');
+    const user = userEvent.setup();
+    renderWithProviders(<Register />, { route: '/cadastro' });
+
+    expect(screen.getByRole('heading', { name: 'Confirme seu email' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Código de confirmação')).toHaveValue('654321');
+    expect(window.location.hash).toBe('');
+    // Só preenche: quem confirma é a pessoa.
+    expect(authApi.confirmRegistration).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Confirmar e entrar' }));
+    expect(authApi.confirmRegistration).toHaveBeenCalledWith('aluno@b.c', '654321');
+});
+
+it('"Colar código" pega os 6 números do que foi copiado', async () => {
+    vi.mocked(authApi.register).mockResolvedValue({ verificacao_pendente: true, email: 'aluno@b.c' });
+    const user = userEvent.setup();
+    vi.spyOn(navigator.clipboard, 'readText').mockResolvedValue('Seu código: 7 5 5 4 3 2');
+    renderWithProviders(<Register />, { route: '/cadastro' });
+
+    await fillRegister(user);
+    await user.click(await screen.findByRole('button', { name: /colar código/i }));
+    expect(screen.getByLabelText('Código de confirmação')).toHaveValue('755432');
+});
+
 it('código errado mostra o erro do servidor no campo do código', async () => {
     vi.mocked(authApi.register).mockResolvedValue({ verificacao_pendente: true, email: 'aluno@b.c' });
     vi.mocked(authApi.confirmRegistration).mockRejectedValue(new ApiError('Código incorreto. Restam 4 tentativas.', 400));
