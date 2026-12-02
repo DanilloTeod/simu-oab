@@ -4,6 +4,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { getPublicDonation, type PublicDonation } from '@/api/donation';
 import { renderWithProviders } from '@/test/renderApp';
 import { parseValues } from '@/routes/Admin/DonationSettings';
+import { SiteCredits } from '@/components/AppLayout/SiteCredits';
 import { DonationButton } from './DonationButton';
 import { displayKey } from './DonationDialog';
 
@@ -35,9 +36,10 @@ beforeEach(() => {
 
 it('desligado não mostra nada', async () => {
     vi.mocked(getPublicDonation).mockResolvedValue({ ativo: false });
-    renderWithProviders(<DonationButton place="rodape" />);
+    renderWithProviders(<><SiteCredits /><DonationButton place="inicio" /></>);
     await waitFor(() => expect(getPublicDonation).toHaveBeenCalled());
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    await Promise.resolve();
+    expect(screen.queryByRole('button', { name: /apoi/i })).not.toBeInTheDocument();
 });
 
 it('só aparece nos lugares escolhidos no admin', async () => {
@@ -52,8 +54,9 @@ it('abre a caixa com QR code, valores e chave; a mensagem é texto puro', async 
     vi.mocked(getPublicDonation).mockResolvedValue(ACTIVE);
     const user = userEvent.setup();
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
-    renderWithProviders(<DonationButton place="rodape" />);
+    renderWithProviders(<SiteCredits />);
 
+    expect(await screen.findByRole('heading', { name: 'Apoie o projeto' })).toBeInTheDocument();
     await user.click(await screen.findByRole('button', { name: 'Apoiar' }));
     const dialog = screen.getByRole('dialog', { name: 'Apoie o projeto' });
     expect(dialog.querySelector('img')).toBeNull();

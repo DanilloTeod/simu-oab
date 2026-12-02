@@ -33,6 +33,11 @@
     margin: 0;
 }
 
+.about > span:first-child {
+    color: var(--theme-text);
+    font-weight: 600;
+}
+
 .about strong {
     color: var(--theme-text);
 }

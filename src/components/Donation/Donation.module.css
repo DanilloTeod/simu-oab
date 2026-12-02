@@ -30,6 +30,8 @@
 .menu {
     justify-content: center;
     width: 100%;
+    border-color: color-mix(in srgb, var(--theme-accent) 40%, var(--theme-border));
+    color: color-mix(in srgb, var(--theme-accent) 70%, var(--theme-text));
 }
 
 .inicio {
