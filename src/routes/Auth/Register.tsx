@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { confirmRegistration, register, resendRegistrationCode } from '@/api/auth';
 import { ApiError } from '@/api/client';
 import { Button } from '@/components/Button/Button';
+import { Icon } from '@/components/Icon/Icon';
 import { TextField } from '@/components/TextField/TextField';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -20,8 +21,16 @@ export default function Register() {
     const [form, setForm] = useState({ nome: '', email: '', senha: '', confirmacao: '' });
     const [show, setShow] = useState(false);
     const [loading, setLoading] = useState(false);
+    // Link do email ("Confirmar minha conta"): /cadastro#email=...&codigo=...
+    const [fromLink] = useState(readCodeLink);
+    useEffect(() => {
+        // Tira o código do endereço (histórico, compartilhar link...).
+        if (fromLink && window.location.hash) {
+            window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+        }
+    }, [fromLink]);
     /** Email para onde o código foi enviado; com ele preenchido, a tela pede o código. */
-    const [pendingEmail, setPendingEmail] = useState<string | null>(null);
+    const [pendingEmail, setPendingEmail] = useState<string | null>(fromLink?.email ?? null);
     const { errors, setErrors, showError, clearErrors } = useFormErrors(FIELDS);
     const next = params.get('next');
     const loginLink = next ? `/entrar?next=${encodeURIComponent(next)}` : '/entrar';
@@ -58,6 +67,7 @@ export default function Register() {
         return (
             <ConfirmCode
                 email={pendingEmail}
+                initialCode={pendingEmail === fromLink?.email ? fromLink.code : ''}
                 next={next}
                 onChangeEmail={() => setPendingEmail(null)}
             />
@@ -90,11 +100,25 @@ export default function Register() {
     );
 }
 
-function ConfirmCode({ email, next, onChangeEmail }: { email: string; next: string | null; onChangeEmail(): void }) {
+/** Lê o email e o código que vêm no link do email (depois do #). */
+function readCodeLink(): { email: string; code: string } | null {
+    if (typeof window === 'undefined' || !window.location.hash) return null;
+    const data = new URLSearchParams(window.location.hash.slice(1));
+    const email = data.get('email')?.trim().toLowerCase() ?? '';
+    const code = (data.get('codigo') ?? '').replace(/\D/g, '').slice(0, 6);
+    if (!email || code.length !== 6) return null;
+    return { email, code };
+}
+
+const canPaste = () => typeof navigator !== 'undefined' && typeof navigator.clipboard?.readText === 'function';
+
+function ConfirmCode({ email, initialCode = '', next, onChangeEmail }: {
+    email: string; initialCode?: string; next: string | null; onChangeEmail(): void;
+}) {
     const notify = useToast();
     const navigate = useNavigate();
     const { syncFromStorage } = useAuth();
-    const [code, setCode] = useState('');
+    const [code, setCode] = useState(initialCode);
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
     const [resending, setResending] = useState(false);
@@ -125,6 +149,20 @@ function ConfirmCode({ email, next, onChangeEmail }: { email: string; next: stri
         }
     };
 
+    const paste = async () => {
+        try {
+            const digits = (await navigator.clipboard.readText()).replace(/\D/g, '').slice(0, 6);
+            if (digits.length === 6) {
+                setCode(digits);
+                setError(null);
+            } else {
+                setError('Não achamos um código de 6 números no que você copiou.');
+            }
+        } catch {
+            setError('Não foi possível colar. Toque e segure no campo e escolha Colar.');
+        }
+    };
+
     const resend = async () => {
         setError(null);
         setResending(true);
@@ -147,7 +185,9 @@ function ConfirmCode({ email, next, onChangeEmail }: { email: string; next: stri
     return (
         <AuthCard
             title="Confirme seu email"
-            subtitle={`Enviamos um código de 6 números para ${email}. Ele vale por 15 minutos. Confira também a caixa de spam.`}
+            subtitle={initialCode
+                ? `Código preenchido pelo link do email enviado para ${email}. Toque em Confirmar e entrar.`
+                : `Enviamos um código de 6 números para ${email}. Ele vale por 15 minutos. Confira também a caixa de spam.`}
             footer={<>
                 <Button variant="ghost" onClick={resend} disabled={wait > 0} loading={resending} loadingLabel="Reenviando...">
                     {wait > 0 ? `Reenviar código em ${wait}s` : 'Reenviar código'}
@@ -162,7 +202,7 @@ function ConfirmCode({ email, next, onChangeEmail }: { email: string; next: stri
                     inputMode="numeric"
                     autoComplete="one-time-code"
                     placeholder="000000"
-                    autoFocus
+                    autoFocus={!initialCode}
                     required
                     value={code}
                     onChange={event => {
@@ -171,6 +211,11 @@ function ConfirmCode({ email, next, onChangeEmail }: { email: string; next: stri
                     }}
                     error={error}
                 />
+                {canPaste() && (
+                    <Button variant="secondary" block onClick={paste}>
+                        <Icon name="copy" size={16} /> Colar código
+                    </Button>
+                )}
                 <Button type="submit" size="lg" block loading={loading} loadingLabel="Confirmando...">Confirmar e entrar</Button>
             </form>
         </AuthCard>
