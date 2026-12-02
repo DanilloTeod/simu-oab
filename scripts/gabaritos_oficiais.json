@@ -43,15 +43,6 @@
   "47": {
     "versao": "preliminar",
     "fonte": "https://oab.fgv.br/arq/650/338483_OAB46%20Gabaritos%20para%20publicacao%20v20260907.pdf",
-    "respostas": "abdccdbbdccadccadacbacacbbabdcbccdcdcadadadbadccadbbcdbdbbdaacbddcbbbdadbadaabdc",
-    "conferir_manualmente": {
-      "questoes": [
-        77,
-        78,
-        79,
-        80
-      ],
-      "motivo": "As letras do site batem com o oficial se as questões 77-80 estiverem fora de ordem (77->78, 78->79, 79->80, 80->77). Falta conferir no caderno Tipo 1 qual enunciado é cada número."
-    }
+    "respostas": "abdccdbbdccadccadacbacacbbabdcbccdcdcadadadbadccadbbcdbdbbdaacbddcbbbdadbadabdca"
   }
 }
