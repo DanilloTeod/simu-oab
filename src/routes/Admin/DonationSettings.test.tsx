@@ -35,15 +35,17 @@ it('o admin liga o apoio, preenche a chave e salva', async () => {
     await user.type(screen.getByLabelText('Chave'), 'pix@example.com');
     await user.type(screen.getByLabelText('Nome de quem recebe'), 'Danillo');
     await user.type(screen.getByLabelText('Cidade'), 'Brasilia');
-    await user.type(screen.getByLabelText('Valores sugeridos (opcional)'), '5 10,50');
+    await user.type(screen.getByLabelText('Valores sugeridos (opcional)'), '2 5 10,50 15 20 30 50 100');
     await user.click(screen.getByLabelText(/menu lateral/i));
+    expect(screen.getByText(/alterações não salvas/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Salvar' }));
 
     expect(saveAdminDonation).toHaveBeenCalledWith(expect.objectContaining({
         ativo: true,
         chave: 'pix@example.com',
-        valores: [5, 10.5],
+        valores: [2, 5, 10.5, 15, 20, 30, 50, 100],
         locais: ['rodape', 'menu'],
     }));
     expect(await screen.findByText('No ar')).toBeInTheDocument();
+    expect(screen.queryByText(/alterações não salvas/)).not.toBeInTheDocument();
 });
