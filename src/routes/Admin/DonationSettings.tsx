@@ -11,6 +11,7 @@ import { SettingsGroup } from '@/routes/Account/SettingsGroup';
 import styles from './Admin.module.css';
 
 const PLACES: { id: DonationPlace; label: string; hint: string }[] = [
+    { id: 'topo', label: 'Topo da página inicial', hint: 'cartão ao lado de "Bom te ver de novo"' },
     { id: 'rodape', label: 'Rodapé da página inicial', hint: 'ao lado de "Falar com o suporte"' },
     { id: 'inicio', label: 'Faixa na página inicial', hint: 'logo acima do rodapé' },
     { id: 'menu', label: 'Menu lateral', hint: 'em todas as páginas; no celular, no fim da página' },

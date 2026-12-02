@@ -1,7 +1,7 @@
 import { getToken, request } from './client';
 
 export type PixKeyType = 'cpf' | 'cnpj' | 'email' | 'telefone' | 'aleatoria';
-export type DonationPlace = 'inicio' | 'rodape' | 'menu';
+export type DonationPlace = 'topo' | 'inicio' | 'rodape' | 'menu';
 
 /** Uma opção de valor do Pix: `valor` null = a pessoa digita o valor no banco. */
 export interface DonationOption {
