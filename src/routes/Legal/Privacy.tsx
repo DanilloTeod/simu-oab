@@ -119,8 +119,9 @@ export default function Privacy() {
                 <li><strong>Conta e histórico</strong>: enquanto a conta existir.</li>
                 <li>
                     <strong>Ao excluir a conta</strong> (por você ou a seu pedido): nome, email e senha saem do sistema na hora e
-                    o histórico é apagado. Em exclusões feitas pela administração, os simulados podem ser mantidos apenas de
-                    forma anonimizada, sem qualquer ligação com você.
+                    o histórico é apagado. Em exclusões feitas pela administração por outro motivo (por exemplo, uso indevido),
+                    os simulados podem ser mantidos e, nesse caso, o nome e o email ficam guardados de forma restrita, visíveis
+                    só para a administração, para controle interno e defesa de direitos. Você pode pedir a eliminação deles pelo suporte.
                 </li>
                 <li><strong>Cadastro não confirmado</strong>: o código expira em 15 minutos.</li>
                 <li><strong>Presença online</strong>: até um dia.</li>
