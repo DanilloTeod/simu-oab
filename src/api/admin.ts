@@ -52,7 +52,7 @@ export interface EmailTemplate {
 export interface EmailTemplateList {
     modelos: EmailTemplate[];
     email_configurado: boolean;
-    /** Para onde vão os testes: o email da conta do admin. */
+    /** Email da conta do admin: destino padrão dos testes. */
     seu_email: string;
 }
 
@@ -70,6 +70,7 @@ export async function getEmailTemplatePreview(id: string): Promise<EmailPreview>
     return request(`/api/admin/emails/${encodeURIComponent(id)}/previa`, { auth: true });
 }
 
-export async function sendTestEmail(id: string): Promise<{ mensagem?: string }> {
-    return request(`/api/admin/emails/${encodeURIComponent(id)}/teste`, { method: 'POST', auth: true });
+/** Envia o exemplo para `to` (vazio = email da conta do admin). */
+export async function sendTestEmail(id: string, to?: string): Promise<{ mensagem?: string }> {
+    return request(`/api/admin/emails/${encodeURIComponent(id)}/teste`, { method: 'POST', auth: true, json: to ? { para: to } : {} });
 }

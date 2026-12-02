@@ -31,8 +31,12 @@ it('mostra a prévia de cada email e envia o teste para o admin', async () => {
     expect(await screen.findByText('Assunto redefinir-senha')).toBeInTheDocument();
     expect(getEmailTemplatePreview).toHaveBeenLastCalledWith('redefinir-senha');
 
-    await user.click(screen.getByRole('button', { name: /enviar teste para mim/i }));
-    expect(sendTestEmail).toHaveBeenCalledWith('redefinir-senha');
+    const field = screen.getByLabelText('Enviar teste para');
+    expect(field).toHaveValue('admin@example.com');
+    await user.clear(field);
+    await user.type(field, 'outro@example.com');
+    await user.click(screen.getByRole('button', { name: /enviar teste/i }));
+    expect(sendTestEmail).toHaveBeenCalledWith('redefinir-senha', 'outro@example.com');
     const toast = await screen.findByText('Email de teste enviado para admin@example.com.');
     expect(within(toast.closest('section')!).getByText(/enviado/)).toBeInTheDocument();
 });
