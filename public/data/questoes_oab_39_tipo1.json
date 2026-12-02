@@ -548,7 +548,7 @@
     },
     {
       "id": 43,
-      "materia": "civil",
+      "materia": "eca",
       "enunciado": "Carlos e Joana, pais da criança Paula, estão dissolvendo sua união estável, ainda sem judicialização, detendo Joana a guarda de fato de Paula enquanto não regularizados os regimes de visitação ou compartilhamento da guarda. Por razões profissionais, Carlos mudou-se para o município contíguo ao da residência de Joana e Paula. Ocorre que Carlos, estando insatisfeito com algumas decisões de Joana sobre a vida da criança, e não mais conseguindo ajustar amistosamente tais questões, precipitou o ajuizamento de processo para regulamentação da guarda e pensionamento, no Juízo da comarca em que está residindo. Joana procura você, como advogado(a), para representá-la, reclamando de ter que se defender em outra cidade. Com base no enunciado acima, sobre a questão da competência, assinale a orientação que você, corretamente, daria à Joana.",
       "alternativas": {
         "a": "O juízo da residência de Carlos é tão competente quanto o da residência de Joana, eis que apenas quando da definição da guarda que é o que se está pretendendo a competência passa a ser do foro do guardião judicialmente definido.",
@@ -561,7 +561,7 @@
     },
     {
       "id": 44,
-      "materia": "civil",
+      "materia": "eca",
       "enunciado": "Eduardo adotou Bernardo, criança de dois anos, regularmente e de forma unilateral, tornando-se seu pai. Quando Bernardo completou três anos, Eduardo, infelizmente, faleceu vítima de um infarto. Eduardo não deixou parentes conhecidos. Maria, a mãe biológica de Bernardo, sempre se arrependeu de tê-lo enviado à adoção. Sabendo do ocorrido e ciente de que não há o restabelecimento do vínculo de poder familiar, pelo fato de ter ocorrido a morte do adotante, Maria o procura, como advogado(a), para buscar uma solução que permita que Bernardo volte a ser seu filho. Assinale a opção que apresenta a solução proposta.",
       "alternativas": {
         "a": "A mãe biológica, infelizmente, não tem ao seu alcance qualquer medida para restabelecer o vínculo de parentalidade com Bernardo.",
@@ -977,7 +977,7 @@
     },
     {
       "id": 76,
-      "materia": "processotrabalhista",
+      "materia": "processualtrabalho",
       "enunciado": "De uma sentença trabalhista, que julgou o pedido procedente em parte, somente o reclamante recorreu. No prazo de 8 dias da intimação acerca do recurso, a sociedade empresária apresentou contrarrazões ao recurso ordinário e recurso ordinário adesivo. Do recurso adesivo, o juiz concedeu vista ao reclamante, que se manifestou desistindo do recurso principal. Diante do caso retratado e dos termos da legislação em vigor, assinale a afirmativa correta.",
       "alternativas": {
         "a": "Não existe previsão de recurso adesivo na CLT e, por isso, ele não pode ser interposto na Justiça do Trabalho.",
@@ -990,7 +990,7 @@
     },
     {
       "id": 77,
-      "materia": "processotrabalhista",
+      "materia": "processualtrabalho",
       "enunciado": "O Município de Sete Lagoas/MG foi condenado de forma subsidiária numa reclamação trabalhista envolvendo terceirização. Sendo infrutífera a execução contra o prestador dos serviços, a execução foi direcionada em desfavor do Município, que pretende ajuizar embargos à execução questionando os cálculos. Sobre o caso, de acordo com a Lei de Regência, assinale a afirmativa correta.",
       "alternativas": {
         "a": "Será obrigatório garantir o juízo, porque não há privilégios na Justiça do Trabalho.",
@@ -1003,7 +1003,7 @@
     },
     {
       "id": 78,
-      "materia": "processotrabalhista",
+      "materia": "processualtrabalho",
       "enunciado": "John estava empregado em uma sociedade empresária de óleo e gás, mas foi injustamente dispensado por justa causa, com base em uma falsa acusação de consumo de álcool a bordo da plataforma, no dia 20/03/2023. Você, como advogado de John, ajuizou reclamação trabalhista e a única testemunha do seu cliente não fala ou entende português, apenas inglês. Você a arrolou como testemunha, e já requereu e obteve o benefício da gratuidade de justiça. Sobre seu requerimento para a produção da prova, assinale a afirmativa correta.",
       "alternativas": {
         "a": "Você deverá requerer ao juiz um intérprete, que será custeado pela ré, se sucumbente no objeto da prova, ou pela União, se você for a parte sucumbente.",
@@ -1016,7 +1016,7 @@
     },
     {
       "id": 79,
-      "materia": "processotrabalhista",
+      "materia": "processualtrabalho",
       "enunciado": "Determinada sociedade empresária, sua cliente, recebeu a visita de fiscais do trabalho, os quais apontaram haver irregularidades quanto às condições de trabalho de alguns empregados, bem como entenderam irregular, no dia, estarem nas dependências da empresa pessoas prestadoras de serviço por intermédio de MEI - Micro Empreendedor Individual. Diante disso, foram lavrados dois autos de infração aplicando multas severas, sendo concedido prazo de 30 dias para pagamento, sob pena de fechamento do estabelecimento. Não foi facultado à sua cliente nenhum direito à ampla defesa, sendo certo que, de fato, nada foi verificado pelos fiscais. A sociedade empresária tem a documentação de todas as condições de trabalho e alega que os prestadores de serviço são autônomos. Assinale a opção que indica a medida juridicamente cabível que melhor atenda, com urgência, aos interesses da sua cliente de sustar os autos de infração.",
       "alternativas": {
         "a": "Mandado de Segurança na Justiça do Trabalho.",
@@ -1029,7 +1029,7 @@
     },
     {
       "id": 80,
-      "materia": "processotrabalhista",
+      "materia": "processualtrabalho",
       "enunciado": "Em uma reclamação trabalhista na qual o reclamante postula apenas o pagamento das verbas devidas pela extinção do contrato, a sociedade empresária alegou em sua defesa que nada seria devido porque o ex-empregado praticou uma falta grave e, por isso, foi dispensado por justa causa. Na audiência de instrução, cada parte conduziu duas testemunhas e, após ouvir os depoimentos pessoais, e considerando a tese da contestação, o juiz decidiu ouvir primeiramente as testemunhas do reclamado e após as do reclamante. Diante dos fatos e da previsão contida na CLT, assinale a afirmativa correta.",
       "alternativas": {
         "a": "Errou o juiz, pois de acordo com a CLT as testemunhas do reclamante devem ser ouvidas antes daquelas conduzidas pelo reclamado, haja vista o direito de defesa.",
