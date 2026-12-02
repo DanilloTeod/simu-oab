@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useEffect } from 'react';
 import { expect, it, vi } from 'vitest';
@@ -10,6 +10,7 @@ import type { Option, SimulationMode } from '@/types/question';
 import Result from './Result';
 
 vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
+vi.mock('@/features/share/shareImage', () => ({ renderShareImage: vi.fn(async () => null) }));
 
 const QUESTIONS = Array.from({ length: 80 }, (_, index) => makeQuestion(index + 1, 'a'));
 
@@ -119,4 +120,23 @@ it('a revisão de erros não tem convite nem cartão', () => {
     renderWithProviders(<Finished correct={1} total={2} mode="review" />);
     expect(screen.queryByText('Desafie seus amigos')).not.toBeInTheDocument();
     expect(screen.queryByText(/Salve seu desempenho/)).not.toBeInTheDocument();
+});
+
+it('a prévia do cartão que não carrega some, sem mostrar o texto alternativo', async () => {
+    const { renderShareImage } = await import('@/features/share/shareImage');
+    vi.mocked(renderShareImage).mockResolvedValueOnce(new Blob(['x'], { type: 'image/png' }));
+    renderWithProviders(<Finished correct={1} total={2} mode="subject" />);
+
+    const preview = await screen.findByRole('img', { name: /Cartão do resultado/ });
+    fireEvent.error(preview);
+
+    expect(screen.queryByRole('img', { name: /Cartão do resultado/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Desafie seus amigos' })).toBeInTheDocument();
+});
+
+it('o site libera imagens blob: na política de segurança (prévia do cartão)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const config = JSON.parse(readFileSync('vercel.json', 'utf8')) as { headers: { headers: { key: string; value: string }[] }[] };
+    const csp = config.headers.flatMap(rule => rule.headers).find(header => header.key === 'Content-Security-Policy')?.value ?? '';
+    expect(csp).toMatch(/img-src [^;]*\bblob:/);
 });

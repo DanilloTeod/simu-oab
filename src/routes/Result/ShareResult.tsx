@@ -32,6 +32,7 @@ export function ShareResult(input: ShareInput) {
     const notify = useToast();
     const [image, setImage] = useState<{ blob: Blob; url: string } | null>(null);
     const [sharing, setSharing] = useState(false);
+    const [previewFailed, setPreviewFailed] = useState(false);
 
     useEffect(() => {
         let active = true;
@@ -79,9 +80,18 @@ export function ShareResult(input: ShareInput) {
     };
 
     return (
-        <section className={styles.share} aria-labelledby="share-title">
-            {image && (
-                <img className={styles.sharePreview} src={image.url} alt={`Cartão do resultado: ${content.headline}, ${content.percentage}% de acertos`} />
+        <section
+            className={`${styles.share} ${image && !previewFailed ? '' : styles.shareNoPreview}`}
+            aria-labelledby="share-title"
+        >
+            {image && !previewFailed && (
+                <img
+                    className={styles.sharePreview}
+                    src={image.url}
+                    alt={`Cartão do resultado: ${content.headline}, ${content.percentage}% de acertos`}
+                    // Se a prévia não abrir (ex.: navegador bloqueia a imagem), some em vez de mostrar o texto alternativo.
+                    onError={() => setPreviewFailed(true)}
+                />
             )}
             <div className={styles.shareText}>
                 <h2 id="share-title" className={styles.sideTitle}>Desafie seus amigos</h2>
