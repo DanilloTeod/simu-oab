@@ -7,6 +7,23 @@ Aplicação web para praticar questões da 1ª fase do Exame de Ordem da OAB. O 
 
 ![Tela inicial do Simu OAB](docs/capturas/tela-inicial.png)
 
+## Capturas
+
+<table>
+  <tr>
+    <td><img src="docs/capturas/carrossel/1-tela-inicial.webp" alt="Tela inicial no computador" width="260"></td>
+    <td><img src="docs/capturas/carrossel/2-questao-celular.webp" alt="Questão aberta no celular" width="260"></td>
+    <td><img src="docs/capturas/carrossel/3-estatisticas.webp" alt="Gráfico de evolução nas estatísticas" width="260"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/capturas/carrossel/4-cartao-resultado.webp" alt="Cartão de resultado para compartilhar" width="260"></td>
+    <td><img src="docs/capturas/carrossel/5-codigo.webp" alt="Trecho do código do cliente da API" width="260"></td>
+    <td></td>
+  </tr>
+</table>
+
+As imagens estão em [`docs/capturas/carrossel/`](docs/capturas/carrossel/) (1080×1350, formato 4:5) e servem para posts e apresentações. Foram tiradas com uma conta de exemplo e histórico fictício.
+
 ## Funcionalidades
 
 - Simulado rápido de 10 questões sorteadas (sem conta), simulado completo com as 80 questões de uma edição ou prática por matéria.
