@@ -14,6 +14,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
+import { SiteAnalytics } from './features/analytics/SiteAnalytics';
 import { ConfirmProvider } from './components/ConfirmDialog/ConfirmProvider';
 import { ToastProvider } from './components/Toast/ToastProvider';
 import { AuthProvider } from './features/auth/AuthContext';
@@ -38,5 +39,6 @@ createRoot(document.getElementById('app')!).render(
                 </ToastProvider>
             </ThemeProvider>
         </BrowserRouter>
+        <SiteAnalytics />
     </StrictMode>,
 );

@@ -243,7 +243,9 @@
     from { opacity: 0; }
 }
 
+/* No rodapé fica no mesmo estilo de "Falar com o suporte". */
 .rodape {
-    justify-self: start;
-    margin-top: 6px;
+    min-height: 38px;
+    border-color: color-mix(in srgb, var(--theme-accent) 45%, var(--theme-border));
+    color: var(--theme-accent);
 }

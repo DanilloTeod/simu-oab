@@ -1,0 +1,115 @@
+/* Rodapé da página inicial: colunas no computador, empilhado no celular. */
+.footer {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--theme-border);
+    color: var(--theme-muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 28px 48px;
+}
+
+.withDonation {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.about,
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.about p,
+.column p {
+    max-width: 46ch;
+    margin: 0;
+}
+
+.about strong {
+    color: var(--theme-text);
+}
+
+.heading {
+    margin: 0;
+    color: var(--theme-text);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid color-mix(in srgb, var(--theme-accent) 45%, var(--theme-border));
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--theme-accent);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.action:hover {
+    border-color: var(--theme-accent);
+    background: color-mix(in srgb, var(--theme-accent) 8%, transparent);
+}
+
+.small {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 28px;
+    padding: 16px 0 8px;
+    border-top: 1px solid var(--theme-border);
+    font-size: 13px;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+}
+
+.links a {
+    color: var(--theme-muted);
+    text-decoration: none;
+}
+
+.links a:hover {
+    color: var(--theme-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 899px) {
+    .columns,
+    .withDonation {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .bottom {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+}

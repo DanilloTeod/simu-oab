@@ -4,6 +4,7 @@ import { AppLayout } from '@/components/AppLayout/AppLayout';
 import AccountLayout from './Account/AccountLayout';
 import History from './Account/History';
 import Password from './Account/Password';
+import { MyData } from './Account/MyData';
 import Preferences from './Account/Preferences';
 import Profile from './Account/Profile';
 import Stats from './Account/Stats';
@@ -15,6 +16,8 @@ import ResetPassword from './Auth/ResetPassword';
 import Exam from './Exam/Exam';
 import { LegacyResetRedirect, RequireAdmin, RequireAuth } from './guards';
 import Home from './Home/Home';
+import Privacy from './Legal/Privacy';
+import Terms from './Legal/Terms';
 import NotFound from './NotFound';
 import { pageTitle } from './pageTitle';
 import Result from './Result/Result';
@@ -58,8 +61,10 @@ export function AppRoutes() {
                     <Route path="historico" element={<History />} />
                     <Route path="perfil" element={<Profile />} />
                     <Route path="preferencias" element={<Preferences />} />
-                    <Route path="senha" element={<Password />} />
+                    <Route path="senha" element={<><Password /><MyData /></>} />
                 </Route>
+                <Route path="privacidade" element={<Privacy />} />
+                <Route path="termos" element={<Terms />} />
                 <Route path="admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
                 <Route path="*" element={<NotFound />} />
             </Route>
