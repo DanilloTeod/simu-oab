@@ -298,9 +298,12 @@ type DeletedStudent = NonNullable<AdminDashboard['deleted_students']>[number];
 
 function DeletedRow({ account }: { account: DeletedStudent }) {
     const [open, setOpen] = useState(false);
+    // Nome e email antigos só existem nas contas excluídas pelo admin com os
+    // simulados mantidos; nas outras fica só o apelido userdeleted<id>.
+    const original = [account.original_name, account.original_email].filter(Boolean).join(' · ');
     return (
         <li className={`${styles.student} ${open ? styles.studentOpen : ''}`}>
-            <StudentSummary name={account.name} open={open} onToggle={() => setOpen(value => !value)} count={account.simulations.length}>
+            <StudentSummary name={account.name} email={original || undefined} open={open} onToggle={() => setOpen(value => !value)} count={account.simulations.length}>
                 <span className={styles.badges}><span className={styles.badge}>Conta excluída</span></span>
             </StudentSummary>
             {open && (
@@ -312,14 +315,14 @@ function DeletedRow({ account }: { account: DeletedStudent }) {
     );
 }
 
-/** Contas excluídas, já anonimizadas, com os simulados mantidos (só leitura). */
+/** Contas excluídas, com os simulados mantidos (só leitura). */
 export function DeletedAccounts({ accounts }: { accounts: DeletedStudent[] }) {
     return (
         <section className={styles.listSection} aria-labelledby="admin-deleted-title">
             <div className={styles.sectionHeading}>
                 <div>
                     <h2 id="admin-deleted-title" className={styles.sectionTitle}>Contas excluídas</h2>
-                    <p className={styles.sectionHint}>Contas apagadas, sem dados pessoais, e os simulados que foram mantidos. Só leitura.</p>
+                    <p className={styles.sectionHint}>Contas apagadas e os simulados que foram mantidos. O nome e o email antigos aparecem só nas excluídas por aqui mantendo os simulados. Só leitura.</p>
                 </div>
                 <span className={styles.pill}>{accounts.length}</span>
             </div>

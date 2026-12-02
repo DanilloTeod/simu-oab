@@ -79,7 +79,7 @@ export function DeleteAccountDialog({ studentId, studentName, simulationCount, o
                         />
                         <span>
                             <strong>Manter os simulados</strong>
-                            <span className={styles.muted}>Continuam nas estatísticas com o apelido userdeleted{studentId}.</span>
+                            <span className={styles.muted}>Continuam nas estatísticas com o apelido userdeleted{studentId}. O nome e o email antigos ficam visíveis só aqui no painel, em Contas excluídas.</span>
                         </span>
                     </label>
                     <label className={styles.deleteChoice}>
@@ -92,7 +92,7 @@ export function DeleteAccountDialog({ studentId, studentName, simulationCount, o
                         />
                         <span>
                             <strong>Apagar os simulados também</strong>
-                            <span className={styles.muted}>Todos os simulados e respostas da revisão de erros são apagados. Não dá para desfazer.</span>
+                            <span className={styles.muted}>Todos os simulados e respostas da revisão de erros são apagados, e o nome e o email não ficam guardados. Não dá para desfazer.</span>
                         </span>
                     </label>
                 </fieldset>
