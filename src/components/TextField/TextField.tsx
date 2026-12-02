@@ -1,10 +1,10 @@
-import { forwardRef, useId, type InputHTMLAttributes } from 'react';
+import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from 'react';
 import styles from '@/components/Field.module.css';
 
 export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
     label: string;
     error?: string | null;
-    hint?: string;
+    hint?: ReactNode;
 }
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(

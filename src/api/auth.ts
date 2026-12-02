@@ -101,3 +101,20 @@ export async function loginWithGoogle(credential: string): Promise<LoginResponse
     await updatePresence().catch(() => undefined);
     return data;
 }
+
+/** Cópia de tudo o que o servidor guarda sobre a conta (LGPD: acesso e portabilidade). */
+export async function downloadMyData(): Promise<unknown> {
+    return request('/api/perfil/dados', { auth: true });
+}
+
+/** O próprio aluno exclui a conta; o servidor apaga simulados e respostas. */
+export async function deleteMyAccount(senhaAtual: string): Promise<{ mensagem?: string }> {
+    const data = await request<{ mensagem?: string }>('/api/perfil', {
+        method: 'DELETE',
+        auth: true,
+        json: { senha_atual: senhaAtual },
+        keepSessionOn401: true,
+    });
+    clearSession();
+    return data;
+}

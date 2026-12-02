@@ -78,6 +78,18 @@
   font-weight: 600;
 }
 
+.legal {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.legal a {
+  color: var(--theme-accent-text);
+}
+
 @media (max-width: 480px) {
   .card {
     margin: var(--space-4) auto;
