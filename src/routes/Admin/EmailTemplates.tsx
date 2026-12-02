@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getEmailTemplatePreview, getEmailTemplates, sendTestEmail, type EmailPreview, type EmailTemplateList } from '@/api/admin';
 import { Button } from '@/components/Button/Button';
 import { Icon } from '@/components/Icon/Icon';
+import { TextField } from '@/components/TextField/TextField';
 import { useToast } from '@/components/Toast/ToastProvider';
 import styles from './Admin.module.css';
 
@@ -14,6 +15,7 @@ export function EmailTemplates() {
     const [preview, setPreview] = useState<EmailPreview | null>(null);
     const [previewError, setPreviewError] = useState<string | null>(null);
     const [sending, setSending] = useState(false);
+    const [to, setTo] = useState('');
 
     useEffect(() => {
         let alive = true;
@@ -21,6 +23,7 @@ export function EmailTemplates() {
             .then(result => {
                 if (!alive) return;
                 setData(result);
+                setTo(current => current || result.seu_email);
                 setSelected(current => current ?? result.modelos[0]?.id ?? null);
             })
             .catch(err => alive && setError(err instanceof Error && err.message ? err.message : 'Não foi possível carregar os emails.'));
@@ -46,7 +49,7 @@ export function EmailTemplates() {
         if (!selected) return;
         setSending(true);
         try {
-            const result = await sendTestEmail(selected);
+            const result = await sendTestEmail(selected, to.trim() || undefined);
             notify(result.mensagem ?? 'Email de teste enviado.', 'success');
         } catch (err) {
             notify(err instanceof Error && err.message ? err.message : 'Não foi possível enviar o teste.', 'error');
@@ -66,7 +69,7 @@ export function EmailTemplates() {
                 <div>
                     <h2 id="admin-emails-title" className={styles.sectionTitle}>Emails do site</h2>
                     <p className={styles.sectionHint}>
-                        Veja como fica cada email e mande um teste para <strong>{data.seu_email}</strong>. Os testes usam dados de exemplo e chegam com &quot;[Teste]&quot; no assunto.
+                        Veja como fica cada email e mande um teste para o endereço que quiser. Os testes usam dados de exemplo e chegam com &quot;[Teste]&quot; no assunto.
                     </p>
                 </div>
             </div>
@@ -92,20 +95,30 @@ export function EmailTemplates() {
                 </ul>
 
                 <div className={styles.emailPreview}>
-                    <div className={styles.emailPreviewHead}>
-                        <div>
-                            <p className={styles.muted}>Assunto</p>
-                            <strong>{preview?.assunto ?? current?.assunto ?? ''}</strong>
-                        </div>
-                        <Button
-                            loading={sending}
-                            loadingLabel="Enviando..."
-                            disabled={!data.email_configurado || !selected}
-                            onClick={sendTest}
-                        >
-                            <Icon name="send" size={16} /> Enviar teste para mim
+                    <p className={styles.emailSubject}>
+                        <span className={styles.muted}>Assunto</span>
+                        <strong>{preview?.assunto ?? current?.assunto ?? ''}</strong>
+                    </p>
+                    <form
+                        className={styles.emailTestForm}
+                        onSubmit={event => {
+                            event.preventDefault();
+                            sendTest();
+                        }}
+                    >
+                        <TextField
+                            label="Enviar teste para"
+                            type="email"
+                            autoComplete="email"
+                            value={to}
+                            onChange={event => setTo(event.target.value)}
+                            placeholder={data.seu_email}
+                            maxLength={150}
+                        />
+                        <Button type="submit" loading={sending} loadingLabel="Enviando..." disabled={!data.email_configurado || !selected}>
+                            <Icon name="send" size={16} /> Enviar teste
                         </Button>
-                    </div>
+                    </form>
                     {!preview && !previewError && <p className={styles.muted} role="status">Carregando prévia...</p>}
                     {previewError && <p className={styles.formError} role="alert">{previewError}</p>}
                     {preview && (

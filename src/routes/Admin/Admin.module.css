@@ -981,17 +981,26 @@
   min-width: 0;
 }
 
-.emailPreviewHead {
+.emailSubject {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+
+.emailSubject .muted {
+  font-size: 12px;
+}
+
+.emailTestForm {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
 }
 
-.emailPreviewHead p {
-  margin: 0 0 2px;
-  font-size: 12px;
+.emailTestForm > div {
+  flex: 1 1 240px;
 }
 
 @media (max-width: 900px) {
