@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Icon } from '@/components/Icon/Icon';
 import { SupportDialog } from '@/components/SupportDialog/SupportDialog';
 import styles from './AppLayout.module.css';
@@ -18,6 +19,11 @@ export function SiteCredits() {
                     ou escreva para <a href="mailto:simuoabsupport@gmail.com">simuoabsupport@gmail.com</a>
                 </span>
             </div>
+            <nav className={styles.legalLinks} aria-label="Documentos legais">
+                <Link to="/privacidade">Política de privacidade</Link>
+                <span aria-hidden="true">·</span>
+                <Link to="/termos">Termos de uso</Link>
+            </nav>
             {supportOpen && (
                 <SupportDialog
                     title="Falar com o suporte"

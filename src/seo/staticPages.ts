@@ -330,6 +330,6 @@ export function buildStaticFiles(data: EditionData[]): { catalog: Catalog; files
     for (const subject of catalog.subjects) {
         files[`materias/${subject.slug}/index.html`] = renderSubjectPage(subject, catalog, data);
     }
-    files['sitemap.xml'] = renderSitemap(['/', '/materias', ...catalog.subjects.map(subjectPath)]);
+    files['sitemap.xml'] = renderSitemap(['/', '/materias', '/privacidade', '/termos', ...catalog.subjects.map(subjectPath)]);
     return { catalog, files };
 }

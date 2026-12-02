@@ -81,6 +81,10 @@ export default function Register() {
                     {...field('confirmacao')} error={errors.confirmacao} />
                 <ShowPasswords checked={show} onChange={setShow} />
                 <Button type="submit" size="lg" block loading={loading} loadingLabel="Enviando código...">Criar minha conta</Button>
+                <p className={styles.legal}>
+                    Ao criar a conta, você concorda com os <Link to="/termos">Termos de uso</Link> e
+                    com a <Link to="/privacidade">Política de privacidade</Link>.
+                </p>
             </form>
         </AuthCard>
     );
