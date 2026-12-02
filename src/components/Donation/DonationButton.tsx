@@ -3,6 +3,7 @@ import type { DonationPlace, PublicDonation } from '@/api/donation';
 import { Icon } from '@/components/Icon/Icon';
 import { DonationDialog } from './DonationDialog';
 import styles from './Donation.module.css';
+import topStyles from './TopDonation.module.css';
 import { useDonation } from './useDonation';
 
 type ActiveDonation = Extract<PublicDonation, { ativo: true }>;
@@ -30,6 +31,16 @@ export function DonationButton({ place }: { place: Exclude<DonationPlace, 'rodap
     const donation = useDonation(place);
     if (!donation) return null;
     if (place === 'menu') return <DonationTrigger donation={donation} variant="menu" />;
+    if (place === 'topo') {
+        return (
+            <aside className={topStyles.card} aria-labelledby="top-donation-title">
+                <h2 id="top-donation-title" className={topStyles.title}>{donation.titulo}</h2>
+                <p className={topStyles.text}>Um Pix de qualquer valor, direto pelo app do banco, ajuda a manter o site no ar.</p>
+                <p className={topStyles.mobileText}>Gostou do site?</p>
+                <DonationTrigger donation={donation} variant="rodape" />
+            </aside>
+        );
+    }
     return (
         <aside className={styles.homeStrip} aria-label={donation.titulo}>
             <p>{donation.mensagem || donation.titulo}</p>

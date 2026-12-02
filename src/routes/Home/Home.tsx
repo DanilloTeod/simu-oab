@@ -66,14 +66,17 @@ export default function Home() {
 
     return (
         <div className={styles.page}>
-            <header className={styles.header}>
-                <h1 className={styles.title}>{user ? 'Bom te ver de novo.' : 'Treine para a 1ª fase da OAB.'}</h1>
-                <p className={styles.subtitle}>
-                    {user
-                        ? 'Escolha como quer praticar hoje.'
-                        : 'Provas reais dos últimos exames, com gabarito comentado em cada questão.'}
-                </p>
-            </header>
+            <div className={styles.top}>
+                <header className={styles.header}>
+                    <h1 className={styles.title}>{user ? 'Bom te ver de novo.' : 'Treine para a 1ª fase da OAB.'}</h1>
+                    <p className={styles.subtitle}>
+                        {user
+                            ? 'Escolha como quer praticar hoje.'
+                            : 'Provas reais dos últimos exames, com gabarito comentado em cada questão.'}
+                    </p>
+                </header>
+                <DonationButton place="topo" />
+            </div>
 
             <ResumeBanner />
             <ModeCards value={mode} onChange={changeMode} />
