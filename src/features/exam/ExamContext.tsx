@@ -1,7 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, type Dispatch, type ReactNode } from 'react';
 import { examReducer, type ExamAction, type ExamState } from './examReducer';
 import { useAuth } from '@/features/auth/AuthContext';
-import { clearExam, currentExamOwner, saveExam } from './examStorage';
+import { submitExam } from '@/api/exams';
+import { useToast } from '@/components/Toast/ToastProvider';
+import { clearExam, currentExamOwner, GUEST_OWNER, saveExam } from './examStorage';
+import { takePendingResult } from './pendingResult';
 
 interface ExamContextValue {
     /** Prova em andamento ou recém-finalizada (o resultado lê daqui). */
@@ -22,15 +25,32 @@ export function ExamProvider({ children }: { children: ReactNode }) {
     const [state, dispatch] = useReducer(reducer, null);
     const { user } = useAuth();
     const owner = useRef(currentExamOwner());
+    const notify = useToast();
+    const stateRef = useRef(state);
+    stateRef.current = state;
 
     // Trocou de conta (saiu, entrou ou outra pessoa entrou): a prova da memória era
     // de quem estava antes e continua salva só na chave dele.
     useEffect(() => {
         const next = currentExamOwner();
         if (next === owner.current) return;
+        const wasGuest = owner.current === GUEST_OWNER;
         owner.current = next;
+        // Visitante que acabou de criar a conta (ou entrar) pelo convite do resultado:
+        // o resultado na tela é dele, então continua aberto.
+        if (wasGuest && stateRef.current?.status === 'finished') return;
         dispatch({ type: 'clear' });
     }, [user]);
+
+    // Simulado feito sem login logo antes de entrar: vai para o histórico da conta.
+    useEffect(() => {
+        if (!user) return;
+        const pending = takePendingResult();
+        if (!pending) return;
+        submitExam(pending)
+            .then(() => notify('O simulado que você fez sem conta foi salvo no seu histórico.', 'success'))
+            .catch(() => notify('Não foi possível salvar no histórico o simulado feito sem conta.', 'error'));
+    }, [user, notify]);
 
     // Cada mudança da prova em andamento é salva para sobreviver a um recarregamento.
     useEffect(() => {

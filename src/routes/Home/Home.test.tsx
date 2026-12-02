@@ -7,7 +7,9 @@ import { getPendingErrors } from '@/api/review';
 import { makeQuestion } from '@/features/exam/testQuestions';
 import { useAuth } from '@/features/auth/AuthContext';
 import { LocationDisplay, renderWithProviders } from '@/test/renderApp';
+import { useExam } from '@/features/exam/ExamContext';
 import Home from './Home';
+import { MIN_SOLVED_TO_SHOW } from './QuickStart';
 
 vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
 vi.mock('@/api/questions', () => ({
@@ -16,6 +18,7 @@ vi.mock('@/api/questions', () => ({
     loadReviewQuestions: vi.fn(async () => [makeQuestion(5, 'a', { edicao: '45' })]),
 }));
 vi.mock('@/api/review', () => ({ getPendingErrors: vi.fn() }));
+vi.mock('@/api/publicStats', () => ({ getPublicStats: vi.fn(async () => ({ questions_solved: 12345, completed_simulations: 300 })) }));
 vi.mock('@/api/exams', () => ({
     getStats: vi.fn(async () => ({ completed_simulations: 0, questions_answered: 0, correct_answers: 0, overall_accuracy: 0, subjects: [], evolution: [] })),
     getHistory: vi.fn(async () => ({ items: [], total: 0, page: 1, perPage: 3, totalPages: 1 })),
@@ -233,4 +236,33 @@ it('ao sair da conta, o simulado em andamento dela some da tela e volta ao entra
     expect(loadExam()).toBeNull();
     localStorage.setItem('token_oab', token);
     expect(loadExam()).not.toBeNull();
+});
+
+function ExamProbe() {
+    const { state } = useExam();
+    return <div data-testid="exam">{state ? `${state.mode}|${state.edition}|${state.questions.length}|${state.timerDurationMinutes}` : ''}</div>;
+}
+
+it('simulado rápido: sem conta, sorteia 10 questões válidas de todas as edições, sem cronômetro', async () => {
+    const many = new Map([
+        ['46', Array.from({ length: 8 }, (_, index) => makeQuestion(index + 1, 'a', { materia: 'penal' }))],
+        ['47', [...Array.from({ length: 8 }, (_, index) => makeQuestion(index + 1, 'b', { materia: 'civil' })), makeQuestion(99, null)]],
+    ]);
+    vi.mocked(loadEditions).mockResolvedValue(many);
+    const user = userEvent.setup();
+    renderWithProviders(<><Home /><LocationDisplay /><ExamProbe /></>);
+
+    await user.click(screen.getByRole('button', { name: 'Começar simulado rápido (10 questões)' }));
+
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/simulado'));
+    expect(loadEditions).toHaveBeenCalledWith(EDICOES);
+    expect(screen.getByTestId('exam')).toHaveTextContent('quick|varias|10|null');
+});
+
+it('mostra até qual exame o banco vai e quantas questões já foram resolvidas', async () => {
+    renderWithProviders(<Home />);
+    const trust = screen.getByRole('list', { name: 'Sobre o banco de questões' });
+    expect(trust).toHaveTextContent(`Atualizado até o ${EDICOES.at(-1)}º Exame`);
+    expect(await within(trust).findByText(/12\.345 questões resolvidas no site/)).toBeInTheDocument();
+    expect(MIN_SOLVED_TO_SHOW).toBeLessThan(12345);
 });

@@ -211,6 +211,106 @@
   gap: var(--space-3);
 }
 
+.muted {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--theme-muted);
+}
+
+/* Convite para criar a conta (visitante). */
+.invite {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 45%, var(--theme-border));
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--theme-accent) 8%, var(--theme-surface));
+}
+
+.inviteIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+}
+
+.inviteText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.inviteTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+.inviteActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Cartão de resultado compartilhável. */
+.share {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-5);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-xl);
+  background: var(--theme-surface);
+}
+
+.sharePreview {
+  width: 132px;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+}
+
+.shareText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.shareText .sideTitle {
+  font-family: var(--font-display);
+  font-size: 19px;
+}
+
+.shareMessage {
+  margin: var(--space-1) 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--theme-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.shareActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.shareActions .secondaryLink {
+  gap: 8px;
+}
+
 @media (max-width: 900px) {
   .summary {
     grid-template-columns: minmax(0, 1fr);
@@ -231,5 +331,23 @@
 
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(var(--touch), 1fr));
+  }
+
+  .invite {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .inviteActions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .share {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sharePreview {
+    display: none;
   }
 }

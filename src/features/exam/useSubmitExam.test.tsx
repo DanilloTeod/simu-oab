@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, expect, it, vi } from 'vitest';
@@ -8,6 +8,7 @@ import { submitReview } from '@/api/review';
 import { AppProviders } from '@/test/renderApp';
 import { examReducer } from './examReducer';
 import { makeQuestion } from './testQuestions';
+import { PENDING_RESULT_KEY, PENDING_RESULT_TTL_MS, savePendingResult } from './pendingResult';
 import { useSubmitExam } from './useSubmitExam';
 
 vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
@@ -70,13 +71,49 @@ it('revisão vai para /api/revisao/salvar com a edição de cada questão', asyn
     expect(submitExam).not.toHaveBeenCalled();
 });
 
-it('visitante não envia e recebe o aviso para entrar', async () => {
+it('visitante não envia agora: o resultado fica guardado para ir à conta depois', async () => {
     const { result } = renderHook(() => useSubmitExam(), { wrapper });
 
     await act(() => result.current(finished()));
 
     expect(submitExam).not.toHaveBeenCalled();
-    expect(document.body).toHaveTextContent('Entre na sua conta para salvar seu desempenho.');
+    expect(JSON.parse(localStorage.getItem(PENDING_RESULT_KEY) ?? '{}').submission).toEqual({
+        edition: '47', total_questions: 2, score: 1, answers: [{ question_id: 1, selected_option: 'a' }],
+    });
+});
+
+it('o resultado guardado do visitante vai para o histórico quando ele entra na conta', async () => {
+    const { result } = renderHook(() => useSubmitExam(), { wrapper });
+    await act(() => result.current(finished()));
+    expect(submitExam).not.toHaveBeenCalled();
+
+    login();
+    renderHook(() => null, { wrapper });
+
+    await waitFor(() => expect(submitExam).toHaveBeenCalledWith({
+        edition: '47', total_questions: 2, score: 1, answers: [{ question_id: 1, selected_option: 'a' }],
+    }));
+    expect(localStorage.getItem(PENDING_RESULT_KEY)).toBeNull();
+    expect(await screen.findByText('O simulado que você fez sem conta foi salvo no seu histórico.')).toBeInTheDocument();
+});
+
+it('resultado guardado há mais de 6 horas não vai para a conta', async () => {
+    savePendingResult({ edition: '47', total_questions: 1, score: 1, answers: [{ question_id: 1, selected_option: 'a' }] },
+        Date.now() - PENDING_RESULT_TTL_MS - 1000);
+    login();
+    renderHook(() => null, { wrapper });
+
+    await waitFor(() => expect(localStorage.getItem(PENDING_RESULT_KEY)).toBeNull());
+    expect(submitExam).not.toHaveBeenCalled();
+});
+
+it('visitante na revisão recebe o aviso para entrar', async () => {
+    const { result } = renderHook(() => useSubmitExam(), { wrapper });
+
+    await act(() => result.current(finished('review')));
+
+    expect(submitReview).not.toHaveBeenCalled();
+    expect(document.body).toHaveTextContent('Entre na sua conta para salvar sua revisão.');
 });
 
 it('sessão expirada (401) avisa, limpa a sessão e não lança erro', async () => {

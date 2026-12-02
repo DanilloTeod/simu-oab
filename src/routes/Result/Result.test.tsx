@@ -93,3 +93,30 @@ it('sem resultado em memória volta para o início', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/');
     expect(screen.getByTestId('location')).not.toHaveTextContent('resultado');
 });
+
+it('visitante vê o convite com o número de questões erradas e volta ao resultado depois do cadastro', () => {
+    renderWithProviders(<Finished correct={6} wrong={3} total={10} mode="quick" />);
+
+    expect(screen.getByRole('heading', { name: 'Simulado rápido concluído' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Salve seu desempenho e revise as 4 questões que você errou' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Criar conta grátis' })).toHaveAttribute('href', '/cadastro?next=%2Fresultado');
+    expect(screen.getByRole('link', { name: 'Já tenho conta' })).toHaveAttribute('href', '/entrar?next=%2Fresultado');
+});
+
+it('com conta não mostra o convite, e todo simulado tem o cartão para compartilhar', () => {
+    localStorage.setItem('token_oab', 't');
+    localStorage.setItem('user_name', 'Aluno');
+    localStorage.setItem('account_last_activity_at', String(Date.now()));
+    renderWithProviders(<Finished correct={46} wrong={34} />);
+
+    expect(screen.queryByRole('link', { name: 'Criar conta grátis' })).not.toBeInTheDocument();
+    const share = screen.getByRole('region', { name: 'Desafie seus amigos' });
+    expect(share).toHaveTextContent('Fiz 46/80 no 47º Exame no Simu OAB: nota de aprovação na 1ª fase!');
+    expect(within(share).getByRole('link', { name: /WhatsApp/ }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\/\?text=Fiz%2046%2F80/);
+});
+
+it('a revisão de erros não tem convite nem cartão', () => {
+    renderWithProviders(<Finished correct={1} total={2} mode="review" />);
+    expect(screen.queryByText('Desafie seus amigos')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Salve seu desempenho/)).not.toBeInTheDocument();
+});

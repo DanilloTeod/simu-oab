@@ -7,6 +7,7 @@ import styles from './Exam.module.css';
 
 export function examTitle(state: Pick<ExamState, 'mode' | 'edition' | 'subject'>): string {
     if (state.mode === 'review') return 'Revisão de erros';
+    if (state.mode === 'quick') return 'Simulado rápido · Várias matérias';
     if (state.mode === 'subject' && state.subject) return `${editionLabel(state.edition)} · ${getSubjectLabel(state.subject)}`;
     return `${state.edition}º Exame · Prova completa`;
 }

@@ -193,3 +193,12 @@ it('o simulado salvo antes da separação passa a ser de quem está logado', () 
     localStorage.removeItem('token_oab');
     expect(loadExam()).toBeNull();
 });
+
+it('simulado rápido é salvo e volta (sem matéria, várias edições)', () => {
+    const state = examReducer(null, {
+        type: 'start', questions: [makeQuestion(3, 'a', { edicao: '45' }), makeQuestion(3, 'b', { edicao: '47' })],
+        mode: 'quick', edition: 'varias', subject: null, reviewQueue: [], timerDurationMinutes: null, now: 0,
+    });
+    saveExam(state);
+    expect(loadExam()).toMatchObject({ mode: 'quick', edition: 'varias', subject: null, questionKeys: ['45:3', '47:3'] });
+});
