@@ -762,3 +762,44 @@
     transition: none;
   }
 }
+
+/* Aba "Apoio (Pix)" */
+.donationStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.donationFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.donationWide {
+  grid-column: 1 / -1;
+}
+
+.donationTextarea {
+  min-height: 110px;
+  padding: 12px 14px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.donationPlaces {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@media (max-width: 699px) {
+  .donationFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

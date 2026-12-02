@@ -254,67 +254,6 @@
     display: none;
 }
 
-.credits {
-    display: grid;
-    justify-items: center;
-    gap: 10px;
-    margin-top: 40px;
-    padding: 24px 0 8px;
-    border-top: 1px solid var(--theme-border);
-    color: var(--theme-muted);
-    font-size: 13px;
-    line-height: 1.5;
-    text-align: center;
-}
-
-.credits p {
-    max-width: 62ch;
-    margin: 0;
-}
-
-.support {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 8px 10px;
-}
-
-.legalLinks {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 8px;
-}
-
-.legalLinks a {
-    color: var(--theme-muted);
-    text-underline-offset: 2px;
-}
-
-.legalLinks a:hover {
-    color: var(--theme-accent-text);
-}
-
-.supportButton {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 36px;
-    padding: 0 12px;
-    border: 1px solid var(--theme-accent);
-    border-radius: var(--radius-md);
-    background: transparent;
-    color: var(--theme-accent);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.supportButton:hover {
-    background: color-mix(in srgb, var(--theme-accent) 10%, transparent);
-}
-
 @media (max-width: 899px) {
     .sidebar {
         display: none;

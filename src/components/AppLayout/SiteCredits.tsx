@@ -1,29 +1,59 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { DonationTrigger } from '@/components/Donation/DonationButton';
+import { useDonation } from '@/components/Donation/useDonation';
 import { Icon } from '@/components/Icon/Icon';
+import { Logo } from '@/components/Logo/Logo';
 import { SupportDialog } from '@/components/SupportDialog/SupportDialog';
-import styles from './AppLayout.module.css';
+import styles from './SiteCredits.module.css';
 
+const SUPPORT_EMAIL = 'simuoabsupport@gmail.com';
+
+/** Rodapé da página inicial: sobre o projeto, suporte, apoio via Pix (se ligado) e links legais. */
 export function SiteCredits() {
     const [supportOpen, setSupportOpen] = useState(false);
+    const donation = useDonation('rodape');
 
     return (
-        <footer className={styles.credits}>
-            <p>Projeto em desenvolvimento por <strong>Danillo Teodoro</strong>. Feedbacks e sugestões de melhoria no código são sempre bem-vindos!</p>
-            <div className={styles.support}>
-                <span>Dúvidas ou precisa de suporte?</span>
-                <button type="button" className={styles.supportButton} onClick={() => setSupportOpen(true)}>
-                    <Icon name="help" size={16} /> Falar com o suporte
-                </button>
-                <span>
-                    ou escreva para <a href="mailto:simuoabsupport@gmail.com">simuoabsupport@gmail.com</a>
-                </span>
+        <footer className={styles.footer}>
+            <div className={`${styles.columns} ${donation ? styles.withDonation : ''}`}>
+                <section className={styles.about} aria-label="Sobre o projeto">
+                    <Logo size={28} />
+                    <p>Simulados gratuitos da 1ª fase da OAB, com provas reais e gabarito comentado.</p>
+                    <p>
+                        Projeto em desenvolvimento por <strong>Danillo Teodoro</strong>. Feedbacks e sugestões de melhoria no código são sempre bem-vindos!
+                    </p>
+                </section>
+
+                <section className={styles.column} aria-labelledby="footer-support-title">
+                    <h2 id="footer-support-title" className={styles.heading}>Suporte</h2>
+                    <p>Dúvidas, algum problema ou uma sugestão?</p>
+                    <button type="button" className={styles.action} onClick={() => setSupportOpen(true)}>
+                        <Icon name="help" size={16} /> Falar com o suporte
+                    </button>
+                    <p className={styles.small}>
+                        ou escreva para <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+                    </p>
+                </section>
+
+                {donation && (
+                    <section className={styles.column} aria-labelledby="footer-donation-title">
+                        <h2 id="footer-donation-title" className={styles.heading}>{donation.titulo}</h2>
+                        <p>Um Pix de qualquer valor, direto pelo app do banco, ajuda a manter o site no ar.</p>
+                        <DonationTrigger donation={donation} variant="rodape" />
+                    </section>
+                )}
             </div>
-            <nav className={styles.legalLinks} aria-label="Documentos legais">
-                <Link to="/privacidade">Política de privacidade</Link>
-                <span aria-hidden="true">·</span>
-                <Link to="/termos">Termos de uso</Link>
-            </nav>
+
+            <div className={styles.bottom}>
+                <span>© {new Date().getFullYear()} Simu OAB</span>
+                <nav className={styles.links} aria-label="Documentos legais">
+                    <Link to="/privacidade">Política de privacidade</Link>
+                    <Link to="/termos">Termos de uso</Link>
+                    <a href="https://github.com/DanilloTeod/simu-oab" target="_blank" rel="noopener noreferrer">Código no GitHub</a>
+                </nav>
+            </div>
+
             {supportOpen && (
                 <SupportDialog
                     title="Falar com o suporte"

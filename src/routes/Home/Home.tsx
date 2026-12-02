@@ -4,6 +4,7 @@ import { Button } from '@/components/Button/Button';
 import { useConfirm } from '@/components/ConfirmDialog/ConfirmProvider';
 import { SiteCredits } from '@/components/AppLayout/SiteCredits';
 import { Card } from '@/components/Card/Card';
+import { DonationButton } from '@/components/Donation/DonationButton';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useExam } from '@/features/exam/ExamContext';
 import { loadExam } from '@/features/exam/examStorage';
@@ -109,6 +110,7 @@ export default function Home() {
                     </section>
                 </>
             )}
+            <DonationButton place="inicio" />
             <SiteCredits />
         </div>
     );
