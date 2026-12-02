@@ -4,6 +4,7 @@ import { copyText } from '@/components/Donation/clipboard';
 import { Icon } from '@/components/Icon/Icon';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { renderShareImage } from '@/features/share/shareImage';
+import { availableCardColors, saveCardColor, savedCardColor } from '@/features/share/cardColors';
 import { buildShareContent, type ShareInput } from '@/features/share/shareText';
 import styles from './Result.module.css';
 
@@ -33,11 +34,18 @@ export function ShareResult(input: ShareInput) {
     const [image, setImage] = useState<{ blob: Blob; url: string } | null>(null);
     const [sharing, setSharing] = useState(false);
     const [previewFailed, setPreviewFailed] = useState(false);
+    const colors = useMemo(() => availableCardColors(), []);
+    const [color, setColor] = useState(savedCardColor);
+
+    const chooseColor = (id: string) => {
+        setColor(id);
+        saveCardColor(id);
+    };
 
     useEffect(() => {
         let active = true;
         let url = '';
-        renderShareImage(content)
+        renderShareImage(content, color)
             .then(blob => {
                 if (!active || !blob) return;
                 url = URL.createObjectURL(blob);
@@ -48,7 +56,7 @@ export function ShareResult(input: ShareInput) {
             active = false;
             if (url) URL.revokeObjectURL(url);
         };
-    }, [content]);
+    }, [content, color]);
 
     const copy = async () => {
         const ok = await copyText(content.message);
@@ -96,8 +104,23 @@ export function ShareResult(input: ShareInput) {
             <div className={styles.shareText}>
                 <h2 id="share-title" className={styles.sideTitle}>Desafie seus amigos</h2>
                 <p className={styles.muted}>
-                    Mande seu resultado para a turma da faculdade e veja quem acerta mais. O cartão sai no formato dos Stories.
+                    Mande o cartão para a turma e veja quem consegue bater a sua nota. Ele sai no formato dos Stories.
                 </p>
+                <div className={styles.colors} role="radiogroup" aria-label="Cor do cartão">
+                    {colors.map(option => (
+                        <button
+                            key={option.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={option.id === color}
+                            aria-label={option.label}
+                            title={option.label}
+                            className={styles.colorSwatch}
+                            style={{ background: `linear-gradient(135deg, ${option.top} 0 50%, ${option.accent} 50% 100%)` }}
+                            onClick={() => chooseColor(option.id)}
+                        />
+                    ))}
+                </div>
                 <p className={styles.shareMessage}>{content.message}</p>
                 <div className={styles.shareActions}>
                     <Button onClick={share} loading={sharing} loadingLabel="Preparando...">

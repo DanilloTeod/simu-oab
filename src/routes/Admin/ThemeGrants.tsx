@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { setExtraThemes } from '@/api/admin';
 import { Button } from '@/components/Button/Button';
 import { useToast } from '@/components/Toast/ToastProvider';
+import { EXCLUSIVE_CARD_COLORS } from '@/features/share/cardColors';
 import { EXTRA_THEMES } from '@/features/themes/themes';
 import styles from './Admin.module.css';
 
@@ -42,7 +43,7 @@ export function ThemeGrants({ studentId, studentName, isAdmin, granted, onChange
         <fieldset className={styles.themeGrants}>
             <legend className="visually-hidden">Temas extras de {studentName}</legend>
             {isAdmin ? (
-                <p className={styles.muted}>Administradores já têm todos os temas.</p>
+                <p className={styles.muted}>Administradores já têm todos os temas e cores do cartão.</p>
             ) : (
                 <>
                     <div className={styles.themeGrantList}>
@@ -59,6 +60,24 @@ export function ThemeGrants({ studentId, studentName, isAdmin, granted, onChange
                                     aria-hidden="true"
                                 />
                                 {theme.label}
+                            </label>
+                        ))}
+                    </div>
+                    <p className={styles.grantGroup}>Cores exclusivas do cartão de resultado</p>
+                    <div className={styles.themeGrantList}>
+                        {EXCLUSIVE_CARD_COLORS.map(color => (
+                            <label key={color.id} className={styles.checkbox}>
+                                <input
+                                    type="checkbox"
+                                    checked={selected.includes(color.id)}
+                                    onChange={event => toggle(color.id, event.target.checked)}
+                                />
+                                <span
+                                    className={styles.themeSwatch}
+                                    style={{ background: `linear-gradient(135deg, ${color.top} 50%, ${color.accent} 50%)` }}
+                                    aria-hidden="true"
+                                />
+                                {color.label}
                             </label>
                         ))}
                     </div>

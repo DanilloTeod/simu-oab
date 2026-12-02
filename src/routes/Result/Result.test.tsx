@@ -113,6 +113,9 @@ it('com conta não mostra o convite, e todo simulado tem o cartão para comparti
     expect(screen.queryByRole('link', { name: 'Criar conta grátis' })).not.toBeInTheDocument();
     const share = screen.getByRole('region', { name: 'Desafie seus amigos' });
     expect(share).toHaveTextContent('Fiz 46/80 no 47º Exame no Simu OAB: nota de aprovação na 1ª fase!');
+    const colors = within(share).getAllByRole('radio');
+    expect(colors.map(item => item.getAttribute('aria-label'))).toEqual(['Dourado', 'Azul', 'Verde claro', 'Vermelho', 'Rosa']);
+    expect(within(share).getByRole('radio', { name: 'Dourado' })).toHaveAttribute('aria-checked', 'true');
     expect(within(share).getByRole('link', { name: /WhatsApp/ }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\/\?text=Fiz%2046%2F80/);
 });
 
@@ -139,4 +142,20 @@ it('o site libera imagens blob: na política de segurança (prévia do cartão)'
     const config = JSON.parse(readFileSync('vercel.json', 'utf8')) as { headers: { headers: { key: string; value: string }[] }[] };
     const csp = config.headers.flatMap(rule => rule.headers).find(header => header.key === 'Content-Security-Policy')?.value ?? '';
     expect(csp).toMatch(/img-src [^;]*\bblob:/);
+});
+
+it('as cores exclusivas do cartão só aparecem para quem recebeu a liberação', async () => {
+    localStorage.setItem('token_oab', 't');
+    localStorage.setItem('user_name', 'Aluno');
+    localStorage.setItem('account_last_activity_at', String(Date.now()));
+    localStorage.setItem('extra_themes', JSON.stringify(['plum', 'card-white-gray']));
+    const user = userEvent.setup();
+    renderWithProviders(<Finished correct={3} total={10} mode="quick" />);
+
+    const share = screen.getByRole('region', { name: 'Desafie seus amigos' });
+    expect(within(share).queryByRole('radio', { name: 'Roxo e preto' })).not.toBeInTheDocument();
+    await user.click(within(share).getByRole('radio', { name: 'Branco e cinza' }));
+
+    expect(within(share).getByRole('radio', { name: 'Branco e cinza' })).toHaveAttribute('aria-checked', 'true');
+    expect(localStorage.getItem('share_card_color')).toBe('card-white-gray');
 });
