@@ -54,7 +54,8 @@
     font-size: 14px;
 }
 
-.homeStrip p {
+/* Só o texto da faixa: a caixa do Pix abre dentro dela e não pode herdar isto. */
+.homeStrip > p {
     flex: 1 1 260px;
     display: -webkit-box;
     margin: 0;
@@ -263,4 +264,76 @@
     min-height: 38px;
     border-color: color-mix(in srgb, var(--theme-accent) 45%, var(--theme-border));
     color: var(--theme-accent);
+}
+
+/* "Já fiz meu Pix" */
+.noticeCall {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--theme-border);
+    text-align: center;
+}
+
+.noticeCall .safety {
+    margin: 0;
+}
+
+.notice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.notice .message {
+    margin: 0;
+}
+
+.notice .safety {
+    margin: 0;
+}
+
+.notice a {
+    color: var(--theme-accent-text);
+}
+
+.noticeTextarea {
+    min-height: 72px;
+    resize: vertical;
+}
+
+.noticeActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.thanks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) 0 0;
+    text-align: center;
+}
+
+.thanks .message {
+    margin: 0;
+}
+
+.thanksIcon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--theme-accent) 14%, transparent);
+    color: var(--theme-accent-text);
+}
+
+.thanksTitle {
+    margin: 0;
+    font-size: 18px;
 }

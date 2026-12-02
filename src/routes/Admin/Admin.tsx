@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { createUser, getAdminDashboard } from '@/api/admin';
+import { getSupporters } from '@/api/donation';
 import { ApiError } from '@/api/client';
 import type { AdminDashboard } from '@/api/types';
 import { Button } from '@/components/Button/Button';
@@ -10,7 +11,9 @@ import { useAuth } from '@/features/auth/AuthContext';
 import { SettingsGroup } from '@/routes/Account/SettingsGroup';
 import styles from './Admin.module.css';
 import { DonationSettings } from './DonationSettings';
+import { EmailTemplates } from './EmailTemplates';
 import { OnlineUsers } from './OnlineUsers';
+import { Supporters } from './Supporters';
 import { UserForm } from './UserForm';
 import { DeletedAccounts, UserTable } from './UserTable';
 
@@ -22,7 +25,7 @@ type State =
     | { status: 'ready'; data: AdminDashboard; updatedAt: Date }
     | { status: 'error'; message: string };
 
-type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas' | 'apoio';
+type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas' | 'apoio' | 'apoiadores' | 'emails';
 
 const TABS: { id: TabId; title: string; icon: IconName }[] = [
     { id: 'visao-geral', title: 'Visão geral', icon: 'stats' },
@@ -30,7 +33,12 @@ const TABS: { id: TabId; title: string; icon: IconName }[] = [
     { id: 'nova-conta', title: 'Nova conta', icon: 'user-plus' },
     { id: 'excluidas', title: 'Contas excluídas', icon: 'trash' },
     { id: 'apoio', title: 'Apoio (Pix)', icon: 'heart' },
+    { id: 'apoiadores', title: 'Apoiadores', icon: 'mail' },
+    { id: 'emails', title: 'Emails', icon: 'send' },
 ];
+
+/** Abas que carregam os próprios dados (não dependem do resumo do painel). */
+const OWN_DATA: TabId[] = ['apoio', 'apoiadores', 'emails'];
 
 const TIME = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
@@ -68,6 +76,7 @@ export default function Admin() {
     const notify = useToast();
     const { syncFromStorage } = useAuth();
     const [state, setState] = useState<State>({ status: 'loading' });
+    const [pendingSupporters, setPendingSupporters] = useState<number | null>(null);
     const [params, setParams] = useSearchParams();
     const mounted = useRef(true);
     const tab: TabId = TABS.some(item => item.id === params.get('aba')) ? (params.get('aba') as TabId) : 'visao-geral';
@@ -112,6 +121,16 @@ export default function Admin() {
     const counts: Partial<Record<TabId, number>> = state.status === 'ready'
         ? { alunos: state.data.students.length, excluidas: state.data.deleted_students?.length ?? 0 }
         : {};
+    if (pendingSupporters) counts.apoiadores = pendingSupporters;
+
+    // Número de agradecimentos pendentes na aba, mesmo sem abri-la.
+    useEffect(() => {
+        let alive = true;
+        getSupporters().then(data => alive && setPendingSupporters(data.pendentes), () => undefined);
+        return () => {
+            alive = false;
+        };
+    }, []);
 
     return (
         <div className={styles.page}>
@@ -151,8 +170,8 @@ export default function Admin() {
             </div>
 
             <div id="admin-panel" role="tabpanel" aria-labelledby={`admin-tab-${tab}`} className={styles.panel}>
-                {state.status === 'loading' && tab !== 'apoio' && <p className={styles.muted} role="status">Carregando dados administrativos...</p>}
-                {state.status === 'error' && tab !== 'apoio' && (
+                {state.status === 'loading' && !OWN_DATA.includes(tab) && <p className={styles.muted} role="status">Carregando dados administrativos...</p>}
+                {state.status === 'error' && !OWN_DATA.includes(tab) && (
                     <div className={styles.error}>
                         <h2 className={styles.sectionTitle}>Painel administrativo indisponível</h2>
                         <p role="alert">{state.message}</p>
@@ -181,6 +200,8 @@ export default function Admin() {
                     </div>
                 )}
                 {tab === 'apoio' && <DonationSettings />}
+                {tab === 'apoiadores' && <Supporters onPendingChange={setPendingSupporters} />}
+                {tab === 'emails' && <EmailTemplates />}
                 {state.status === 'ready' && tab === 'excluidas' && <DeletedAccounts accounts={state.data.deleted_students ?? []} />}
             </div>
         </div>

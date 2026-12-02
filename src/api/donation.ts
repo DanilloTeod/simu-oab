@@ -1,4 +1,4 @@
-import { request } from './client';
+import { getToken, request } from './client';
 
 export type PixKeyType = 'cpf' | 'cnpj' | 'email' | 'telefone' | 'aleatoria';
 export type DonationPlace = 'inicio' | 'rodape' | 'menu';
@@ -74,4 +74,64 @@ export async function getAdminDonation(): Promise<AdminDonation> {
 
 export async function saveAdminDonation(config: DonationConfig): Promise<AdminDonation> {
     return request('/api/admin/apoio', { method: 'PUT', auth: true, json: config });
+}
+
+/** "Já fiz meu Pix": quem apoiou avisa para receber o agradecimento por email. */
+export interface DonationNotice {
+    nome: string;
+    email: string;
+    /** Valor que a pessoa diz ter enviado, como digitado ("10,50"). */
+    valor?: string;
+    mensagem?: string;
+}
+
+/** O token vai quando existe, para o aviso ficar ligado à conta. */
+export async function sendDonationNotice(notice: DonationNotice): Promise<{ mensagem?: string }> {
+    const token = getToken();
+    return request('/api/apoio/confirmacao', {
+        method: 'POST',
+        json: notice,
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    });
+}
+
+export interface Supporter {
+    id: number;
+    nome: string;
+    email: string;
+    valor: number | null;
+    mensagem: string | null;
+    estudante_id: number | null;
+    criado_em: string;
+    /** Quando o agradecimento foi enviado; null = ainda não. */
+    agradecido_em: string | null;
+    envios: number;
+}
+
+export interface SupporterList {
+    apoiadores: Supporter[];
+    pendentes: number;
+    email_configurado: boolean;
+}
+
+export async function getSupporters(): Promise<SupporterList> {
+    return request('/api/admin/apoiadores', { auth: true });
+}
+
+export async function thankSupporter(id: number, resend = false): Promise<{ apoiador: Supporter }> {
+    return request(`/api/admin/apoiadores/${id}/agradecer`, { method: 'POST', auth: true, json: { reenviar: resend } });
+}
+
+export async function removeSupporter(id: number): Promise<{ mensagem?: string }> {
+    return request(`/api/admin/apoiadores/${id}`, { method: 'DELETE', auth: true });
+}
+
+export interface ThankYouPreview {
+    assunto: string;
+    html: string;
+    texto: string;
+}
+
+export async function getThankYouPreview(name: string): Promise<ThankYouPreview> {
+    return request(`/api/admin/apoiadores/previa-email?${new URLSearchParams({ nome: name })}`, { auth: true });
 }

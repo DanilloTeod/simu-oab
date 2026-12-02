@@ -237,7 +237,7 @@ export function DonationSettings() {
                 <Button type="submit" disabled={!dirty} loading={saving} loadingLabel="Salvando...">Salvar</Button>
             </div>
             {preview && state.saved.previa?.ativo && (
-                <DonationDialog donation={state.saved.previa} onClose={() => setPreview(false)} />
+                <DonationDialog donation={state.saved.previa} preview onClose={() => setPreview(false)} />
             )}
         </form>
     );

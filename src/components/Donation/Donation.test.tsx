@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it, vi } from 'vitest';
-import { getPublicDonation, type PublicDonation } from '@/api/donation';
+import { getPublicDonation, sendDonationNotice, type PublicDonation } from '@/api/donation';
 import { renderWithProviders } from '@/test/renderApp';
 import { parseValues } from '@/routes/Admin/DonationSettings';
 import { SiteCredits } from '@/components/AppLayout/SiteCredits';
@@ -12,6 +12,7 @@ vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
 vi.mock('@/api/donation', () => ({
     getPublicDonation: vi.fn(),
     setPublicDonationCache: vi.fn(),
+    sendDonationNotice: vi.fn(async () => ({})),
 }));
 
 const ACTIVE: PublicDonation = {
@@ -76,6 +77,32 @@ it('abre a caixa com QR code, valores e chave; a mensagem é texto puro', async 
     expect(screen.getAllByText('Chave Pix copiada.').length).toBeGreaterThan(0);
 
     await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
+it('"Já fiz meu Pix" envia nome, email e o valor escolhido', async () => {
+    vi.mocked(getPublicDonation).mockResolvedValue(ACTIVE);
+    const user = userEvent.setup();
+    renderWithProviders(<SiteCredits />);
+
+    await user.click(await screen.findByRole('button', { name: 'Apoiar' }));
+    await user.click(screen.getByRole('radio', { name: 'R$ 10' }));
+    await user.click(screen.getByRole('button', { name: /já fiz meu pix/i }));
+    expect(screen.getByRole('dialog', { name: 'Já fiz meu Pix' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Valor do Pix (opcional)')).toHaveValue('10');
+
+    await user.click(screen.getByRole('button', { name: 'Avisar' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Informe seu nome');
+    await user.type(screen.getByLabelText('Seu nome'), 'Maria Silva');
+    await user.type(screen.getByLabelText('Seu email'), 'maria@example.com');
+    await user.type(screen.getByLabelText('Recado (opcional)'), 'Valeu!');
+    await user.click(screen.getByRole('button', { name: 'Avisar' }));
+
+    expect(await screen.findByText('Muito obrigado!')).toBeInTheDocument();
+    expect(sendDonationNotice).toHaveBeenCalledWith({
+        nome: 'Maria Silva', email: 'maria@example.com', valor: '10', mensagem: 'Valeu!',
+    });
+    await user.click(screen.getAllByRole('button', { name: 'Fechar' }).at(-1)!);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
