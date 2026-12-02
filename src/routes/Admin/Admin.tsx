@@ -9,6 +9,7 @@ import { useToast } from '@/components/Toast/ToastProvider';
 import { useAuth } from '@/features/auth/AuthContext';
 import { SettingsGroup } from '@/routes/Account/SettingsGroup';
 import styles from './Admin.module.css';
+import { DonationSettings } from './DonationSettings';
 import { OnlineUsers } from './OnlineUsers';
 import { UserForm } from './UserForm';
 import { DeletedAccounts, UserTable } from './UserTable';
@@ -21,13 +22,14 @@ type State =
     | { status: 'ready'; data: AdminDashboard; updatedAt: Date }
     | { status: 'error'; message: string };
 
-type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas';
+type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas' | 'apoio';
 
 const TABS: { id: TabId; title: string; icon: IconName }[] = [
     { id: 'visao-geral', title: 'Visão geral', icon: 'stats' },
     { id: 'alunos', title: 'Alunos', icon: 'users' },
     { id: 'nova-conta', title: 'Nova conta', icon: 'user-plus' },
     { id: 'excluidas', title: 'Contas excluídas', icon: 'trash' },
+    { id: 'apoio', title: 'Apoio (Pix)', icon: 'heart' },
 ];
 
 const TIME = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -149,8 +151,8 @@ export default function Admin() {
             </div>
 
             <div id="admin-panel" role="tabpanel" aria-labelledby={`admin-tab-${tab}`} className={styles.panel}>
-                {state.status === 'loading' && <p className={styles.muted} role="status">Carregando dados administrativos...</p>}
-                {state.status === 'error' && (
+                {state.status === 'loading' && tab !== 'apoio' && <p className={styles.muted} role="status">Carregando dados administrativos...</p>}
+                {state.status === 'error' && tab !== 'apoio' && (
                     <div className={styles.error}>
                         <h2 className={styles.sectionTitle}>Painel administrativo indisponível</h2>
                         <p role="alert">{state.message}</p>
@@ -178,6 +180,7 @@ export default function Admin() {
                         </SettingsGroup>
                     </div>
                 )}
+                {tab === 'apoio' && <DonationSettings />}
                 {state.status === 'ready' && tab === 'excluidas' && <DeletedAccounts accounts={state.data.deleted_students ?? []} />}
             </div>
         </div>

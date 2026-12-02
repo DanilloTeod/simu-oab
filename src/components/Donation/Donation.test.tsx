@@ -1,0 +1,82 @@
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { getPublicDonation, type PublicDonation } from '@/api/donation';
+import { renderWithProviders } from '@/test/renderApp';
+import { parseValues } from '@/routes/Admin/DonationSettings';
+import { DonationButton } from './DonationButton';
+import { displayKey } from './DonationDialog';
+
+vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
+vi.mock('@/api/donation', () => ({
+    getPublicDonation: vi.fn(),
+    setPublicDonationCache: vi.fn(),
+}));
+
+const ACTIVE: PublicDonation = {
+    ativo: true,
+    titulo: 'Apoie o projeto',
+    mensagem: '<img src=x onerror=alert(1)>\nObrigado!',
+    texto_botao: 'Apoiar',
+    locais: ['rodape'],
+    tipo_chave: 'cpf',
+    chave: '52998224725',
+    nome_recebedor: 'Danillo',
+    cidade: 'Brasilia',
+    opcoes: [
+        { valor: null, payload: '00020126330014br.gov.bcb.pix011152998224725' },
+        { valor: 10, payload: '00020126330014br.gov.bcb.pix0111529982247255405' },
+    ],
+};
+
+beforeEach(() => {
+    vi.mocked(getPublicDonation).mockReset();
+});
+
+it('desligado não mostra nada', async () => {
+    vi.mocked(getPublicDonation).mockResolvedValue({ ativo: false });
+    renderWithProviders(<DonationButton place="rodape" />);
+    await waitFor(() => expect(getPublicDonation).toHaveBeenCalled());
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+});
+
+it('só aparece nos lugares escolhidos no admin', async () => {
+    vi.mocked(getPublicDonation).mockResolvedValue(ACTIVE);
+    renderWithProviders(<DonationButton place="menu" />);
+    await waitFor(() => expect(getPublicDonation).toHaveBeenCalled());
+    await Promise.resolve();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+});
+
+it('abre a caixa com QR code, valores e chave; a mensagem é texto puro', async () => {
+    vi.mocked(getPublicDonation).mockResolvedValue(ACTIVE);
+    const user = userEvent.setup();
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue(undefined);
+    renderWithProviders(<DonationButton place="rodape" />);
+
+    await user.click(await screen.findByRole('button', { name: 'Apoiar' }));
+    const dialog = screen.getByRole('dialog', { name: 'Apoie o projeto' });
+    expect(dialog.querySelector('img')).toBeNull();
+    expect(screen.getByText(/onerror=alert/)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'QR code do Pix' })).toBeInTheDocument();
+    expect(screen.getByText('529.982.247-25')).toBeInTheDocument();
+    expect(screen.getByText('Danillo · Brasilia')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('radio', { name: 'R$ 10' }));
+    expect(screen.getByRole('img', { name: 'QR code do Pix de R$ 10' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /copiar código pix/i }));
+    expect(writeText).toHaveBeenLastCalledWith(ACTIVE.ativo && ACTIVE.opcoes[1].payload);
+    await user.click(screen.getByRole('button', { name: /copiar chave/i }));
+    expect(writeText).toHaveBeenLastCalledWith('52998224725');
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
+it('formata chaves e lê os valores sugeridos', () => {
+    expect(displayKey('telefone', '+5511912345678')).toBe('(11) 91234-5678');
+    expect(displayKey('cnpj', '11222333000181')).toBe('11.222.333/0001-81');
+    expect(parseValues('5 10,50  R$20')).toEqual([5, 10.5, 20]);
+    expect(parseValues('')).toEqual([]);
+    expect(parseValues('5 dez')).toBeNull();
+});

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DonationButton } from '@/components/Donation/DonationButton';
 import { Icon } from '@/components/Icon/Icon';
 import { SupportDialog } from '@/components/SupportDialog/SupportDialog';
 import styles from './AppLayout.module.css';
@@ -18,6 +19,7 @@ export function SiteCredits() {
                     ou escreva para <a href="mailto:simuoabsupport@gmail.com">simuoabsupport@gmail.com</a>
                 </span>
             </div>
+            <DonationButton place="rodape" />
             {supportOpen && (
                 <SupportDialog
                     title="Falar com o suporte"

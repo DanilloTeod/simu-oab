@@ -1,4 +1,5 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { DonationButton } from '@/components/Donation/DonationButton';
 import { Icon } from '@/components/Icon/Icon';
 import { Logo } from '@/components/Logo/Logo';
 import { ThemePicker } from '@/components/ThemePicker/ThemePicker';
@@ -51,6 +52,7 @@ export function AppLayout() {
                 </nav>
                 <div className={styles.sidebarFooter}>
                     <OnlineCounter />
+                    <DonationButton place="menu" />
                     {user ? (
                         <div className={styles.account} role="group" aria-label="Sua conta">
                             <Link to="/conta/perfil" className={styles.accountLink} title={user.name}>
@@ -120,6 +122,7 @@ export function AppLayout() {
                 {/* No celular o menu lateral some: contador e link do código vão para o fim da página. */}
                 <div className={styles.mobileMeta}>
                     <OnlineCounter />
+                    <DonationButton place="menu" />
                     <a href="https://github.com/DanilloTeod/simu-oab" target="_blank" rel="noopener noreferrer">
                         <Icon name="github" size={16} /> Código no GitHub
                     </a>
