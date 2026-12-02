@@ -86,3 +86,14 @@ it('formata chaves e lê os valores sugeridos', () => {
     expect(parseValues('')).toEqual([]);
     expect(parseValues('5 dez')).toBeNull();
 });
+
+it('o rodapé tem os ícones do GitHub e do LinkedIn', async () => {
+    vi.mocked(getPublicDonation).mockResolvedValue({ ativo: false });
+    renderWithProviders(<SiteCredits />);
+    const github = screen.getByRole('link', { name: 'Código do Simu OAB no GitHub' });
+    expect(github).toHaveAttribute('href', 'https://github.com/DanilloTeod/simu-oab');
+    expect(github).toHaveAttribute('target', '_blank');
+    expect(github).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.getByRole('link', { name: 'LinkedIn de Danillo Teodoro' })).toHaveAttribute('href', 'https://www.linkedin.com/in/danillo-teodoro/');
+    await waitFor(() => expect(getPublicDonation).toHaveBeenCalled());
+});
