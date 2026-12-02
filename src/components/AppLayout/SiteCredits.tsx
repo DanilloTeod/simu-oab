@@ -2,12 +2,18 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DonationTrigger } from '@/components/Donation/DonationButton';
 import { useDonation } from '@/components/Donation/useDonation';
-import { Icon } from '@/components/Icon/Icon';
+import { Icon, type IconName } from '@/components/Icon/Icon';
 import { Logo } from '@/components/Logo/Logo';
 import { SupportDialog } from '@/components/SupportDialog/SupportDialog';
 import styles from './SiteCredits.module.css';
 
 const SUPPORT_EMAIL = 'simuoabsupport@gmail.com';
+
+/** Perfis que aparecem como ícones no rodapé. Deixe a URL vazia para esconder o ícone. */
+const SOCIAL_LINKS: { label: string; icon: IconName; url: string }[] = [
+    { label: 'Código do Simu OAB no GitHub', icon: 'github', url: 'https://github.com/DanilloTeod/simu-oab' },
+    { label: 'LinkedIn de Danillo Teodoro', icon: 'linkedin', url: 'https://www.linkedin.com/in/danillo-teodoro/' },
+];
 
 /** Rodapé da página inicial: sobre o projeto, suporte, apoio via Pix (se ligado) e links legais. */
 export function SiteCredits() {
@@ -23,6 +29,15 @@ export function SiteCredits() {
                     <p>
                         Projeto em desenvolvimento por <strong>Danillo Teodoro</strong>. Feedbacks e sugestões de melhoria no código são sempre bem-vindos!
                     </p>
+                    <ul className={styles.social} aria-label="Redes e código">
+                        {SOCIAL_LINKS.filter(link => link.url).map(link => (
+                            <li key={link.icon}>
+                                <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.label} title={link.label}>
+                                    <Icon name={link.icon} size={20} />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
                 </section>
 
                 <section className={styles.column} aria-labelledby="footer-support-title">
@@ -50,7 +65,6 @@ export function SiteCredits() {
                 <nav className={styles.links} aria-label="Documentos legais">
                     <Link to="/privacidade">Política de privacidade</Link>
                     <Link to="/termos">Termos de uso</Link>
-                    <a href="https://github.com/DanilloTeod/simu-oab" target="_blank" rel="noopener noreferrer">Código no GitHub</a>
                 </nav>
             </div>
 
