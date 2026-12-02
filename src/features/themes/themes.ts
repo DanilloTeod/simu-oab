@@ -1,5 +1,6 @@
 // Temas de cor. Cada tema é um conjunto de variáveis CSS em src/styles/tokens.css,
 // aplicado pelo atributo data-theme do <html>. O layout não muda entre temas.
+import { syncThemeColor } from '@/features/pwa/viewport';
 
 export type ThemeId =
     | 'paper' | 'mist' | 'ocean' | 'forest' | 'plum' | 'sunset'
@@ -84,6 +85,7 @@ export function applySavedTheme(): ThemeId {
     if (!canUseTheme(theme)) theme = DEFAULT_THEME;
 
     document.documentElement.dataset.theme = theme;
+    syncThemeColor();
     return theme;
 }
 

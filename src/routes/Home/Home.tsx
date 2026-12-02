@@ -8,6 +8,7 @@ import { DonationButton } from '@/components/Donation/DonationButton';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useExam } from '@/features/exam/ExamContext';
 import { loadExam } from '@/features/exam/examStorage';
+import { InstallHint } from '@/features/pwa/InstallHint';
 import { examTitle } from '@/routes/Exam/ExamHeader';
 import type { SimulationMode } from '@/types/question';
 import { DashboardPanels } from './DashboardPanels';
@@ -80,6 +81,7 @@ export default function Home() {
             </div>
 
             <ResumeBanner />
+            <InstallHint />
             <QuickStart />
             <h2 className={styles.sectionTitle}>Ou monte o seu simulado</h2>
             <ModeCards value={mode} onChange={changeMode} />

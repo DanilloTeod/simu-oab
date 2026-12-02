@@ -335,6 +335,22 @@
   gap: 8px;
 }
 
+/* Com o menu lateral aberto (900–1179px) sobra pouco espaço ao lado da lista:
+   a lista de questões vai para cima e a correção ocupa a largura toda. */
+@media (max-width: 1179px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(var(--touch), 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .summary {
     grid-template-columns: minmax(0, 1fr);

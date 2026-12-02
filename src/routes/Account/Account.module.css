@@ -62,7 +62,15 @@
   gap: var(--space-1);
   border-bottom: 1px solid var(--theme-border);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
+}
+
+/* Quando as abas não cabem (celular), a ponta direita esmaece para mostrar que dá para arrastar. */
+@media (max-width: 599px) {
+  .tabs {
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
 }
 
 .tabs::-webkit-scrollbar {
