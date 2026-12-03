@@ -14,6 +14,7 @@ export interface CatalogQuestion {
     correta: string | null;
     anulada?: boolean;
     comentario?: string;
+    aviso?: string;
 }
 
 export interface SubjectCount {
@@ -65,6 +66,8 @@ export function pickSampleQuestion(edition: string, questions: CatalogQuestion[]
     const size = (question: CatalogQuestion) => question.enunciado.length
         + OPTION_KEYS.reduce((total, key) => total + (question.alternativas[key]?.length ?? 0), 0);
     const candidates = questions.filter(question => validAnswer(question)
+        // Sem divergência com a FGV: o exemplo da tela inicial deve ser simples.
+        && !question.aviso
         && (question.comentario?.trim().length ?? 0) >= MIN_COMMENT
         && OPTION_KEYS.every(key => question.alternativas[key]?.trim())
         && size(question) <= MAX_TEXT);
