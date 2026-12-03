@@ -13,11 +13,11 @@ import { examTitle } from '@/routes/Exam/ExamHeader';
 import type { SimulationMode } from '@/types/question';
 import { DashboardPanels } from './DashboardPanels';
 import styles from './Home.module.css';
-import { ModeCards } from './ModeCards';
 import { QuickStart } from './QuickStart';
-import { StartForm } from './StartForm';
+import { SampleQuestion } from './SampleQuestion';
+import { StartCards } from './StartCards';
 
-const MODE_PARAM: Record<string, SimulationMode> = { revisao: 'review', materia: 'subject' };
+const MODE_PARAM: Record<string, SimulationMode> = { prova: 'full', revisao: 'review', materia: 'subject' };
 function ResumeBanner() {
     const { state, discard } = useExam();
     const confirm = useConfirm();
@@ -54,17 +54,11 @@ function ResumeBanner() {
     );
 }
 
-const PARAM_FOR_MODE: Partial<Record<SimulationMode, string>> = { review: 'revisao', subject: 'materia' };
-
 export default function Home() {
     const { user } = useAuth();
-    const [params, setParams] = useSearchParams();
-    const mode = MODE_PARAM[params.get('modo') ?? ''] ?? 'full';
-
-    const changeMode = (next: SimulationMode) => {
-        const param = PARAM_FOR_MODE[next];
-        setParams(param ? { modo: param } : {}, { replace: true });
-    };
+    const [params] = useSearchParams();
+    // Links como /?modo=materia levam direto ao cartão daquele tipo de simulado.
+    const highlight = MODE_PARAM[params.get('modo') ?? ''] ?? null;
 
     return (
         <div className={styles.page}>
@@ -83,10 +77,9 @@ export default function Home() {
             <ResumeBanner />
             <InstallHint />
             <QuickStart />
+            {!user && <SampleQuestion />}
             <h2 className={styles.sectionTitle}>Ou monte o seu simulado</h2>
-            <ModeCards value={mode} onChange={changeMode} />
-            {/* key: o formulário recomeça limpo ao trocar de modo. */}
-            <StartForm key={mode} mode={mode} />
+            <StartCards highlight={highlight} />
 
             {user ? (
                 <DashboardPanels />
@@ -100,20 +93,15 @@ export default function Home() {
                             </p>
                         </div>
                         <div className={styles.inviteActions}>
-                            <Link className={styles.primaryLink} to="/cadastro">Criar conta grátis</Link>
+                            <Link className={styles.accentLink} to="/cadastro">Criar conta grátis</Link>
                             <Link className={styles.secondaryLink} to="/entrar">Já tenho conta</Link>
                         </div>
                     </Card>
                     <section className={styles.about} aria-labelledby="sobre-simulado">
                         <h2 id="sobre-simulado">Prepare-se para a 1ª fase do Exame de Ordem</h2>
                         <p>
-                            Pratique para a prova da OAB com questões de exames anteriores. Escolha a prova completa com 80 questões
-                            ou um simulado por matéria, e selecione a edição desejada.
-                        </p>
-                        <h3>Como funciona o simulado</h3>
-                        <p>
-                            Responda às questões da edição escolhida, use o cronômetro opcional e confira seu desempenho ao concluir.
-                            Na modalidade por matéria, todas as disciplinas disponíveis naquela edição podem ser selecionadas.
+                            Simulados gratuitos com as provas reais da OAB e o gabarito comentado de cada questão.
+                            Veja também as <a href="/materias">questões por matéria</a>.
                         </p>
                     </section>
                 </>

@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { EDICOES } from 'virtual:edicoes';
+import { EDICOES, MATERIAS, QUESTAO_EXEMPLO } from 'virtual:edicoes';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { loadEditionQuestions, loadEditions } from '@/api/questions';
 import { getPendingErrors } from '@/api/review';
@@ -47,100 +47,123 @@ function login() {
     localStorage.setItem('account_last_activity_at', String(Date.now()));
 }
 
-it('o modo Por matéria começa com todas as edições e mostra quantas questões cada matéria tem', async () => {
-    const user = userEvent.setup();
+const card = (name: string) => within(screen.getByRole('region', { name }));
+
+it('os três tipos de simulado aparecem lado a lado, cada um com o seu botão', () => {
     renderWithProviders(<Home />);
-
-    await user.click(screen.getByRole('button', { name: /Por matéria/ }));
-
-    expect(screen.getByLabelText('Edição da prova')).toHaveDisplayValue(/^Todas as edições/);
-    const select = await screen.findByLabelText('Matéria');
-    await waitFor(() => expect(select).toBeEnabled());
-    const labels = Array.from((select as HTMLSelectElement).options).map(option => option.textContent);
-    // A anulada da 47 não entra na conta.
-    expect(labels).toEqual(['Selecione uma matéria', 'Direito Civil (1)', 'Direito Penal (3)']);
-    expect(screen.getByLabelText('Quantidade de questões')).toHaveDisplayValue('Até 20 questões');
-
-    await user.selectOptions(select, 'penal');
-    expect(screen.getByText(/Direito Penal tem 3 questões nas edições disponíveis. Serão sorteadas 3 questões/)).toBeInTheDocument();
+    expect(card('Prova completa').getByRole('button', { name: 'Fazer a prova' })).toBeEnabled();
+    // Por matéria só libera o botão depois de escolher a matéria.
+    expect(card('Por matéria').getByRole('button', { name: 'Treinar matéria' })).toBeDisabled();
+    expect(card('Revisar erros').getByRole('link', { name: 'Entrar para revisar' })).toHaveAttribute('href', '/entrar?next=%2F%3Fmodo%3Drevisao');
 });
 
-it('o link das páginas de matéria (?modo=materia&materia=) já abre com a matéria escolhida', async () => {
-    renderWithProviders(<Home />, { route: '/?modo=materia&materia=penal' });
+it('Por matéria começa com todas as edições e lista as matérias do build, sem baixar as questões', () => {
+    renderWithProviders(<Home />);
+    const subject = card('Por matéria');
 
-    const select = await screen.findByLabelText('Matéria');
-    await waitFor(() => expect(select).toBeEnabled());
-    expect(select).toHaveValue('penal');
-    expect(screen.getByRole('button', { name: /Iniciar/ })).toBeEnabled();
+    expect(subject.getByLabelText('Edição da prova')).toHaveDisplayValue(/^Todas as edições/);
+    const labels = Array.from((subject.getByLabelText('Matéria') as HTMLSelectElement).options).map(option => option.textContent);
+    expect(labels).toEqual(['Escolha a matéria', ...MATERIAS.map(item => `${item.label} (${item.count})`)]);
+    expect(subject.getByLabelText('Quantidade de questões')).toHaveDisplayValue('Até 20 questões');
+    expect(loadEditions).not.toHaveBeenCalled();
+    expect(loadEditionQuestions).not.toHaveBeenCalled();
+});
+
+it('escolher a matéria atualiza o resumo do cartão e o tempo proporcional', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Home />);
+    const subject = card('Por matéria');
+    const penal = MATERIAS.find(item => item.key === 'penal')!;
+    const count = Math.min(penal.count, 20);
+
+    await user.selectOptions(subject.getByLabelText('Matéria'), 'penal');
+
+    expect(subject.getByRole('list', { name: 'Resumo: Por matéria' })).toHaveTextContent(`${count} questões`);
+    expect(subject.getByText(new RegExp(`Direito Penal tem ${penal.count} questões nas edições disponíveis. Serão sorteadas ${count} questões`))).toBeInTheDocument();
+    expect(subject.getByRole('button', { name: 'Treinar matéria' })).toBeEnabled();
+});
+
+it('o link das páginas de matéria (?modo=materia&materia=) já abre com a matéria escolhida e destaca o cartão', () => {
+    renderWithProviders(<Home />, { route: '/?modo=materia&materia=penal' });
+    expect(card('Por matéria').getByLabelText('Matéria')).toHaveValue('penal');
+    expect(screen.getByRole('region', { name: 'Por matéria' }).className).toMatch(/modeCardHighlighted/);
+    expect(card('Por matéria').getByRole('button', { name: 'Treinar matéria' })).toBeEnabled();
 });
 
 it('o treino com várias edições sorteia as questões e abre /simulado', async () => {
     const user = userEvent.setup();
     renderWithProviders(<><Home /><LocationDisplay /></>);
-    await user.click(screen.getByRole('button', { name: /Por matéria/ }));
-    const subject = await screen.findByLabelText('Matéria');
-    await waitFor(() => expect(subject).toBeEnabled());
-    await user.selectOptions(subject, 'penal');
+    await user.selectOptions(card('Por matéria').getByLabelText('Matéria'), 'penal');
 
-    await user.click(screen.getByRole('button', { name: 'Iniciar simulado' }));
+    await user.click(card('Por matéria').getByRole('button', { name: 'Treinar matéria' }));
 
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/simulado'));
     expect(loadEditions).toHaveBeenCalledWith(EDICOES);
 });
 
-it('o modo Por matéria com uma edição lista as matérias da edição', async () => {
+it('Por matéria com uma edição só lista as matérias daquela edição', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Home />);
+    const subject = card('Por matéria');
 
-    await user.click(screen.getByRole('button', { name: /Por matéria/ }));
-    await user.selectOptions(screen.getByLabelText('Edição da prova'), EDICOES.at(-1)!);
-    expect(screen.queryByLabelText('Quantidade de questões')).not.toBeInTheDocument();
+    await user.selectOptions(subject.getByLabelText('Edição da prova'), EDICOES.at(-1)!);
+    expect(subject.queryByLabelText('Quantidade de questões')).not.toBeInTheDocument();
 
-    const select = await screen.findByLabelText('Matéria');
+    const select = subject.getByLabelText('Matéria');
     await waitFor(() => expect(select).toBeEnabled());
     const labels = Array.from((select as HTMLSelectElement).options).map(option => option.textContent);
-    expect(labels).toEqual(['Selecione uma matéria', 'Direito Civil', 'Direito Penal']);
+    expect(labels).toEqual(['Escolha a matéria', 'Direito Civil', 'Direito Penal']);
 });
 
 it('o tempo por matéria é proporcional às questões da matéria escolhida', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Home />);
-    await user.click(screen.getByRole('button', { name: /Por matéria/ }));
-    await user.selectOptions(screen.getByLabelText('Edição da prova'), EDICOES.at(-1)!);
-    const subject = await screen.findByLabelText('Matéria');
-    await waitFor(() => expect(subject).toBeEnabled());
+    const subject = card('Por matéria');
+    await user.selectOptions(subject.getByLabelText('Edição da prova'), EDICOES.at(-1)!);
+    const select = subject.getByLabelText('Matéria');
+    await waitFor(() => expect(select).toBeEnabled());
 
-    const timer = screen.getByLabelText('Tempo do simulado') as HTMLSelectElement;
+    const timer = subject.getByLabelText('Tempo do simulado') as HTMLSelectElement;
     expect(Array.from(timer.options).map(option => option.textContent)).toEqual(['Sem limite (sem cronômetro)']);
 
-    await user.selectOptions(subject, 'penal');
+    await user.selectOptions(select, 'penal');
     expect(Array.from(timer.options).map(option => option.textContent)).toContain('8 minutos — tempo proporcional a 2 questões');
-    expect(screen.getByText(/Direito Penal tem 2 questões nesta edição/)).toBeInTheDocument();
+    expect(subject.getByText(/Direito Penal tem 2 questões nesta edição/)).toBeInTheDocument();
 });
 
-it('Revisar erros sem login mostra o convite para entrar', async () => {
-    const user = userEvent.setup();
-    renderWithProviders(<Home />);
-
-    await user.click(screen.getByRole('button', { name: /Revisar erros/ }));
-
-    expect(screen.getByText('Entre na sua conta para revisar as questões que você errou.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Iniciar revisão' })).toBeDisabled();
-});
-
-it('prova completa carrega a última edição e vai para /simulado', async () => {
+it('prova completa carrega a edição escolhida e vai para /simulado', async () => {
     const user = userEvent.setup();
     renderWithProviders(<><Home /><LocationDisplay /></>);
 
-    await user.click(screen.getByRole('button', { name: 'Iniciar simulado' }));
+    await user.click(card('Prova completa').getByRole('button', { name: 'Fazer a prova' }));
 
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/simulado'));
     expect(loadEditionQuestions).toHaveBeenCalledWith(EDICOES.at(-1));
 });
 
-it('prova completa usa 5 horas como tempo padrão', () => {
+it('prova completa usa 5 horas como tempo padrão e mostra isso no resumo', async () => {
+    const user = userEvent.setup();
     renderWithProviders(<Home />);
-    expect(screen.getByLabelText('Tempo do simulado')).toHaveDisplayValue('5 horas — tempo oficial da prova');
+    const full = card('Prova completa');
+    expect(full.getByLabelText('Tempo do simulado')).toHaveDisplayValue('5 horas — tempo oficial da prova');
+    expect(full.getByRole('list', { name: 'Resumo: Prova completa' })).toHaveTextContent('5 horas');
+
+    await user.selectOptions(full.getByLabelText('Tempo do simulado'), 'none');
+    expect(full.getByRole('list', { name: 'Resumo: Prova completa' })).toHaveTextContent('sem cronômetro');
+});
+
+it('visitante pode responder a questão de exemplo e ver o gabarito comentado', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Home />);
+    const sample = QUESTAO_EXEMPLO!;
+    const region = within(screen.getByRole('region', { name: 'Experimente uma questão' }));
+
+    const options = within(region.getByRole('group', { name: 'Alternativas' })).getAllByRole('button');
+    await user.click(options['abcd'.indexOf(sample.correta)]);
+
+    expect(region.getByText('Acertou')).toBeInTheDocument();
+    expect(region.getByRole('region', { name: 'Gabarito comentado' })).toBeInTheDocument();
+    expect(region.getByRole('link', { name: /^Treinar / })).toHaveAttribute('href', `/?modo=materia&materia=${sample.materia}`);
 });
 
 it('logado, a revisão mostra quantos erros há por matéria', async () => {

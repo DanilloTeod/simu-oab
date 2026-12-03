@@ -50,6 +50,18 @@ export function AppLayout() {
                         </NavLink>
                     ))}
                 </nav>
+                {!user && (
+                    <section className={styles.guestPanel} aria-labelledby="guest-panel-title">
+                        <h2 id="guest-panel-title" className={styles.guestTitle}>Com uma conta grátis</h2>
+                        <ul className={styles.guestPerks}>
+                            <li><Icon name="history" size={16} /> Histórico dos seus simulados</li>
+                            <li><Icon name="stats" size={16} /> Acerto por matéria e evolução</li>
+                            <li><Icon name="review" size={16} /> Revisão das questões que errou</li>
+                        </ul>
+                        <Link to="/cadastro" className={styles.loginLink}>Criar conta grátis</Link>
+                        <Link to="/entrar" className={styles.guestLogin}>Já tenho conta</Link>
+                    </section>
+                )}
                 <div className={styles.sidebarFooter}>
                     <OnlineCounter />
                     <DonationButton place="menu" />
@@ -77,7 +89,6 @@ export function AppLayout() {
                         </div>
                     ) : (
                         <div className={styles.guest}>
-                            <Link to="/entrar" className={styles.loginLink}>Entrar ou criar conta</Link>
                             <ThemePicker placement="stretch" />
                         </div>
                     )}

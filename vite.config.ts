@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import { countSubjects, pickSampleQuestion } from './src/features/exam/catalog';
 import { EDITION_FILE_PATTERN, listEditions } from './src/features/exam/editions';
 import { buildStaticFiles, renderHomeSnapshot, type EditionData } from './src/seo/staticPages';
 
@@ -11,7 +12,8 @@ const DATA_DIR = fileURLToPath(new URL('./public/data', import.meta.url));
 const VIRTUAL_ID = 'virtual:edicoes';
 const RESOLVED_ID = '\0' + VIRTUAL_ID;
 
-// Gera a lista de edições a partir dos arquivos em public/data.
+// Gera a lista de edições a partir dos arquivos em public/data, com as matérias
+// (quantas questões cada uma tem) e a questão de exemplo da tela inicial.
 // Para adicionar uma edição basta colocar o arquivo questoes_oab_<ed>_tipo1.json lá.
 function edicoesPlugin(): Plugin {
     return {
@@ -25,7 +27,13 @@ function edicoesPlugin(): Plugin {
             if (edicoes.length === 0) {
                 throw new Error(`Nenhum arquivo de questões encontrado em ${DATA_DIR}`);
             }
-            return `export const EDICOES = ${JSON.stringify(edicoes)};`;
+            const data = readEditionData();
+            const latest = data.at(-1)!;
+            return [
+                `export const EDICOES = ${JSON.stringify(edicoes)};`,
+                `export const MATERIAS = ${JSON.stringify(countSubjects(data))};`,
+                `export const QUESTAO_EXEMPLO = ${JSON.stringify(pickSampleQuestion(latest.edition, latest.questions))};`,
+            ].join('\n');
         },
         configureServer(server) {
             const recarregar = (file: string) => {
@@ -37,6 +45,7 @@ function edicoesPlugin(): Plugin {
             };
             server.watcher.on('add', recarregar);
             server.watcher.on('unlink', recarregar);
+            server.watcher.on('change', recarregar);
         },
     };
 }

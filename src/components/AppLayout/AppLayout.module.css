@@ -205,12 +205,63 @@
     justify-content: center;
     min-height: var(--touch);
     padding: 0 8px;
+    border: 1px solid color-mix(in srgb, var(--theme-nav-text) 35%, transparent);
     border-radius: var(--radius-sm);
-    background: var(--theme-accent);
-    color: var(--theme-accent-contrast);
+    color: var(--theme-nav-text);
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
+}
+
+.loginLink:hover {
+    background: var(--theme-nav-active);
+}
+
+/* Visitante: o que a conta grátis libera, logo abaixo do menu (o espaço ficava vazio). */
+.guestPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid var(--theme-nav-active);
+    border-radius: var(--radius-md);
+}
+
+.guestTitle {
+    margin: 0;
+    color: var(--theme-nav-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.guestPerks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 4px;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.guestPerks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.guestPerks svg {
+    flex: none;
+    margin-top: 1px;
+    color: var(--theme-nav-text);
+}
+
+.guestLogin {
+    align-self: center;
+    color: var(--theme-nav-muted);
+    font-size: 13px;
 }
 
 .iconButton {
@@ -327,9 +378,9 @@
         align-items: center;
         min-height: var(--touch);
         padding: 0 14px;
+        border: 1px solid color-mix(in srgb, var(--theme-nav-text) 35%, transparent);
         border-radius: var(--radius-sm);
-        background: var(--theme-accent);
-        color: var(--theme-accent-contrast);
+        color: var(--theme-nav-text);
         font-size: 14px;
         font-weight: 600;
         text-decoration: none;
