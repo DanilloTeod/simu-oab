@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Button } from '@/components/Button/Button';
+import { Card } from '@/components/Card/Card';
 import { Link } from 'react-router-dom';
 import { QUESTAO_EXEMPLO } from 'virtual:edicoes';
 import { QuestionReview } from '@/components/QuestionReview/QuestionReview';
@@ -11,10 +13,25 @@ import styles from './Home.module.css';
 /**
  * Uma questão real da edição mais recente para o visitante experimentar antes de começar:
  * responde e já vê o gabarito comentado, como no simulado. Escolhida no build (catalog.ts).
+ * Começa fechada (só um convite com botão) para não pesar a tela inicial.
  */
 export function SampleQuestion() {
+    const [open, setOpen] = useState(false);
     const [answer, setAnswer] = useState<Option | null>(null);
     if (!QUESTAO_EXEMPLO) return null;
+    if (!open) {
+        return (
+            <Card className={styles.sampleInvite} aria-labelledby="sample-title">
+                <div>
+                    <h2 id="sample-title" className={styles.panelTitle}>Quer ver como são as questões?</h2>
+                    <p className={styles.muted}>Responda a uma questão real do {QUESTAO_EXEMPLO.edicao}º Exame e veja o gabarito comentado.</p>
+                </div>
+                <Button variant="secondary" className={styles.cardButton} onClick={() => setOpen(true)}>
+                    Ver uma questão de exemplo
+                </Button>
+            </Card>
+        );
+    }
     const sample = QUESTAO_EXEMPLO;
     const question: Question = { ...sample, edicao: sample.edicao };
     const subject = getSubjectLabel(sample.materia);
@@ -24,7 +41,10 @@ export function SampleQuestion() {
         <section className={styles.sample} aria-labelledby="sample-title">
             <div className={styles.sampleHead}>
                 <h2 id="sample-title" className={styles.sectionTitle}>Experimente uma questão</h2>
-                {!answer && <p className={styles.sampleHint}>Escolha uma alternativa para ver o gabarito comentado.</p>}
+                <p className={styles.sampleHint}>
+                    {!answer && 'Escolha uma alternativa para ver o gabarito comentado. '}
+                    <button type="button" className={styles.textButton} onClick={() => { setOpen(false); setAnswer(null); }}>Fechar</button>
+                </p>
             </div>
             {answer ? (
                 <>
