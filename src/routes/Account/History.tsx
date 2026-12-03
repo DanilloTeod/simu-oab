@@ -1,9 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { getHistory } from '@/api/exams';
 import { loadEditionQuestions } from '@/api/questions';
 import type { HistoryItem } from '@/api/types';
 import { Button } from '@/components/Button/Button';
-import { QuestionReview } from '@/components/QuestionReview/QuestionReview';
+import { Icon } from '@/components/Icon/Icon';
+import { QuestionReview, reviewOutcome } from '@/components/QuestionReview/QuestionReview';
+import { ReviewMap, useReviewNavigation } from '@/components/ReviewMap/ReviewMap';
 import { editionLabel, getSubjectLabel, isMultiEdition } from '@/features/exam/exam';
 import type { Question } from '@/types/question';
 import styles from './Account.module.css';
@@ -27,6 +29,70 @@ function subjectsOf(item: HistoryItem): string {
     return subjects.length ? subjects.map(getSubjectLabel).join(' · ') : 'Matéria não identificada';
 }
 
+/** Revisão de um simulado salvo: uma questão por vez e o mapa da prova ao lado, como no simulado. */
+function RunReview({ item, banks }: { item: HistoryItem; banks: Map<string, Question[]> }) {
+    const questions = useMemo(() => item.answers.map(answer => findAnswerQuestion(item, answer, banks)), [item, banks]);
+    const outcomes = useMemo(
+        () => item.answers.map((answer, index) => reviewOutcome(questions[index], answer.selected_option, answer.is_correct)),
+        [item, questions],
+    );
+    const nav = useReviewNavigation(outcomes);
+    const detailRef = useRef<HTMLDivElement>(null);
+    const mapRef = useRef<HTMLElement>(null);
+    const go = (index: number | undefined) => {
+        if (index === undefined) return;
+        nav.select(index);
+        // Questões longas: ao trocar, volta para o começo da questão se ele saiu da tela.
+        const top = detailRef.current?.getBoundingClientRect().top;
+        if (top !== undefined && (top < 0 || top > window.innerHeight * 0.6)) {
+            detailRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+        }
+    };
+    const { current } = nav;
+    const answer = current === undefined ? undefined : item.answers[current];
+
+    return (
+        <div className={styles.review}>
+            <aside ref={mapRef} className={styles.reviewMap}>
+                <ReviewMap
+                    outcomes={outcomes}
+                    visible={nav.visible}
+                    current={current}
+                    onGo={go}
+                    onlyErrors={nav.onlyErrors}
+                    onOnlyErrorsChange={nav.setOnlyErrors}
+                />
+            </aside>
+            {current !== undefined && answer && (
+                <div ref={detailRef} className={styles.reviewDetail}>
+                    <QuestionReview
+                        heading={`Questão ${current + 1} de ${item.answers.length}`}
+                        question={questions[current]}
+                        answer={answer.selected_option}
+                        savedCorrect={answer.is_correct}
+                        meta={`${editionLabel(answerEdition(item, answer))} OAB · Questão original ${answer.question_id} · ${getSubjectLabel(answer.subject)}`}
+                    />
+                    <div className={styles.reviewNav}>
+                        <Button variant="secondary" disabled={nav.previous === undefined} onClick={() => go(nav.previous)}>
+                            <Icon name="chevron-left" /> Anterior
+                        </Button>
+                        <Button
+                            variant="secondary"
+                            className={styles.reviewMapJump}
+                            onClick={() => mapRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })}
+                        >
+                            Mapa
+                        </Button>
+                        <Button variant="secondary" aria-label="Próxima" disabled={nav.next === undefined} onClick={() => go(nav.next)}>
+                            Próxima <Icon name="chevron-right" />
+                        </Button>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+}
+
 function HistoryRun({ item, banks }: { item: HistoryItem; banks: Map<string, Question[]> }) {
     const [open, setOpen] = useState(false);
     const contentId = `history-run-${item.id}`;
@@ -47,20 +113,9 @@ function HistoryRun({ item, banks }: { item: HistoryItem; banks: Map<string, Que
             </button>
             {open && (
                 <div id={contentId} className={styles.runContent}>
-                    {item.answers.length === 0 && <p className={styles.muted}>Este simulado não possui respostas registradas.</p>}
-                    {item.answers.map((answer, index) => {
-                        const question = findAnswerQuestion(item, answer, banks);
-                        return (
-                            <QuestionReview
-                                key={`${answer.question_id}-${index}`}
-                                heading={`Questão ${index + 1}`}
-                                question={question}
-                                answer={answer.selected_option}
-                                savedCorrect={answer.is_correct}
-                                meta={`${editionLabel(answerEdition(item, answer))} OAB · Questão original ${answer.question_id} · ${getSubjectLabel(answer.subject)}`}
-                            />
-                        );
-                    })}
+                    {item.answers.length === 0
+                        ? <p className={styles.muted}>Este simulado não possui respostas registradas.</p>
+                        : <RunReview item={item} banks={banks} />}
                 </div>
             )}
         </li>

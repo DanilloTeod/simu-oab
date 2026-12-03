@@ -481,6 +481,58 @@
   background: var(--theme-page);
 }
 
+/* Revisão de um simulado do histórico: mapa ao lado quando cabe, em cima quando não. */
+.runContent:has(.review) {
+  container-type: inline-size;
+}
+
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.reviewDetail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  scroll-margin-top: var(--space-4);
+}
+
+.reviewNav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.reviewMap {
+  scroll-margin-top: var(--space-4);
+}
+
+@container (min-width: 700px) {
+  /* Mapa sempre à vista ao lado: o atalho para voltar a ele não é necessário. */
+  .reviewMapJump {
+    display: none;
+  }
+
+  .review {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+
+  .reviewMap {
+    position: sticky;
+    top: var(--space-4);
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .reviewDetail {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
 .pagination {
   display: flex;
   align-items: center;
@@ -569,6 +621,12 @@
 
   .runSummary {
     padding: var(--space-3) var(--space-4);
+  }
+}
+
+@media (max-width: 599px) {
+  .runContent {
+    padding: var(--space-2);
   }
 }
 
