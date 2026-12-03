@@ -58,6 +58,17 @@
     font-weight: 600;
 }
 
+.newBadge {
+    margin-left: auto;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--theme-accent);
+    color: var(--theme-accent-contrast);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
 .sidebarFooter {
     display: flex;
     flex-direction: column;
@@ -265,6 +276,7 @@
 }
 
 .iconButton {
+    position: relative;
     display: grid;
     flex: none;
     place-items: center;
@@ -274,6 +286,17 @@
     border-radius: var(--radius-sm);
     background: transparent;
     color: inherit;
+}
+
+.newDot {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--theme-danger);
+    box-shadow: 0 0 0 2px var(--theme-nav-bg);
 }
 
 .iconButton:hover {

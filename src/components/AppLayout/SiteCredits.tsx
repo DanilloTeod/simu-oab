@@ -62,7 +62,8 @@ export function SiteCredits() {
 
             <div className={styles.bottom}>
                 <span>© {new Date().getFullYear()} Simu OAB</span>
-                <nav className={styles.links} aria-label="Documentos legais">
+                <nav className={styles.links} aria-label="Links do site">
+                    <Link to="/novidades">Novidades</Link>
                     <Link to="/privacidade">Política de privacidade</Link>
                     <Link to="/termos">Termos de uso</Link>
                 </nav>
