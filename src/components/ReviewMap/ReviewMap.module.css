@@ -110,7 +110,7 @@
   padding: 0;
   list-style: none;
   font-size: 12px;
-  color: var(--theme-muted);
+  color: var(--theme-text);
 }
 
 .legend li {
@@ -121,11 +121,16 @@
 
 .swatch {
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border: 1px solid var(--theme-border);
   border-radius: 3px;
 }
+
+.swatch_correct { background: var(--theme-success-text); border-color: var(--theme-success-text); }
+.swatch_wrong { background: var(--theme-danger-text); border-color: var(--theme-danger-text); }
+.swatch_blank { border: 1.5px dashed var(--theme-muted); }
+.swatch_annulled { background: var(--theme-warning-text); border-color: var(--theme-warning-text); }
 
 /* Quando o mapa fica em cima da questão (tela estreita), ele ganha a largura toda:
    números de no mínimo 32px, para as 80 caberem em poucas linhas. */
@@ -138,5 +143,29 @@
 @container review-map (min-width: 520px) {
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  }
+}
+
+/* Faixa compacta: até 30 números por linha (80 questões em 3 linhas no computador). */
+.dense .header {
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.dense .filter {
+  min-height: 32px;
+}
+
+.dense .grid {
+  grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+}
+
+.dense .legend {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .dense .grid {
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
   }
 }

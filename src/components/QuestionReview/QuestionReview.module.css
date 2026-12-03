@@ -147,3 +147,33 @@
   font-size: 14px;
   font-weight: 600;
 }
+
+/* Celular: as etiquetas (Sua resposta, Gabarito) descem para baixo do texto,
+   para a alternativa usar a largura toda. */
+@media (max-width: 640px) {
+  .review {
+    padding: var(--space-4);
+  }
+
+  .option {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .optionText {
+    flex-basis: calc(100% - 26px - var(--space-3));
+  }
+
+  .optionText + .tag {
+    margin-left: calc(26px + var(--space-3));
+  }
+
+  .tag {
+    align-self: auto;
+  }
+
+  .comment {
+    padding: var(--space-3) var(--space-4);
+  }
+}

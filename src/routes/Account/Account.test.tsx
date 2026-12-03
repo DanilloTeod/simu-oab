@@ -80,6 +80,11 @@ it('cada simulado do histórico abre com as questões corrigidas', async () => {
 
     await user.click(screen.getByRole('checkbox', { name: 'Só erros' }));
     expect(within(map).getAllByRole('button')).toHaveLength(1);
+
+    // A revisão abre numa janela por cima da lista; Esc fecha.
+    expect(screen.getByRole('dialog', { name: '45º Exame de Ordem' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(loadEditionQuestions).toHaveBeenCalledWith('45');
 });
 
