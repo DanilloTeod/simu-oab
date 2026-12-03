@@ -20,6 +20,7 @@ import Home from './Home/Home';
 import Privacy from './Legal/Privacy';
 import Terms from './Legal/Terms';
 import NotFound from './NotFound';
+import Novidades from './Novidades/Novidades';
 import { pageTitle } from './pageTitle';
 import Result from './Result/Result';
 
@@ -67,6 +68,7 @@ export function AppRoutes() {
                 <Route path="privacidade" element={<Privacy />} />
                 <Route path="avisos" element={<EmailNotices />} />
                 <Route path="termos" element={<Terms />} />
+                <Route path="novidades" element={<Novidades />} />
                 <Route path="admin" element={<RequireAdmin><Admin /></RequireAdmin>} />
                 <Route path="*" element={<NotFound />} />
             </Route>
