@@ -1,15 +1,13 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { getHistory } from '@/api/exams';
 import { loadEditionQuestions } from '@/api/questions';
 import type { HistoryItem } from '@/api/types';
 import { Button } from '@/components/Button/Button';
-import { Icon } from '@/components/Icon/Icon';
-import { QuestionReview, reviewOutcome } from '@/components/QuestionReview/QuestionReview';
-import { ReviewMap, useReviewNavigation } from '@/components/ReviewMap/ReviewMap';
-import { editionLabel, getSubjectLabel, isMultiEdition } from '@/features/exam/exam';
+import { getSubjectLabel, isMultiEdition } from '@/features/exam/exam';
 import type { Question } from '@/types/question';
 import styles from './Account.module.css';
-import { answerEdition, findAnswerQuestion, formatDate, runEditions } from './format';
+import { formatDate, runEditions } from './format';
+import { RunReviewDialog } from './RunReviewDialog';
 import { PanelHeading, SectionError, SectionLoading } from './SectionStatus';
 import { useSection } from './useSection';
 import { useOutbox } from '@/features/outbox/OutboxContext';
@@ -29,95 +27,29 @@ function subjectsOf(item: HistoryItem): string {
     return subjects.length ? subjects.map(getSubjectLabel).join(' · ') : 'Matéria não identificada';
 }
 
-/** Revisão de um simulado salvo: uma questão por vez e o mapa da prova ao lado, como no simulado. */
-function RunReview({ item, banks }: { item: HistoryItem; banks: Map<string, Question[]> }) {
-    const questions = useMemo(() => item.answers.map(answer => findAnswerQuestion(item, answer, banks)), [item, banks]);
-    const outcomes = useMemo(
-        () => item.answers.map((answer, index) => reviewOutcome(questions[index], answer.selected_option, answer.is_correct)),
-        [item, questions],
-    );
-    const nav = useReviewNavigation(outcomes);
-    const detailRef = useRef<HTMLDivElement>(null);
-    const mapRef = useRef<HTMLElement>(null);
-    const go = (index: number | undefined) => {
-        if (index === undefined) return;
-        nav.select(index);
-        // Questões longas: ao trocar, volta para o começo da questão se ele saiu da tela.
-        const top = detailRef.current?.getBoundingClientRect().top;
-        if (top !== undefined && (top < 0 || top > window.innerHeight * 0.6)) {
-            detailRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-        }
-    };
-    const { current } = nav;
-    const answer = current === undefined ? undefined : item.answers[current];
-
-    return (
-        <div className={styles.review}>
-            <aside ref={mapRef} className={styles.reviewMap}>
-                <ReviewMap
-                    outcomes={outcomes}
-                    visible={nav.visible}
-                    current={current}
-                    onGo={go}
-                    onlyErrors={nav.onlyErrors}
-                    onOnlyErrorsChange={nav.setOnlyErrors}
-                />
-            </aside>
-            {current !== undefined && answer && (
-                <div ref={detailRef} className={styles.reviewDetail}>
-                    <QuestionReview
-                        heading={`Questão ${current + 1} de ${item.answers.length}`}
-                        question={questions[current]}
-                        answer={answer.selected_option}
-                        savedCorrect={answer.is_correct}
-                        meta={`${editionLabel(answerEdition(item, answer))} OAB · Questão original ${answer.question_id} · ${getSubjectLabel(answer.subject)}`}
-                    />
-                    <div className={styles.reviewNav}>
-                        <Button variant="secondary" disabled={nav.previous === undefined} onClick={() => go(nav.previous)}>
-                            <Icon name="chevron-left" /> Anterior
-                        </Button>
-                        <Button
-                            variant="secondary"
-                            className={styles.reviewMapJump}
-                            onClick={() => mapRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })}
-                        >
-                            Mapa
-                        </Button>
-                        <Button variant="secondary" aria-label="Próxima" disabled={nav.next === undefined} onClick={() => go(nav.next)}>
-                            Próxima <Icon name="chevron-right" />
-                        </Button>
-                    </div>
-                </div>
-            )}
-        </div>
-    );
+function runTitle(item: HistoryItem): string {
+    return isMultiEdition(item.edition) ? 'Treino com várias edições' : `${item.edition}º Exame de Ordem`;
 }
 
 function HistoryRun({ item, banks }: { item: HistoryItem; banks: Map<string, Question[]> }) {
     const [open, setOpen] = useState(false);
-    const contentId = `history-run-${item.id}`;
+    const empty = item.answers.length === 0;
     return (
         <li className={styles.run}>
-            <button type="button" className={styles.runSummary} aria-expanded={open} aria-controls={contentId} onClick={() => setOpen(value => !value)}>
+            <button type="button" className={styles.runSummary} aria-haspopup="dialog" disabled={empty} onClick={() => setOpen(true)}>
                 <span className={styles.runMain}>
                     <span className={styles.runLabel}>Simulado {item.id}</span>
-                    <span className={styles.runTitle}>{isMultiEdition(item.edition) ? 'Treino com várias edições' : `${item.edition}º Exame de Ordem`}</span>
+                    <span className={styles.runTitle}>{runTitle(item)}</span>
                     <span className={styles.runMeta}>{subjectsOf(item)}</span>
                     <span className={styles.runMeta}>{formatDate(item.submitted_at)}</span>
                 </span>
                 <span className={styles.runScore}>
                     <strong>{item.score} / {item.total_questions}</strong>
                     <span>acertos</span>
-                    <span className={styles.runToggle}>{open ? 'Ocultar questões' : 'Ver questões'}</span>
+                    <span className={styles.runToggle}>{empty ? 'Sem respostas registradas' : 'Ver questões'}</span>
                 </span>
             </button>
-            {open && (
-                <div id={contentId} className={styles.runContent}>
-                    {item.answers.length === 0
-                        ? <p className={styles.muted}>Este simulado não possui respostas registradas.</p>
-                        : <RunReview item={item} banks={banks} />}
-                </div>
-            )}
+            {open && <RunReviewDialog item={item} title={runTitle(item)} banks={banks} onClose={() => setOpen(false)} />}
         </li>
     );
 }

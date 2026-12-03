@@ -1,0 +1,183 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  background: rgba(8, 12, 20, 0.55);
+  animation: fade 120ms ease-out;
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1040px, 100%);
+  height: min(100%, 980px);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-xl);
+  background: var(--theme-page);
+  color: var(--theme-text);
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+}
+
+.headerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-2);
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--theme-muted);
+}
+
+.meta > * + *::before {
+  content: '·';
+  margin-right: var(--space-2);
+  color: var(--theme-muted);
+  font-weight: 400;
+}
+
+.meta strong {
+  color: var(--theme-text);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--touch);
+  height: var(--touch);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--theme-text);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--theme-soft);
+}
+
+/* Mapa e questão rolam juntos; cabeçalho e botões ficam fixos. */
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.detail {
+  scroll-margin-top: var(--space-2);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+}
+
+.mapJump {
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--theme-accent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mapToggle {
+  display: none;
+}
+
+/* Celular: a janela ocupa a tela toda e o mapa vira uma barra que abre e fecha. */
+@media (max-width: 640px) {
+  .mapToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--touch);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--theme-border);
+    border-radius: var(--radius-lg);
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mapToggleHint {
+    color: var(--theme-accent-text);
+    font-size: 13px;
+  }
+
+  .map:not(.mapOpen) {
+    display: none;
+  }
+
+  .body {
+    gap: var(--space-3);
+  }
+
+  .backdrop {
+    padding: 0;
+  }
+
+  .dialog {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .header {
+    padding: var(--space-2) var(--space-3);
+    padding-top: calc(var(--space-2) + env(safe-area-inset-top, 0px));
+  }
+
+  .body {
+    padding: var(--space-3);
+  }
+
+  .footer {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}

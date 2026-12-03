@@ -11,6 +11,8 @@ interface Props {
     onGo(index: number): void;
     onlyErrors: boolean;
     onOnlyErrorsChange(value: boolean): void;
+    /** Faixa larga e baixa (janela do histórico): números menores, cabeçalho numa linha só. */
+    dense?: boolean;
 }
 
 const LEGEND: { outcome: ReviewOutcome; label: string }[] = [
@@ -21,19 +23,23 @@ const LEGEND: { outcome: ReviewOutcome; label: string }[] = [
 ];
 
 /** Mapa da prova já corrigida: mesma grade do simulado em andamento, colorida por acerto e erro. */
-export function ReviewMap({ outcomes, visible, current, onGo, onlyErrors, onOnlyErrorsChange }: Props) {
+export function ReviewMap({ outcomes, visible, current, onGo, onlyErrors, onOnlyErrorsChange, dense = false }: Props) {
     const correct = outcomes.filter(outcome => outcome === 'correct' || outcome === 'annulled').length;
     const present = new Set(outcomes);
+    const filter = (
+        <label className={styles.filter}>
+            <input type="checkbox" checked={onlyErrors} onChange={event => onOnlyErrorsChange(event.target.checked)} />
+            Só erros
+        </label>
+    );
     return (
-        <div className={styles.card}>
+        <div className={`${styles.card} ${dense ? styles.dense : ''}`}>
             <div className={styles.header}>
                 <h2 className={styles.title}>Mapa da prova</h2>
-                <span className={styles.count}>{correct} de {outcomes.length} acertos</span>
+                {!dense && <span className={styles.count}>{correct} de {outcomes.length} acertos</span>}
+                {dense && filter}
             </div>
-            <label className={styles.filter}>
-                <input type="checkbox" checked={onlyErrors} onChange={event => onOnlyErrorsChange(event.target.checked)} />
-                Só erros
-            </label>
+            {!dense && filter}
             <nav aria-label="Questões da prova">
                 <ol className={styles.grid}>
                     {visible.map(index => (
@@ -54,7 +60,7 @@ export function ReviewMap({ outcomes, visible, current, onGo, onlyErrors, onOnly
             {visible.length === 0 && <p className={styles.empty}>Você não errou nenhuma questão.</p>}
             <ul className={styles.legend} aria-hidden="true">
                 {LEGEND.filter(item => item.outcome !== 'annulled' || present.has('annulled')).map(item => (
-                    <li key={item.outcome}><span className={`${styles.swatch} ${styles[`cell_${item.outcome}`]}`} />{item.label}</li>
+                    <li key={item.outcome}><span className={`${styles.swatch} ${styles[`swatch_${item.outcome}`]}`} />{item.label}</li>
                 ))}
             </ul>
         </div>
