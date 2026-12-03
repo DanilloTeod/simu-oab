@@ -29,6 +29,41 @@
     text-decoration: none;
 }
 
+.searchButton {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: var(--touch);
+    margin: 0 0 12px;
+    padding: 0 10px 0 12px;
+    border: 1px solid color-mix(in srgb, var(--theme-nav-text) 22%, transparent);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--theme-nav-text) 6%, transparent);
+    color: var(--theme-nav-muted);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.searchButton span {
+    flex: 1;
+}
+
+.searchButton:hover {
+    background: var(--theme-nav-active);
+    color: var(--theme-nav-text);
+}
+
+.shortcut {
+    padding: 1px 6px;
+    border: 1px solid color-mix(in srgb, var(--theme-nav-text) 25%, transparent);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--theme-nav-muted);
+    font-size: 11px;
+}
+
 .nav {
     display: flex;
     flex-direction: column;
@@ -286,6 +321,7 @@
     border-radius: var(--radius-sm);
     background: transparent;
     color: inherit;
+    cursor: pointer;
 }
 
 .newDot {

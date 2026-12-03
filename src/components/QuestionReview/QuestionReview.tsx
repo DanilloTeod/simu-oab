@@ -35,19 +35,21 @@ interface Props {
     savedCorrect?: boolean;
     /** Linha de contexto abaixo do título (edição, matéria). */
     meta?: ReactNode;
+    /** Esconde a etiqueta "Acertou/Errou/Em branco" (busca de questões, sem resposta do aluno). */
+    hideStatus?: boolean;
 }
 
 const ANNULLED_TEXT = 'Esta questão foi anulada pela banca e conta como acerto para todos os candidatos.';
 
 /** Uma questão corrigida: enunciado, alternativas marcadas e o gabarito comentado. */
-export function QuestionReview({ heading, question, answer, savedCorrect, meta }: Props) {
+export function QuestionReview({ heading, question, answer, savedCorrect, meta, hideStatus = false }: Props) {
     const outcome = reviewOutcome(question, answer, savedCorrect);
     const correct = getCorrectOption(question);
     return (
-        <article className={`${styles.review} ${styles[outcome]}`}>
+        <article className={`${styles.review} ${styles[hideStatus && outcome === 'blank' ? 'unknown' : outcome]}`}>
             <header className={styles.header}>
                 <h2 className={styles.heading}>{heading}</h2>
-                <span className={`${styles.status} ${styles[`status_${outcome}`]}`}>{OUTCOME_LABEL[outcome]}</span>
+                {!hideStatus && <span className={`${styles.status} ${styles[`status_${outcome}`]}`}>{OUTCOME_LABEL[outcome]}</span>}
             </header>
             {(meta || question) && (
                 <p className={styles.meta}>{meta ?? getSubjectLabel(question?.materia)}</p>
