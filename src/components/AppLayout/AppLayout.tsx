@@ -5,6 +5,7 @@ import { Logo } from '@/components/Logo/Logo';
 import { ThemePicker } from '@/components/ThemePicker/ThemePicker';
 import { useAuth } from '@/features/auth/AuthContext';
 import { initials } from '@/features/auth/session';
+import { useHasUnseenNews } from '@/features/novidades/seen';
 import styles from './AppLayout.module.css';
 import { NAV_ITEMS, type NavItem } from './navigation';
 import { OnlineCounter } from './OnlineCounter';
@@ -30,6 +31,7 @@ export function AppLayout() {
     const { user, logout } = useAuth();
     const isActive = useIsActive();
     const items = NAV_ITEMS.filter(item => visible(item, user));
+    const hasNews = useHasUnseenNews();
 
     return (
         <div className={styles.shell}>
@@ -47,6 +49,9 @@ export function AppLayout() {
                         >
                             <Icon name={item.icon} />
                             {item.label}
+                            {item.to === '/novidades' && hasNews && (
+                                <span className={styles.newBadge}>Novo</span>
+                            )}
                         </NavLink>
                     ))}
                 </nav>
@@ -109,6 +114,15 @@ export function AppLayout() {
                 </Link>
                 <div className={styles.mobileActions}>
                     {!user && <Link to="/entrar" className={styles.mobileLogin}>Entrar</Link>}
+                    <Link
+                        to="/novidades"
+                        className={styles.iconButton}
+                        aria-label={hasNews ? 'Novidades (há novidades)' : 'Novidades'}
+                        title="Novidades"
+                    >
+                        <Icon name="sparkle" />
+                        {hasNews && <span className={styles.newDot} aria-hidden="true" />}
+                    </Link>
                     {user?.isAdmin && (
                         <Link to="/admin" className={styles.iconButton} aria-label="Admin">
                             <Icon name="admin" />
@@ -137,7 +151,7 @@ export function AppLayout() {
             </main>
 
             <nav className={styles.bottomNav} aria-label="Navegação principal">
-                {[...items.filter(item => item.requires !== 'admin'), ...(user ? [{ to: '/conta/perfil', label: 'Conta', icon: 'account' as const }] : [])]
+                {[...items.filter(item => item.requires !== 'admin' && !item.hideOnMobileBar), ...(user ? [{ to: '/conta/perfil', label: 'Conta', icon: 'account' as const }] : [])]
                     .slice(0, 5)
                     .map(item => (
                         <Link
