@@ -1,13 +1,14 @@
 import { usePresenceState } from '@/features/auth/PresenceContext';
 import styles from './AppLayout.module.css';
 
+/** Só aparece quando há número: um "-" enquanto carrega (ou com o servidor fora) parecia erro. */
 export function OnlineCounter() {
     const presence = usePresenceState();
-    const label = presence.status === 'ok' ? `Estudantes online: ${presence.total}` : 'Estudantes online: -';
+    if (presence.status !== 'ok') return null;
     return (
         <p className={styles.online} role="status" aria-live="polite" data-status={presence.status}>
             <span className={styles.onlineDot} aria-hidden="true" />
-            {label}
+            Estudantes online: {presence.total}
         </p>
     );
 }

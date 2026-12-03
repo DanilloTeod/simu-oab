@@ -2,6 +2,8 @@
 
 declare module 'virtual:edicoes' {
     export const EDICOES: string[];
+    export const MATERIAS: import('./features/exam/catalog').SubjectCount[];
+    export const QUESTAO_EXEMPLO: import('./features/exam/catalog').SampleQuestion | null;
 }
 
 declare module '*.mp3' {

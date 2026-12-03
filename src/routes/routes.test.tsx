@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within as inside } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { LocationDisplay, renderWithProviders } from '@/test/renderApp';
 import { AppRoutes } from './index';
@@ -56,7 +56,6 @@ it('trocar de tela volta para o topo da página', async () => {
 });
 
 it('no celular, o cabeçalho tem sair da conta e o link do admin', async () => {
-    const { within: inside } = await import('@testing-library/react');
     localStorage.setItem('token_oab', 't');
     localStorage.setItem('user_name', 'Admin');
     localStorage.setItem('is_admin', 'true');
@@ -69,7 +68,6 @@ it('no celular, o cabeçalho tem sair da conta e o link do admin', async () => {
 });
 
 it('no menu lateral, a conta mostra o nome completo e um botão Sair com texto', async () => {
-    const { within: inside } = await import('@testing-library/react');
     localStorage.setItem('token_oab', 't');
     localStorage.setItem('user_name', 'Felipe Augusto de Souza');
     localStorage.setItem('account_last_activity_at', String(Date.now()));
@@ -81,10 +79,13 @@ it('no menu lateral, a conta mostra o nome completo e um botão Sair com texto',
     expect(inside(account).getByRole('button', { name: 'Trocar tema' })).toBeInTheDocument();
 });
 
-it('sem login, o menu lateral mostra Entrar e o tema lado a lado, fora do cartão da conta', () => {
+it('sem login, o menu lateral mostra o que a conta grátis libera, com os links de cadastro e entrada', () => {
     renderWithProviders(<AppRoutes />, { route: '/qualquer' });
     expect(screen.queryByRole('group', { name: 'Sua conta' })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Entrar ou criar conta' }).length).toBeGreaterThan(0);
+    const panel = screen.getByRole('region', { name: 'Com uma conta grátis' });
+    expect(panel).toHaveTextContent('Revisão das questões que errou');
+    expect(inside(panel).getByRole('link', { name: 'Criar conta grátis' })).toHaveAttribute('href', '/cadastro');
+    expect(inside(panel).getByRole('link', { name: 'Já tenho conta' })).toHaveAttribute('href', '/entrar');
 });
 
 it('o título da aba acompanha a tela aberta', () => {
