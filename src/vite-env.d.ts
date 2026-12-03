@@ -6,6 +6,10 @@ declare module 'virtual:edicoes' {
     export const QUESTAO_EXEMPLO: import('./features/exam/catalog').SampleQuestion | null;
 }
 
+declare module 'virtual:indice-busca' {
+    export const INDICE: import('./features/search/questionSearch').IndexEntry[];
+}
+
 declare module '*.mp3' {
     const src: string;
     export default src;

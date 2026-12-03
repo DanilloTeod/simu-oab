@@ -1,10 +1,13 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { DonationButton } from '@/components/Donation/DonationButton';
 import { Icon } from '@/components/Icon/Icon';
 import { Logo } from '@/components/Logo/Logo';
+import { QuestionSearchDialog } from '@/components/QuestionSearch/QuestionSearchDialog';
 import { ThemePicker } from '@/components/ThemePicker/ThemePicker';
 import { useAuth } from '@/features/auth/AuthContext';
 import { initials } from '@/features/auth/session';
+import { preloadSearchIndex } from '@/features/search/searchIndex';
 import styles from './AppLayout.module.css';
 import { NAV_ITEMS, type NavItem } from './navigation';
 import { OnlineCounter } from './OnlineCounter';
@@ -26,10 +29,29 @@ function useIsActive() {
     };
 }
 
+const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
+/** Ctrl+K (⌘K no Mac) abre a busca de questões em qualquer tela com o menu. */
+function useSearchShortcut(open: () => void) {
+    useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent) => {
+            if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                open();
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [open]);
+}
+
 export function AppLayout() {
     const { user, logout } = useAuth();
     const isActive = useIsActive();
     const items = NAV_ITEMS.filter(item => visible(item, user));
+    const [searchOpen, setSearchOpen] = useState(false);
+    const openSearch = useCallback(() => setSearchOpen(true), []);
+    useSearchShortcut(openSearch);
 
     return (
         <div className={styles.shell}>
@@ -37,6 +59,18 @@ export function AppLayout() {
                 <Link to="/" className={styles.brand}>
                     <Logo />
                 </Link>
+                <button
+                    type="button"
+                    className={styles.searchButton}
+                    aria-haspopup="dialog"
+                    onClick={openSearch}
+                    onMouseEnter={preloadSearchIndex}
+                    onFocus={preloadSearchIndex}
+                >
+                    <Icon name="search" size={18} />
+                    <span>Buscar questões</span>
+                    <kbd className={styles.shortcut} aria-label={isMac() ? 'Command K' : 'Control K'}>{isMac() ? '⌘K' : 'Ctrl K'}</kbd>
+                </button>
                 <nav className={styles.nav}>
                     {items.map(item => (
                         <NavLink
@@ -108,6 +142,16 @@ export function AppLayout() {
                     <Logo />
                 </Link>
                 <div className={styles.mobileActions}>
+                    <button
+                        type="button"
+                        className={styles.iconButton}
+                        aria-label="Buscar questões"
+                        aria-haspopup="dialog"
+                        onClick={openSearch}
+                        onTouchStart={preloadSearchIndex}
+                    >
+                        <Icon name="search" />
+                    </button>
                     {!user && <Link to="/entrar" className={styles.mobileLogin}>Entrar</Link>}
                     {user?.isAdmin && (
                         <Link to="/admin" className={styles.iconButton} aria-label="Admin">
@@ -151,6 +195,8 @@ export function AppLayout() {
                         </Link>
                     ))}
             </nav>
+
+            {searchOpen && <QuestionSearchDialog onClose={() => setSearchOpen(false)} />}
         </div>
     );
 }

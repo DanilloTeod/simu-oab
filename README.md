@@ -29,6 +29,7 @@ As imagens estão em [`docs/capturas/carrossel/`](docs/capturas/carrossel/) (108
 - Simulado rápido de 10 questões sorteadas (sem conta), simulado completo com as 80 questões de uma edição ou prática por matéria.
 - Cartão de resultado para compartilhar (imagem para Stories e texto para WhatsApp).
 - Seleção de todas as matérias disponíveis na edição escolhida.
+- Busca de questões no menu lateral (Ctrl+K / ⌘K, ou a lupa no celular): pelo número ("37"), edição e número ("41 37"), matéria ou trecho do enunciado, sem acento. A questão abre com o gabarito comentado. O índice é gerado no build e só é baixado quando a busca abre.
 - Revisão de erros: refaça as questões que você errou, agrupadas por matéria.
 - Navegação livre pela prova, com mapa das questões (respondidas, conferidas, marcadas e em branco).
 - Resposta pode ser trocada até o aluno pedir para ver o gabarito; depois, a questão fica travada e mostra o comentário.
