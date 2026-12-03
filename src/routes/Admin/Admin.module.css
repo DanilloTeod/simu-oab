@@ -56,17 +56,209 @@
   color: var(--theme-muted);
 }
 
-/* Abas: barra com sublinhado, rolável no celular. */
+/* Navegação em dois níveis (ver AdminTabs): seções em cartões e, abaixo,
+   as abas da seção. A barra de abas mostra setas e esmaecido quando não cabe. */
+.adminNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(var(--sections, 3), minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: 4px;
+  border: 1px solid var(--theme-border);
+  border-radius: 16px;
+  background: var(--theme-soft);
+}
+
+.section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--theme-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.section:hover {
+  color: var(--theme-text);
+}
+
+.sectionActive {
+  border-color: var(--theme-border);
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.sectionIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--theme-muted) 12%, transparent);
+}
+
+.sectionActive .sectionIcon {
+  background: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+}
+
+.sectionText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sectionTitle {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sectionDescription {
+  overflow: hidden;
+  color: var(--theme-muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sectionAlert {
+  min-width: 20px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--theme-danger);
+  color: var(--theme-danger-contrast);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.tabsWrap {
+  position: relative;
+  border-bottom: 1px solid var(--theme-border);
+}
+
 .tabs {
   display: flex;
+  align-items: center;
   gap: var(--space-1);
-  border-bottom: 1px solid var(--theme-border);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 48px;
   scrollbar-width: none;
+}
+
+.tabsWrap[data-left] .tabs {
+  mask-image: linear-gradient(to right, transparent 0, #000 64px);
+}
+
+.tabsWrap[data-right] .tabs {
+  mask-image: linear-gradient(to left, transparent 0, #000 64px);
+}
+
+.tabsWrap[data-left][data-right] .tabs {
+  mask-image: linear-gradient(to right, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
 }
 
 .tabs::-webkit-scrollbar {
   display: none;
+}
+
+.tabDivider {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 var(--space-1);
+  background: var(--theme-border);
+}
+
+.tabArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--theme-border);
+  border-radius: 50%;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.tabArrow:hover {
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
+}
+
+.tabArrowLeft {
+  left: 0;
+}
+
+.tabArrowRight {
+  right: 0;
+}
+
+@media (max-width: 760px) {
+  .sectionDescription {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 64px;
+    padding: var(--space-2) 4px;
+    text-align: center;
+  }
+
+  .sectionIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .sectionText {
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .sectionTitle {
+    font-size: 13px;
+  }
+
+  .sectionAlert {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    margin: 0;
+  }
 }
 
 .tab {

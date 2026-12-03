@@ -180,8 +180,13 @@ it('cargo limitado só vê as abas liberadas', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
-    const tabs = await screen.findAllByRole('tab');
-    expect(tabs.map(tab => tab.textContent)).toEqual(['Alunos2', 'Apoio (Pix)']);
+    // Cada aba liberada fica na sua seção; com uma aba só, a seção não mostra a barra.
+    const nav = await screen.findByRole('navigation', { name: 'Áreas do painel' });
+    expect(within(nav).getAllByRole('button').map(button => button.textContent)).toEqual([
+        'ContasAlunos, históricos e cargos',
+        'Emails e apoioEmails, apoiadores e Pix',
+    ]);
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
     expect(getRoles).not.toHaveBeenCalled();
     await user.click(screen.getByRole('button', { name: /Ana/ }));
     expect(screen.queryByRole('combobox', { name: 'Cargo de Ana' })).not.toBeInTheDocument();
@@ -300,4 +305,22 @@ it('busca e filtra a lista de alunos', async () => {
     await user.click(screen.getByRole('radio', { name: 'Com acesso ao painel' }));
     expect(screen.queryByRole('button', { name: /Ana/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Bruno/ })).toBeInTheDocument();
+});
+
+it('troca de seção e volta para a última aba aberta nela', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    await user.click(await screen.findByRole('tab', { name: /Alunos/ }));
+    await user.click(screen.getByRole('button', { name: /Emails e apoio/ }));
+    expect(screen.getByRole('tab', { name: 'Emails' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.queryByRole('tab', { name: /Alunos/ })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^Contas/ }));
+    expect(screen.getByRole('tab', { name: /Alunos/ })).toHaveAttribute('aria-selected', 'true');
+
+    screen.getByRole('tab', { name: /Alunos/ }).focus();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: 'Nova conta' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Nova conta' })).toHaveFocus();
 });

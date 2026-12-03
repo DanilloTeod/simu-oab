@@ -5,11 +5,12 @@ import { getSupporters } from '@/api/donation';
 import { ApiError } from '@/api/client';
 import type { AdminArea, AdminDashboard } from '@/api/types';
 import { Button } from '@/components/Button/Button';
-import { Icon, type IconName } from '@/components/Icon/Icon';
+import { Icon } from '@/components/Icon/Icon';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { useAuth } from '@/features/auth/AuthContext';
 import { SettingsGroup } from '@/routes/Account/SettingsGroup';
 import styles from './Admin.module.css';
+import { AdminTabs, type AdminSection, type AdminTabItem } from './AdminTabs';
 import { AdminAccessContext, can, FULL_ACCESS, type AdminAccessValue } from './access';
 import { DonationSettings } from './DonationSettings';
 import { EmailsTab } from './EmailsTab';
@@ -31,16 +32,22 @@ type State =
 type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas' | 'apoio' | 'apoiadores' | 'emails' | 'novidades' | 'cargos';
 
 /** `area`: o que o cargo precisa ter; `owner`: só para owners. */
-const TABS: { id: TabId; title: string; icon: IconName; area?: AdminArea; owner?: true }[] = [
-    { id: 'visao-geral', title: 'Visão geral', icon: 'stats', area: 'visao_geral' },
-    { id: 'alunos', title: 'Alunos', icon: 'users', area: 'alunos' },
-    { id: 'nova-conta', title: 'Nova conta', icon: 'user-plus', area: 'nova_conta' },
-    { id: 'excluidas', title: 'Contas excluídas', icon: 'trash', area: 'excluidas' },
-    { id: 'apoio', title: 'Apoio (Pix)', icon: 'heart', area: 'apoio' },
-    { id: 'apoiadores', title: 'Apoiadores', icon: 'mail', area: 'apoiadores' },
-    { id: 'emails', title: 'Emails', icon: 'send', area: 'emails' },
-    { id: 'novidades', title: 'Novidades', icon: 'sparkle', area: 'novidades' },
-    { id: 'cargos', title: 'Cargos', icon: 'lock', owner: true },
+const SECTIONS: AdminSection[] = [
+    { id: 'contas', title: 'Contas', description: 'Alunos, históricos e cargos', icon: 'users' },
+    { id: 'emails', title: 'Emails e apoio', description: 'Emails, apoiadores e Pix', icon: 'mail' },
+    { id: 'novidades', title: 'Novidades', description: 'Mensagens no site', icon: 'sparkle' },
+];
+
+const TABS: (AdminTabItem<TabId> & { area?: AdminArea; owner?: true })[] = [
+    { id: 'visao-geral', title: 'Visão geral', icon: 'stats', section: 'contas', area: 'visao_geral' },
+    { id: 'alunos', title: 'Alunos', icon: 'users', section: 'contas', area: 'alunos' },
+    { id: 'nova-conta', title: 'Nova conta', icon: 'user-plus', section: 'contas', area: 'nova_conta' },
+    { id: 'excluidas', title: 'Contas excluídas', icon: 'trash', section: 'contas', area: 'excluidas' },
+    { id: 'cargos', title: 'Cargos', icon: 'lock', section: 'contas', owner: true },
+    { id: 'emails', title: 'Emails', icon: 'send', section: 'emails', area: 'emails' },
+    { id: 'apoiadores', title: 'Apoiadores', icon: 'mail', section: 'emails', area: 'apoiadores' },
+    { id: 'apoio', title: 'Apoio (Pix)', icon: 'heart', section: 'emails', area: 'apoio' },
+    { id: 'novidades', title: 'Novidades', icon: 'sparkle', section: 'novidades', area: 'novidades' },
 ];
 
 const TIME = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -180,26 +187,16 @@ export default function Admin() {
                 </Button>
             </header>
 
-            <div className={styles.tabs} role="tablist" aria-label="Seções do painel">
-                {tabs.map(item => (
-                    <button
-                        key={item.id}
-                        type="button"
-                        role="tab"
-                        id={`admin-tab-${item.id}`}
-                        aria-selected={tab === item.id}
-                        aria-controls="admin-panel"
-                        className={`${styles.tab} ${tab === item.id ? styles.tabActive : ''}`}
-                        onClick={() => selectTab(item.id)}
-                    >
-                        <Icon name={item.icon} size={17} />
-                        {item.title}
-                        {counts[item.id] !== undefined && <span className={styles.tabCount}>{counts[item.id]}</span>}
-                    </button>
-                ))}
-            </div>
+            <AdminTabs
+                sections={SECTIONS}
+                tabs={tabs}
+                active={tab}
+                counts={counts}
+                alerts={pendingSupporters ? { apoiadores: pendingSupporters } : {}}
+                onSelect={selectTab}
+            />
 
-            <div id="admin-panel" role="tabpanel" aria-labelledby={`admin-tab-${tab}`} className={styles.panel}>
+            <div id="admin-panel" role="tabpanel" aria-label={TABS.find(item => item.id === tab)?.title ?? 'Painel'} className={styles.panel}>
                 {state.status === 'ready' && !tab && (
                     <p className={styles.muted}>Seu cargo ainda não libera nenhuma área do painel. Fale com um owner.</p>
                 )}
