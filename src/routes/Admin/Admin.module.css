@@ -1545,3 +1545,67 @@
 .roleArea .muted {
   font-size: 13px;
 }
+
+/* Aba Novidades */
+.newsForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.newsRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.newsText {
+  min-height: 0;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.newsList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.newsItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--theme-border);
+}
+
+.newsItem:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.newsInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.newsTitle {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .newsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .newsItem {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -13,6 +13,7 @@ import styles from './Admin.module.css';
 import { AdminAccessContext, can, FULL_ACCESS, type AdminAccessValue } from './access';
 import { DonationSettings } from './DonationSettings';
 import { EmailsTab } from './EmailsTab';
+import { NewsTab } from './NewsTab';
 import { OnlineUsers } from './OnlineUsers';
 import { RolesTab } from './RolesTab';
 import { Supporters } from './Supporters';
@@ -27,7 +28,7 @@ type State =
     | { status: 'ready'; data: AdminDashboard; updatedAt: Date }
     | { status: 'error'; message: string };
 
-type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas' | 'apoio' | 'apoiadores' | 'emails' | 'cargos';
+type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas' | 'apoio' | 'apoiadores' | 'emails' | 'novidades' | 'cargos';
 
 /** `area`: o que o cargo precisa ter; `owner`: só para owners. */
 const TABS: { id: TabId; title: string; icon: IconName; area?: AdminArea; owner?: true }[] = [
@@ -38,6 +39,7 @@ const TABS: { id: TabId; title: string; icon: IconName; area?: AdminArea; owner?
     { id: 'apoio', title: 'Apoio (Pix)', icon: 'heart', area: 'apoio' },
     { id: 'apoiadores', title: 'Apoiadores', icon: 'mail', area: 'apoiadores' },
     { id: 'emails', title: 'Emails', icon: 'send', area: 'emails' },
+    { id: 'novidades', title: 'Novidades', icon: 'sparkle', area: 'novidades' },
     { id: 'cargos', title: 'Cargos', icon: 'lock', owner: true },
 ];
 
@@ -231,6 +233,7 @@ export default function Admin() {
                 {tab === 'apoio' && <DonationSettings />}
                 {tab === 'apoiadores' && <Supporters onPendingChange={setPendingSupporters} />}
                 {tab === 'emails' && <EmailsTab students={state.status === 'ready' ? state.data.students ?? [] : null} />}
+                {tab === 'novidades' && <NewsTab />}
                 {tab === 'cargos' && <RolesTab data={roles} onChanged={reload} />}
                 {state.status === 'ready' && tab === 'excluidas' && <DeletedAccounts accounts={state.data.deleted_students ?? []} />}
             </div>

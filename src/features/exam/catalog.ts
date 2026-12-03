@@ -81,3 +81,9 @@ export function pickSampleQuestion(edition: string, questions: CatalogQuestion[]
         comentario: chosen.comentario!,
     };
 }
+
+/** Índice da busca de questões: [edição, número, matéria, enunciado] de cada questão. */
+export function buildSearchIndex(editions: { edition: string; questions: CatalogQuestion[] }[]): [string, number, string, string][] {
+    return editions.flatMap(({ edition, questions }) =>
+        questions.map(question => [edition, question.id, normalizeSubject(question.materia), question.enunciado] as [string, number, string, string]));
+}

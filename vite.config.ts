@@ -4,13 +4,16 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
-import { countSubjects, pickSampleQuestion } from './src/features/exam/catalog';
+import { buildSearchIndex, countSubjects, pickSampleQuestion } from './src/features/exam/catalog';
 import { EDITION_FILE_PATTERN, listEditions } from './src/features/exam/editions';
 import { buildStaticFiles, renderHomeSnapshot, type EditionData } from './src/seo/staticPages';
 
 const DATA_DIR = fileURLToPath(new URL('./public/data', import.meta.url));
 const VIRTUAL_ID = 'virtual:edicoes';
 const RESOLVED_ID = '\0' + VIRTUAL_ID;
+// Índice da busca de questões: vira um arquivo separado, baixado só quando a busca abre.
+const SEARCH_ID = 'virtual:indice-busca';
+const RESOLVED_SEARCH_ID = '\0' + SEARCH_ID;
 
 // Gera a lista de edições a partir dos arquivos em public/data, com as matérias
 // (quantas questões cada uma tem) e a questão de exemplo da tela inicial.
@@ -20,8 +23,10 @@ function edicoesPlugin(): Plugin {
         name: 'simu-oab-edicoes',
         resolveId(id) {
             if (id === VIRTUAL_ID) return RESOLVED_ID;
+            if (id === SEARCH_ID) return RESOLVED_SEARCH_ID;
         },
         load(id) {
+            if (id === RESOLVED_SEARCH_ID) return `export const INDICE = ${JSON.stringify(buildSearchIndex(readEditionData()))};`;
             if (id !== RESOLVED_ID) return;
             const edicoes = listEditions(readdirSync(DATA_DIR));
             if (edicoes.length === 0) {
@@ -39,8 +44,10 @@ function edicoesPlugin(): Plugin {
             const recarregar = (file: string) => {
                 const name = file.split(/[\\/]/).pop() ?? '';
                 if (!file.startsWith(DATA_DIR) || !EDITION_FILE_PATTERN.test(name)) return;
-                const mod = server.moduleGraph.getModuleById(RESOLVED_ID);
-                if (mod) server.moduleGraph.invalidateModule(mod);
+                for (const resolved of [RESOLVED_ID, RESOLVED_SEARCH_ID]) {
+                    const mod = server.moduleGraph.getModuleById(resolved);
+                    if (mod) server.moduleGraph.invalidateModule(mod);
+                }
                 server.ws.send({ type: 'full-reload' });
             };
             server.watcher.on('add', recarregar);
