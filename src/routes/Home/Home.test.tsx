@@ -156,6 +156,9 @@ it('visitante pode responder a questão de exemplo e ver o gabarito comentado', 
     const user = userEvent.setup();
     renderWithProviders(<Home />);
     const sample = QUESTAO_EXEMPLO!;
+    // Começa fechada: só o convite com o botão.
+    expect(screen.queryByRole('group', { name: 'Alternativas' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Ver uma questão de exemplo' }));
     const region = within(screen.getByRole('region', { name: 'Experimente uma questão' }));
 
     const options = within(region.getByRole('group', { name: 'Alternativas' })).getAllByRole('button');

@@ -77,9 +77,9 @@ export default function Home() {
             <ResumeBanner />
             <InstallHint />
             <QuickStart />
-            {!user && <SampleQuestion />}
             <h2 className={styles.sectionTitle}>Ou monte o seu simulado</h2>
             <StartCards highlight={highlight} />
+            {!user && <SampleQuestion />}
 
             {user ? (
                 <DashboardPanels />

@@ -265,7 +265,37 @@
     font-weight: 600;
 }
 
-/* Questão de exemplo para o visitante. */
+/* Questão de exemplo para o visitante: fechada, é só um convite. */
+.sampleInvite {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.sampleInvite > div {
+    flex: 1 1 320px;
+}
+
+.sampleInvite .panelTitle {
+    margin-bottom: 6px;
+}
+
+.sampleInvite p {
+    margin: 0;
+}
+
+.sampleInvite .cardButton {
+    margin-top: 0;
+}
+
+@media (max-width: 720px) {
+    .sampleInvite .cardButton {
+        width: 100%;
+    }
+}
+
 .sample {
     display: flex;
     flex-direction: column;
