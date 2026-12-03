@@ -1,0 +1,96 @@
+.comment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  line-height: 1.65;
+}
+
+.paragraph {
+  margin: 0;
+}
+
+/* Citação de lei, súmula ou julgado, separada do texto. */
+.quote {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-left: 3px solid color-mix(in srgb, var(--theme-muted) 45%, transparent);
+  color: var(--theme-muted);
+  font-size: 0.95em;
+}
+
+/* Aviso de divergência com a FGV ou de questão anulada. */
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--theme-warning-text) 55%, transparent);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--theme-warning-text) 10%, var(--theme-surface));
+}
+
+.alertTitle {
+  margin: 0 0 var(--space-1);
+  color: var(--theme-warning-text);
+  font-weight: 700;
+}
+
+.alertText {
+  margin: 0;
+}
+
+.source {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 13px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border-left: 3px solid color-mix(in srgb, var(--theme-muted) 35%, transparent);
+  background: color-mix(in srgb, var(--theme-surface) 70%, transparent);
+}
+
+.itemHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.letters {
+  font-weight: 600;
+}
+
+.verdict {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--theme-muted);
+}
+
+.correct {
+  border-left-color: var(--theme-success-text);
+}
+
+.correct .verdict {
+  color: var(--theme-success-text);
+}
+
+.diverges {
+  border-left-color: var(--theme-warning-text);
+}
+
+.diverges .verdict {
+  color: var(--theme-warning-text);
+}

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { getCorrectOption, getSubjectLabel, isAnswerCorrect, isQuestionAnnulled } from '@/features/exam/exam';
-import { Comment } from '@/routes/Exam/RevealPanel';
+import { Comment } from '@/components/Comment/Comment';
 import { OPTIONS, type Option, type Question } from '@/types/question';
 import styles from './QuestionReview.module.css';
 import { Statement } from '@/components/Statement/Statement';
@@ -79,7 +79,7 @@ export function QuestionReview({ heading, question, answer, savedCorrect, meta, 
                     {outcome === 'annulled' && <p className={styles.note} role="note">{ANNULLED_TEXT}</p>}
                     <section className={styles.comment} aria-label="Gabarito comentado">
                         <h3 className={styles.commentTitle}>Gabarito comentado</h3>
-                        <Comment text={question.comentario} />
+                        <Comment question={question} />
                     </section>
                 </>
             )}

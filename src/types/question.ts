@@ -10,6 +10,8 @@ export interface Question {
     correta: string | null;
     anulada?: boolean;
     comentario?: string;
+    /** Aviso destacado acima do comentário: divergência do curso com a FGV ou questão anulada. */
+    aviso?: string;
     /** Edição de origem; preenchida nas questões da revisão de erros. */
     edicao?: string;
 }

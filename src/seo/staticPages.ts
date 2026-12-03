@@ -6,6 +6,7 @@
 //   - o índice /materias e o sitemap.xml.
 // Sem imports com "@/": o vite.config.ts carrega este arquivo antes do alias existir.
 import { getSubjectLabel, normalizeSubject } from '../features/exam/subjects';
+import { lettersLabel, parseComment, type CommentText } from '../features/exam/comment';
 
 import { SITE_NAME, SITE_URL } from '../config/site';
 
@@ -21,6 +22,7 @@ export interface SeoQuestion {
     correta: string | null;
     anulada?: boolean;
     comentario?: string;
+    aviso?: string;
 }
 
 export interface EditionData {
@@ -250,6 +252,29 @@ ${items}
     });
 }
 
+function renderCommentText(block: CommentText): string {
+    return block.type === 'quote' ? `<blockquote>${escapeHtml(block.text)}</blockquote>` : `<p>${escapeHtml(block.text)}</p>`;
+}
+
+/** Gabarito comentado em HTML: aviso, parágrafos, citações e alternativas em lista. */
+export function renderComment(question: SeoQuestion): string {
+    const aviso = question.aviso ? `<p class="answer"><strong>Atenção:</strong> ${escapeHtml(question.aviso)}</p>` : '';
+    let html = '';
+    let list = '';
+    for (const block of parseComment(question.comentario)) {
+        if (block.type === 'item') {
+            const label = `${block.letters.length > 1 ? 'Alternativas' : 'Alternativa'} ${lettersLabel(block.letters)}: ${block.verdict}${block.letters.length > 1 ? 's' : ''}`;
+            const text = block.text ? ` ${escapeHtml(block.text)}` : '';
+            list += `<li><strong>${label}.</strong>${text}${block.children.map(renderCommentText).join('')}</li>`;
+            continue;
+        }
+        if (list) { html += `<ul>${list}</ul>`; list = ''; }
+        html += renderCommentText(block);
+    }
+    if (list) html += `<ul>${list}</ul>`;
+    return aviso + html;
+}
+
 function renderQuestion(question: SeoQuestion, edition: string): string {
     const options = OPTION_KEYS
         .filter(key => question.alternativas[key])
@@ -258,7 +283,7 @@ function renderQuestion(question: SeoQuestion, edition: string): string {
     const answer = isAnnulled(question)
         ? '<p class="answer">Questão anulada pela banca.</p>'
         : `<p class="answer">Gabarito: letra ${escapeHtml(String(question.correta).toUpperCase())}</p>`;
-    const comment = question.comentario ? `<p>${escapeHtml(question.comentario)}</p>` : '';
+    const comment = renderComment(question);
     return `<article>
 <h3>Questão ${question.id} · ${edition}º Exame de Ordem</h3>
 <p>${escapeHtml(question.enunciado)}</p>
