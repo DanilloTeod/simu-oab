@@ -1,3 +1,5 @@
+import type { Gabarito } from '../features/exam/comment';
+
 export type Option = 'a' | 'b' | 'c' | 'd';
 
 export const OPTIONS: readonly Option[] = ['a', 'b', 'c', 'd'];
@@ -9,9 +11,8 @@ export interface Question {
     alternativas: Record<Option, string>;
     correta: string | null;
     anulada?: boolean;
-    comentario?: string;
-    /** Aviso destacado acima do comentário: divergência do curso com a FGV ou questão anulada. */
-    aviso?: string;
+    /** Gabarito comentado (resumo, explicação, lei, alternativas e divergência com o curso). */
+    gabarito?: Gabarito;
     /** Edição de origem; preenchida nas questões da revisão de erros. */
     edicao?: string;
 }

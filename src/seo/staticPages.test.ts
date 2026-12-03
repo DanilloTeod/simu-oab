@@ -1,4 +1,4 @@
-import { buildCatalog, buildStaticFiles, escapeHtml, renderHomeSnapshot, slugify, type EditionData } from './staticPages';
+import { buildCatalog, buildStaticFiles, escapeHtml, renderComment, renderHomeSnapshot, slugify, type EditionData } from './staticPages';
 
 const q = (id: number, materia: string, extra: Partial<EditionData['questions'][number]> = {}) => ({
     id,
@@ -6,7 +6,7 @@ const q = (id: number, materia: string, extra: Partial<EditionData['questions'][
     enunciado: `Enunciado ${id} <b>`,
     alternativas: { a: 'A', b: 'B', c: 'C', d: 'D' },
     correta: 'b',
-    comentario: `Comentário ${id}`,
+    gabarito: { resumo: `Comentário ${id}`, explicacao: 'Explicação.', alternativas: { a: 'A.', b: 'Correta: B.', c: 'C.', d: 'D.' } },
     ...extra,
 });
 
@@ -68,5 +68,24 @@ describe('páginas estáticas para o Google', () => {
         const etica = files['materias/etica-profissional/index.html'];
         expect(etica).toContain('do 46º ao 47º Exame');
         expect(etica.match(/<article>/g)).toHaveLength(3);
+    });
+
+    it('gera o gabarito comentado com divergência, fonte e ✓/✗ nas alternativas', () => {
+        const html = renderComment(q(9, 'civil', {
+            correta: 'b',
+            gabarito: {
+                resumo: 'Resumo <x>',
+                explicacao: 'Explicação.',
+                lei: { fonte: 'CC, art. 1º', texto: 'Texto da lei' },
+                alternativas: { a: 'Errada.', b: 'Correta: certa.', c: 'C.', d: 'D.' },
+                divergencia: { curso: 'a', motivo: 'O curso errou.' },
+            },
+        }));
+        expect(html).toContain('Gabarito oficial FGV: letra B. Curso preparatório: letra A.');
+        expect(html).toContain('<strong>Por quê:</strong> O curso errou.');
+        expect(html).toContain('Resumo &lt;x&gt;');
+        expect(html).toContain('<strong>CC, art. 1º:</strong> “Texto da lei”');
+        expect(html).toContain('<li>✓ <strong>B</strong> Certa.</li>');
+        expect(html).toContain('<li>✗ <strong>A</strong> Errada. (o curso marcou esta)</li>');
     });
 });

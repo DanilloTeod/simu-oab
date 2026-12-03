@@ -4,7 +4,7 @@ import { Route, Routes } from 'react-router-dom';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { loadEditionQuestions } from '@/api/questions';
 import { AppLayout } from '@/components/AppLayout/AppLayout';
-import { makeQuestion } from '@/features/exam/testQuestions';
+import { makeGabarito, makeQuestion } from '@/features/exam/testQuestions';
 import { renderWithProviders } from '@/test/renderApp';
 
 vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
@@ -21,7 +21,7 @@ vi.mock('virtual:indice-busca', () => ({
 beforeEach(() => {
     vi.mocked(loadEditionQuestions).mockResolvedValue([
         makeQuestion(36, 'a', { materia: 'civil', enunciado: 'Questão anterior.' }),
-        makeQuestion(37, 'c', { materia: 'civil', enunciado: 'Joana quer a usucapião extraordinária do imóvel.', comentario: 'Art. 1.238 do Código Civil.' }),
+        makeQuestion(37, 'c', { materia: 'civil', enunciado: 'Joana quer a usucapião extraordinária do imóvel.', gabarito: makeGabarito('Art. 1.238 do Código Civil.') }),
         makeQuestion(38, 'b', { materia: 'penal', enunciado: 'Carlos foi denunciado por furto.' }),
     ]);
 });

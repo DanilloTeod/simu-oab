@@ -6,7 +6,7 @@
 //   - o índice /materias e o sitemap.xml.
 // Sem imports com "@/": o vite.config.ts carrega este arquivo antes do alias existir.
 import { getSubjectLabel, normalizeSubject } from '../features/exam/subjects';
-import { lettersLabel, parseComment, type CommentText } from '../features/exam/comment';
+import { alternativeText, LETTERS, type Gabarito } from '../features/exam/comment';
 
 import { SITE_NAME, SITE_URL } from '../config/site';
 
@@ -21,8 +21,7 @@ export interface SeoQuestion {
     alternativas: Partial<Record<(typeof OPTION_KEYS)[number], string>>;
     correta: string | null;
     anulada?: boolean;
-    comentario?: string;
-    aviso?: string;
+    gabarito?: Gabarito;
 }
 
 export interface EditionData {
@@ -252,27 +251,32 @@ ${items}
     });
 }
 
-function renderCommentText(block: CommentText): string {
-    return block.type === 'quote' ? `<blockquote>${escapeHtml(block.text)}</blockquote>` : `<p>${escapeHtml(block.text)}</p>`;
-}
-
-/** Gabarito comentado em HTML: aviso, parágrafos, citações e alternativas em lista. */
+/**
+ * Gabarito comentado em HTML: divergência FGV x curso (quando houver), resumo,
+ * explicação, citação legal e uma linha por alternativa.
+ */
 export function renderComment(question: SeoQuestion): string {
-    const aviso = question.aviso ? `<p class="answer"><strong>Atenção:</strong> ${escapeHtml(question.aviso)}</p>` : '';
+    const gabarito = question.gabarito;
+    if (!gabarito) return '';
+    const correct = isAnnulled(question) ? '' : String(question.correta ?? '').toLowerCase();
+    const curso = gabarito.divergencia?.curso ?? null;
     let html = '';
-    let list = '';
-    for (const block of parseComment(question.comentario)) {
-        if (block.type === 'item') {
-            const label = `${block.letters.length > 1 ? 'Alternativas' : 'Alternativa'} ${lettersLabel(block.letters)}: ${block.verdict}${block.letters.length > 1 ? 's' : ''}`;
-            const text = block.text ? ` ${escapeHtml(block.text)}` : '';
-            list += `<li><strong>${label}.</strong>${text}${block.children.map(renderCommentText).join('')}</li>`;
-            continue;
-        }
-        if (list) { html += `<ul>${list}</ul>`; list = ''; }
-        html += renderCommentText(block);
+    if (gabarito.divergencia) {
+        const fgv = correct ? `letra ${correct.toUpperCase()}` : 'anulada';
+        const course = curso ? `letra ${curso.toUpperCase()}` : 'nenhuma';
+        html += `<p class="answer"><strong>Atenção: a FGV e o curso preparatório divergem.</strong> Gabarito oficial FGV: ${fgv}. Curso preparatório: ${course}.</p>`;
+        if (gabarito.divergencia.motivo) html += `<p><strong>Por quê:</strong> ${escapeHtml(gabarito.divergencia.motivo)}</p>`;
     }
-    if (list) html += `<ul>${list}</ul>`;
-    return aviso + html;
+    html += `<p><strong>${escapeHtml(gabarito.resumo)}</strong></p>`;
+    if (gabarito.explicacao) html += `<p>${escapeHtml(gabarito.explicacao)}</p>`;
+    if (gabarito.lei) html += `<blockquote><strong>${escapeHtml(gabarito.lei.fonte)}:</strong> “${escapeHtml(gabarito.lei.texto)}”</blockquote>`;
+    const items = LETTERS.filter(letter => gabarito.alternativas[letter]).map(letter => {
+        const mark = !correct ? '' : letter === correct ? '✓ ' : '✗ ';
+        const text = alternativeText(gabarito.alternativas[letter]);
+        const tag = curso === letter ? ' (o curso marcou esta)' : '';
+        return `<li>${mark}<strong>${letter.toUpperCase()}</strong>${text ? ` ${escapeHtml(text)}` : ''}${tag}</li>`;
+    });
+    return html + `<ul>${items.join('')}</ul>`;
 }
 
 function renderQuestion(question: SeoQuestion, edition: string): string {
