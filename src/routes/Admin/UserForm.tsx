@@ -3,6 +3,7 @@ import type { AdminUserInput } from '@/api/types';
 import { Button } from '@/components/Button/Button';
 import { TextField } from '@/components/TextField/TextField';
 import { useFormErrors } from '@/routes/Auth/formError';
+import { useAdminAccess } from './access';
 import styles from './Admin.module.css';
 
 const FIELDS = ['nome' as const, 'email' as const, 'senha' as const];
@@ -23,6 +24,8 @@ export function UserForm({ mode, initial, onSubmit, label }: Props) {
     const [loading, setLoading] = useState(false);
     const { errors, showError, clearErrors } = useFormErrors(FIELDS);
     const creating = mode === 'create';
+    // Só owners criam contas de administrador.
+    const canCreateAdmin = useAdminAccess().owner;
 
     const submit = async (event: FormEvent) => {
         event.preventDefault();
@@ -60,7 +63,7 @@ export function UserForm({ mode, initial, onSubmit, label }: Props) {
                 onChange={event => setSenha(event.target.value)}
                 error={errors.senha}
             />
-            {creating && (
+            {creating && canCreateAdmin && (
                 <label className={styles.checkbox}>
                     <input type="checkbox" checked={isAdmin} onChange={event => setIsAdmin(event.target.checked)} />
                     Criar como administrador

@@ -1,9 +1,9 @@
-import type { AdminDashboard } from '@/api/types';
+import type { AdminOnlineUser } from '@/api/types';
 import { initials } from '@/features/auth/session';
 import { formatDate } from '@/routes/Account/format';
 import styles from './Admin.module.css';
 
-export function OnlineUsers({ users }: { users: AdminDashboard['online_users'] }) {
+export function OnlineUsers({ users }: { users: AdminOnlineUser[] }) {
     return (
         <section className={styles.card} aria-labelledby="admin-online-title">
             <div className={styles.sectionHeading}>

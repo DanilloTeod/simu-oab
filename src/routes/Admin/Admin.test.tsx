@@ -1,8 +1,8 @@
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { clearUserHistory, createUser, deleteUser, getAdminDashboard, setAdmin, setExtraThemes } from '@/api/admin';
-import type { AdminDashboard } from '@/api/types';
+import { clearUserHistory, createRole, createUser, deleteUser, getAdminDashboard, getRoles, setExtraThemes, setRole } from '@/api/admin';
+import type { AdminArea, AdminDashboard } from '@/api/types';
 import { renderWithProviders } from '@/test/renderApp';
 import Admin, { ADMIN_REFRESH_MS } from './Admin';
 
@@ -11,7 +11,11 @@ vi.mock('@/api/questions', () => ({ loadEditionQuestions: vi.fn(async () => []) 
 vi.mock('@/api/admin', () => ({
     getAdminDashboard: vi.fn(),
     createUser: vi.fn(async () => ({})),
-    setAdmin: vi.fn(async () => ({ is_admin: true })),
+    setRole: vi.fn(async () => ({ is_admin: true, role: { tipo: 'cargo', cargo_id: 3, cargo_nome: 'Suporte' } })),
+    getRoles: vi.fn(),
+    createRole: vi.fn(async () => ({})),
+    updateRole: vi.fn(async () => ({})),
+    deleteRole: vi.fn(async () => ({ membros_afetados: 0 })),
     editUser: vi.fn(async () => ({})),
     deleteUser: vi.fn(async () => ({})),
     clearUserHistory: vi.fn(async () => ({ simulados_apagados: 0, revisoes_apagadas: 0 })),
@@ -27,6 +31,18 @@ const DASHBOARD: AdminDashboard = {
     ],
 };
 
+const ROLES = {
+    areas: [
+        { id: 'emails' as const, nome: 'Emails', descricao: 'Modelos e envios.' },
+        { id: 'apoio' as const, nome: 'Apoio (Pix)', descricao: 'Botão de apoio.' },
+    ],
+    cargos: [{ id: 3, nome: 'Suporte', permissoes: ['emails' as const], membros: [] }],
+    owners: [{ id: 1, name: 'Dono', email: 'dono@x.com' }],
+    administradores: [],
+};
+
+const OWNER = { owner: true, areas: ['visao_geral', 'alunos', 'excluir_contas', 'nova_conta', 'excluidas', 'apoio', 'apoiadores', 'emails'] as AdminArea[] };
+
 beforeEach(() => {
     vi.clearAllMocks();
     localStorage.setItem('token_oab', 't');
@@ -34,6 +50,7 @@ beforeEach(() => {
     localStorage.setItem('is_admin', 'true');
     localStorage.setItem('account_last_activity_at', String(Date.now()));
     vi.mocked(getAdminDashboard).mockResolvedValue(DASHBOARD);
+    vi.mocked(getRoles).mockResolvedValue(ROLES);
 });
 
 afterEach(() => vi.useRealTimers());
@@ -143,14 +160,46 @@ it('mostra nome e email antigos ao lado de userdeleted quando foram guardados', 
     expect(within(section).getByRole('button', { name: /userdeleted9/ })).not.toHaveTextContent('·');
 });
 
-it('alternar administrador chama setAdmin com o valor invertido', async () => {
+it('owner escolhe o cargo de um aluno', async () => {
+    vi.mocked(getAdminDashboard).mockResolvedValue({ ...DASHBOARD, access: OWNER });
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
 
     await openStudents(user);
-    await user.click(screen.getByRole('button', { name: /Bruno/ }));
-    await user.click(screen.getByRole('button', { name: 'Remover administrador' }));
-    expect(setAdmin).toHaveBeenCalledWith(6, false);
+    await user.click(screen.getByRole('button', { name: /Ana/ }));
+    await user.selectOptions(await screen.findByRole('combobox', { name: 'Cargo de Ana' }), 'Suporte');
+    await user.click(screen.getByRole('button', { name: 'Salvar cargo' }));
+    expect(setRole).toHaveBeenCalledWith(5, 3);
+});
+
+it('cargo limitado só vê as abas liberadas', async () => {
+    vi.mocked(getAdminDashboard).mockResolvedValue({
+        access: { owner: false, areas: ['apoio', 'alunos'] },
+        students: DASHBOARD.students,
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    const tabs = await screen.findAllByRole('tab');
+    expect(tabs.map(tab => tab.textContent)).toEqual(['Alunos2', 'Apoio (Pix)']);
+    expect(getRoles).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: /Ana/ }));
+    expect(screen.queryByRole('combobox', { name: 'Cargo de Ana' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Excluir conta' })).not.toBeInTheDocument();
+});
+
+it('owner cria um cargo na aba Cargos', async () => {
+    vi.mocked(getAdminDashboard).mockResolvedValue({ ...DASHBOARD, access: OWNER });
+    const user = userEvent.setup();
+    renderWithProviders(<Admin />);
+
+    await user.click(await screen.findByRole('tab', { name: 'Cargos' }));
+    expect(await screen.findByText('Dono')).toBeInTheDocument();
+    const form = screen.getByRole('form', { name: 'Novo cargo' });
+    await user.type(within(form).getByLabelText('Nome do cargo'), 'Financeiro');
+    await user.click(within(form).getByRole('checkbox', { name: /Apoio \(Pix\)/ }));
+    await user.click(within(form).getByRole('button', { name: 'Criar cargo' }));
+    expect(createRole).toHaveBeenCalledWith('Financeiro', ['apoio']);
 });
 
 it('criar conta envia os dados do formulário', async () => {
@@ -235,7 +284,7 @@ it('busca e filtra a lista de alunos', async () => {
     expect(screen.getByRole('button', { name: /Ana/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Bruno/ })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('radio', { name: 'Administradores' }));
+    await user.click(screen.getByRole('radio', { name: 'Com acesso ao painel' }));
     expect(screen.queryByRole('button', { name: /Ana/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Bruno/ })).toBeInTheDocument();
 });

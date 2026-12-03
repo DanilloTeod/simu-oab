@@ -120,8 +120,26 @@ export interface AdminUser {
     is_admin: boolean;
 }
 
+/** Áreas do painel que um cargo pode liberar (app/permissoes.py no backend). */
+export type AdminArea = 'visao_geral' | 'alunos' | 'excluir_contas' | 'nova_conta' | 'excluidas' | 'apoio' | 'apoiadores' | 'emails' | 'novidades';
+
+export interface AdminAccess {
+    /** Owner: tudo e a aba Cargos. */
+    owner: boolean;
+    areas: AdminArea[];
+}
+
+export interface AdminRoleInfo {
+    tipo: 'owner' | 'admin' | 'cargo' | 'aluno';
+    cargo_id: number | null;
+    cargo_nome: string | null;
+}
+
 export interface AdminDashboard {
-    summary: {
+    /** Ausente no backend antigo (aí vale tudo). */
+    access?: AdminAccess;
+    /** Cada parte só vem com a área liberada (visao_geral, alunos/emails, excluidas). */
+    summary?: {
         total_students: number;
         total_simulations: number;
         online_students: number;
@@ -129,8 +147,9 @@ export interface AdminDashboard {
         online_total: number;
         online_window_seconds: number;
     };
-    online_users: (AdminUser & { last_activity: string })[];
-    students: (AdminUser & {
+    online_users?: (AdminUser & { last_activity: string })[];
+    students?: (AdminUser & {
+        role?: AdminRoleInfo;
         online: boolean;
         last_access: string | null;
         extra_themes?: string[];
@@ -151,6 +170,9 @@ export interface AdminDashboard {
         simulations: HistoryItem[];
     }[];
 }
+
+export type AdminStudent = NonNullable<AdminDashboard['students']>[number];
+export type AdminOnlineUser = NonNullable<AdminDashboard['online_users']>[number];
 
 export interface AdminUserInput {
     nome: string;
