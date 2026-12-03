@@ -1,5 +1,5 @@
-import { useSyncExternalStore } from 'react';
-import { ULTIMA_NOVIDADE } from './novidades';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { getLatestNewsDate } from '@/api/news';
 
 // Guarda a data da última novidade que o aluno já viu, para acender o aviso de "novo" no menu.
 export const SEEN_KEY = 'novidades_vistas';
@@ -13,10 +13,12 @@ export function readSeen(): string | null {
     }
 }
 
-/** Marca todas as novidades atuais como vistas (ao abrir a página de novidades). */
-export function markSeen() {
+/** Marca como vistas as novidades até `latest` (ao abrir a página de novidades). */
+export function markSeen(latest: string | null) {
+    if (!latest) return;
     try {
-        localStorage.setItem(SEEN_KEY, ULTIMA_NOVIDADE);
+        if ((localStorage.getItem(SEEN_KEY) ?? '') >= latest) return;
+        localStorage.setItem(SEEN_KEY, latest);
     } catch {
         // Sem localStorage (aba anônima): o aviso volta na próxima visita.
     }
@@ -32,8 +34,16 @@ function subscribe(onChange: () => void) {
     };
 }
 
-/** true quando há novidade mais recente que a última vista. */
+/** true quando há novidade publicada mais recente que a última vista. */
 export function useHasUnseenNews(): boolean {
     const seen = useSyncExternalStore(subscribe, readSeen, () => null);
-    return Boolean(ULTIMA_NOVIDADE) && (seen ?? '') < ULTIMA_NOVIDADE;
+    const [latest, setLatest] = useState<string | null>(null);
+    useEffect(() => {
+        let alive = true;
+        getLatestNewsDate().then(value => alive && setLatest(value));
+        return () => {
+            alive = false;
+        };
+    }, []);
+    return Boolean(latest) && (seen ?? '') < (latest ?? '');
 }

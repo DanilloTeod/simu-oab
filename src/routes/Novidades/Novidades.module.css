@@ -28,6 +28,12 @@
   font-size: 15px;
 }
 
+.status {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 15px;
+}
+
 .timeline {
   margin: 0;
   padding: 0;
@@ -76,6 +82,10 @@
   border: 1px solid var(--theme-border);
   border-radius: var(--radius-md);
   background: var(--theme-surface);
+}
+
+.text {
+  white-space: pre-line;
 }
 
 .entry p {
