@@ -125,9 +125,11 @@ export default function Admin() {
     }, []);
 
     // Os cargos servem à aba Cargos e à escolha de cargo no detalhe do aluno.
+    // Depende de booleanos, não do objeto `access`, que é novo a cada atualização de 30 s.
+    const legacyBackend = access === FULL_ACCESS;
     useEffect(() => {
-        if (isOwner && access !== FULL_ACCESS) loadRoles();
-    }, [isOwner, access, loadRoles]);
+        if (isOwner && !legacyBackend) loadRoles();
+    }, [isOwner, legacyBackend, loadRoles]);
 
     const reload = useCallback(() => {
         load(false);
