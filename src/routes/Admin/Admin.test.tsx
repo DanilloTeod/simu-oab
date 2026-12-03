@@ -233,6 +233,19 @@ it('a atualização periódica roda a cada 30 s e para ao sair da tela', async (
     expect(getAdminDashboard).toHaveBeenCalledTimes(2);
 });
 
+it('owner não baixa os cargos de novo a cada atualização automática', async () => {
+    vi.useFakeTimers();
+    // Cada atualização devolve um objeto access novo, como o servidor faz.
+    vi.mocked(getAdminDashboard).mockImplementation(async () => ({ ...DASHBOARD, access: { ...OWNER } }));
+    renderWithProviders(<Admin />);
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(getRoles).toHaveBeenCalledTimes(1);
+
+    await act(() => vi.advanceTimersByTimeAsync(ADMIN_REFRESH_MS * 2));
+    expect(getAdminDashboard).toHaveBeenCalledTimes(3);
+    expect(getRoles).toHaveBeenCalledTimes(1);
+});
+
 it('libera temas extras para um aluno', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Admin />);
