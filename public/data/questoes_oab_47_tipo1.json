@@ -11,7 +11,20 @@
         "d": "A responsabilidade de Fabrício pelos danos causados ao Banco Alfa é limitada, devendo ser assumida apenas pela sociedade individual de advocacia, uma vez que a sociedade detém a personalidade jurídica."
       },
       "correta": "a",
-      "comentario": "A questão trata da responsabilidade civil do advogado titular de sociedade individual de advocacia. Nos termos do art. 17 do EAOAB,:\n\n> “além da sociedade, o sócio e o titular da sociedade individual de advocacia respondem subsidiária e ilimitadamente pelos danos causados aos clientes por ação ou omissão no exercício da advocacia, sem prejuízo da responsabilidade disciplinar em que possam incorrer”\n\n- A: correta. Reproduz exatamente a regra do art. 17 do EAOAB: a responsabilidade de Fabrício é subsidiária e ilimitada, e a perda dos prazos ainda pode gerar apuração disciplinar (art. 34, IX, do EAOAB).\n\n- B: incorreta. A responsabilidade do titular não é solidária, mas subsidiária: primeiro responde o patrimônio da sociedade.\n\n- C: incorreta. A constituição de sociedade individual de advocacia não afasta a responsabilidade pessoal do titular pelos danos causados ao cliente.\n\n- D: incorreta. A responsabilidade do titular não é limitada; o art. 17 do EAOAB prevê expressamente que ela é ilimitada, ainda que subsidiária."
+      "gabarito": {
+        "resumo": "O titular responde de forma subsidiária e ilimitada",
+        "explicacao": "O titular da sociedade individual de advocacia responde subsidiária e ilimitadamente pelos danos causados ao cliente (EAOAB, art. 17), sem prejuízo da apuração disciplinar.",
+        "lei": {
+          "fonte": "EAOAB, art. 17",
+          "texto": "além da sociedade, o sócio e o titular da sociedade individual de advocacia respondem subsidiária e ilimitadamente pelos danos causados aos clientes por ação ou omissão no exercício da advocacia, sem prejuízo da responsabilidade disciplinar em que possam incorrer"
+        },
+        "alternativas": {
+          "a": "Correta: subsidiária e ilimitada.",
+          "b": "A responsabilidade não é solidária, mas subsidiária.",
+          "c": "A sociedade individual não afasta a responsabilidade do titular.",
+          "d": "A responsabilidade não é limitada."
+        }
+      }
     },
     {
       "id": 2,
@@ -24,7 +37,20 @@
         "d": "Johannes poderá ajuizar a ação como parte autora sem necessidade de advogado, visto que os danos materiais e hospitalares são direitos disponíveis que dispensam a assistência jurídica em juízo comum."
       },
       "correta": "b",
-      "comentario": "A questão trata dos requisitos para o exercício da advocacia no Brasil. Segundo o art. 3º do EAOAB,:\n\n> “o exercício da atividade de advocacia no território brasileiro e a denominação de advogado são privativos dos inscritos na Ordem dos Advogados do Brasil”\n\nO estrangeiro graduado no exterior precisa revalidar o diploma e cumprir os requisitos do art. 8º do EAOAB para se inscrever; sem inscrição, pode no máximo atuar como consultor em direito estrangeiro (Provimento 91/2000 do CFOAB), sem postular em juízo.\n\n- A: incorreta. A inscrição suplementar pressupõe inscrição principal em alguma Seccional da OAB, que Johannes não possui.\n\n- B: correta. A habilitação na Finlândia não autoriza a advocacia no Brasil sem inscrição na OAB.\n\n- C: incorreta. Não basta comprovar a habilitação estrangeira perante o juízo; a capacidade postulatória decorre da inscrição na OAB.\n\n- D: incorreta. Fora dos Juizados Especiais e das demais exceções legais, a parte precisa ser representada por advogado (art. 103 do CPC), e a natureza disponível do direito não dispensa essa exigência."
+      "gabarito": {
+        "resumo": "Sem inscrição na OAB não se advoga no Brasil",
+        "explicacao": "A advocacia no Brasil é privativa dos inscritos na OAB (EAOAB, art. 3º). O estrangeiro sem inscrição pode, no máximo, atuar como consultor em direito estrangeiro.",
+        "lei": {
+          "fonte": "EAOAB, art. 3º",
+          "texto": "o exercício da atividade de advocacia no território brasileiro e a denominação de advogado são privativos dos inscritos na Ordem dos Advogados do Brasil"
+        },
+        "alternativas": {
+          "a": "Inscrição suplementar pressupõe inscrição principal.",
+          "b": "Correta: precisa de inscrição na OAB.",
+          "c": "A habilitação estrangeira não dá capacidade postulatória.",
+          "d": "Fora das exceções legais, a parte precisa de advogado (CPC, art. 103)."
+        }
+      }
     },
     {
       "id": 3,
@@ -37,7 +63,20 @@
         "d": "Pedro poderá atuar imediatamente sem a procuração, devendo apresentar o documento no prazo máximo de 15 dias, prorrogável por igual período, conforme previsto no Estatuto da OAB."
       },
       "correta": "d",
-      "comentario": "A questão trata da atuação do advogado sem procuração em caso de urgência. O art. 5º, § 1º, do EAOAB dispõe:\n\n> “O advogado, afirmando urgência, pode atuar sem procuração, obrigando-se a apresentá-la no prazo de quinze dias, prorrogável por igual período”\n\nNo mesmo sentido, o art. 104 do CPC.\n\n- A: incorreta. A ausência de procuração não impede a postulação em caso de urgência, justamente por força do art. 5º, § 1º, do EAOAB.\n\n- B: incorreta. A dispensa é temporária: a procuração deve ser juntada em 15 dias, prorrogáveis por mais 15.\n\n- C: incorreta. A lei admite a prática de atos urgentes sem o mandato escrito, com juntada posterior.\n\n- D: correta. Pedro pode ajuizar imediatamente a ação com pedido de tutela de urgência e deverá apresentar a procuração no prazo de 15 dias, prorrogável por igual período."
+      "gabarito": {
+        "resumo": "Em urgência, atua-se sem procuração e junta-se em 15 dias",
+        "explicacao": "Afirmando urgência, o advogado pode atuar sem procuração e deve apresentá-la em 15 dias, prorrogáveis por igual período (EAOAB, art. 5º, § 1º; CPC, art. 104).",
+        "lei": {
+          "fonte": "EAOAB, art. 5º, § 1º",
+          "texto": "O advogado, afirmando urgência, pode atuar sem procuração, obrigando-se a apresentá-la no prazo de quinze dias, prorrogável por igual período"
+        },
+        "alternativas": {
+          "a": "A urgência permite postular sem procuração.",
+          "b": "A dispensa é temporária.",
+          "c": "A lei admite atos urgentes com juntada posterior.",
+          "d": "Correta: atua já e junta em 15 dias."
+        }
+      }
     },
     {
       "id": 4,
@@ -50,7 +89,20 @@
         "d": "Tiago está obrigado a prestar depoimento como testemunha, pois a prestação de serviços para a empresa de Otávio não se confunde com o sigilo profissional mantido em relação à defesa pessoal do acusado."
       },
       "correta": "c",
-      "comentario": "A questão trata do sigilo profissional e do direito de recusa a depor. O art. 7º, XIX, do EAOAB garante ao advogado o direito de:\n\n> “recusar-se a depor como testemunha em processo no qual funcionou ou deva funcionar, ou sobre fato relacionado com pessoa de quem seja ou foi advogado, mesmo quando autorizado ou solicitado pelo constituinte, bem como sobre fato que constitua sigilo profissional”\n\nO art. 38 do Código de Ética reforça essa regra.\n\n- A: incorreta. A autorização do cliente não obriga o advogado a depor; a recusa é possível mesmo quando o constituinte autoriza ou solicita.\n\n- B: incorreta. A recusa não depende de autorização prévia do Tribunal de Ética e Disciplina.\n\n- C: correta. Tiago funcionou no processo e conhece os fatos em razão da advocacia exercida para Otávio e sua empresa, de modo que pode recusar-se a depor.\n\n- D: incorreta. O sigilo alcança fatos relacionados a pessoa de quem o advogado seja ou tenha sido advogado, inclusive os conhecidos na prestação de serviços à empresa do cliente."
+      "gabarito": {
+        "resumo": "O advogado pode recusar-se a depor sobre fatos do cliente",
+        "explicacao": "O advogado pode se recusar a depor em processo em que atuou ou sobre fato de pessoa de quem foi advogado, mesmo que autorizado pelo cliente (EAOAB, art. 7º, XIX; CED, art. 38).",
+        "lei": {
+          "fonte": "EAOAB, art. 7º, XIX",
+          "texto": "recusar-se a depor como testemunha em processo no qual funcionou ou deva funcionar, ou sobre fato relacionado com pessoa de quem seja ou foi advogado, mesmo quando autorizado ou solicitado pelo constituinte, bem como sobre fato que constitua sigilo profissional"
+        },
+        "alternativas": {
+          "a": "A autorização do cliente não obriga a depor.",
+          "b": "A recusa não depende do Tribunal de Ética.",
+          "c": "Correta: pode recusar-se a depor.",
+          "d": "O sigilo alcança os fatos conhecidos ao atender a empresa do cliente."
+        }
+      }
     },
     {
       "id": 5,
@@ -63,7 +115,20 @@
         "d": "Arnaldo somente incorrerá em irregularidade no exercício da advocacia se postular contra ou a favor das pessoas jurídicas de direito público, empresas públicas, sociedades de economia mista, fundações públicas, entidades paraestatais ou empresas concessionárias ou permissionárias de serviço público, vinculadas à União, não existindo vedação de atuação em face de entidades estaduais ou municipais."
       },
       "correta": "c",
-      "comentario": "A questão trata das incompatibilidades e dos impedimentos para o exercício da advocacia. Somente os membros das Mesas do Poder Legislativo e seus substitutos legais exercem atividade incompatível com a advocacia (art. 28, I, do EAOAB). Os demais parlamentares estão apenas impedidos, nos termos do art. 30, II, do EAOAB:\n\n> “os membros do Poder Legislativo, em seus diferentes níveis, contra ou a favor das pessoas jurídicas de direito público, empresas públicas, sociedades de economia mista, fundações públicas, entidades paraestatais ou empresas concessionárias ou permissionárias de serviço público”\n\n- A: incorreta. Arnaldo não integra a Mesa, logo não há incompatibilidade e não é caso de cancelamento da inscrição.\n\n- B: incorreta. Também não é caso de licença, que se aplica a quem passa a exercer atividade incompatível em caráter temporário (art. 12, II, do EAOAB).\n\n- C: correta. Arnaldo pode advogar, observando o impedimento do art. 30, II, que alcança entidades de qualquer esfera de governo.\n\n- D: incorreta. O impedimento do art. 30, II, abrange os entes de todos os níveis, e não apenas os vinculados à União."
+      "gabarito": {
+        "resumo": "Parlamentar fora da Mesa só tem impedimento",
+        "explicacao": "Só os membros das Mesas do Legislativo têm incompatibilidade (EAOAB, art. 28, I). Os demais parlamentares ficam impedidos de advogar contra ou a favor de entes públicos de qualquer esfera (art. 30, II).",
+        "lei": {
+          "fonte": "EAOAB, art. 30, II",
+          "texto": "os membros do Poder Legislativo, em seus diferentes níveis, contra ou a favor das pessoas jurídicas de direito público, empresas públicas, sociedades de economia mista, fundações públicas, entidades paraestatais ou empresas concessionárias ou permissionárias de serviço público"
+        },
+        "alternativas": {
+          "a": "Sem integrar a Mesa, não há incompatibilidade.",
+          "b": "Licença é para atividade incompatível temporária.",
+          "c": "Correta: pode advogar, respeitado o impedimento.",
+          "d": "O impedimento alcança entes de todos os níveis."
+        }
+      }
     },
     {
       "id": 6,
@@ -76,7 +141,20 @@
         "d": "Está incorreta, porque o processo disciplinar deve tramitar em sigilo até o seu término, e somente as partes, seus defensores e a autoridade judiciária competente têm acesso às suas informações."
       },
       "correta": "d",
-      "comentario": "A questão trata do sigilo do processo disciplinar. O art. 72, § 2º, do EAOAB determina que:\n\n> “o processo disciplinar tramita em sigilo, até o seu término, só tendo acesso às suas informações as partes, seus defensores e a autoridade judiciária competente”\n\n- A: incorreta. A lei impõe o sigilo, que não pode ser afastado com base no princípio da publicidade.\n\n- B: incorreta. Nem o relator nem a presidência do Tribunal de Ética têm competência para afastar o sigilo legal.\n\n- C: incorreta. A concordância do representado não autoriza a publicidade do processo antes do seu término.\n\n- D: correta. A decisão de Paulo contraria o art. 72, § 2º, do EAOAB."
+      "gabarito": {
+        "resumo": "O processo disciplinar tramita em sigilo até o fim",
+        "explicacao": "O processo disciplinar é sigiloso até o término, com acesso só das partes, defensores e autoridade judiciária (EAOAB, art. 72, § 2º).",
+        "lei": {
+          "fonte": "EAOAB, art. 72, § 2º",
+          "texto": "o processo disciplinar tramita em sigilo, até o seu término, só tendo acesso às suas informações as partes, seus defensores e a autoridade judiciária competente"
+        },
+        "alternativas": {
+          "a": "A lei impõe o sigilo.",
+          "b": "Ninguém no Tribunal de Ética pode afastar o sigilo legal.",
+          "c": "A concordância do representado não afasta o sigilo.",
+          "d": "Correta: a decisão contraria o art. 72, § 2º."
+        }
+      }
     },
     {
       "id": 7,
@@ -89,7 +167,20 @@
         "d": "José está correto ao afirmar que a aposentadoria compulsória pode ser aplicada como sanção disciplinar a advogados empregados, enquanto Antônio erra ao afirmar que a multa está entre as sanções disciplinares previstas no Estatuto da OAB."
       },
       "correta": "b",
-      "comentario": "A questão trata das sanções disciplinares previstas no EAOAB. Segundo o art. 35 do EAOAB, as sanções disciplinares consistem em censura, suspensão, exclusão e multa. O parágrafo único do mesmo artigo determina que as sanções constem dos assentamentos do inscrito após o trânsito em julgado,:\n\n> “não podendo ser objeto de publicidade a de censura”\n\n- A: incorreta. A aposentadoria compulsória não é sanção prevista para advogados (é sanção típica da magistratura).\n\n- B: correta. José erra ao mencionar a aposentadoria compulsória, e Antônio erra ao falar em censura “pública”, pois a censura não pode ser divulgada.\n\n- C: incorreta. Antônio não está totalmente correto, já que a censura não é pública.\n\n- D: incorreta. A aposentadoria compulsória não existe como sanção ao advogado, e a multa está expressamente prevista no art. 35, IV, do EAOAB."
+      "gabarito": {
+        "resumo": "Aposentadoria compulsória não é sanção ao advogado, e a censura não é pública",
+        "explicacao": "As sanções disciplinares são censura, suspensão, exclusão e multa (EAOAB, art. 35). A censura não pode ser divulgada (art. 35, parágrafo único).",
+        "lei": {
+          "fonte": "EAOAB, art. 35, parágrafo único",
+          "texto": "não podendo ser objeto de publicidade a de censura"
+        },
+        "alternativas": {
+          "a": "Aposentadoria compulsória é sanção da magistratura.",
+          "b": "Correta: José erra, e Antônio também, quanto à censura pública.",
+          "c": "Antônio não está certo, pois a censura não é pública.",
+          "d": "Não existe aposentadoria compulsória para advogado; a multa existe."
+        }
+      }
     },
     {
       "id": 8,
@@ -102,7 +193,20 @@
         "d": "Rogério deverá promover a inscrição suplementar tanto no Conselho Seccional de Pernambuco quanto no do Rio Grande do Norte, pois qualquer atuação profissional fora do território da inscrição principal exige a inscrição suplementar."
       },
       "correta": "b",
-      "comentario": "A questão trata da inscrição suplementar. Conforme o art. 10, § 2º, do EAOAB,:\n\n> “além da principal, o advogado deve promover a inscrição suplementar nos Conselhos Seccionais em cujos territórios passar a exercer habitualmente a profissão, considerando-se habitualidade a intervenção judicial que exceder de cinco causas por ano”\n\n- A: incorreta. O limite legal é de cinco causas por ano, e não de três; quatro causas em Natal não caracterizam habitualidade.\n\n- B: correta. Duas causas em Pernambuco e quatro no Rio Grande do Norte não excedem cinco por ano em cada Seccional, então a inscrição suplementar é dispensada.\n\n- C: incorreta. Dois processos não caracterizam exercício habitual.\n\n- D: incorreta. Não é qualquer atuação fora da Seccional principal que exige inscrição suplementar, mas apenas a habitual."
+      "gabarito": {
+        "resumo": "Até cinco causas por ano não exigem inscrição suplementar",
+        "explicacao": "A inscrição suplementar é exigida onde o advogado atua habitualmente, assim entendida a intervenção em mais de cinco causas por ano (EAOAB, art. 10, § 2º).",
+        "lei": {
+          "fonte": "EAOAB, art. 10, § 2º",
+          "texto": "além da principal, o advogado deve promover a inscrição suplementar nos Conselhos Seccionais em cujos territórios passar a exercer habitualmente a profissão, considerando-se habitualidade a intervenção judicial que exceder de cinco causas por ano"
+        },
+        "alternativas": {
+          "a": "O limite é de cinco causas, não três.",
+          "b": "Correta: nenhuma inscrição suplementar é necessária.",
+          "c": "Duas causas não são atuação habitual.",
+          "d": "Só a atuação habitual exige inscrição suplementar."
+        }
+      }
     },
     {
       "id": 9,
@@ -115,7 +219,16 @@
         "d": "O jusnaturalismo sustenta que existem direitos anteriores e superiores ao direito positivo, que podem fundamentar a contestação de leis injustas, enquanto o positivismo jurídico, em sua forma clássica, separa a validade da lei de seu conteúdo moral."
       },
       "correta": "d",
-      "comentario": "A questão trata das correntes do jusnaturalismo e do positivismo jurídico. O jusnaturalismo sustenta a existência de um direito natural, anterior e superior ao direito posto, que serve de parâmetro para avaliar a justiça das leis e pode fundamentar a resistência a leis injustas. O positivismo jurídico clássico (Kelsen, Hart, Bobbio) separa direito e moral: a validade da norma decorre da sua produção conforme as regras do ordenamento, e não da justiça do seu conteúdo.\n\n- A: incorreta. A obediência a toda lei regularmente aprovada, independentemente do conteúdo moral, é tese associada ao positivismo, não ao jusnaturalismo.\n\n- B: incorreta. As correntes divergem justamente nesse ponto; o jusnaturalismo condiciona a validade ou legitimidade da lei à sua conformidade com o direito natural.\n\n- C: incorreta. Atrelar a validade da lei a princípios morais universais é próprio do jusnaturalismo, não do positivismo.\n\n- D: correta. Descreve com precisão as duas correntes e explica o argumento dos cidadãos do enunciado, de matriz jusnaturalista."
+      "gabarito": {
+        "resumo": "Jusnaturalismo: há direitos anteriores e superiores à lei",
+        "explicacao": "O jusnaturalismo admite um direito natural que serve de parâmetro para julgar a lei e pode justificar a resistência à lei injusta. O positivismo separa direito e moral.",
+        "alternativas": {
+          "a": "Obedecer a toda lei válida é tese positivista.",
+          "b": "As correntes divergem justamente nesse ponto.",
+          "c": "Validade atrelada à moral é tese jusnaturalista.",
+          "d": "Correta: descreve o jusnaturalismo."
+        }
+      }
     },
     {
       "id": 10,
@@ -128,7 +241,16 @@
         "d": "A vontade geral coincide com a vontade da maioria, desde que formalmente expressa por meio do procedimento legislativo, sendo irrelevante a distinção entre interesse comum e interesses particulares."
       },
       "correta": "c",
-      "comentario": "A questão trata do conceito de vontade geral em Rousseau. Para Rousseau, a vontade geral tende sempre ao bem comum e não se confunde com a vontade de todos, que é a soma das vontades particulares. Por isso, a lei, expressão da vontade geral, deve ser geral quanto à origem e quanto ao objeto: o povo estatui sobre todo o povo, considerando os súditos em conjunto e as ações em abstrato, nunca um homem ou uma ação particular (O Contrato Social, Livro II, cap. VI).\n\n- A: incorreta. A vontade geral não pode legitimar leis de conteúdo particularizado; quando o objeto é particular, já não há vontade geral.\n\n- B: incorreta. A vontade geral não é mero consenso majoritário e não legitima interesses que contrariem o bem comum.\n\n- C: correta. Por visar ao interesse comum, a vontade geral exige leis gerais e abstratas, incompatíveis com destinatários determinados ou interesses setoriais.\n\n- D: incorreta. Rousseau distingue expressamente vontade geral e vontade de todos, de modo que a distinção entre interesse comum e interesses particulares é central."
+      "gabarito": {
+        "resumo": "A vontade geral exige leis gerais e abstratas",
+        "explicacao": "Para Rousseau, a vontade geral visa ao bem comum e não se confunde com a soma das vontades particulares. Por isso a lei deve ser geral na origem e no objeto.",
+        "alternativas": {
+          "a": "Lei de objeto particular não exprime a vontade geral.",
+          "b": "Vontade geral não é consenso majoritário.",
+          "c": "Correta: generalidade e abstração das leis.",
+          "d": "Rousseau distingue vontade geral e vontade de todos."
+        }
+      }
     },
     {
       "id": 11,
@@ -141,7 +263,20 @@
         "d": "É dissonante do sistema constitucional brasileiro, pois a criação de novas Varas Judiciárias deve ser promovida por iniciativa de parlamentares ou do próprio Poder Judiciário, cabendo ao Poder Legislativo a análise da respectiva proposição."
       },
       "correta": "c",
-      "comentario": "A questão trata da iniciativa legislativa reservada ao Poder Judiciário. O art. 96, II, “d”, da CRFB/88 atribui ao Supremo Tribunal Federal, aos Tribunais Superiores e aos Tribunais de Justiça propor ao Poder Legislativo respectivo:\n\n> “a alteração da organização e da divisão judiciárias”\n\nO que inclui a criação de novas varas. A matéria também se relaciona com a autonomia administrativa do Judiciário (art. 99 da CRFB/88). Lei de iniciativa do Governador sobre o tema padece de vício formal de iniciativa, e a sanção não convalida o vício.\n\n- A: incorreta. O Governador não tem iniciativa para criar varas judiciárias.\n\n- B: incorreta. A concordância prévia do Tribunal não supre o vício; a iniciativa é privativa do próprio Tribunal de Justiça.\n\n- C: correta. A lei é formalmente inconstitucional por vício de iniciativa.\n\n- D: incorreta. Os parlamentares também não têm iniciativa para essa matéria, que é reservada ao Tribunal de Justiça."
+      "gabarito": {
+        "resumo": "Criar varas é iniciativa do Tribunal de Justiça",
+        "explicacao": "Cabe aos Tribunais de Justiça propor a alteração da organização e divisão judiciárias (CF, art. 96, II, d). Lei de iniciativa do Governador tem vício formal, e a sanção não o convalida.",
+        "lei": {
+          "fonte": "CF, art. 96, II, d",
+          "texto": "a alteração da organização e da divisão judiciárias"
+        },
+        "alternativas": {
+          "a": "O Governador não tem essa iniciativa.",
+          "b": "A concordância do Tribunal não supre o vício.",
+          "c": "Correta: vício de iniciativa.",
+          "d": "Parlamentares também não têm essa iniciativa."
+        }
+      }
     },
     {
       "id": 12,
@@ -154,7 +289,20 @@
         "d": "Trata-se de hipótese de inconstitucionalidade formal, uma vez que qualquer intervenção estadual deve ser previamente submetida ao crivo do Poder Legislativo estadual para assegurar o princípio da separação de Poderes."
       },
       "correta": "a",
-      "comentario": "A questão trata da intervenção estadual nos Municípios. O art. 35, III, da CRFB/88 autoriza o Estado a intervir em seus Municípios quando:\n\n> “não tiver sido aplicado o mínimo exigido da receita municipal na manutenção e desenvolvimento do ensino e nas ações e serviços públicos de saúde”\n\nNessa hipótese, a intervenção é espontânea: é decretada pelo Governador, sem requisição judicial. O decreto é submetido à apreciação da Assembleia Legislativa em 24 horas (art. 36, § 1º, da CRFB/88), controle que é posterior e não prévio.\n\n- A: correta. O Governador pode decretar a intervenção de ofício.\n\n- B: incorreta. A hipótese do art. 35, III, não depende de ação judicial prévia.\n\n- C: incorreta. A representação ao Tribunal de Justiça só é exigida na hipótese do art. 35, IV, da CRFB/88 (observância de princípios da Constituição Estadual, execução de lei, ordem ou decisão judicial).\n\n- D: incorreta. O controle político pela Assembleia Legislativa ocorre depois da decretação, e não como condição prévia."
+      "gabarito": {
+        "resumo": "O Governador decreta de ofício a intervenção por falta de mínimo em saúde e ensino",
+        "explicacao": "Se o Município não aplica o mínimo em ensino e saúde, o Estado pode intervir (CF, art. 35, III) por decreto espontâneo do Governador, submetido depois à Assembleia em 24 horas (art. 36, § 1º).",
+        "lei": {
+          "fonte": "CF, art. 35, III",
+          "texto": "não tiver sido aplicado o mínimo exigido da receita municipal na manutenção e desenvolvimento do ensino e nas ações e serviços públicos de saúde"
+        },
+        "alternativas": {
+          "a": "Correta: intervenção decretada de ofício.",
+          "b": "Não depende de ação judicial prévia.",
+          "c": "Representação ao TJ só é exigida no art. 35, IV.",
+          "d": "O controle da Assembleia é posterior."
+        }
+      }
     },
     {
       "id": 13,
@@ -167,7 +315,16 @@
         "d": "Deve ser analisada na perspectiva da compatibilidade material, mas não da compatibilidade formal (inclusive procedimental), com a Constituição da República de 1988."
       },
       "correta": "d",
-      "comentario": "A questão trata da recepção das normas pré-constitucionais. Pelo fenômeno da recepção, as normas anteriores à nova Constituição que forem materialmente compatíveis com ela continuam válidas, ainda que a forma ou o procedimento de sua edição não exista mais ou seja diferente. Basta a compatibilidade material; a compatibilidade formal não é exigida.\n\nUm exemplo clássico é o Código Tributário Nacional, editado como lei ordinária e recepcionado com status de lei complementar. Normas materialmente incompatíveis são consideradas não recepcionadas (revogadas), segundo a jurisprudência do STF.\n\n- A: incorreta. A recepção não depende da compatibilidade formal.\n\n- B: incorreta. Não se exige compatibilidade simultânea formal e material, apenas material.\n\n- C: incorreta. A recepção não é automática; depende da compatibilidade material com a Constituição nova, e não com a anterior.\n\n- D: correta."
+      "gabarito": {
+        "resumo": "A recepção exige só compatibilidade material",
+        "explicacao": "Normas anteriores continuam válidas se materialmente compatíveis com a nova Constituição, ainda que a forma de sua edição tenha mudado. Exemplo: o CTN, lei ordinária recepcionada como lei complementar.",
+        "alternativas": {
+          "a": "A recepção não depende da forma.",
+          "b": "Não se exige compatibilidade formal.",
+          "c": "A recepção não é automática; depende da compatibilidade material.",
+          "d": "Correta: só a compatibilidade material importa."
+        }
+      }
     },
     {
       "id": 14,
@@ -180,7 +337,20 @@
         "d": "O diploma mencionado não poderá subsistir no ordenamento jurídico, ainda que seja posteriormente aprovado pelo Poder Legislativo, pois as hipóteses de inelegibilidade estão previstas de maneira exauriente na ordem constitucional."
       },
       "correta": "c",
-      "comentario": "A questão trata dos limites materiais à edição de medidas provisórias. O art. 62, § 1º, I, “a”, da CRFB/88 veda a edição de medida provisória sobre:\n\n> “nacionalidade, cidadania, direitos políticos, partidos políticos e direito eleitoral”\n\nAlém disso, novas hipóteses de inelegibilidade só podem ser criadas por lei complementar (art. 14, § 9º, da CRFB/88), e o art. 62, § 1º, III, proíbe MP sobre matéria reservada a lei complementar.\n\n- A: incorreta. A natureza do instrumento normativo é decisiva, e não apenas o momento da edição.\n\n- B: incorreta. A presença de relevância e urgência não supera a vedação material do art. 62, § 1º.\n\n- C: correta. A medida provisória é instrumento formalmente inadequado para tratar de inelegibilidade.\n\n- D: incorreta. As hipóteses de inelegibilidade não são exaustivas na Constituição; o art. 14, § 9º, admite que lei complementar estabeleça outros casos."
+      "gabarito": {
+        "resumo": "Medida provisória não pode tratar de inelegibilidade",
+        "explicacao": "É vedada medida provisória sobre direitos políticos e direito eleitoral (CF, art. 62, § 1º, I, a). Novas inelegibilidades exigem lei complementar (art. 14, § 9º).",
+        "lei": {
+          "fonte": "CF, art. 62, § 1º, I, a",
+          "texto": "nacionalidade, cidadania, direitos políticos, partidos políticos e direito eleitoral"
+        },
+        "alternativas": {
+          "a": "O instrumento normativo é decisivo.",
+          "b": "Relevância e urgência não superam a vedação.",
+          "c": "Correta: MP é instrumento inadequado.",
+          "d": "Lei complementar pode criar outras inelegibilidades."
+        }
+      }
     },
     {
       "id": 15,
@@ -193,7 +363,16 @@
         "d": "A Lei nº X está em harmonia com a Constituição da República, pois a proteção dos direitos humanos e o enfrentamento da violência urbana autorizam um tratamento jurídico diferenciado para os imóveis utilizados na prática dos ilícitos descritos no enunciado."
       },
       "correta": "c",
-      "comentario": "A questão trata da competência legislativa sobre desapropriação e da garantia da indenização prévia. Compete privativamente à União legislar sobre desapropriação (art. 22, II, da CRFB/88). Além disso, a desapropriação por necessidade ou utilidade pública exige “justa e prévia indenização em dinheiro” (art. 5º, XXIV, da CRFB/88).\n\nA Constituição só admite expropriação sem indenização nos casos do art. 243 (culturas ilegais de plantas psicotrópicas e exploração de trabalho escravo), o que não inclui imóveis onde foram praticados atos ilícitos com violência.\n\n- A: incorreta. O Município não tem competência para legislar sobre desapropriação, ainda que invoque interesse local.\n\n- B: incorreta. A lei é inválida em abstrato, independentemente das circunstâncias do caso concreto.\n\n- C: correta. Há vício de competência e violação do regime de indenização prévia.\n\n- D: incorreta. A finalidade de proteger direitos humanos não autoriza o Município a afastar regras constitucionais de competência e de indenização."
+      "gabarito": {
+        "resumo": "Município não legisla sobre desapropriação, e a indenização é prévia",
+        "explicacao": "Legislar sobre desapropriação é competência privativa da União (CF, art. 22, II), e a desapropriação exige justa e prévia indenização em dinheiro (art. 5º, XXIV). Expropriação sem indenização só nos casos do art. 243.",
+        "alternativas": {
+          "a": "O Município não tem essa competência.",
+          "b": "A lei é inválida em abstrato.",
+          "c": "Correta: vício de competência e de indenização.",
+          "d": "A finalidade não afasta as regras constitucionais."
+        }
+      }
     },
     {
       "id": 16,
@@ -206,7 +385,20 @@
         "d": "A extradição dependerá da demonstração da gravidade da infração penal atribuída ao naturalizado, sendo irrelevante o momento em que ocorreu a sua naturalização."
       },
       "correta": "a",
-      "comentario": "A questão trata da extradição de brasileiro naturalizado. Segundo o art. 5º, LI, da CRFB/88,:\n\n> “nenhum brasileiro será extraditado, salvo o naturalizado, em caso de crime comum, praticado antes da naturalização, ou de comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins, na forma da lei”\n\n- A: correta. Antônio é naturalizado e o crime comum foi praticado antes da naturalização, o que autoriza a extradição.\n\n- B: incorreta. A Constituição admite expressamente a extradição do naturalizado por crime comum anterior à naturalização.\n\n- C: incorreta. O tráfico de drogas é outra hipótese autônoma, que permite a extradição mesmo por fato posterior à naturalização; não é condição para o caso de crime comum anterior.\n\n- D: incorreta. O momento da prática do crime em relação à naturalização é justamente o critério constitucional relevante."
+      "gabarito": {
+        "resumo": "Naturalizado pode ser extraditado por crime comum anterior à naturalização",
+        "explicacao": "A Constituição permite extraditar o naturalizado por crime comum praticado antes da naturalização ou por tráfico de drogas (CF, art. 5º, LI).",
+        "lei": {
+          "fonte": "CF, art. 5º, LI",
+          "texto": "nenhum brasileiro será extraditado, salvo o naturalizado, em caso de crime comum, praticado antes da naturalização, ou de comprovado envolvimento em tráfico ilícito de entorpecentes e drogas afins, na forma da lei"
+        },
+        "alternativas": {
+          "a": "Correta: a extradição é admitida.",
+          "b": "A naturalização não impede a extradição nesse caso.",
+          "c": "Tráfico é hipótese autônoma, não condição.",
+          "d": "O critério é o momento do crime, não a gravidade."
+        }
+      }
     },
     {
       "id": 17,
@@ -219,7 +411,16 @@
         "d": "O Tratado de Marraqueche para Facilitar o Acesso a Obras Publicadas às Pessoas Cegas, às com Deficiência Visual ou com outras dificuldades para ter acesso ao texto impresso."
       },
       "correta": "d",
-      "comentario": "A questão trata dos tratados internacionais de direitos humanos com status de emenda constitucional. Somente os tratados aprovados pelo rito do art. 5º, § 3º, da CRFB/88 (dois turnos, em cada Casa, por três quintos dos votos) equivalem a emendas constitucionais. Até hoje seguiram esse rito a Convenção sobre os Direitos das Pessoas com Deficiência e seu Protocolo Facultativo (Decreto 6.949/2009), o Tratado de Marraqueche (Decreto 9.522/2018) e a Convenção Interamericana contra o Racismo e Formas Correlatas de Intolerância (Decreto 10.932/2022).\n\n- A: incorreta. A Declaração Universal dos Direitos Humanos é uma resolução da Assembleia Geral da ONU, e não um tratado incorporado pelo rito do art. 5º, § 3º.\n\n- B: incorreta. O Pacto de São José da Costa Rica foi incorporado antes da EC 45/2004 e tem status supralegal, segundo o STF (RE 466.343).\n\n- C: incorreta. A Convenção de Belém do Pará não foi aprovada pelo rito especial.\n\n- D: correta. O Tratado de Marraqueche foi aprovado com quórum qualificado e tem equivalência de emenda constitucional."
+      "gabarito": {
+        "resumo": "O Tratado de Marraqueche tem status de emenda constitucional",
+        "explicacao": "Só os tratados de direitos humanos aprovados pelo rito do art. 5º, § 3º, da CF equivalem a emendas. O Tratado de Marraqueche foi aprovado por esse rito.",
+        "alternativas": {
+          "a": "A Declaração Universal é resolução da ONU, não tratado aprovado pelo rito especial.",
+          "b": "O Pacto de São José tem status supralegal.",
+          "c": "A Convenção de Belém do Pará não seguiu o rito especial.",
+          "d": "Correta: Marraqueche."
+        }
+      }
     },
     {
       "id": 18,
@@ -232,7 +433,16 @@
         "d": "O Tribunal Penal Internacional é competente para julgar individualmente autoridades públicas que ocupem ou tenham ocupado cargo de elevado grau de comando, com vistas a promover a sua responsabilização penal nos casos em que os próprios Estados não logrem êxito em promovê-la. O Tribunal, porém, não é competente para julgar indivíduos que não ocupem ou não tenham ocupado cargos públicos, sem qualquer tipo de participação na estrutura burocrática oficial do Estado-nação."
       },
       "correta": "a",
-      "comentario": "A questão trata do Tribunal Penal Internacional e do Estatuto de Roma (Decreto 4.388/2002).\n\n- A: correta. Pelo art. 11 do Estatuto, o Tribunal só tem competência relativamente aos crimes cometidos após a entrada em vigor do Estatuto (competência ratione temporis).\n\n- B: incorreta. O art. 58 do Estatuto permite ao Juízo de Instrução emitir mandado de detenção contra a pessoa investigada.\n\n- C: incorreta. O art. 15 do Estatuto autoriza o Procurador a abrir inquérito por iniciativa própria (proprio motu), com base em informações sobre crimes da competência do Tribunal, sujeito à autorização do Juízo de Instrução.\n\n- D: incorreta. O Tribunal julga pessoas físicas em geral (art. 25), e a qualidade oficial é irrelevante (art. 27); não há restrição a autoridades públicas."
+      "gabarito": {
+        "resumo": "O TPI só julga crimes cometidos após a vigência do Estatuto",
+        "explicacao": "O Tribunal Penal Internacional só tem competência sobre crimes cometidos depois da entrada em vigor do Estatuto de Roma (art. 11).",
+        "alternativas": {
+          "a": "Correta: competência só para fatos posteriores.",
+          "b": "O Juízo de Instrução pode emitir mandado de detenção (art. 58).",
+          "c": "O Procurador pode agir por iniciativa própria (art. 15).",
+          "d": "O TPI julga qualquer pessoa física, e a qualidade oficial é irrelevante (arts. 25 e 27)."
+        }
+      }
     },
     {
       "id": 19,
@@ -245,7 +455,20 @@
         "d": "Maria, como qualquer do povo, tem legitimidade para impugnar o registro de candidatura de João, único momento em que podem ser suscitadas as inelegibilidades, constitucionais ou infraconstitucionais."
       },
       "correta": "c",
-      "comentario": "A questão trata da impugnação ao registro de candidatura. O art. 3º da LC 64/1990 dispõe que:\n\n> “caberá a qualquer candidato, a partido político, coligação ou ao Ministério Público, no prazo de 5 (cinco) dias, contados da publicação do pedido de registro do candidato, impugná-lo em petição fundamentada”\n\nAs inelegibilidades infraconstitucionais preexistentes devem ser arguidas nesse momento, sob pena de preclusão (art. 259 do Código Eleitoral); as constitucionais e as supervenientes podem ser alegadas depois, no recurso contra a expedição de diploma.\n\n- A: incorreta. No registro são analisadas tanto as condições de elegibilidade quanto as causas de inelegibilidade.\n\n- B: incorreta. Qualquer candidato também é legitimado, e as inelegibilidades constitucionais e supervenientes podem ser suscitadas posteriormente.\n\n- C: correta. Maria, como candidata, tem legitimidade própria para impugnar o registro de João no prazo legal.\n\n- D: incorreta. O eleitor não tem legitimidade para impugnar (pode apenas apresentar notícia de inelegibilidade), e a impugnação não é o único momento para suscitar inelegibilidades."
+      "gabarito": {
+        "resumo": "Candidata pode impugnar o registro de outro candidato",
+        "explicacao": "Qualquer candidato, partido, coligação ou o Ministério Público pode impugnar o registro em 5 dias (LC 64/1990, art. 3º). A inelegibilidade infraconstitucional preexistente deve ser arguida nesse momento.",
+        "lei": {
+          "fonte": "LC 64/1990, art. 3º",
+          "texto": "caberá a qualquer candidato, a partido político, coligação ou ao Ministério Público, no prazo de 5 (cinco) dias, contados da publicação do pedido de registro do candidato, impugná-lo em petição fundamentada"
+        },
+        "alternativas": {
+          "a": "No registro se analisam também as inelegibilidades.",
+          "b": "Candidato também é legitimado.",
+          "c": "Correta: Maria pode impugnar.",
+          "d": "O eleitor só pode apresentar notícia de inelegibilidade."
+        }
+      }
     },
     {
       "id": 20,
@@ -258,7 +481,20 @@
         "d": "Como a solicitação de João foi direcionada a um único eleitor, a conduta não apresenta potencialidade para comprometer a normalidade da eleição, logo não está configurada a captação ilícita de sufrágio."
       },
       "correta": "b",
-      "comentario": "A questão trata da captação ilícita de sufrágio (art. 41-A da Lei 9.504/1997). Constitui captação ilícita de sufrágio o candidato doar, oferecer, prometer ou entregar ao eleitor bem ou vantagem pessoal de qualquer natureza, com o fim de obter o voto, desde o registro da candidatura até o dia da eleição. Conforme o § 1º, para a caracterização da conduta ilícita:\n\n> “é desnecessário o pedido explícito de votos, bastando a evidência do dolo”\n\nPelo § 3º, a representação pode ser ajuizada até a data da diplomação.\n\n- A: incorreta. O pedido explícito de voto é dispensado; basta a evidência do dolo.\n\n- B: correta. A representação é cabível até a diplomação.\n\n- C: incorreta. A mera oferta ou promessa já configura o ilícito, sem necessidade de aceitação pelo eleitor.\n\n- D: incorreta. A captação ilícita de sufrágio protege a liberdade de voto do eleitor e não exige potencialidade para alterar o resultado; basta a conduta dirigida a um único eleitor."
+      "gabarito": {
+        "resumo": "Cabe representação por captação ilícita de sufrágio até a diplomação",
+        "explicacao": "Oferecer vantagem ao eleitor para obter o voto configura captação ilícita, sem precisar de pedido explícito (Lei 9.504/1997, art. 41-A, § 1º). A representação cabe até a diplomação (§ 3º).",
+        "lei": {
+          "fonte": "Lei 9.504/1997, art. 41-A, § 1º",
+          "texto": "é desnecessário o pedido explícito de votos, bastando a evidência do dolo"
+        },
+        "alternativas": {
+          "a": "Não precisa de pedido explícito de voto.",
+          "b": "Correta: representação até a diplomação.",
+          "c": "A oferta já configura o ilícito, sem aceitação.",
+          "d": "Basta a conduta contra um único eleitor."
+        }
+      }
     },
     {
       "id": 21,
@@ -271,7 +507,16 @@
         "d": "No caso de tratados de Direitos Humanos submetidos ao processo de ratificação previsto no Art. 5º, §3º, da Constituição Federal, dotados de status de emenda constitucional, cabe ao Presidente do Congresso Nacional promulgar e publicar o decreto correspondente."
       },
       "correta": "a",
-      "comentario": "A questão trata do processo de incorporação de tratados internacionais no Brasil. O procedimento envolve a assinatura pelo Presidente da República (art. 84, VIII, da CRFB/88), a aprovação pelo Congresso Nacional por decreto legislativo (art. 49, I), a ratificação no plano internacional e, por fim, a promulgação e publicação de decreto presidencial, que dá executoriedade ao tratado no plano interno.\n\n- A: correta. No plano doméstico, o processo se encerra com o decreto presidencial de promulgação.\n\n- B: incorreta. A mensagem presidencial que encaminha o tratado é apreciada primeiro pela Câmara dos Deputados e depois pelo Senado Federal.\n\n- C: incorreta. Não há exigência de quórum de lei complementar para tratados sobre matéria tributária; a aprovação se dá por decreto legislativo, por maioria simples.\n\n- D: incorreta. Mesmo os tratados aprovados pelo rito do art. 5º, § 3º, são promulgados por decreto do Presidente da República, como ocorreu com a Convenção sobre os Direitos das Pessoas com Deficiência (Decreto 6.949/2009)."
+      "gabarito": {
+        "resumo": "A internalização do tratado termina com o decreto presidencial",
+        "explicacao": "O tratado é assinado pelo Presidente, aprovado pelo Congresso por decreto legislativo, ratificado e, por fim, promulgado e publicado por decreto presidencial.",
+        "alternativas": {
+          "a": "Correta: termina com o decreto de promulgação.",
+          "b": "A mensagem é apreciada primeiro pela Câmara.",
+          "c": "Tratado tributário não exige quórum de lei complementar.",
+          "d": "Tratados do art. 5º, § 3º, também são promulgados por decreto."
+        }
+      }
     },
     {
       "id": 22,
@@ -284,7 +529,20 @@
         "d": "A autoridade judiciária brasileira é competente para conhecer as ações relativas a imóveis situados no Brasil, salvo se um dos proprietários for estrangeiro."
       },
       "correta": "c",
-      "comentario": "A questão trata das regras de conexão da Lei de Introdução às Normas do Direito Brasileiro (LINDB).\n\n- A: incorreta. Segundo o art. 13 da LINDB,:\n\n> “a prova dos fatos ocorridos em país estrangeiro rege-se pela lei que nele vigorar, quanto ao ônus e aos meios de produzir-se”\n\nE não sempre pela lei brasileira.\n\n- B: incorreta. O art. 10 da LINDB determina que a sucessão obedece à lei do país em que era domiciliado o defunto, e não à lei da sua nacionalidade.\n\n- C: correta. Reproduz o art. 7º, § 4º, da LINDB:\n\n> “O regime de bens, legal ou convencional, obedece à lei do país em que tiverem os nubentes domicílio, e, se este for diverso, à do primeiro domicílio conjugal”\n\n- D: incorreta. A competência para ações relativas a imóveis situados no Brasil é exclusiva da autoridade judiciária brasileira (art. 12, § 1º, da LINDB e art. 23, I, do CPC), pouco importando a nacionalidade dos proprietários."
+      "gabarito": {
+        "resumo": "Regime de bens segue a lei do domicílio dos nubentes",
+        "explicacao": "O regime de bens obedece à lei do país do domicílio dos nubentes, ou do primeiro domicílio conjugal se diferentes (LINDB, art. 7º, § 4º).",
+        "lei": {
+          "fonte": "LINDB, art. 7º, § 4º",
+          "texto": "O regime de bens, legal ou convencional, obedece à lei do país em que tiverem os nubentes domicílio, e, se este for diverso, à do primeiro domicílio conjugal"
+        },
+        "alternativas": {
+          "a": "A prova de fato no exterior segue a lei local (art. 13).",
+          "b": "A sucessão segue a lei do domicílio do falecido (art. 10).",
+          "c": "Correta: lei do domicílio dos nubentes.",
+          "d": "Imóvel no Brasil é competência exclusiva da justiça brasileira."
+        }
+      }
     },
     {
       "id": 23,
@@ -297,7 +555,16 @@
         "d": "A LRF veda, expressamente, o pagamento de remuneração a dirigentes de instituições financeiras estatais não dependentes que suplantem o teto remuneratório constitucional."
       },
       "correta": "a",
-      "comentario": "A questão trata da sujeição das empresas estatais à Lei de Responsabilidade Fiscal. A LRF alcança as empresas estatais dependentes, assim entendidas as controladas que recebem do ente controlador recursos financeiros para pagamento de despesas com pessoal ou de custeio em geral ou de capital (art. 1º, § 3º, I, “b”, e art. 2º, III, da LC 101/2000).\n\nA empresa estatal não dependente não se submete aos limites de despesa total com pessoal. Além disso, o teto remuneratório do art. 37, XI, só se aplica às empresas públicas e sociedades de economia mista que recebam recursos do ente para pagamento de pessoal ou custeio (art. 37, § 9º, da CRFB/88).\n\n- A: correta. O Banco XYZ, não dependente, está fora dos limites de pessoal da LRF.\n\n- B: incorreta. A LRF não prevê a responsabilização pessoal dos dirigentes pelo excesso nesse caso.\n\n- C: incorreta. Sendo a estatal não dependente, suas despesas não entram no cálculo da despesa total com pessoal da LRF.\n\n- D: incorreta. A LRF não contém vedação expressa nesse sentido."
+      "gabarito": {
+        "resumo": "Estatal não dependente não se sujeita aos limites de pessoal da LRF",
+        "explicacao": "A LRF alcança só as estatais dependentes, que recebem recursos do ente para pessoal ou custeio (LC 101/2000, art. 2º, III). O teto remuneratório também só se aplica a elas (CF, art. 37, § 9º).",
+        "alternativas": {
+          "a": "Correta: o banco não se submete.",
+          "b": "A LRF não prevê responsabilização pessoal nesse caso.",
+          "c": "Despesas de estatal não dependente não entram no cálculo.",
+          "d": "Não há vedação expressa na LRF."
+        }
+      }
     },
     {
       "id": 24,
@@ -310,7 +577,20 @@
         "d": "A existência de saldo financeiro desse TRT ao final do ano configura má gestão do erário, devendo aquele que lhe deu causa ser punido criminal e administrativamente."
       },
       "correta": "c",
-      "comentario": "A questão trata do saldo financeiro dos duodécimos repassados aos Poderes e órgãos autônomos. O art. 168, § 2º, da CRFB/88, incluído pela EC 109/2021, dispõe:\n\n> “O saldo financeiro decorrente dos recursos entregues na forma do caput deste artigo deve ser restituído ao caixa único do Tesouro do ente federativo, ou terá seu valor deduzido das primeiras parcelas duodecimais do exercício seguinte”\n\n- A: incorreta. Se o saldo não for restituído, será deduzido das primeiras parcelas duodecimais do exercício seguinte.\n\n- B: incorreta. A restituição é feita ao caixa único do Tesouro do ente federativo (no caso, a União), e não ao STF.\n\n- C: correta. Reproduz a regra do art. 168, § 2º, da CRFB/88.\n\n- D: incorreta. A existência de saldo ao final do exercício não configura, por si só, má gestão nem gera punição criminal ou administrativa; a Constituição apenas disciplina o destino do saldo."
+      "gabarito": {
+        "resumo": "Saldo dos duodécimos é devolvido ao Tesouro ou deduzido no ano seguinte",
+        "explicacao": "O saldo dos recursos repassados aos Poderes deve voltar ao caixa único do Tesouro do ente, ou será deduzido das primeiras parcelas do exercício seguinte (CF, art. 168, § 2º).",
+        "lei": {
+          "fonte": "CF, art. 168, § 2º",
+          "texto": "O saldo financeiro decorrente dos recursos entregues na forma do caput deste artigo deve ser restituído ao caixa único do Tesouro do ente federativo, ou terá seu valor deduzido das primeiras parcelas duodecimais do exercício seguinte"
+        },
+        "alternativas": {
+          "a": "Se retido, o saldo é deduzido das parcelas seguintes.",
+          "b": "A restituição é ao Tesouro da União, não ao STF.",
+          "c": "Correta: restitui ou deduz.",
+          "d": "Ter saldo não é, por si só, má gestão."
+        }
+      }
     },
     {
       "id": 25,
@@ -323,7 +603,20 @@
         "d": "O Município de Salvador, por ser um tributo de competência do Município onde se localiza o imóvel."
       },
       "correta": "b",
-      "comentario": "A questão trata da competência para cobrar o ITCMD. Segundo o art. 155, § 1º, I, da CRFB/88, o imposto:\n\n> “relativamente a bens imóveis e respectivos direitos, compete ao Estado da situação do bem, ou ao Distrito Federal”\n\nO domicílio do doador ou do donatário só é relevante para bens móveis, títulos e créditos (art. 155, § 1º, II).\n\n- A: incorreta. O domicílio do donatário não define a competência para a doação de imóveis.\n\n- B: correta. Como o imóvel está em Salvador, o ITCMD é devido ao Estado da Bahia.\n\n- C: incorreta. O domicílio do doador só define a competência na doação de bens móveis, títulos e créditos.\n\n- D: incorreta. O ITCMD é tributo estadual; o Município cobra o ITBI, que incide sobre transmissões onerosas, e não sobre doações."
+      "gabarito": {
+        "resumo": "ITCMD de imóvel é do Estado onde ele está",
+        "explicacao": "Na doação de imóvel, o ITCMD cabe ao Estado da situação do bem (CF, art. 155, § 1º, I). O domicílio de doador ou donatário só importa para móveis.",
+        "lei": {
+          "fonte": "CF, art. 155, § 1º, I",
+          "texto": "relativamente a bens imóveis e respectivos direitos, compete ao Estado da situação do bem, ou ao Distrito Federal"
+        },
+        "alternativas": {
+          "a": "O domicílio do donatário não define a competência.",
+          "b": "Correta: Estado da Bahia.",
+          "c": "O domicílio do doador só vale para móveis.",
+          "d": "O ITCMD é estadual; o Município cobra ITBI."
+        }
+      }
     },
     {
       "id": 26,
@@ -336,7 +629,20 @@
         "d": "O Imposto sobre a Transmissão de Bens Imóveis (ITBI), incidente na transferência de propriedade do imóvel entre Marcelo e a sociedade empresária XYZ S.A., em troca das novas ações, é devido ao município do domicílio de Marcelo."
       },
       "correta": "b",
-      "comentario": "A questão trata da imunidade do ITBI na integralização de capital. O art. 156, § 2º, I, da CRFB/88 dispõe que o ITBI:\n\n> “não incide sobre a transmissão de bens ou direitos incorporados ao patrimônio de pessoa jurídica em realização de capital”\n\nSalvo se a atividade preponderante do adquirente for a compra e venda desses bens ou direitos, a locação de bens imóveis ou o arrendamento mercantil. Como a XYZ atua no comércio de roupas e o valor do imóvel corresponde exatamente ao das ações subscritas, a imunidade se aplica integralmente (o STF, no Tema 796, afastou a imunidade apenas sobre o valor que exceder o capital a integralizar).\n\n- A: incorreta. A subscrição de ações em aumento de capital, paga com bem imóvel, não é fato gerador de IOF.\n\n- B: correta. A operação está abrangida pela imunidade do ITBI.\n\n- C: incorreta. Não há doação, pois Marcelo recebe ações em contrapartida; trata-se de operação onerosa.\n\n- D: incorreta. Ainda que fosse devido, o ITBI compete ao Município da situação do bem (art. 156, § 2º, II, da CRFB/88)."
+      "gabarito": {
+        "resumo": "Integralizar capital com imóvel é imune ao ITBI",
+        "explicacao": "O ITBI não incide sobre bens incorporados ao patrimônio da pessoa jurídica para realizar capital, salvo se a atividade preponderante for imobiliária (CF, art. 156, § 2º, I).",
+        "lei": {
+          "fonte": "CF, art. 156, § 2º, I",
+          "texto": "não incide sobre a transmissão de bens ou direitos incorporados ao patrimônio de pessoa jurídica em realização de capital"
+        },
+        "alternativas": {
+          "a": "Não há IOF nessa operação.",
+          "b": "Correta: imunidade do ITBI.",
+          "c": "Não há doação, pois Marcelo recebe ações.",
+          "d": "O ITBI seria do Município do imóvel."
+        }
+      }
     },
     {
       "id": 27,
@@ -349,7 +655,20 @@
         "d": "Tratando-se de estado de calamidade pública, existe autorização constitucional para que o Congresso Nacional, com sanção do Presidente da República, conceda esse tipo de isenção."
       },
       "correta": "a",
-      "comentario": "A questão trata da vedação às isenções heterônomas. O art. 151, III, da CRFB/88 proíbe a União de:\n\n> “instituir isenções de tributos da competência dos Estados, do Distrito Federal ou dos Municípios”\n\nO IPTU é tributo municipal (art. 156, I), de modo que só o próprio Município pode conceder a isenção. As exceções admitidas pela Constituição (como a do ISS sobre exportação de serviços, por lei complementar, art. 156, § 3º, II) não alcançam a situação de calamidade pública.\n\n- A: correta. A isenção concedida pela União viola a autonomia tributária municipal.\n\n- B: incorreta. A questão não é de anterioridade, mas de incompetência da União para conceder a isenção.\n\n- C: incorreta. A lei não é constitucional, por violar o art. 151, III. Além disso, a anterioridade protege o contribuinte contra aumento de tributo, e não se aplica à isenção.\n\n- D: incorreta. Não há autorização constitucional para que o Congresso Nacional conceda isenção de IPTU em situação de calamidade."
+      "gabarito": {
+        "resumo": "A União não pode isentar tributo municipal",
+        "explicacao": "A Constituição proíbe a União de conceder isenção de tributos dos Estados, do DF ou dos Municípios (CF, art. 151, III). O IPTU é municipal.",
+        "lei": {
+          "fonte": "CF, art. 151, III",
+          "texto": "instituir isenções de tributos da competência dos Estados, do Distrito Federal ou dos Municípios"
+        },
+        "alternativas": {
+          "a": "Correta: viola a autonomia municipal.",
+          "b": "O problema é de competência, não de anterioridade.",
+          "c": "A lei é inconstitucional.",
+          "d": "Não há autorização para isenção heterônoma em calamidade."
+        }
+      }
     },
     {
       "id": 28,
@@ -362,7 +681,20 @@
         "d": "A fiscalização realizada pelo Estado Beta é ilegal, pois a competência tributária para instituir e fiscalizar tal tributo é exclusiva do Município Alfa, não podendo ser delegada a qualquer outro ente federativo."
       },
       "correta": "b",
-      "comentario": "A questão trata da distinção entre competência tributária e capacidade tributária ativa. O art. 7º do CTN estabelece que:\n\n> “a competência tributária é indelegável, salvo atribuição das funções de arrecadar ou fiscalizar tributos, ou de executar leis, serviços, atos ou decisões administrativas em matéria tributária, conferida por uma pessoa jurídica de direito público a outra”\n\nA atribuição compreende as garantias e os privilégios processuais do ente que a confere (art. 7º, § 1º). Assim, o Município pode delegar ao Estado, via convênio, as funções de fiscalizar, arrecadar e cobrar o IPTU, inclusive judicialmente, mantendo para si a competência para instituí-lo.\n\n- A: incorreta. A capacidade tributária ativa abrange também a cobrança judicial do tributo.\n\n- B: correta. A delegação das funções de fiscalização e cobrança é admitida pelo art. 7º do CTN.\n\n- C: incorreta. A autorização para a delegação já consta do CTN, que tem status de lei complementar nacional.\n\n- D: incorreta. O que é indelegável é a competência para instituir o tributo, e não a de fiscalizar e cobrar."
+      "gabarito": {
+        "resumo": "O Município pode delegar ao Estado a fiscalização e a cobrança do IPTU",
+        "explicacao": "A competência para instituir o tributo é indelegável, mas as funções de arrecadar e fiscalizar podem ser atribuídas a outra pessoa jurídica de direito público, com as garantias processuais de quem as confere (CTN, art. 7º).",
+        "lei": {
+          "fonte": "CTN, art. 7º",
+          "texto": "a competência tributária é indelegável, salvo atribuição das funções de arrecadar ou fiscalizar tributos, ou de executar leis, serviços, atos ou decisões administrativas em matéria tributária, conferida por uma pessoa jurídica de direito público a outra"
+        },
+        "alternativas": {
+          "a": "A capacidade tributária ativa inclui a cobrança judicial.",
+          "b": "Correta: a delegação por convênio é admitida.",
+          "c": "A autorização já está no CTN.",
+          "d": "Só a competência para instituir é indelegável."
+        }
+      }
     },
     {
       "id": 29,
@@ -375,7 +707,20 @@
         "d": "A sociedade empresária não faz jus a uma certidão negativa, pois existem débitos tributários relacionados a ela, mas poderá obter uma certidão positiva com efeitos de negativa."
       },
       "correta": "d",
-      "comentario": "A questão trata da certidão positiva com efeitos de negativa. Segundo o art. 206 do CTN,:\n\n> “tem os mesmos efeitos previstos no artigo anterior a certidão de que conste a existência de créditos não vencidos, em curso de cobrança executiva em que tenha sido efetivada a penhora, ou cuja exigibilidade esteja suspensa”\n\nA liminar em mandado de segurança suspende a exigibilidade do crédito (art. 151, IV, do CTN).\n\n- A: incorreta. Havendo débitos, não cabe certidão negativa; e o débito com exigibilidade suspensa também autoriza a certidão positiva com efeitos de negativa.\n\n- B: incorreta. O art. 206 do CTN não exige a quitação dos tributos para a emissão da certidão positiva com efeitos de negativa.\n\n- C: incorreta. Nenhum dos débitos permite a emissão de certidão negativa, mas ambos autorizam a positiva com efeitos de negativa.\n\n- D: correta. A sociedade tem direito à certidão positiva com efeitos de negativa, que lhe permite participar da licitação."
+      "gabarito": {
+        "resumo": "Cabe certidão positiva com efeitos de negativa",
+        "explicacao": "Débito não vencido ou com exigibilidade suspensa, como por liminar em mandado de segurança (CTN, art. 151, IV), dá direito à certidão positiva com efeitos de negativa (CTN, art. 206).",
+        "lei": {
+          "fonte": "CTN, art. 206",
+          "texto": "tem os mesmos efeitos previstos no artigo anterior a certidão de que conste a existência de créditos não vencidos, em curso de cobrança executiva em que tenha sido efetivada a penhora, ou cuja exigibilidade esteja suspensa"
+        },
+        "alternativas": {
+          "a": "Havendo débitos, não cabe certidão negativa.",
+          "b": "Não se exige quitação para a certidão do art. 206.",
+          "c": "Nenhum débito permite certidão negativa.",
+          "d": "Correta: certidão positiva com efeitos de negativa."
+        }
+      }
     },
     {
       "id": 30,
@@ -388,7 +733,16 @@
         "d": "Nas duas situações, deve ser ajuizada ação para obter o deferimento do ato, pois o preenchimento dos requisitos previstos em lei para o ato vinculado e a apresentação da documentação pertinente para o ato discricionário ensejam o direito subjetivo à obtenção de ambas as providências pelo Judiciário, sem que haja a violação ao princípio da separação de Poderes."
       },
       "correta": "c",
-      "comentario": "A questão trata do controle judicial do silêncio administrativo. Diante da omissão da Administração, a solução judicial depende da natureza do ato pretendido. No ato vinculado, preenchidos os requisitos legais, o particular tem direito subjetivo ao ato, e o Judiciário pode reconhecê-lo diretamente, sem violar a separação de Poderes. No ato discricionário, o juízo de conveniência e oportunidade cabe à Administração, de modo que o Judiciário pode apenas reconhecer a omissão e determinar que a autoridade se manifeste, fixando prazo.\n\n- A: incorreta. No ato vinculado, o Judiciário pode reconhecer o direito subjetivo ao ato.\n\n- B: incorreta. Os atos discricionários também se submetem a controle judicial, ao menos quanto à legalidade e à omissão.\n\n- C: correta. Aplica a solução adequada a cada tipo de ato.\n\n- D: incorreta. No ato discricionário, o Judiciário não pode substituir a Administração e deferir o ato, sob pena de invadir o mérito administrativo."
+      "gabarito": {
+        "resumo": "No ato vinculado pede-se o próprio ato; no discricionário, só o fim da omissão",
+        "explicacao": "Diante do silêncio da Administração, se o ato é vinculado o juiz pode reconhecer o direito a ele. Se é discricionário, o juiz reconhece a omissão e manda a Administração decidir, sem substituí-la.",
+        "alternativas": {
+          "a": "No ato vinculado o juiz pode reconhecer o direito ao ato.",
+          "b": "O ato discricionário também se sujeita a controle da omissão.",
+          "c": "Correta: solução diferente para cada tipo de ato.",
+          "d": "No discricionário o juiz não defere o ato."
+        }
+      }
     },
     {
       "id": 31,
@@ -401,7 +755,20 @@
         "d": "João da Silva poderia ter delegado a decisão do recurso administrativo a Guilherme, que dispõe de mais expertise na matéria discutida, de forma a prestigiar o princípio da eficiência na Administração Pública."
       },
       "correta": "b",
-      "comentario": "A questão trata da delegação de competência na Lei 9.784/1999. O art. 13 da lei estabelece que não podem ser objeto de delegação:\n\n> “I – a edição de atos de caráter normativo; II – a decisão de recursos administrativos; III – as matérias de competência exclusiva do órgão ou autoridade”\n\n- A: incorreta. A anuência do delegado não afasta a vedação legal.\n\n- B: correta. A decisão de recurso administrativo é indelegável, de modo que João da Silva agiu contra a lei.\n\n- C: incorreta. A avocação é o chamamento, pela autoridade superior, de competência atribuída a órgão hierarquicamente inferior (art. 15 da Lei 9.784/1999), o que não corresponde à situação.\n\n- D: incorreta. Embora a delegação possa ocorrer mesmo sem subordinação hierárquica (art. 12), a decisão de recursos é vedada pelo art. 13, II, e o princípio da eficiência não supera essa regra."
+      "gabarito": {
+        "resumo": "Decisão de recurso administrativo não pode ser delegada",
+        "explicacao": "O art. 13 da Lei 9.784/1999 proíbe delegar atos normativos, decisão de recursos administrativos e matérias de competência exclusiva.",
+        "lei": {
+          "fonte": "Lei 9.784/1999, art. 13",
+          "texto": "I – a edição de atos de caráter normativo; II – a decisão de recursos administrativos; III – as matérias de competência exclusiva do órgão ou autoridade"
+        },
+        "alternativas": {
+          "a": "A anuência do delegado não afasta a vedação.",
+          "b": "Correta: a delegação foi ilegal.",
+          "c": "Avocação é chamar competência de órgão inferior, o que não é o caso.",
+          "d": "A eficiência não supera a vedação do art. 13, II."
+        }
+      }
     },
     {
       "id": 32,
@@ -414,7 +781,20 @@
         "d": "Como as benfeitorias foram realizadas por João da Silva, após a declaração formal de utilidade pública do imóvel, o Estado Alfa não será obrigado a indenizá-las."
       },
       "correta": "c",
-      "comentario": "A questão trata da indenização das benfeitorias realizadas após a declaração de utilidade pública. O art. 26, § 1º, do Decreto-Lei 3.365/1941 dispõe:\n\n> “Serão atendidas as benfeitorias necessárias feitas após a desapropriação; as úteis, quando feitas com autorização do expropriante”\n\nA Súmula 23 do STF segue a mesma linha. Assim, após a declaração, são indenizáveis as benfeitorias necessárias; as úteis apenas se autorizadas; e as voluptuárias não são indenizadas.\n\n- A: incorreta. As benfeitorias úteis só são indenizadas com autorização do expropriante, que não houve.\n\n- B: incorreta. Não há dever de indenizar todas as benfeitorias.\n\n- C: correta. João só terá direito à indenização das benfeitorias necessárias.\n\n- D: incorreta. As benfeitorias necessárias são indenizáveis mesmo quando realizadas após a declaração de utilidade pública."
+      "gabarito": {
+        "resumo": "Após a declaração, só as benfeitorias necessárias são indenizadas",
+        "explicacao": "Depois da declaração de utilidade pública, indenizam-se as benfeitorias necessárias; as úteis, só se autorizadas pelo expropriante (Decreto-Lei 3.365/1941, art. 26, § 1º; Súmula 23 do STF).",
+        "lei": {
+          "fonte": "Decreto-Lei 3.365/1941, art. 26, § 1º",
+          "texto": "Serão atendidas as benfeitorias necessárias feitas após a desapropriação; as úteis, quando feitas com autorização do expropriante"
+        },
+        "alternativas": {
+          "a": "As úteis dependem de autorização, que não houve.",
+          "b": "Não se indenizam todas as benfeitorias.",
+          "c": "Correta: só as necessárias.",
+          "d": "As necessárias são indenizáveis mesmo após a declaração."
+        }
+      }
     },
     {
       "id": 33,
@@ -427,7 +807,20 @@
         "d": "O Município Alfa apenas poderia realizar a contratação direta de Lúcia, mediante dispensa de licitação, após a apresentação de três orçamentos de artistas de mesma envergadura."
       },
       "correta": "c",
-      "comentario": "A questão trata da contratação direta de artista. O art. 74, II, da Lei 14.133/2021 prevê a inexigibilidade de licitação para a:\n\n> “contratação de profissional do setor artístico, diretamente ou mediante empresário exclusivo, desde que consagrado pela crítica especializada ou pela opinião pública”\n\nO § 2º do mesmo artigo define empresário exclusivo.\n\n- A: incorreta. Não se trata de dispensa por valor, até porque R$ 200.000,00 supera os limites do art. 75, II.\n\n- B: incorreta. O diálogo competitivo destina-se a contratações de inovação técnica ou tecnológica (art. 32), e não a artistas.\n\n- C: correta. A contratação de Lúcia, consagrada e representada por empresário exclusivo, é caso de inexigibilidade, pela inviabilidade de competição.\n\n- D: incorreta. A hipótese não é de dispensa, e a lei não exige a apresentação de três orçamentos de outros artistas."
+      "gabarito": {
+        "resumo": "Artista consagrado com empresário exclusivo: inexigibilidade",
+        "explicacao": "A licitação é inexigível para contratar artista consagrado pela crítica ou pelo público, diretamente ou por empresário exclusivo (Lei 14.133/2021, art. 74, II).",
+        "lei": {
+          "fonte": "Lei 14.133/2021, art. 74, II",
+          "texto": "contratação de profissional do setor artístico, diretamente ou mediante empresário exclusivo, desde que consagrado pela crítica especializada ou pela opinião pública"
+        },
+        "alternativas": {
+          "a": "Não é dispensa por valor.",
+          "b": "Diálogo competitivo é para inovação técnica.",
+          "c": "Correta: inexigibilidade.",
+          "d": "Não é dispensa, e não se exigem três orçamentos."
+        }
+      }
     },
     {
       "id": 34,
@@ -440,7 +833,20 @@
         "d": "Para que o Estado Alfa possa, legitimamente, invocar o instituto da encampação, é necessário que esteja presente motivo de interesse público, sem o prejuízo da edição de lei autorizativa específica e de prévio pagamento de indenização à sociedade empresária Beta."
       },
       "correta": "d",
-      "comentario": "A questão trata da encampação na Lei 8.987/1995. O art. 37 da lei define a encampação como:\n\n> “a retomada do serviço pelo poder concedente durante o prazo da concessão, por motivo de interesse público, mediante lei autorizativa específica e após prévio pagamento da indenização, na forma do artigo anterior”\n\n- A: incorreta. A encampação exige o prévio pagamento da indenização.\n\n- B: incorreta. A caducidade decorre da inexecução total ou parcial do contrato pela concessionária (art. 38), e não de motivo de interesse público.\n\n- C: incorreta. A encampação permite justamente a retomada do serviço sem inadimplemento da concessionária, desde que presente o interesse público e cumpridos os requisitos legais.\n\n- D: correta. Reúne os três requisitos da encampação: interesse público, lei autorizativa específica e prévia indenização."
+      "gabarito": {
+        "resumo": "Encampação exige interesse público, lei específica e indenização prévia",
+        "explicacao": "Encampação é a retomada do serviço pelo poder concedente por interesse público, com lei autorizativa específica e prévio pagamento da indenização (Lei 8.987/1995, art. 37).",
+        "lei": {
+          "fonte": "Lei 8.987/1995, art. 37",
+          "texto": "a retomada do serviço pelo poder concedente durante o prazo da concessão, por motivo de interesse público, mediante lei autorizativa específica e após prévio pagamento da indenização, na forma do artigo anterior"
+        },
+        "alternativas": {
+          "a": "A indenização deve ser prévia.",
+          "b": "Caducidade decorre de inexecução do contrato.",
+          "c": "A encampação dispensa inadimplemento da concessionária.",
+          "d": "Correta: reúne os três requisitos."
+        }
+      }
     },
     {
       "id": 35,
@@ -453,7 +859,16 @@
         "d": "É constitucional, considerando que a lei estadual deve prevalecer sobre os atos normativos editados por órgãos administrativos, tais como o Conama."
       },
       "correta": "c",
-      "comentario": "A questão trata da competência estadual em matéria ambiental e da exigência de estudo prévio de impacto ambiental. O art. 225, § 1º, IV, da CRFB/88 exige estudo prévio de impacto ambiental para a instalação de obra ou atividade potencialmente causadora de significativa degradação do meio ambiente.\n\nA proteção ambiental é matéria de competência legislativa concorrente (art. 24, VI), na qual os Estados não podem reduzir o nível de proteção fixado pelas normas gerais. O STF tem declarado inconstitucionais leis estaduais que dispensam o EIA nessas hipóteses.\n\n- A: incorreta. A competência não é privativa dos Estados, mas concorrente.\n\n- B: incorreta. O fundamento não é a hierarquia das resoluções do Conama sobre leis estaduais, mas a violação ao art. 225, § 1º, IV, e às normas gerais.\n\n- C: correta. O Estado não pode dispensar o estudo de impacto ambiental para atividade potencialmente lesiva.\n\n- D: incorreta. A lei estadual não pode reduzir a proteção imposta pela Constituição e pelas normas gerais."
+      "gabarito": {
+        "resumo": "Estado não pode dispensar o estudo de impacto ambiental",
+        "explicacao": "A Constituição exige estudo prévio de impacto ambiental para atividade potencialmente causadora de significativa degradação (CF, art. 225, § 1º, IV). Em competência concorrente, o Estado não pode reduzir essa proteção.",
+        "alternativas": {
+          "a": "A competência é concorrente, não privativa.",
+          "b": "O fundamento é a violação ao art. 225, não a hierarquia do Conama.",
+          "c": "Correta: o Estado não pode dispensar o EIA.",
+          "d": "A lei estadual não pode reduzir a proteção."
+        }
+      }
     },
     {
       "id": 36,
@@ -466,7 +881,20 @@
         "d": "A responsabilização penal da sociedade empresária XYZ é, juridicamente, cabível, pois a infração penal foi cometida por decisão de João, seu representante legal, em benefício desta, o que não exclui a responsabilidade da pessoa natural, autora ou partícipe do mesmo fato."
       },
       "correta": "d",
-      "comentario": "A questão trata da responsabilidade penal da pessoa jurídica por crime ambiental. O art. 225, § 3º, da CRFB/88 prevê que as condutas lesivas ao meio ambiente sujeitam pessoas físicas ou jurídicas a sanções penais e administrativas. O art. 3º da Lei 9.605/1998 dispõe que as pessoas jurídicas serão responsabilizadas:\n\n> “nos casos em que a infração seja cometida por decisão de seu representante legal ou contratual, ou de seu órgão colegiado, no interesse ou benefício da sua entidade”\n\nE o parágrafo único acrescenta que essa responsabilidade:\n\n> “não exclui a das pessoas físicas, autoras, coautoras ou partícipes do mesmo fato”\n\n- A: incorreta. Não há responsabilidade penal objetiva; exige-se dolo ou culpa.\n\n- B: incorreta. A responsabilidade da pessoa jurídica não é subsidiária; ela pode responder ainda que a pessoa física seja identificada, e o STF já afastou a exigência de dupla imputação (RE 548.181).\n\n- C: incorreta. Há previsão constitucional e legal da responsabilidade penal da pessoa jurídica.\n\n- D: correta."
+      "gabarito": {
+        "resumo": "A pessoa jurídica pode responder por crime ambiental",
+        "explicacao": "A Constituição e a Lei 9.605/1998 preveem responsabilidade penal da pessoa jurídica quando a infração for decidida por seu representante no interesse dela, sem excluir a das pessoas físicas (art. 3º).",
+        "lei": {
+          "fonte": "Lei 9.605/1998, art. 3º",
+          "texto": "nos casos em que a infração seja cometida por decisão de seu representante legal ou contratual, ou de seu órgão colegiado, no interesse ou benefício da sua entidade"
+        },
+        "alternativas": {
+          "a": "Não há responsabilidade penal objetiva.",
+          "b": "A responsabilidade não é subsidiária.",
+          "c": "Há previsão constitucional e legal.",
+          "d": "Correta: a responsabilização é cabível."
+        }
+      }
     },
     {
       "id": 37,
@@ -479,7 +907,20 @@
         "d": "Como a obrigação dos avós é subsidiária e excepcional, eventual dever de prestar alimentos à neta só será devido após sentença judicial transitada em julgado determinando essa obrigação."
       },
       "correta": "c",
-      "comentario": "A questão trata da obrigação alimentar avoenga. O art. 1.696 do CC estende a obrigação alimentar a todos os ascendentes, recaindo nos mais próximos em grau. O art. 1.698 dispõe que, se o parente que deve alimentos em primeiro lugar não estiver em condições de suportar totalmente o encargo, serão chamados a concorrer os de grau imediato. A Súmula 596 do STJ estabelece que:\n\n> “a obrigação alimentar dos avós tem natureza complementar e subsidiária, somente se configurando no caso de impossibilidade total ou parcial de seu cumprimento pelos pais”\n\n- A: incorreta. Não se exige suspensão do poder familiar do pai.\n\n- B: incorreta. Não é necessária sentença declaratória de ausência; basta demonstrar a impossibilidade de o genitor prestar alimentos.\n\n- C: correta. Os avós paternos respondem de forma subsidiária e complementar, diante da impossibilidade do pai.\n\n- D: incorreta. A obrigação pode ser fixada no próprio processo, inclusive provisoriamente; não depende de sentença anterior transitada em julgado."
+      "gabarito": {
+        "resumo": "Avós respondem de forma subsidiária e complementar",
+        "explicacao": "A obrigação alimentar alcança os ascendentes (CC, arts. 1.696 e 1.698). Os avós são chamados quando o pai não pode pagar, total ou parcialmente (Súmula 596 do STJ).",
+        "lei": {
+          "fonte": "Súmula 596 do STJ",
+          "texto": "a obrigação alimentar dos avós tem natureza complementar e subsidiária, somente se configurando no caso de impossibilidade total ou parcial de seu cumprimento pelos pais"
+        },
+        "alternativas": {
+          "a": "Não se exige suspensão do poder familiar.",
+          "b": "Não se exige declaração de ausência do pai.",
+          "c": "Correta: responsabilidade subsidiária e complementar.",
+          "d": "Não depende de sentença anterior transitada em julgado."
+        }
+      }
     },
     {
       "id": 38,
@@ -492,7 +933,20 @@
         "d": "A responsabilidade recai exclusivamente sobre o porteiro, pois agiu dolosamente, contrariando normas internas expressas e ordens do síndico."
       },
       "correta": "a",
-      "comentario": "A questão trata da responsabilidade civil por ato de empregado. Segundo o art. 932, III, do CC, são responsáveis pela reparação civil:\n\n> “o empregador ou comitente, por seus empregados, serviçais e prepostos, no exercício do trabalho que lhes competir, ou em razão dele”\n\nO art. 933 acrescenta que essa responsabilidade independe de culpa do empregador.\n\n- A: correta. O condomínio responde objetivamente pelos atos do porteiro no exercício da função, ainda que ele tenha desobedecido às normas internas, cabendo eventual ação regressiva contra o empregado (art. 934 do CC).\n\n- B: incorreta. A responsabilidade do empregador é objetiva, e não subjetiva.\n\n- C: incorreta. A falha ocorreu justamente durante a jornada e em razão da função de vigilância, de modo que há nexo funcional.\n\n- D: incorreta. O descumprimento de ordens internas não transfere a responsabilidade exclusivamente ao empregado perante a vítima."
+      "gabarito": {
+        "resumo": "O condomínio responde objetivamente pelo ato do porteiro",
+        "explicacao": "O empregador responde pelos atos dos empregados no exercício do trabalho (CC, art. 932, III), independentemente de culpa (art. 933), com direito de regresso (art. 934).",
+        "lei": {
+          "fonte": "CC, art. 932, III",
+          "texto": "o empregador ou comitente, por seus empregados, serviçais e prepostos, no exercício do trabalho que lhes competir, ou em razão dele"
+        },
+        "alternativas": {
+          "a": "Correta: responsabilidade objetiva.",
+          "b": "A responsabilidade não é subjetiva.",
+          "c": "A falha ocorreu na função de vigilância.",
+          "d": "Descumprir ordens internas não afasta a responsabilidade perante a vítima."
+        }
+      }
     },
     {
       "id": 39,
@@ -505,7 +959,20 @@
         "d": "O Juiz poderá privar a sociedade empresária XYZ da propriedade do bem, mediante justa indenização, valendo a sentença, após o pagamento, como título para registro em nome dos possuidores."
       },
       "correta": "d",
-      "comentario": "A questão trata da chamada desapropriação judicial privada por posse-trabalho. O art. 1.228, § 4º, do CC prevê que o proprietário pode ser privado da coisa:\n\n> “se o imóvel reivindicado consistir em extensa área, na posse ininterrupta e de boa-fé, por mais de cinco anos, de considerável número de pessoas, e estas nela houverem realizado, em conjunto ou separadamente, obras e serviços considerados pelo juiz de interesse social e econômico relevante”\n\nO § 5º completa:\n\n> “o juiz fixará a justa indenização devida ao proprietário; pago o preço, valerá a sentença como título para o registro do imóvel em nome dos possuidores”\n\n- A: incorreta. Presentes os requisitos do § 4º, o pedido reivindicatório não deve ser simplesmente julgado procedente.\n\n- B: incorreta. A consolidação fática da posse com função social é relevante e pode levar à perda da propriedade.\n\n- C: incorreta. A perda da propriedade é declarada pelo juiz na própria ação reivindicatória, sem desapropriação pelo Executivo.\n\n- D: correta."
+      "gabarito": {
+        "resumo": "O juiz pode privar o dono do imóvel, mediante justa indenização",
+        "explicacao": "Se a área extensa estiver há mais de cinco anos na posse de boa-fé de muitas pessoas que nela fizeram obras de interesse social, o proprietário pode perdê-la, com justa indenização fixada pelo juiz (CC, art. 1.228, §§ 4º e 5º).",
+        "lei": {
+          "fonte": "CC, art. 1.228, § 5º",
+          "texto": "o juiz fixará a justa indenização devida ao proprietário; pago o preço, valerá a sentença como título para o registro do imóvel em nome dos possuidores"
+        },
+        "alternativas": {
+          "a": "Presentes os requisitos, o pedido não é simplesmente procedente.",
+          "b": "A posse com função social pode levar à perda da propriedade.",
+          "c": "A perda é declarada pelo juiz, sem desapropriação pelo Executivo.",
+          "d": "Correta: privação com justa indenização."
+        }
+      }
     },
     {
       "id": 40,
@@ -518,7 +985,16 @@
         "d": "O compartilhamento de dados pessoais com autoridades públicas depende sempre de consentimento prévio do titular."
       },
       "correta": "a",
-      "comentario": "A questão trata das bases legais para o tratamento de dados pessoais na Lei Geral de Proteção de Dados (Lei 13.709/2018). O art. 7º da LGPD prevê diversas hipóteses que autorizam o tratamento, entre elas o consentimento do titular (inciso I), o cumprimento de obrigação legal ou regulatória pelo controlador (inciso II), o exercício regular de direitos em processo judicial (inciso VI) e o atendimento aos interesses legítimos do controlador ou de terceiro (inciso IX).\n\n- A: correta. O consentimento é apenas uma das bases legais; o uso para análise interna e segurança pode se apoiar no interesse legítimo, e o compartilhamento por ordem judicial, no cumprimento de obrigação legal.\n\n- B: incorreta. A LGPD não exige consentimento para todo tratamento.\n\n- C: incorreta. As finalidades estatísticas internas e de segurança podem se fundamentar em outras bases legais, como o interesse legítimo, observados os arts. 6º e 10 da LGPD.\n\n- D: incorreta. O compartilhamento com autoridades públicas para cumprir ordem judicial dispensa o consentimento do titular."
+      "gabarito": {
+        "resumo": "O consentimento é só uma das bases legais da LGPD",
+        "explicacao": "A LGPD admite várias bases para tratar dados, como consentimento, obrigação legal, exercício de direitos em processo e interesse legítimo (Lei 13.709/2018, art. 7º).",
+        "alternativas": {
+          "a": "Correta: diferentes fundamentos jurídicos.",
+          "b": "Nem todo tratamento exige consentimento.",
+          "c": "Estatística e segurança podem se apoiar no interesse legítimo.",
+          "d": "Cumprir ordem judicial dispensa consentimento."
+        }
+      }
     },
     {
       "id": 41,
@@ -531,7 +1007,20 @@
         "d": "A utilização da imagem de Carla após o término da autorização constitui violação a direito da personalidade, sendo cabível a cessação da divulgação e eventual indenização por danos."
       },
       "correta": "d",
-      "comentario": "A questão trata da proteção ao direito de imagem. O art. 20 do CC dispõe que, salvo se autorizadas, a exposição ou a utilização da imagem de uma pessoa poderão ser proibidas, a seu requerimento e sem prejuízo da indenização que couber, se se destinarem a fins comerciais. A autorização de uso de imagem deve ser interpretada restritivamente, valendo apenas para o prazo e a finalidade ajustados. A Súmula 403 do STJ estabelece que:\n\n> “independe de prova do prejuízo a indenização pela publicação não autorizada de imagem de pessoa com fins econômicos ou comerciais”\n\n- A: incorreta. A autorização era limitada a seis meses e não é irretratável nem ilimitada.\n\n- B: incorreta. O dano decorre do próprio uso indevido da imagem para fins comerciais, sem necessidade de prova de prejuízo (Súmula 403 do STJ).\n\n- C: incorreta. O direito da empresa de explorar a campanha está limitado aos termos da autorização.\n\n- D: correta. Carla pode exigir a cessação do uso e a reparação dos danos."
+      "gabarito": {
+        "resumo": "Usar a imagem após o prazo autorizado viola direito da personalidade",
+        "explicacao": "A autorização de uso de imagem vale só pelo prazo e finalidade ajustados (CC, art. 20). Para fins comerciais, a indenização independe de prova do prejuízo (Súmula 403 do STJ).",
+        "lei": {
+          "fonte": "Súmula 403 do STJ",
+          "texto": "independe de prova do prejuízo a indenização pela publicação não autorizada de imagem de pessoa com fins econômicos ou comerciais"
+        },
+        "alternativas": {
+          "a": "A autorização era de seis meses.",
+          "b": "O dano não exige prova de prejuízo.",
+          "c": "A exploração está limitada à autorização.",
+          "d": "Correta: violação do direito de imagem."
+        }
+      }
     },
     {
       "id": 42,
@@ -544,7 +1033,20 @@
         "d": "O reconhecimento da paternidade biológica torna incompatível a manutenção da paternidade socioafetiva anteriormente estabelecida, devendo prevalecer o vínculo biológico, por constituir a verdadeira origem da filiação."
       },
       "correta": "a",
-      "comentario": "A questão trata da multiparentalidade. No julgamento do RE 898.060 (Tema 622 da repercussão geral), o STF fixou a tese de que:\n\n> “a paternidade socioafetiva, declarada ou não em registro público, não impede o reconhecimento do vínculo de filiação concomitante baseado na origem biológica, com os efeitos jurídicos próprios”\n\nA decisão se apoia na dignidade da pessoa humana e na igualdade entre os filhos (art. 227, § 6º, da CRFB/88), e o art. 1.593 do CC admite parentesco de “outra origem”.\n\n- A: correta. As duas paternidades podem coexistir, com todos os efeitos pessoais e patrimoniais, inclusive sucessórios.\n\n- B: incorreta. Não há restrição dos efeitos sucessórios em relação ao pai socioafetivo.\n\n- C: incorreta. A coexistência não depende da concordância dos dois pais; prevalece o melhor interesse e a vontade do filho.\n\n- D: incorreta. O vínculo biológico não prevalece automaticamente sobre o socioafetivo."
+      "gabarito": {
+        "resumo": "Paternidade biológica e socioafetiva podem coexistir",
+        "explicacao": "O STF admitiu a multiparentalidade: a paternidade socioafetiva não impede o reconhecimento da biológica, com todos os efeitos (RE 898.060, Tema 622).",
+        "lei": {
+          "fonte": "STF, Tema 622",
+          "texto": "a paternidade socioafetiva, declarada ou não em registro público, não impede o reconhecimento do vínculo de filiação concomitante baseado na origem biológica, com os efeitos jurídicos próprios"
+        },
+        "alternativas": {
+          "a": "Correta: as duas coexistem.",
+          "b": "Não há restrição de efeitos sucessórios.",
+          "c": "Não depende da concordância dos pais.",
+          "d": "O vínculo biológico não prevalece automaticamente."
+        }
+      }
     },
     {
       "id": 43,
@@ -557,7 +1059,20 @@
         "d": "É garantida a convivência da criança com a mãe privada de liberdade, por meio de visitas periódicas promovidas pela entidade responsável pelo acolhimento institucional, independentemente de autorização judicial."
       },
       "correta": "d",
-      "comentario": "A questão trata da convivência da criança acolhida com o genitor privado de liberdade. O art. 19, § 4º, do ECA dispõe:\n\n> “Será garantida a convivência da criança e do adolescente com a mãe ou o pai privado de liberdade, por meio de visitas periódicas promovidas pelo responsável ou, nas hipóteses de acolhimento institucional, pela entidade responsável, independentemente de autorização judicial”\n\n- A: incorreta. A gravidade do crime e a prisão preventiva não afastam o direito de convivência.\n\n- B: incorreta. Não é necessária autorização do Juízo Criminal.\n\n- C: incorreta. Também não é necessário alvará do Juízo da Infância, pois a lei dispensa autorização judicial.\n\n- D: correta. A entidade de acolhimento pode promover as visitas de Gabriel à mãe, independentemente de autorização judicial."
+      "gabarito": {
+        "resumo": "É garantida a convivência com a mãe presa, sem autorização judicial",
+        "explicacao": "O ECA garante a convivência da criança com a mãe ou o pai privado de liberdade, por visitas periódicas, independentemente de autorização judicial (art. 19, § 4º).",
+        "lei": {
+          "fonte": "ECA, art. 19, § 4º",
+          "texto": "Será garantida a convivência da criança e do adolescente com a mãe ou o pai privado de liberdade, por meio de visitas periódicas promovidas pelo responsável ou, nas hipóteses de acolhimento institucional, pela entidade responsável, independentemente de autorização judicial"
+        },
+        "alternativas": {
+          "a": "A gravidade do crime não afasta o direito.",
+          "b": "Não precisa de alvará do Juízo Criminal.",
+          "c": "Não precisa de alvará do Juízo da Infância.",
+          "d": "Correta: visitas garantidas."
+        }
+      }
     },
     {
       "id": 44,
@@ -570,7 +1085,20 @@
         "d": "A impossibilidade de pagamento acarreta a suspensão do processo até os 21 anos de Ricardo, mas, caso haja melhora na condição financeira, o valor deve ser honrado."
       },
       "correta": "b",
-      "comentario": "A questão trata da medida socioeducativa de obrigação de reparar o dano. O art. 116 do ECA prevê que, em se tratando de ato infracional com reflexos patrimoniais, a autoridade poderá determinar que o adolescente restitua a coisa, promova o ressarcimento do dano ou, por outra forma, compense o prejuízo da vítima. O parágrafo único dispõe:\n\n> “Havendo manifesta impossibilidade, a medida poderá ser substituída por outra adequada”\n\n- A: incorreta. A impossibilidade de pagamento não converte a medida em internação, cujas hipóteses são taxativas (art. 122 do ECA) e não incluem ato praticado sem violência ou grave ameaça, como o furto.\n\n- B: correta. A medida pode ser substituída por outra adequada.\n\n- C: incorreta. A impossibilidade não gera a extinção do processo.\n\n- D: incorreta. Não há previsão de suspensão do processo até os 21 anos."
+      "gabarito": {
+        "resumo": "Se não puder pagar, a reparação do dano é substituída",
+        "explicacao": "Havendo manifesta impossibilidade, a obrigação de reparar o dano pode ser substituída por outra medida adequada (ECA, art. 116, parágrafo único).",
+        "lei": {
+          "fonte": "ECA, art. 116, parágrafo único",
+          "texto": "Havendo manifesta impossibilidade, a medida poderá ser substituída por outra adequada"
+        },
+        "alternativas": {
+          "a": "Não se converte em internação.",
+          "b": "Correta: substituição por outra medida.",
+          "c": "O processo não é extinto.",
+          "d": "Não há suspensão até os 21 anos."
+        }
+      }
     },
     {
       "id": 45,
@@ -583,7 +1111,16 @@
         "d": "Com base no princípio da informação e na vedação do enriquecimento sem causa, resta a Marina pedir que a regra passe a ser divulgada com mais clareza, bem como pedir o reembolso das parcelas pagas."
       },
       "correta": "a",
-      "comentario": "A questão trata da teoria do adimplemento substancial nas relações de consumo. Pela teoria do adimplemento substancial, derivada da boa-fé objetiva (art. 4º, III, do CDC e art. 422 do CC), quando o devedor cumpre parte significativa da obrigação, o credor não pode pedir a resolução do contrato, cabendo-lhe apenas cobrar o saldo devedor.\n\nA cláusula que impõe a perda total do benefício por causa de uma única parcela é abusiva, pois coloca o consumidor em desvantagem exagerada (art. 51, IV, do CDC). Marina pagou 23 das 24 parcelas e ofereceu o pagamento da última.\n\n- A: correta. Marina pode exigir a manutenção do direito às diárias, pagando a parcela em aberto.\n\n- B: incorreta. Marina não está limitada ao reembolso; tem direito ao cumprimento do contrato.\n\n- C: incorreta. A solução não se restringe à divulgação mais clara da regra.\n\n- D: incorreta. Pelo mesmo motivo, Marina não precisa se contentar com o reembolso."
+      "gabarito": {
+        "resumo": "Adimplemento substancial: Marina mantém o direito pagando a última parcela",
+        "explicacao": "Quem cumpriu parte significativa da obrigação não perde o contrato; o credor só cobra o saldo (boa-fé objetiva). A cláusula de perda total por uma parcela é abusiva (CDC, art. 51, IV).",
+        "alternativas": {
+          "a": "Correta: mantém as diárias pagando a parcela.",
+          "b": "Marina não se limita ao reembolso.",
+          "c": "A solução não é só informar melhor.",
+          "d": "Marina não precisa aceitar o reembolso."
+        }
+      }
     },
     {
       "id": 46,
@@ -596,7 +1133,20 @@
         "d": "Ana deve optar entre abater o preço, pedir a complementação ou a substituição do produto ou, ainda, o desfazimento da compra."
       },
       "correta": "d",
-      "comentario": "A questão trata do vício de quantidade do produto. Segundo o art. 19 do CDC, os fornecedores respondem pelos vícios de quantidade do produto sempre que o seu conteúdo líquido for inferior às indicações,:\n\n> “podendo o consumidor exigir, alternativamente e à sua escolha: I – o abatimento proporcional do preço; II – complementação do peso ou medida; III – a substituição do produto por outro da mesma espécie, marca ou modelo, sem os aludidos vícios; IV – a restituição imediata da quantia paga, monetariamente atualizada, sem prejuízo de eventuais perdas e danos”\n\n- A: incorreta. No vício de quantidade não há prazo para o fornecedor sanar o problema; a escolha é imediata e cabe ao consumidor.\n\n- B: incorreta. A opção pertence ao consumidor, e não ao preposto do fornecedor.\n\n- C: incorreta. Não há previsão de que o consumidor fique com o produto sem pagar nada.\n\n- D: correta. Ana pode escolher entre as alternativas do art. 19 do CDC."
+      "gabarito": {
+        "resumo": "No vício de quantidade, o consumidor escolhe a solução",
+        "explicacao": "Se o conteúdo é inferior ao indicado, o consumidor escolhe entre abatimento, complementação, substituição ou devolução do valor (CDC, art. 19).",
+        "lei": {
+          "fonte": "CDC, art. 19",
+          "texto": "podendo o consumidor exigir, alternativamente e à sua escolha: I – o abatimento proporcional do preço; II – complementação do peso ou medida; III – a substituição do produto por outro da mesma espécie, marca ou modelo, sem os aludidos vícios; IV – a restituição imediata da quantia paga, monetariamente atualizada, sem prejuízo de eventuais perdas e danos"
+        },
+        "alternativas": {
+          "a": "Não há prazo para o fornecedor sanar.",
+          "b": "A escolha é do consumidor.",
+          "c": "Não há previsão de ficar com o produto sem pagar.",
+          "d": "Correta: Ana escolhe."
+        }
+      }
     },
     {
       "id": 47,
@@ -609,8 +1159,21 @@
         "d": "A duplicata é título executivo extrajudicial, pois, com o aceite, ela se torna título autônomo em relação ao negócio subjacente, independentemente da ausência do lugar do pagamento e da data de emissão."
       },
       "correta": null,
-      "comentario": "Questão anulada pela banca no gabarito definitivo, por isso é pontuada para todos os candidatos. A questão trata dos requisitos da duplicata mercantil. O art. 2º, § 1º, da Lei 5.474/1968 lista os elementos que a duplicata deve conter, entre eles a data de emissão (inciso I) e a praça de pagamento (inciso VI). O art. 15, I, da mesma lei permite a cobrança judicial, por execução, da duplicata aceita, protestada ou não. Para estudo, vale revisar quais requisitos a lei e a doutrina tratam como essenciais e quais podem ser supridos.",
-      "anulada": true
+      "anulada": true,
+      "gabarito": {
+        "resumo": "Questão anulada",
+        "explicacao": "A FGV anulou a questão no gabarito definitivo, e ela conta como acerto para todos. O tema são os requisitos da duplicata (Lei 5.474/1968, art. 2º, § 1º), entre eles a data de emissão e a praça de pagamento, e a execução da duplicata aceita (art. 15, I).",
+        "alternativas": {
+          "a": "Anulada: vale revisar quais requisitos são essenciais.",
+          "b": "Anulada: vale revisar quais requisitos são essenciais.",
+          "c": "Anulada: vale revisar quais requisitos são essenciais.",
+          "d": "Anulada: vale revisar a força executiva da duplicata aceita."
+        },
+        "divergencia": {
+          "curso": null,
+          "motivo": "A FGV anulou a questão no gabarito definitivo."
+        }
+      }
     },
     {
       "id": 48,
@@ -623,7 +1186,20 @@
         "d": "A sociedade será simples, em virtude de o objeto social não ser atividade própria de empresário, já o arquivamento do ato constitutivo deve ser feito no Registro Civil de Pessoas Jurídicas, ressalvada a possibilidade de transformação do tipo anônima para limitada, hipótese em que ela será empresária."
       },
       "correta": "c",
-      "comentario": "A questão trata da natureza das sociedades por ações. O art. 982, parágrafo único, do CC estabelece que,:\n\n> “independentemente de seu objeto, considera-se empresária a sociedade por ações”\n\nNo mesmo sentido, o art. 2º, § 1º, da Lei 6.404/1976. A sociedade empresária adquire personalidade jurídica com a inscrição do ato constitutivo no Registro Público de Empresas Mercantis, a cargo das Juntas Comerciais (arts. 985 e 1.150 do CC).\n\n- A: incorreta. A natureza da sociedade anônima não depende do órgão em que o ato constitutivo é registrado; ela é sempre empresária.\n\n- B: incorreta. Adotado o tipo sociedade anônima, a sociedade é empresária, ainda que o objeto seja atividade intelectual.\n\n- C: correta. A sociedade será empresária por força do tipo adotado, e o registro deve ser feito na Junta Comercial.\n\n- D: incorreta. A sociedade anônima é empresária desde a constituição, e não apenas em eventual transformação."
+      "gabarito": {
+        "resumo": "Sociedade anônima é sempre empresária",
+        "explicacao": "Independentemente do objeto, a sociedade por ações é empresária (CC, art. 982, parágrafo único) e registra-se na Junta Comercial.",
+        "lei": {
+          "fonte": "CC, art. 982, parágrafo único",
+          "texto": "independentemente de seu objeto, considera-se empresária a sociedade por ações"
+        },
+        "alternativas": {
+          "a": "A natureza não depende do órgão de registro.",
+          "b": "Adotada a S.A., é empresária mesmo com objeto intelectual.",
+          "c": "Correta: empresária e registrada na Junta.",
+          "d": "É empresária desde a constituição."
+        }
+      }
     },
     {
       "id": 49,
@@ -636,7 +1212,20 @@
         "d": "Caso seja atingido o quórum deliberativo de três quartos do capital social, a medida estará aprovada, sendo direito potestativo dos sócios dissidentes pleitear a liquidação de suas quotas."
       },
       "correta": "a",
-      "comentario": "A questão trata da transformação de sociedade limitada em sociedade anônima. O art. 1.114 do CC dispõe que:\n\n> “a transformação depende do consentimento de todos os sócios, salvo se prevista no ato constitutivo, caso em que o dissidente poderá retirar-se da sociedade”\n\nComo a transformação já está prevista no contrato social, ela pode ser aprovada como modificação do contrato social, que, após a Lei 14.451/2022, exige os votos correspondentes a mais da metade do capital social (art. 1.071, V, c/c art. 1.076, I, do CC). Quanto à retirada, o art. 221, parágrafo único, da Lei 6.404/1976, aplicável de forma supletiva por previsão do contrato social, permite que os sócios renunciem, no contrato social, ao direito de retirada no caso de transformação em companhia.\n\n- A: correta.\n\n- B: incorreta. A unanimidade só é exigida quando a transformação não estiver prevista no ato constitutivo.\n\n- C: incorreta. O quórum é de mais da metade do capital social, e não da maioria dos presentes.\n\n- D: incorreta. O quórum de três quartos foi revogado pela Lei 14.451/2022, e o direito de retirada pode ser renunciado no contrato social."
+      "gabarito": {
+        "resumo": "Transformação prevista no contrato: maioria do capital",
+        "explicacao": "Prevista no contrato social, a transformação é aprovada por mais da metade do capital (CC, arts. 1.071, V, e 1.076, I), e o dissidente pode se retirar (art. 1.114), salvo renúncia prevista.",
+        "lei": {
+          "fonte": "CC, art. 1.114",
+          "texto": "a transformação depende do consentimento de todos os sócios, salvo se prevista no ato constitutivo, caso em que o dissidente poderá retirar-se da sociedade"
+        },
+        "alternativas": {
+          "a": "Correta: mais da metade do capital.",
+          "b": "Unanimidade só sem previsão no contrato.",
+          "c": "O quórum não é a maioria dos presentes.",
+          "d": "O quórum de três quartos foi revogado."
+        }
+      }
     },
     {
       "id": 50,
@@ -649,7 +1238,20 @@
         "d": "poderão ser cobrados juros de mora da data do vencimento até a data da decretação da falência, pois, após esse evento, o pagamento fica na dependência de ser o ativo apurado suficiente para o pagamento dos credores subordinados."
       },
       "correta": "d",
-      "comentario": "A questão trata da incidência de juros na falência. O art. 124 da Lei 11.101/2005 dispõe:\n\n> “Contra a massa falida não são exigíveis juros vencidos após a decretação da falência, previstos em lei ou em contrato, se o ativo apurado não bastar para o pagamento dos credores subordinados”\n\nOs juros posteriores à quebra ficam, portanto, na última posição, depois dos créditos subordinados (art. 83, IX). Os juros vencidos até a decretação integram o crédito habilitado.\n\n- A: incorreta. Os juros de mora são devidos, ao menos até a decretação da falência.\n\n- B: incorreta. Os juros anteriores à falência (do vencimento até a quebra) também são exigíveis.\n\n- C: incorreta. Os juros posteriores à decretação ficam condicionados à suficiência do ativo para pagar os subordinados.\n\n- D: correta. Os juros de mora correm do vencimento até a decretação, e os posteriores dependem da suficiência do ativo."
+      "gabarito": {
+        "resumo": "Juros correm até a quebra; os posteriores dependem do ativo",
+        "explicacao": "Contra a massa falida não se exigem juros vencidos após a falência se o ativo não bastar para pagar os credores subordinados (Lei 11.101/2005, art. 124).",
+        "lei": {
+          "fonte": "Lei 11.101/2005, art. 124",
+          "texto": "Contra a massa falida não são exigíveis juros vencidos após a decretação da falência, previstos em lei ou em contrato, se o ativo apurado não bastar para o pagamento dos credores subordinados"
+        },
+        "alternativas": {
+          "a": "Os juros são devidos ao menos até a quebra.",
+          "b": "Os juros anteriores à falência também são exigíveis.",
+          "c": "Os juros posteriores dependem do ativo.",
+          "d": "Correta: até a quebra, e depois só se o ativo bastar."
+        }
+      }
     },
     {
       "id": 51,
@@ -662,7 +1264,20 @@
         "d": "A prova da posse anterior, do esbulho e do perigo da demora ou do risco de dano irreparável."
       },
       "correta": "b",
-      "comentario": "A questão trata da liminar nas ações possessórias. A ação de força nova, proposta dentro de ano e dia do esbulho, segue o procedimento especial (art. 558 do CPC). Nesse caso, o art. 562 do CPC autoriza a expedição liminar do mandado de reintegração quando a petição inicial estiver devidamente instruída com os requisitos do art. 561:\n\n> “I – a sua posse; II – a turbação ou o esbulho praticado pelo réu; III – a data da turbação ou do esbulho; IV – a continuação da posse, embora turbada, na ação de manutenção, ou a perda da posse, na ação de reintegração”\n\n- A: incorreta. A prova da posse não basta; é preciso provar também o esbulho e sua data.\n\n- B: correta.\n\n- C: incorreta. Nas possessórias discute-se posse, e não propriedade, e não se exige prova de má-fé do réu.\n\n- D: incorreta. A liminar possessória é tutela de evidência, que não exige perigo da demora."
+      "gabarito": {
+        "resumo": "A liminar possessória exige posse, esbulho e sua data",
+        "explicacao": "Na ação de força nova, o juiz concede a liminar se a inicial provar a posse, o esbulho e a data dele (CPC, arts. 561 e 562).",
+        "lei": {
+          "fonte": "CPC, art. 561",
+          "texto": "I – a sua posse; II – a turbação ou o esbulho praticado pelo réu; III – a data da turbação ou do esbulho; IV – a continuação da posse, embora turbada, na ação de manutenção, ou a perda da posse, na ação de reintegração"
+        },
+        "alternativas": {
+          "a": "Só a posse não basta.",
+          "b": "Correta: posse, esbulho e data.",
+          "c": "Não se discute propriedade nem má-fé.",
+          "d": "Não se exige perigo da demora."
+        }
+      }
     },
     {
       "id": 52,
@@ -675,7 +1290,20 @@
         "d": "O pedido de parcelamento formulado por Márcio deve ser deferido, pois a legislação processual permite essa modalidade de pagamento em qualquer fase de execução."
       },
       "correta": "b",
-      "comentario": "A questão trata do parcelamento do débito na execução. O art. 916 do CPC permite que o executado, no prazo para embargos, reconhecendo o crédito e depositando 30% do valor em execução, acrescido de custas e honorários, requeira o pagamento do restante em até seis parcelas mensais, com correção monetária e juros de 1% ao mês. O § 7º do mesmo artigo estabelece:\n\n> “O disposto neste artigo não se aplica ao cumprimento da sentença”\n\n- A: incorreta. O parcelamento legal só se aplica à execução de título extrajudicial.\n\n- B: correta.\n\n- C: incorreta. O juiz não pode conceder o parcelamento contra a vedação legal expressa, salvo eventual acordo entre as partes.\n\n- D: incorreta. A lei não admite o parcelamento em qualquer fase, e o exclui expressamente no cumprimento de sentença."
+      "gabarito": {
+        "resumo": "O parcelamento legal não se aplica ao cumprimento de sentença",
+        "explicacao": "O executado pode parcelar em até seis vezes depositando 30% no prazo dos embargos (CPC, art. 916), mas isso não vale no cumprimento de sentença (§ 7º).",
+        "lei": {
+          "fonte": "CPC, art. 916, § 7º",
+          "texto": "O disposto neste artigo não se aplica ao cumprimento da sentença"
+        },
+        "alternativas": {
+          "a": "Só vale para título extrajudicial.",
+          "b": "Correta: só no prazo de embargos, em título extrajudicial.",
+          "c": "O juiz não pode contrariar a vedação legal.",
+          "d": "A lei exclui o cumprimento de sentença."
+        }
+      }
     },
     {
       "id": 53,
@@ -688,7 +1316,20 @@
         "d": "Interpor mandado de segurança e, por meio de depósito, eximir-se da obrigação, pois a recusa de William configura ato coator, que viola o seu direito líquido e certo previsto no contrato."
       },
       "correta": "c",
-      "comentario": "A questão trata da ação de consignação em pagamento. Segundo o art. 335, I, do CC, a consignação tem lugar:\n\n> “se o credor não puder, ou, sem justa causa, recusar receber o pagamento, ou dar quitação na devida forma”\n\nO art. 539 do CPC permite ao devedor requerer a consignação da quantia devida, com efeito de pagamento, e o art. 67 da Lei 8.245/1991 disciplina a consignação de aluguéis. O depósito afasta os efeitos da mora.\n\n- A: incorreta. A ação monitória serve ao credor para cobrar, e não ao devedor para pagar.\n\n- B: incorreta. A execução também é instrumento do credor.\n\n- C: correta. A consignação permite a Laura pagar e se livrar da mora.\n\n- D: incorreta. O mandado de segurança é cabível contra ato de autoridade pública, e não contra a recusa de um locador particular."
+      "gabarito": {
+        "resumo": "Ação de consignação em pagamento",
+        "explicacao": "Se o credor recusa sem justa causa o pagamento, o devedor pode consigná-lo e se livrar da mora (CC, art. 335, I; CPC, art. 539; Lei 8.245/1991, art. 67).",
+        "lei": {
+          "fonte": "CC, art. 335, I",
+          "texto": "se o credor não puder, ou, sem justa causa, recusar receber o pagamento, ou dar quitação na devida forma"
+        },
+        "alternativas": {
+          "a": "A monitória é instrumento do credor.",
+          "b": "A execução também é do credor.",
+          "c": "Correta: consignação.",
+          "d": "Mandado de segurança é contra autoridade pública."
+        }
+      }
     },
     {
       "id": 54,
@@ -701,7 +1342,20 @@
         "d": "É admitida a interposição de recurso para a majoração de honorários de sucumbência e Paula terá de arcar com o preparo do recurso, tendo em vista que possui recursos suficientes para pagá-lo e não faz jus à gratuidade de justiça."
       },
       "correta": "d",
-      "comentario": "A questão trata do preparo no recurso sobre honorários de advogado de parte beneficiária da gratuidade. O art. 99, § 5º, do CPC dispõe:\n\n> “Na hipótese do § 4º, o recurso que verse exclusivamente sobre valor de honorários de sucumbência fixados em favor do advogado de beneficiário estará sujeito a preparo, salvo se o próprio advogado demonstrar que tem direito à gratuidade”\n\n- A: incorreta. O advogado tem legitimidade para recorrer da parte da sentença que fixa os honorários, que lhe pertencem (art. 23 do EAOAB).\n\n- B: incorreta. A gratuidade de Juliana não se estende ao recurso que trata exclusivamente dos honorários de Paula.\n\n- C: incorreta. Paula não precisa dividir as custas já pagas pelas partes; deve apenas recolher o preparo do recurso.\n\n- D: correta."
+      "gabarito": {
+        "resumo": "Recurso só sobre honorários do advogado do beneficiário exige preparo",
+        "explicacao": "O recurso que trata só dos honorários do advogado de beneficiário da gratuidade exige preparo, salvo se o próprio advogado tiver direito à gratuidade (CPC, art. 99, § 5º).",
+        "lei": {
+          "fonte": "CPC, art. 99, § 5º",
+          "texto": "Na hipótese do § 4º, o recurso que verse exclusivamente sobre valor de honorários de sucumbência fixados em favor do advogado de beneficiário estará sujeito a preparo, salvo se o próprio advogado demonstrar que tem direito à gratuidade"
+        },
+        "alternativas": {
+          "a": "O advogado pode recorrer dos honorários.",
+          "b": "A gratuidade da cliente não se estende a esse recurso.",
+          "c": "Não se dividem custas já pagas.",
+          "d": "Correta: cabe recurso com preparo."
+        }
+      }
     },
     {
       "id": 55,
@@ -714,7 +1368,20 @@
         "d": "O Juízo agiu corretamente, uma vez que Paulo buscou tão somente a declaração judicial de inexistência de vínculo com os fatos narrados, e a Fazenda Pública não pode ser compelida a litigar em face de pedidos meramente declaratórios, cabendo ao autor, pelo menos, formular um pedido condenatório."
       },
       "correta": "b",
-      "comentario": "A questão trata da ação meramente declaratória. O art. 19 do CPC admite que o interesse do autor se limite à declaração, e o art. 20 dispõe:\n\n> “É admissível a ação meramente declaratória, ainda que tenha ocorrido a violação do direito”\n\nAssim, o indeferimento da inicial sob o fundamento de que a pretensão é apenas declaratória está equivocado. Contra a sentença que indefere a petição inicial cabe apelação, facultado ao juiz retratar-se em 5 dias (art. 331 do CPC).\n\n- A: incorreta. O prazo para o juízo de retratação é de 5 dias, e não de 10.\n\n- B: correta.\n\n- C: incorreta. O CPC admite expressamente a ação declaratória mesmo após a violação do direito.\n\n- D: incorreta. Não há regra que impeça a propositura de ação meramente declaratória contra a Fazenda Pública."
+      "gabarito": {
+        "resumo": "Cabe ação declaratória mesmo após a violação do direito",
+        "explicacao": "O interesse pode limitar-se à declaração, mesmo já violado o direito (CPC, arts. 19 e 20). Contra o indeferimento da inicial cabe apelação, com retratação em 5 dias (art. 331).",
+        "lei": {
+          "fonte": "CPC, art. 20",
+          "texto": "É admissível a ação meramente declaratória, ainda que tenha ocorrido a violação do direito"
+        },
+        "alternativas": {
+          "a": "A retratação é em 5 dias, não 10.",
+          "b": "Correta: apelação.",
+          "c": "A declaratória é admitida após a violação.",
+          "d": "Nada impede declaratória contra a Fazenda."
+        }
+      }
     },
     {
       "id": 56,
@@ -727,7 +1394,20 @@
         "d": "O credor pode promover desde logo o cumprimento de sentença, mediante apresentação de memória de cálculo, pois a apuração do valor depende apenas de cálculo aritmético."
       },
       "correta": "d",
-      "comentario": "A questão trata da liquidação de sentença. O art. 509, § 2º, do CPC dispõe:\n\n> “Quando a apuração do valor depender apenas de cálculo aritmético, o credor poderá promover, desde logo, o cumprimento da sentença”\n\nNesse caso, o credor apresenta demonstrativo discriminado e atualizado do crédito (art. 524 do CPC). A liquidação por arbitramento e a liquidação pelo procedimento comum só são necessárias quando houver necessidade de perícia ou de alegar e provar fato novo (art. 509, I e II).\n\n- A: incorreta. Não há necessidade de arbitramento, pois os parâmetros já estão fixados.\n\n- B: incorreta. Não há fato novo a provar, o que afasta a liquidação pelo procedimento comum.\n\n- C: incorreta. O enunciado deixa claro que não há necessidade de novas provas.\n\n- D: correta."
+      "gabarito": {
+        "resumo": "Se basta cálculo, o credor executa desde logo",
+        "explicacao": "Quando o valor depende só de cálculo aritmético, o credor promove o cumprimento da sentença com demonstrativo do crédito (CPC, arts. 509, § 2º, e 524).",
+        "lei": {
+          "fonte": "CPC, art. 509, § 2º",
+          "texto": "Quando a apuração do valor depender apenas de cálculo aritmético, o credor poderá promover, desde logo, o cumprimento da sentença"
+        },
+        "alternativas": {
+          "a": "Não precisa de arbitramento.",
+          "b": "Não há fato novo a provar.",
+          "c": "Não há necessidade de novas provas.",
+          "d": "Correta: cumprimento desde logo."
+        }
+      }
     },
     {
       "id": 57,
@@ -740,7 +1420,16 @@
         "d": "Teobaldo praticou comportamento atípico por incidência do princípio da insignificância, haja vista o valor do bem subtraído em comparação com o patrimônio de Túlio."
       },
       "correta": "b",
-      "comentario": "A questão trata das escusas absolutórias nos crimes contra o patrimônio. O art. 181, II, do CP dispõe que é isento de pena quem comete crime contra o patrimônio em prejuízo de ascendente ou descendente. O art. 183 afasta esse benefício se o crime é de roubo ou extorsão ou envolve violência ou grave ameaça, ao estranho que participa do crime e quando a vítima tem 60 anos ou mais. Nenhuma dessas exceções se aplica: o furto foi sem violência à pessoa, e a vítima tem 20 anos (a idade de Teobaldo é irrelevante).\n\n- A: incorreta. Embora haja furto qualificado pelo rompimento de obstáculo, Teobaldo é isento de pena.\n\n- B: correta. A escusa absolutória não afasta a tipicidade nem a ilicitude; apenas isenta de pena.\n\n- C: incorreta. O parentesco não exclui a antijuridicidade.\n\n- D: incorreta. O valor de R$ 100.000,00 afasta o princípio da insignificância, que considera o valor do bem e a lesão ao bem jurídico, e não o patrimônio total da vítima."
+      "gabarito": {
+        "resumo": "Furto contra ascendente: típico e ilícito, mas isento de pena",
+        "explicacao": "É isento de pena quem comete crime patrimonial contra ascendente ou descendente (CP, art. 181, II). As exceções do art. 183 (violência, roubo, vítima idosa, estranho) não se aplicam.",
+        "alternativas": {
+          "a": "Ele é isento de pena.",
+          "b": "Correta: escusa absolutória.",
+          "c": "O parentesco não exclui a ilicitude.",
+          "d": "O valor afasta a insignificância."
+        }
+      }
     },
     {
       "id": 58,
@@ -753,7 +1442,20 @@
         "d": "A reparação antes do recebimento da denúncia configura o instituto do arrependimento eficaz, devendo Júlia responder apenas pelos atos praticados, se constituírem crime autônomo."
       },
       "correta": "b",
-      "comentario": "A questão trata do arrependimento posterior no peculato doloso. O art. 16 do CP dispõe:\n\n> “Nos crimes cometidos sem violência ou grave ameaça à pessoa, reparado o dano ou restituída a coisa, até o recebimento da denúncia ou da queixa, por ato voluntário do agente, a pena será reduzida de um a dois terços”\n\nJúlia reparou integralmente o dano antes do recebimento da denúncia.\n\n- A: incorreta. A extinção da punibilidade pela reparação do dano antes da sentença irrecorrível só se aplica ao peculato culposo (art. 312, § 3º, do CP), e o crime de Júlia foi doloso.\n\n- B: correta. Há arrependimento posterior, com redução de um a dois terços da pena.\n\n- C: incorreta. A causa de diminuição específica do art. 312, § 3º (redução pela metade, se a reparação for posterior à sentença) também é exclusiva do peculato culposo.\n\n- D: incorreta. O arrependimento eficaz (art. 15 do CP) ocorre antes da consumação, quando o agente impede o resultado; no caso, o crime já estava consumado."
+      "gabarito": {
+        "resumo": "Reparação antes da denúncia no peculato doloso: arrependimento posterior",
+        "explicacao": "Nos crimes sem violência, reparar o dano antes do recebimento da denúncia reduz a pena de 1/3 a 2/3 (CP, art. 16). A extinção da punibilidade do art. 312, § 3º, é só do peculato culposo.",
+        "lei": {
+          "fonte": "CP, art. 16",
+          "texto": "Nos crimes cometidos sem violência ou grave ameaça à pessoa, reparado o dano ou restituída a coisa, até o recebimento da denúncia ou da queixa, por ato voluntário do agente, a pena será reduzida de um a dois terços"
+        },
+        "alternativas": {
+          "a": "A extinção da punibilidade é só do peculato culposo.",
+          "b": "Correta: arrependimento posterior.",
+          "c": "A diminuição do art. 312, § 3º, é do peculato culposo.",
+          "d": "Arrependimento eficaz ocorre antes da consumação."
+        }
+      }
     },
     {
       "id": 59,
@@ -766,7 +1468,20 @@
         "d": "José e Pierre devem responder como coautores do furto qualificado pelo rompimento de obstáculo, sendo a reincidência uma circunstância pessoal incomunicável a Pierre."
       },
       "correta": "d",
-      "comentario": "A questão trata do concurso de pessoas e da comunicabilidade das circunstâncias. Pela teoria do domínio do fato, José, que planejou o crime e garantiu a fuga com divisão de tarefas, e Pierre, que executou a subtração, são coautores. O art. 30 do CP dispõe que:\n\n> “não se comunicam as circunstâncias e as condições de caráter pessoal, salvo quando elementares do crime”\n\nO rompimento de obstáculo é circunstância objetiva (relativa ao modo de execução) e se comunica a todos que dela têm conhecimento. Já a reincidência é circunstância pessoal e não se comunica.\n\n- A: incorreta. José não é mero partícipe, pois teve domínio funcional do fato.\n\n- B: incorreta. A qualificadora objetiva, conhecida e planejada por José, se comunica a ele.\n\n- C: incorreta. A reincidência não se comunica a Pierre, ainda que ele dela tenha conhecimento.\n\n- D: correta."
+      "gabarito": {
+        "resumo": "Coautores do furto qualificado; a reincidência não se comunica",
+        "explicacao": "José e Pierre dividiram tarefas, então são coautores. O rompimento de obstáculo, objetivo e conhecido, comunica-se; a reincidência, pessoal, não (CP, art. 30).",
+        "lei": {
+          "fonte": "CP, art. 30",
+          "texto": "não se comunicam as circunstâncias e as condições de caráter pessoal, salvo quando elementares do crime"
+        },
+        "alternativas": {
+          "a": "José tem domínio do fato, não é partícipe.",
+          "b": "A qualificadora objetiva se comunica.",
+          "c": "A reincidência não se comunica.",
+          "d": "Correta: coautores do furto qualificado."
+        }
+      }
     },
     {
       "id": 60,
@@ -779,7 +1494,20 @@
         "d": "A substituição da pena privativa de liberdade está correta, pois, sendo a pena inferior a um ano, é possível que a substituição seja feita por multa ou uma pena restritiva de direitos, mas, excepcionalmente, o Juiz pode aplicar duas, se fundamentado na insuficiência de apenas uma."
       },
       "correta": "a",
-      "comentario": "A questão trata da substituição da pena privativa de liberdade por restritivas de direitos. O art. 44, § 2º, do CP dispõe:\n\n> “Na condenação igual ou inferior a um ano, a substituição pode ser feita por multa ou por uma pena restritiva de direitos; se superior a um ano, a pena privativa de liberdade pode ser substituída por uma pena restritiva de direitos e multa ou por duas restritivas de direitos”\n\nComo a pena foi de exatamente um ano, o juiz só poderia substituí-la por multa ou por uma restritiva de direitos.\n\n- A: correta.\n\n- B: incorreta. A substituição por duas restritivas de direitos é possível quando a pena é superior a um ano, e não apenas quando chega a dois anos.\n\n- C: incorreta. A prestação de serviços à comunidade não é obrigatória, e a cumulação em si não foi o problema.\n\n- D: incorreta. A lei não prevê a exceção de aplicar duas penas restritivas quando a pena é igual ou inferior a um ano."
+      "gabarito": {
+        "resumo": "Pena de um ano: multa ou uma restritiva de direitos",
+        "explicacao": "Na condenação igual ou inferior a um ano, a substituição é por multa ou por uma restritiva de direitos (CP, art. 44, § 2º). Duas restritivas só acima de um ano.",
+        "lei": {
+          "fonte": "CP, art. 44, § 2º",
+          "texto": "Na condenação igual ou inferior a um ano, a substituição pode ser feita por multa ou por uma pena restritiva de direitos; se superior a um ano, a pena privativa de liberdade pode ser substituída por uma pena restritiva de direitos e multa ou por duas restritivas de direitos"
+        },
+        "alternativas": {
+          "a": "Correta: substituição equivocada.",
+          "b": "Duas restritivas cabem acima de um ano, não só a partir de dois.",
+          "c": "O problema não é a escolha das penas.",
+          "d": "A lei não prevê essa exceção."
+        }
+      }
     },
     {
       "id": 61,
@@ -792,7 +1520,20 @@
         "d": "A desinternação de Carlos será sempre condicional, devendo ser restabelecida caso ele pratique, no prazo de dez anos, fato que revele a persistência de sua periculosidade."
       },
       "correta": "a",
-      "comentario": "A questão trata do limite de duração da medida de segurança. Embora o art. 97, § 1º, do CP fale em prazo indeterminado, a Súmula 527 do STJ fixou que:\n\n> “o tempo de duração da medida de segurança não deve ultrapassar o limite máximo da pena abstratamente cominada ao delito praticado”\n\nEm respeito à vedação constitucional de penas de caráter perpétuo (art. 5º, XLVII, “b”, da CRFB/88). A pena máxima da lesão corporal grave (art. 129, § 1º, do CP) é de cinco anos, e Carlos já cumpriu seis anos de internação.\n\n- A: correta. A medida deve ser extinta, sem prejuízo de eventual tratamento na esfera civil e de saúde.\n\n- B: incorreta. Não há previsão legal de conversão da medida de segurança em pena para o inimputável absolvido impropriamente.\n\n- C: incorreta. A jurisprudência do STJ afasta a duração ilimitada.\n\n- D: incorreta. A desinternação condicional é restabelecida se o agente praticar fato indicativo de periculosidade antes do decurso de um ano, e não de dez anos (art. 97, § 3º, do CP)."
+      "gabarito": {
+        "resumo": "A medida de segurança não passa da pena máxima do crime",
+        "explicacao": "A medida de segurança não deve ultrapassar a pena máxima abstrata do delito (Súmula 527 do STJ). A lesão grave tem pena máxima de 5 anos, e Carlos já cumpriu 6.",
+        "lei": {
+          "fonte": "Súmula 527 do STJ",
+          "texto": "o tempo de duração da medida de segurança não deve ultrapassar o limite máximo da pena abstratamente cominada ao delito praticado"
+        },
+        "alternativas": {
+          "a": "Correta: deve ser extinta.",
+          "b": "Não há conversão em pena.",
+          "c": "Não há prazo ilimitado.",
+          "d": "A condição de desinternação dura um ano, não dez."
+        }
+      }
     },
     {
       "id": 62,
@@ -805,7 +1546,16 @@
         "d": "Por se tratar de uma discussão em assembleia de condomínio, a conduta de Paulo é atípica em relação ao que foi dito publicamente, sendo protegida pela imunidade judiciária, restando apenas o crime de injúria pela mensagem telefônica privada."
       },
       "correta": "c",
-      "comentario": "A questão trata dos crimes contra a honra. Calúnia é imputar falsamente a alguém fato definido como crime (art. 138 do CP); difamação é imputar fato ofensivo à reputação que não seja crime (art. 139); e injúria é ofender a dignidade ou o decoro, atribuindo qualidades negativas (art. 140). Na assembleia, Paulo imputou a Roberto, sabendo ser falso, um desvio criminoso de valores, o que configura calúnia. Na mensagem privada, chamou-o de desonesto, incapaz e estúpido, o que configura injúria, consumada quando a vítima toma conhecimento da ofensa.\n\n- A: incorreta. A imputação falsa de fato criminoso é calúnia, e não difamação.\n\n- B: incorreta. A exceção da verdade restrita ao funcionário público no exercício das funções é regra da difamação (art. 139, parágrafo único). Na calúnia, a exceção da verdade é, em regra, admitida (art. 138, § 3º).\n\n- C: correta.\n\n- D: incorreta. A imunidade judiciária (art. 142, I, do CP) protege a ofensa irrogada em juízo, na discussão da causa, e não falas em assembleia de condomínio. Além disso, a imunidade não alcança a calúnia."
+      "gabarito": {
+        "resumo": "Imputar falsamente crime é calúnia",
+        "explicacao": "Calúnia é imputar falsamente fato definido como crime (CP, art. 138). Paulo atribuiu a Roberto, sabendo ser falso, desvio criminoso de valores.",
+        "alternativas": {
+          "a": "Imputar crime falso é calúnia, não difamação.",
+          "b": "Na calúnia a exceção da verdade é, em regra, admitida.",
+          "c": "Correta: calúnia.",
+          "d": "A imunidade judiciária não alcança assembleia de condomínio."
+        }
+      }
     },
     {
       "id": 63,
@@ -818,7 +1568,20 @@
         "d": "a consequência legal da quebra da fiança é a perda de 1/3 do valor, não sendo possível decretar a quebra da fiança por ato de obstrução ao andamento do processo."
       },
       "correta": "b",
-      "comentario": "A questão trata das consequências do quebramento da fiança. O art. 341, II, do CPP considera quebrada a fiança quando o acusado:\n\n> “deliberadamente praticar ato de obstrução ao andamento do processo”\n\nQuanto às consequências, o art. 343 do CPP dispõe que:\n\n> “o quebramento injustificado da fiança importará na perda de metade do seu valor”\n\nCabendo ao juiz decidir sobre a imposição de outras medidas cautelares ou, se for o caso, a decretação da prisão preventiva. A perda total do valor ocorre apenas quando o condenado não se apresenta para o início do cumprimento da pena definitivamente imposta (art. 344 do CPP).\n\n- A: incorreta. A obstrução do andamento do processo é hipótese expressa de quebramento.\n\n- B: correta.\n\n- C: incorreta. O quebramento é decretado pelo juiz da causa, e não por Plenário de Tribunal.\n\n- D: incorreta. A perda é de metade, e não de um terço, e a obstrução é causa de quebramento."
+      "gabarito": {
+        "resumo": "Quebra da fiança: perde-se metade do valor",
+        "explicacao": "Obstruir o andamento do processo quebra a fiança (CPP, art. 341, II). O quebramento gera perda de metade do valor (art. 343); a perda total é só se o condenado não se apresenta para cumprir a pena (art. 344).",
+        "lei": {
+          "fonte": "CPP, art. 343",
+          "texto": "o quebramento injustificado da fiança importará na perda de metade do seu valor"
+        },
+        "alternativas": {
+          "a": "Obstrução é hipótese expressa de quebra.",
+          "b": "Correta: perda de metade.",
+          "c": "O juiz da causa decide a quebra.",
+          "d": "A perda é de metade, não de 1/3."
+        }
+      }
     },
     {
       "id": 64,
@@ -831,7 +1594,20 @@
         "d": "a incompetência absoluta da Justiça Federal, uma vez que o fato não tem relação com a função de servidora pública de Amanda."
       },
       "correta": "d",
-      "comentario": "A questão trata da competência da Justiça Federal em matéria criminal. Segundo o art. 109, IV, da CRFB/88, compete aos juízes federais processar e julgar as infrações penais praticadas:\n\n> “em detrimento de bens, serviços ou interesse da União ou de suas entidades autárquicas ou empresas públicas”\n\nO simples fato de a autora ser servidora pública federal não atrai a competência federal quando o crime não tem relação com a função. A agressão entre vizinhas, durante as férias, por causa da vaga de garagem, é da competência da Justiça Estadual. Por ser competência em razão da matéria, fixada na Constituição, trata-se de incompetência absoluta.\n\n- A: incorreta. A incompetência é absoluta, e não relativa.\n\n- B: incorreta. A exceção da verdade é própria dos crimes contra a honra e não se aplica à lesão corporal.\n\n- C: incorreta. Servidor público federal não tem foro por prerrogativa de função no STJ.\n\n- D: correta."
+      "gabarito": {
+        "resumo": "Crime sem relação com a função federal: Justiça Estadual",
+        "explicacao": "A Justiça Federal julga crimes contra bens, serviços ou interesse da União (CF, art. 109, IV). Briga entre vizinhas, sem relação com o cargo, é da Justiça Estadual, e a incompetência é absoluta.",
+        "lei": {
+          "fonte": "CF, art. 109, IV",
+          "texto": "em detrimento de bens, serviços ou interesse da União ou de suas entidades autárquicas ou empresas públicas"
+        },
+        "alternativas": {
+          "a": "A incompetência é absoluta.",
+          "b": "Exceção da verdade é de crime contra a honra.",
+          "c": "Servidor federal não tem foro no STJ.",
+          "d": "Correta: incompetência absoluta."
+        }
+      }
     },
     {
       "id": 65,
@@ -844,7 +1620,16 @@
         "d": "A ilegitimidade ativa para a deflagração da demanda, porque o crime de roubo é de ação penal pública incondicionada e não existe inércia do Ministério Público."
       },
       "correta": "d",
-      "comentario": "A questão trata da legitimidade para a ação penal no crime de roubo. O roubo é crime de ação penal pública incondicionada, cuja titularidade é do Ministério Público (art. 129, I, da CRFB/88). A vítima só pode oferecer queixa-crime subsidiária quando o Ministério Público não oferece a denúncia no prazo legal (art. 5º, LIX, da CRFB/88 e art. 29 do CPP). No caso, a queixa foi oferecida no mesmo dia da remessa do inquérito ao Ministério Público, sem qualquer inércia.\n\n- A: incorreta. A devolução do bem não afasta o interesse de agir na ação penal.\n\n- B: incorreta. O vício está na legitimidade ativa, e não na possibilidade jurídica do pedido.\n\n- C: incorreta. A devolução do bem no roubo, crime com grave ameaça, não extingue a punibilidade e nem sequer permite o arrependimento posterior (art. 16 do CP).\n\n- D: correta."
+      "gabarito": {
+        "resumo": "Roubo é de ação pública: a vítima não pode oferecer queixa",
+        "explicacao": "O roubo é de ação penal pública incondicionada, de titularidade do MP. A queixa subsidiária só cabe se o MP perder o prazo (CF, art. 5º, LIX; CPP, art. 29), o que não ocorreu.",
+        "alternativas": {
+          "a": "A devolução do bem não afasta o interesse de agir.",
+          "b": "O vício é de legitimidade.",
+          "c": "A devolução no roubo não extingue a punibilidade.",
+          "d": "Correta: ilegitimidade ativa."
+        }
+      }
     },
     {
       "id": 66,
@@ -857,7 +1642,20 @@
         "d": "embargos de divergência."
       },
       "correta": "c",
-      "comentario": "A questão trata dos embargos infringentes no processo penal. O art. 609, parágrafo único, do CPP dispõe:\n\n> “Quando não for unânime a decisão de segunda instância, desfavorável ao réu, admitem-se embargos infringentes e de nulidade, que poderão ser opostos dentro de 10 (dez) dias, a contar da publicação de acórdão”\n\nRestritos à matéria objeto de divergência. Como o voto vencido do relator era favorável à pena mínima, cabem embargos infringentes.\n\n- A: incorreta. A revisão criminal pressupõe trânsito em julgado e as hipóteses do art. 621 do CPP.\n\n- B: incorreta. O agravo em execução impugna decisões do juízo da execução penal (art. 197 da LEP).\n\n- C: correta.\n\n- D: incorreta. Os embargos de divergência são cabíveis no STF e no STJ contra acórdãos que divergem de outros órgãos do mesmo tribunal."
+      "gabarito": {
+        "resumo": "Decisão não unânime desfavorável ao réu: embargos infringentes",
+        "explicacao": "Cabem embargos infringentes e de nulidade contra decisão de segunda instância não unânime e desfavorável ao réu, restritos à divergência (CPP, art. 609, parágrafo único).",
+        "lei": {
+          "fonte": "CPP, art. 609, parágrafo único",
+          "texto": "Quando não for unânime a decisão de segunda instância, desfavorável ao réu, admitem-se embargos infringentes e de nulidade, que poderão ser opostos dentro de 10 (dez) dias, a contar da publicação de acórdão"
+        },
+        "alternativas": {
+          "a": "Revisão criminal exige trânsito em julgado.",
+          "b": "Agravo em execução é da execução penal.",
+          "c": "Correta: embargos infringentes.",
+          "d": "Embargos de divergência são do STF e do STJ."
+        }
+      }
     },
     {
       "id": 67,
@@ -870,7 +1668,16 @@
         "d": "suspensão condicional do processo."
       },
       "correta": "b",
-      "comentario": "A questão trata do acordo de não persecução penal (ANPP). O art. 28-A do CPP permite o ANPP quando não for caso de arquivamento, o investigado confessar formal e circunstancialmente a infração, esta for praticada sem violência ou grave ameaça e tiver pena mínima inferior a 4 anos. O § 2º veda o acordo, entre outros casos, ao reincidente. A receptação de animal (art. 180-A do CP) tem pena mínima de 2 anos e não envolve violência, e Rubens não tem condenações anteriores; a mera investigação por outro crime não gera reincidência.\n\n- A: incorreta. A suspensão condicional da pena (sursis) é aplicada na sentença condenatória, e não em resposta à acusação.\n\n- B: correta.\n\n- C: incorreta. A colaboração premiada (Lei 12.850/2013) não guarda relação com o caso.\n\n- D: incorreta. A suspensão condicional do processo exige pena mínima igual ou inferior a um ano (art. 89 da Lei 9.099/1995), e a receptação de animal tem pena mínima de dois anos."
+      "gabarito": {
+        "resumo": "Cabe acordo de não persecução penal",
+        "explicacao": "O ANPP cabe para crime sem violência, com pena mínima inferior a 4 anos e confissão (CPP, art. 28-A). A receptação de animal tem pena mínima de 2 anos.",
+        "alternativas": {
+          "a": "Sursis é aplicado na sentença.",
+          "b": "Correta: ANPP.",
+          "c": "Colaboração premiada não tem relação com o caso.",
+          "d": "Suspensão do processo exige pena mínima de até 1 ano."
+        }
+      }
     },
     {
       "id": 68,
@@ -883,7 +1690,16 @@
         "d": "Princípio da obrigatoriedade da ação penal pública."
       },
       "correta": "b",
-      "comentario": "A questão trata do princípio da comunhão da prova. Pelo princípio da comunhão (ou aquisição) da prova, a prova, uma vez produzida, passa a pertencer ao processo, e não à parte que a requereu, podendo ser usada por qualquer das partes e pelo juiz. Embora o art. 401, § 2º, do CPP permita à parte desistir da inquirição de testemunha arrolada, essa desistência só é possível antes da produção da prova. Depois do depoimento, o Ministério Público não pode pedir a sua desconsideração.\n\n- A: incorreta. O princípio da oportunidade se refere à discricionariedade para propor a ação penal privada e não trata da prova produzida.\n\n- B: correta.\n\n- C: incorreta. A presunção de inocência trata do ônus da prova e do tratamento do acusado, mas não é o princípio específico que impede a exclusão da prova já produzida.\n\n- D: incorreta. A obrigatoriedade diz respeito ao dever do Ministério Público de propor a ação penal pública."
+      "gabarito": {
+        "resumo": "Princípio da comunhão da prova",
+        "explicacao": "A prova produzida pertence ao processo, e não à parte que a pediu. A desistência da testemunha só é possível antes do depoimento (CPP, art. 401, § 2º).",
+        "alternativas": {
+          "a": "Oportunidade trata da ação penal privada.",
+          "b": "Correta: comunhão da prova.",
+          "c": "Presunção de inocência não é o princípio específico.",
+          "d": "Obrigatoriedade é dever do MP de agir."
+        }
+      }
     },
     {
       "id": 69,
@@ -896,7 +1712,20 @@
         "d": "Manuel não terá direito a qualquer prestação da Previdência Social, pois o acidente não possui qualquer conexão com a sua atividade remunerada, sendo decorrência de responsabilidade exclusiva do segurado."
       },
       "correta": "b",
-      "comentario": "A questão trata do benefício por incapacidade temporária e da dispensa de carência. O art. 26, II, da Lei 8.213/1991 dispensa a carência para o auxílio por incapacidade temporária e para a aposentadoria por incapacidade permanente:\n\n> “nos casos de acidente de qualquer natureza ou causa”\n\nO que inclui o acidente sofrido em atividade de lazer, sem relação com o trabalho. Como contribuinte individual, Manuel tem direito ao benefício a partir do início da incapacidade, desde que ela supere 15 dias (art. 59 e art. 60 da Lei 8.213/1991).\n\n- A: incorreta. O auxílio-acidente não é devido ao contribuinte individual (art. 18, § 1º, da Lei 8.213/1991) e pressupõe sequela que reduza a capacidade de trabalho após a consolidação das lesões, e não incapacidade superior a 30 dias.\n\n- B: correta.\n\n- C: incorreta. Não há presunção de invalidez pelo afastamento superior a um ano; a aposentadoria por incapacidade permanente exige incapacidade total e insuscetível de reabilitação, apurada em perícia.\n\n- D: incorreta. A cobertura previdenciária não depende de o acidente ter relação com o trabalho."
+      "gabarito": {
+        "resumo": "Acidente de qualquer natureza dispensa carência",
+        "explicacao": "O auxílio por incapacidade temporária dispensa carência em acidente de qualquer natureza, inclusive de lazer (Lei 8.213/1991, art. 26, II).",
+        "lei": {
+          "fonte": "Lei 8.213/1991, art. 26, II",
+          "texto": "nos casos de acidente de qualquer natureza ou causa"
+        },
+        "alternativas": {
+          "a": "Contribuinte individual não recebe auxílio-acidente.",
+          "b": "Correta: benefício sem carência.",
+          "c": "Afastamento longo não presume invalidez.",
+          "d": "A cobertura não depende de relação com o trabalho."
+        }
+      }
     },
     {
       "id": 70,
@@ -909,7 +1738,20 @@
         "d": "Jorge, caso desempenhe atividade remunerada lícita, concomitantemente ao seu cargo público federal, poderá ser filiado como segurado obrigatório do Regime Geral de Previdência Social."
       },
       "correta": "d",
-      "comentario": "A questão trata da filiação ao RGPS de servidor vinculado a regime próprio. O art. 12 da Lei 8.213/1991 exclui do RGPS o servidor amparado por regime próprio, mas o seu § 1º dispõe que,:\n\n> “caso o servidor ou o militar venham a exercer, concomitantemente, uma ou mais atividades abrangidas pelo Regime Geral de Previdência Social, tornar-se-ão segurados obrigatórios em relação a essas atividades”\n\n- A: incorreta. O art. 201, § 5º, da CRFB/88 veda:\n\n> “a filiação ao regime geral de previdência social, na qualidade de segurado facultativo, de pessoa participante de regime próprio de previdência”\n\n- B: incorreta. A filiação simultânea é possível quando o servidor exerce atividade remunerada abrangida pelo RGPS.\n\n- C: incorreta. O empregador doméstico não é categoria de segurado do RGPS; segurado é o empregado doméstico.\n\n- D: correta."
+      "gabarito": {
+        "resumo": "Servidor com atividade privada também é segurado obrigatório do RGPS",
+        "explicacao": "O servidor de regime próprio que exerce, ao mesmo tempo, atividade abrangida pelo RGPS torna-se segurado obrigatório quanto a ela (Lei 8.213/1991, art. 12, § 1º).",
+        "lei": {
+          "fonte": "Lei 8.213/1991, art. 12, § 1º",
+          "texto": "caso o servidor ou o militar venham a exercer, concomitantemente, uma ou mais atividades abrangidas pelo Regime Geral de Previdência Social, tornar-se-ão segurados obrigatórios em relação a essas atividades"
+        },
+        "alternativas": {
+          "a": "É vedada a filiação como facultativo (CF, art. 201, § 5º).",
+          "b": "A filiação simultânea é possível.",
+          "c": "Empregador doméstico não é categoria de segurado.",
+          "d": "Correta: filiação obrigatória pela atividade privada."
+        }
+      }
     },
     {
       "id": 71,
@@ -922,7 +1764,20 @@
         "d": "O banco de horas é válido apenas se a compensação for feita integralmente no mesmo mês, caso contrário, as horas extras devem ser pagas com o adicional legal."
       },
       "correta": "a",
-      "comentario": "A questão trata do banco de horas por acordo individual. Após a Reforma Trabalhista, o art. 59, § 5º, da CLT dispõe:\n\n> “O banco de horas de que trata o § 2º deste artigo poderá ser pactuado por acordo individual escrito, desde que a compensação ocorra no período máximo de seis meses”\n\nO banco de horas anual depende de negociação coletiva (art. 59, § 2º). As horas não compensadas no prazo devem ser pagas como extras, com o adicional de, no mínimo, 50% (art. 59, § 1º, e art. 7º, XVI, da CRFB/88).\n\n- A: correta.\n\n- B: incorreta. A lei admite o banco de horas semestral por acordo individual escrito.\n\n- C: incorreta. O prazo de um ano exige acordo ou convenção coletiva; o prazo de seis meses é o limite legal para o acordo individual, e não uma liberalidade.\n\n- D: incorreta. A compensação no mesmo mês é outra modalidade (art. 59, § 6º, da CLT), que admite até acordo tácito; não é a única forma válida."
+      "gabarito": {
+        "resumo": "Banco de horas individual: compensação em até seis meses",
+        "explicacao": "O banco de horas pode ser pactuado por acordo individual escrito se a compensação ocorrer em até seis meses (CLT, art. 59, § 5º). O anual exige negociação coletiva.",
+        "lei": {
+          "fonte": "CLT, art. 59, § 5º",
+          "texto": "O banco de horas de que trata o § 2º deste artigo poderá ser pactuado por acordo individual escrito, desde que a compensação ocorra no período máximo de seis meses"
+        },
+        "alternativas": {
+          "a": "Correta: acordo individual, seis meses.",
+          "b": "A lei admite o acordo individual.",
+          "c": "Um ano exige negociação coletiva.",
+          "d": "Compensação no mês é só outra modalidade."
+        }
+      }
     },
     {
       "id": 72,
@@ -935,7 +1790,16 @@
         "d": "Paula tem direito à equiparação do seu salário ao de Carla, porque ambas exercem as mesmas funções, com a mesma produtividade e perfeição técnica, considerando, ainda, que a diferença de tempo na função não é superior a dois anos."
       },
       "correta": "d",
-      "comentario": "A questão trata da equiparação salarial. O art. 461 da CLT garante igual salário para trabalho de igual valor, prestado ao mesmo empregador e no mesmo estabelecimento, entre pessoas cuja diferença de tempo de serviço para o empregador não seja superior a quatro anos e cuja diferença de tempo na função não seja superior a dois anos (§ 1º). O quadro de carreira só afasta a equiparação quando efetivamente adotado (§ 2º).\n\nPaula e Carla exercem as mesmas funções, com igual produtividade e perfeição técnica, e a diferença de tempo na função não ultrapassa dois anos.\n\n- A: incorreta. Joana foi promovida e passou a ter outras responsabilidades, de modo que não há identidade de funções.\n\n- B: incorreta. A contratação de empregado mais novo com salário maior, para a mesma função, é justamente uma hipótese de equiparação.\n\n- C: incorreta. O quadro de carreira que ainda vai entrar em vigor não afasta o direito à equiparação.\n\n- D: correta."
+      "gabarito": {
+        "resumo": "Paula tem direito à equiparação com Carla",
+        "explicacao": "Há equiparação para mesma função, mesmo empregador e estabelecimento, com diferença na função de até 2 anos (CLT, art. 461). Quadro de carreira ainda não vigente não afasta o direito.",
+        "alternativas": {
+          "a": "Joana, promovida, exerce outra função.",
+          "b": "Contratar novo empregado com salário maior gera equiparação.",
+          "c": "O quadro de carreira ainda não vigora.",
+          "d": "Correta: equiparação com Carla."
+        }
+      }
     },
     {
       "id": 73,
@@ -948,7 +1812,20 @@
         "d": "Mariana não tem direito à estabilidade da gestante, pois o empregador desconhecia a condição dela no momento da dispensa, e a lei exige a comunicação formal da gravidez antes da rescisão."
       },
       "correta": "b",
-      "comentario": "A questão trata da estabilidade provisória da gestante. O art. 10, II, “b”, do ADCT veda a dispensa arbitrária ou sem justa causa da empregada gestante, desde a confirmação da gravidez até cinco meses após o parto. A Súmula 244 do TST dispõe que:\n\n> “o desconhecimento do estado gravídico pelo empregador não afasta o direito ao pagamento da indenização decorrente da estabilidade”\n\n(item I) e que a reintegração só é garantida se ocorrer durante o período de estabilidade; caso contrário, a garantia se restringe aos salários e demais direitos do período (item II). O STF (Tema 497) fixou que basta a anterioridade da gravidez à dispensa.\n\n- A: incorreta. Dentro do período de estabilidade, Mariana tem direito à reintegração.\n\n- B: correta.\n\n- C: incorreta. Não se exige comunicação prévia da gravidez por atestado.\n\n- D: incorreta. O desconhecimento do empregador não afasta a estabilidade, e a lei não exige comunicação formal antes da rescisão."
+      "gabarito": {
+        "resumo": "Gestante tem estabilidade mesmo se o empregador não sabia",
+        "explicacao": "É vedada a dispensa da gestante da confirmação da gravidez até cinco meses após o parto (ADCT, art. 10, II, b). O desconhecimento do empregador não afasta o direito (Súmula 244 do TST).",
+        "lei": {
+          "fonte": "Súmula 244 do TST",
+          "texto": "o desconhecimento do estado gravídico pelo empregador não afasta o direito ao pagamento da indenização decorrente da estabilidade"
+        },
+        "alternativas": {
+          "a": "Dentro do período, cabe reintegração.",
+          "b": "Correta: estabilidade desde a confirmação.",
+          "c": "Não se exige atestado prévio.",
+          "d": "O desconhecimento não afasta a estabilidade."
+        }
+      }
     },
     {
       "id": 74,
@@ -961,7 +1838,20 @@
         "d": "O desconto salarial é lícito, pois o empregado é responsável pelos danos que causar ao patrimônio do empregador, independentemente de previsão contratual ou culpa."
       },
       "correta": "a",
-      "comentario": "A questão trata dos descontos salariais por dano causado pelo empregado. O art. 462, § 1º, da CLT dispõe:\n\n> “Em caso de dano causado pelo empregado, o desconto será lícito, desde que esta possibilidade tenha sido acordada ou na ocorrência de dolo do empregado”\n\nAssim, se o dano foi culposo, o desconto depende de previsão contratual. Sem cláusula contratual e sem dolo, o desconto é ilícito.\n\n- A: correta.\n\n- B: incorreta. A CLT admite outros descontos além dos judiciais e previdenciários, como adiantamentos, os previstos em lei ou norma coletiva e os do § 1º do art. 462.\n\n- C: incorreta. Havendo dolo, o desconto é lícito independentemente de autorização judicial; a culpa autoriza o desconto quando houver previsão contratual.\n\n- D: incorreta. O desconto depende de previsão contratual (em caso de culpa) ou de dolo."
+      "gabarito": {
+        "resumo": "Desconto por dano culposo exige previsão contratual",
+        "explicacao": "O desconto por dano causado pelo empregado é lícito se acordado ou se houver dolo (CLT, art. 462, § 1º). Sem cláusula e sem dolo, é ilícito.",
+        "lei": {
+          "fonte": "CLT, art. 462, § 1º",
+          "texto": "Em caso de dano causado pelo empregado, o desconto será lícito, desde que esta possibilidade tenha sido acordada ou na ocorrência de dolo do empregado"
+        },
+        "alternativas": {
+          "a": "Correta: desconto ilícito.",
+          "b": "A CLT admite outros descontos.",
+          "c": "Com dolo o desconto é lícito sem ordem judicial.",
+          "d": "O desconto depende de acordo ou dolo."
+        }
+      }
     },
     {
       "id": 75,
@@ -974,7 +1864,20 @@
         "d": "A suspensão do empregado por mais de 30 dias consecutivos importa na rescisão injusta do contrato de trabalho, sendo a penalidade considerada ilegal."
       },
       "correta": "d",
-      "comentario": "A questão trata do limite da suspensão disciplinar. O art. 474 da CLT dispõe:\n\n> “A suspensão do empregado por mais de 30 (trinta) dias consecutivos importa na rescisão injusta do contrato de trabalho”\n\nA suspensão de 45 dias é, portanto, ilegal, e pode levar ao reconhecimento da rescisão indireta.\n\n- A: incorreta. O poder disciplinar do empregador tem limites, e a suspensão não pode passar de 30 dias.\n\n- B: incorreta. Na suspensão disciplinar não há pagamento de salários, e o problema está na duração da penalidade.\n\n- C: incorreta. Não há previsão de suspensão disciplinar por até 90 dias.\n\n- D: correta."
+      "gabarito": {
+        "resumo": "Suspensão acima de 30 dias equivale a dispensa injusta",
+        "explicacao": "A suspensão do empregado por mais de 30 dias consecutivos importa rescisão injusta do contrato (CLT, art. 474).",
+        "lei": {
+          "fonte": "CLT, art. 474",
+          "texto": "A suspensão do empregado por mais de 30 (trinta) dias consecutivos importa na rescisão injusta do contrato de trabalho"
+        },
+        "alternativas": {
+          "a": "O poder disciplinar tem limite de 30 dias.",
+          "b": "O problema é a duração da suspensão.",
+          "c": "Não existe suspensão de até 90 dias.",
+          "d": "Correta: rescisão injusta."
+        }
+      }
     },
     {
       "id": 76,
@@ -987,7 +1890,20 @@
         "d": "As partes podem requerer a homologação, mas o Juiz é obrigado a homologar o acordo, desde que as partes estejam assistidas por advogados distintos, não cabendo a ele analisar o mérito."
       },
       "correta": "a",
-      "comentario": "A questão trata do processo de homologação de acordo extrajudicial na Justiça do Trabalho. A Reforma Trabalhista incluiu os arts. 855-B a 855-E na CLT. O processo de jurisdição voluntária começa por petição conjunta, sendo obrigatória a representação das partes por advogado, e as partes não podem ser representadas por advogado comum (art. 855-B). Segundo o art. 855-D, no prazo de 15 dias a contar da distribuição da petição,:\n\n> “o juiz analisará o acordo, designará audiência se entender necessário e proferirá sentença”\n\n- A: correta.\n\n- B: incorreta. A homologação de acordo extrajudicial é expressamente prevista na CLT.\n\n- C: incorreta. A lei prevê a possibilidade de audiência, a critério do juiz.\n\n- D: incorreta. O juiz não é obrigado a homologar o acordo, podendo recusá-lo de forma fundamentada (Súmula 418 do TST)."
+      "gabarito": {
+        "resumo": "Acordo extrajudicial: petição conjunta, advogados distintos, e o juiz pode ou não homologar",
+        "explicacao": "A homologação começa por petição conjunta, com advogados diferentes para cada parte (CLT, art. 855-B). Em 15 dias o juiz analisa, pode designar audiência e profere sentença (art. 855-D).",
+        "lei": {
+          "fonte": "CLT, art. 855-D",
+          "texto": "o juiz analisará o acordo, designará audiência se entender necessário e proferirá sentença"
+        },
+        "alternativas": {
+          "a": "Correta.",
+          "b": "A homologação está prevista na CLT.",
+          "c": "O juiz pode designar audiência.",
+          "d": "O juiz não é obrigado a homologar (Súmula 418 do TST)."
+        }
+      }
     },
     {
       "id": 77,
@@ -1000,7 +1916,16 @@
         "d": "É competente para julgar a totalidade dos pedidos, mas a indenização por danos morais deve ser remetida à Justiça Comum, por não ter natureza exclusivamente trabalhista."
       },
       "correta": "b",
-      "comentario": "A questão trata da competência material da Justiça do Trabalho. O art. 114 da CRFB/88 atribui à Justiça do Trabalho o julgamento das ações oriundas da relação de trabalho (inciso I) e das ações de indenização por dano moral ou patrimonial decorrentes da relação de trabalho (inciso VI). A Súmula Vinculante 22 reforça a competência para as indenizações decorrentes de acidente e danos ligados ao trabalho.\n\nA participação nos lucros ou resultados é direito trabalhista (art. 7º, XI, da CRFB/88 e Lei 10.101/2000). Assim, verbas rescisórias, dano moral por assédio sexual e PLR são todos de competência da Justiça do Trabalho.\n\n- A: incorreta. Os danos morais e a PLR também decorrem da relação de trabalho.\n\n- B: correta.\n\n- C: incorreta. A PLR é direito do trabalhador, e não matéria de direito societário.\n\n- D: incorreta. A indenização por dano moral decorrente da relação de trabalho é da competência da Justiça do Trabalho."
+      "gabarito": {
+        "resumo": "A Justiça do Trabalho julga todos os pedidos de Joana",
+        "explicacao": "Cabe à Justiça do Trabalho julgar as ações oriundas da relação de trabalho e as indenizações por dano dela decorrentes (CF, art. 114, I e VI). Verbas rescisórias, dano moral por assédio e PLR entram.",
+        "alternativas": {
+          "a": "Dano moral e PLR também decorrem da relação de trabalho.",
+          "b": "Correta: competente para tudo.",
+          "c": "PLR é direito trabalhista.",
+          "d": "O dano moral trabalhista é da Justiça do Trabalho."
+        }
+      }
     },
     {
       "id": 78,
@@ -1013,7 +1938,16 @@
         "d": "Ela deverá efetuar o pagamento das custas processuais e do depósito recursal de forma integral, no prazo e nos valores corretos, sob pena de não conhecimento do recurso por deserção."
       },
       "correta": "d",
-      "comentario": "A questão trata dos pressupostos de admissibilidade do recurso ordinário. A empresa condenada deve recolher as custas processuais (art. 789, § 1º, da CLT) e o depósito recursal (art. 899, § 1º, da CLT), comprovando-os no prazo do recurso (Súmula 245 do TST), sob pena de deserção.\n\nA isenção do depósito só alcança os beneficiários da justiça gratuita, as entidades filantrópicas e as empresas em recuperação judicial (art. 899, § 10), e a redução pela metade alcança entidades sem fins lucrativos, empregadores domésticos, microempreendedores individuais, microempresas e empresas de pequeno porte (art. 899, § 9º). A Viação Cruzeiro não se enquadra em nenhuma dessas hipóteses.\n\n- A: incorreta. O depósito recursal é exigido para recorrer na fase de conhecimento.\n\n- B: incorreta. Não há isenção de depósito recursal por valor da condenação.\n\n- C: incorreta. Não há previsão de parcelamento do depósito recursal.\n\n- D: correta. Vale lembrar que, havendo recolhimento insuficiente, o TST exige que se conceda prazo de 5 dias para complementação antes de declarar a deserção (OJ 140 da SDI-1)."
+      "gabarito": {
+        "resumo": "Para recorrer, a empresa paga custas e depósito recursal",
+        "explicacao": "O recurso ordinário exige custas e depósito recursal comprovados no prazo, sob pena de deserção (CLT, arts. 789, § 1º, e 899, § 1º). A empresa não está entre as isentas ou com redução.",
+        "alternativas": {
+          "a": "O depósito é exigido na fase de conhecimento.",
+          "b": "Não há isenção pelo valor da condenação.",
+          "c": "Não há parcelamento do depósito.",
+          "d": "Correta: custas e depósito integrais."
+        }
+      }
     },
     {
       "id": 79,
@@ -1026,7 +1960,20 @@
         "d": "Paulo não poderá mais recorrer, pois o prazo para interpor o Recurso Ordinário já se encerrou, operando-se a preclusão temporal para a sua manifestação de inconformismo com a sentença, podendo apenas se manifestar em contrarrazões sobre o recurso da microempresa."
       },
       "correta": "c",
-      "comentario": "A questão trata do recurso adesivo no processo do trabalho. A Súmula 283 do TST dispõe que:\n\n> “o recurso adesivo é compatível com o processo do trabalho e cabe, no prazo de 8 (oito) dias, nas hipóteses de interposição de recurso ordinário, de agravo de petição, de revista e de embargos, sendo desnecessário que a matéria nele veiculada esteja relacionada com a do recurso interposto pela parte contrária”\n\nPelo art. 997 do CPC, o recurso adesivo pressupõe sucumbência recíproca, é interposto no prazo das contrarrazões e fica subordinado ao recurso principal.\n\n- A: incorreta. Os embargos de declaração servem para sanar omissão, contradição, obscuridade ou erro material, e o prazo já teria se esgotado.\n\n- B: incorreta. O recurso de revista é cabível contra acórdãos de TRT em recurso ordinário, e não contra sentença de primeiro grau.\n\n- C: correta.\n\n- D: incorreta. Embora o prazo do recurso ordinário autônomo tenha passado, Paulo ainda pode recorrer de forma adesiva."
+      "gabarito": {
+        "resumo": "Cabe recurso ordinário adesivo",
+        "explicacao": "O recurso adesivo é compatível com o processo do trabalho e cabe em 8 dias, no prazo das contrarrazões (Súmula 283 do TST), havendo sucumbência recíproca.",
+        "lei": {
+          "fonte": "Súmula 283 do TST",
+          "texto": "o recurso adesivo é compatível com o processo do trabalho e cabe, no prazo de 8 (oito) dias, nas hipóteses de interposição de recurso ordinário, de agravo de petição, de revista e de embargos, sendo desnecessário que a matéria nele veiculada esteja relacionada com a do recurso interposto pela parte contrária"
+        },
+        "alternativas": {
+          "a": "O prazo dos embargos já passou, e não há vício.",
+          "b": "Recurso de revista é contra acórdão de TRT.",
+          "c": "Correta: recurso ordinário adesivo.",
+          "d": "Ainda é possível recorrer adesivamente."
+        }
+      }
     },
     {
       "id": 80,
@@ -1039,7 +1986,20 @@
         "d": "O sindicato da categoria profissional X deverá ajuizar uma Ação de Cumprimento em nome de todos os empregados, sendo esta a única medida cabível para exigir o cumprimento da sentença normativa."
       },
       "correta": "a",
-      "comentario": "A questão trata da ação de cumprimento de sentença normativa. O art. 872, parágrafo único, da CLT dispõe que, quando os empregadores deixarem de pagar os salários na conformidade da decisão proferida,:\n\n> “poderão os empregados ou seus sindicatos, independentes de outorga de poderes de seus associados, juntando certidão de tal decisão, apresentar reclamação à Junta ou Juízo competente”\n\nO sindicato atua como substituto processual (Súmula 286 do TST), e a ação de cumprimento dispensa o trânsito em julgado da sentença normativa (Súmula 246 do TST).\n\n- A: correta. O empregado pode ajuizar a ação de cumprimento individualmente, sem assistência sindical, ou o sindicato pode fazê-lo.\n\n- B: incorreta. A sentença normativa cria obrigações exigíveis por meio da ação de cumprimento.\n\n- C: incorreta. O instrumento adequado é a ação de cumprimento, e não há necessidade de reclamação trabalhista comum.\n\n- D: incorreta. O sindicato não é o único legitimado; o próprio empregado também pode ajuizar a ação."
+      "gabarito": {
+        "resumo": "Empregado ou sindicato podem ajuizar ação de cumprimento",
+        "explicacao": "Descumprida a sentença normativa, os empregados ou seus sindicatos podem ajuizar ação de cumprimento (CLT, art. 872, parágrafo único), sem esperar o trânsito em julgado (Súmula 246 do TST).",
+        "lei": {
+          "fonte": "CLT, art. 872, parágrafo único",
+          "texto": "poderão os empregados ou seus sindicatos, independentes de outorga de poderes de seus associados, juntando certidão de tal decisão, apresentar reclamação à Junta ou Juízo competente"
+        },
+        "alternativas": {
+          "a": "Correta: empregado ou sindicato.",
+          "b": "A sentença normativa gera obrigações exigíveis.",
+          "c": "O meio é a ação de cumprimento.",
+          "d": "O empregado também pode ajuizar."
+        }
+      }
     }
   ]
 }
