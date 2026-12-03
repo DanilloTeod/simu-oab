@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
-import type { AdminDashboard } from '@/api/types';
+import type { AdminStudent } from '@/api/types';
 import { Icon, type IconName } from '@/components/Icon/Icon';
 import styles from './Admin.module.css';
 import { EmailComposer } from './EmailComposer';
@@ -23,7 +23,7 @@ const CARDS: { id: View; title: string; text: string; icon: IconName }[] = [
 ];
 
 /** Aba "Emails": dois atalhos (escrever / testar modelos) e a tela escolhida. */
-export function EmailsTab({ students }: { students: AdminDashboard['students'] | null }) {
+export function EmailsTab({ students }: { students: AdminStudent[] | null }) {
     const [params, setParams] = useSearchParams();
     const view = params.get('ver') as View | null;
     const open = (next: View | null) => {

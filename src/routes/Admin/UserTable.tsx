@@ -1,22 +1,24 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
-import { clearUserHistory, deleteUser, editUser, setAdmin, type DeleteSimulationsChoice } from '@/api/admin';
+import { clearUserHistory, deleteUser, editUser, setRole, type DeleteSimulationsChoice, type RoleChoice } from '@/api/admin';
 import { loadEditions } from '@/api/questions';
-import type { AdminDashboard, HistoryItem } from '@/api/types';
+import type { AdminDashboard, AdminStudent, HistoryItem } from '@/api/types';
 import { Button } from '@/components/Button/Button';
 import { Icon } from '@/components/Icon/Icon';
+import { Select } from '@/components/Select/Select';
 import { QuestionReview } from '@/components/QuestionReview/QuestionReview';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { initials } from '@/features/auth/session';
 import { editionLabel, getSubjectLabel } from '@/features/exam/exam';
 import { answerEdition, findAnswerQuestion, formatDate, runEditions } from '@/routes/Account/format';
 import type { Question } from '@/types/question';
+import { can, useAdminAccess } from './access';
 import styles from './Admin.module.css';
 import { ClearHistoryDialog } from './ClearHistoryDialog';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { ThemeGrants } from './ThemeGrants';
 import { UserForm } from './UserForm';
 
-type Student = AdminDashboard['students'][number];
+type Student = AdminStudent;
 
 function subjectsOf(run: HistoryItem): string {
     const subjects = [...new Set(run.answers.map(answer => answer.subject).filter(Boolean))];
@@ -101,22 +103,82 @@ function StudentSummary({ name, email, open, onToggle, count, children }: {
     );
 }
 
+/** Texto do papel da conta (badge e grupo Cargo). */
+function roleLabel(student: Student): string {
+    switch (student.role?.tipo) {
+        case 'owner': return 'Owner';
+        case 'admin': return 'Administrador';
+        case 'cargo': return student.role.cargo_nome ?? 'Cargo';
+        case 'aluno': return 'Estudante';
+        default: return student.is_admin ? 'Administrador' : 'Estudante';
+    }
+}
+
+function currentChoice(student: Student): string {
+    if (student.role?.tipo === 'cargo' && student.role.cargo_id !== null) return String(student.role.cargo_id);
+    if (student.role?.tipo === 'admin' || (!student.role && student.is_admin)) return 'admin';
+    return 'aluno';
+}
+
+/** Grupo "Cargo" do detalhe do aluno: só owners escolhem; os outros só veem. */
+function RolePicker({ student, onChanged }: { student: Student; onChanged(): void }) {
+    const notify = useToast();
+    const access = useAdminAccess();
+    const [value, setValue] = useState(() => currentChoice(student));
+    const [saving, setSaving] = useState(false);
+    const isOwnerAccount = student.role?.tipo === 'owner';
+
+    if (!access.owner || isOwnerAccount) {
+        return (
+            <p className={styles.muted}>
+                {isOwnerAccount ? 'Owner: acesso a tudo. Definido no servidor.' : `Cargo atual: ${roleLabel(student)}. Só os owners mudam cargos.`}
+            </p>
+        );
+    }
+
+    const options = [
+        { value: 'aluno', label: 'Estudante (sem acesso ao painel)' },
+        { value: 'admin', label: 'Administrador (todas as áreas, menos Cargos)' },
+        ...access.roles.map(role => ({ value: String(role.id), label: role.nome })),
+    ];
+    const dirty = value !== currentChoice(student);
+
+    const save = async () => {
+        const choice: RoleChoice = value === 'aluno' || value === 'admin' ? value : Number(value);
+        setSaving(true);
+        try {
+            await setRole(student.id, choice);
+            notify('Cargo atualizado.', 'success');
+            onChanged();
+        } catch (error) {
+            notify(error instanceof Error && error.message ? error.message : 'Não foi possível mudar o cargo.', 'error');
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    return (
+        <div className={styles.inlineRow}>
+            <Select label={`Cargo de ${student.name}`} options={options} value={value} onChange={event => setValue(event.target.value)} />
+            <Button variant="secondary" disabled={!dirty} loading={saving} loadingLabel="Salvando..." onClick={save}>Salvar cargo</Button>
+        </div>
+    );
+}
+
 function StudentRow({ student, onChanged }: { student: Student; onChanged(): void }) {
     const notify = useToast();
     const [open, setOpen] = useState(false);
-    const [busy, setBusy] = useState<'role' | 'delete' | 'history' | null>(null);
+    const access = useAdminAccess();
+    const canDelete = can(access, 'excluir_contas');
+    const [busy, setBusy] = useState<'delete' | 'history' | null>(null);
     const [askingDelete, setAskingDelete] = useState(false);
     const [askingHistory, setAskingHistory] = useState(false);
     const simulationCount = student.simulations.length;
 
-    const run = async (action: 'role' | 'delete' | 'history', simulations?: DeleteSimulationsChoice) => {
+    const run = async (action: 'delete' | 'history', simulations?: DeleteSimulationsChoice) => {
         setBusy(action);
         try {
-            if (action === 'role') {
-                const isAdmin = !student.is_admin;
-                await setAdmin(student.id, isAdmin);
-                notify(isAdmin ? 'Permissão de administrador concedida.' : 'Permissão de administrador removida.', 'success');
-            } else if (action === 'history') {
+            if (action === 'history') {
                 await clearUserHistory(student.id);
                 notify(`Histórico de ${student.name} apagado.`, 'success');
             } else {
@@ -141,7 +203,7 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
             <StudentSummary name={student.name} email={student.email} open={open} onToggle={() => setOpen(value => !value)} count={simulationCount}>
                 <span className={styles.badges}>
                     <span className={student.online ? styles.badgeOnline : styles.badge}>{student.online ? 'Online' : 'Offline'}</span>
-                    <span className={student.is_admin ? styles.badgeAdmin : styles.badge}>{student.is_admin ? 'Administrador' : 'Estudante'}</span>
+                    <span className={student.is_admin ? styles.badgeAdmin : styles.badge}>{roleLabel(student)}</span>
                     <span className={styles.lastAccess}>Último acesso: {student.last_access ? formatDate(student.last_access) : 'Nunca acessou'}</span>
                 </span>
             </StudentSummary>
@@ -159,20 +221,15 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
                             }}
                         />
                     </DetailGroup>
-                    <DetailGroup title="Permissão" description="Administradores veem este painel e podem alterar outras contas.">
-                        <div className={styles.inlineRow}>
-                            <span>{student.is_admin ? 'Esta conta é administradora.' : 'Esta conta é de estudante.'}</span>
-                            <Button variant="secondary" loading={busy === 'role'} loadingLabel="Salvando..." onClick={() => run('role')}>
-                                {student.is_admin ? 'Remover administrador' : 'Tornar administrador'}
-                            </Button>
-                        </div>
+                    <DetailGroup title="Cargo" description="O cargo define quais áreas deste painel a conta pode abrir. Crie cargos na aba Cargos.">
+                        <RolePicker key={currentChoice(student)} student={student} onChanged={onChanged} />
                     </DetailGroup>
                     <DetailGroup title="Aparência" description="Opções de cores além das básicas para esta conta.">
                         <ThemeGrants
                             key={(student.extra_themes ?? []).join(',')}
                             studentId={student.id}
                             studentName={student.name}
-                            isAdmin={student.is_admin}
+                            isAdmin={student.role ? student.role.tipo === 'owner' || student.role.tipo === 'admin' : student.is_admin}
                             granted={student.extra_themes ?? []}
                             onChanged={onChanged}
                         />
@@ -189,13 +246,13 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
                                 </span>
                                 <Button variant="danger" loading={busy === 'history'} loadingLabel="Apagando..." onClick={() => setAskingHistory(true)}>Apagar histórico</Button>
                             </div>
-                            <div className={styles.dangerItem}>
+                            {canDelete && <div className={styles.dangerItem}>
                                 <span>
                                     <strong>Excluir conta</strong>
                                     <span className={styles.muted}>Você escolhe se os simulados ficam anônimos ou são apagados.</span>
                                 </span>
                                 <Button variant="danger" loading={busy === 'delete'} loadingLabel="Excluindo..." onClick={() => setAskingDelete(true)}>Excluir conta</Button>
-                            </div>
+                            </div>}
                         </div>
                     </DetailGroup>
                     {askingHistory && (
@@ -230,7 +287,7 @@ type Filter = 'todos' | 'online' | 'admins';
 const FILTERS: { id: Filter; label: string }[] = [
     { id: 'todos', label: 'Todos' },
     { id: 'online', label: 'Online' },
-    { id: 'admins', label: 'Administradores' },
+    { id: 'admins', label: 'Com acesso ao painel' },
 ];
 
 function normalize(text: string): string {

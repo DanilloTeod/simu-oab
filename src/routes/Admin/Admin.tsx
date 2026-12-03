@@ -1,19 +1,21 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { createUser, getAdminDashboard } from '@/api/admin';
+import { createUser, getAdminDashboard, getRoles, type AdminRoles } from '@/api/admin';
 import { getSupporters } from '@/api/donation';
 import { ApiError } from '@/api/client';
-import type { AdminDashboard } from '@/api/types';
+import type { AdminArea, AdminDashboard } from '@/api/types';
 import { Button } from '@/components/Button/Button';
 import { Icon, type IconName } from '@/components/Icon/Icon';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { useAuth } from '@/features/auth/AuthContext';
 import { SettingsGroup } from '@/routes/Account/SettingsGroup';
 import styles from './Admin.module.css';
+import { AdminAccessContext, can, FULL_ACCESS, type AdminAccessValue } from './access';
 import { DonationSettings } from './DonationSettings';
 import { EmailsTab } from './EmailsTab';
 import { NewsTab } from './NewsTab';
 import { OnlineUsers } from './OnlineUsers';
+import { RolesTab } from './RolesTab';
 import { Supporters } from './Supporters';
 import { UserForm } from './UserForm';
 import { DeletedAccounts, UserTable } from './UserTable';
@@ -26,26 +28,26 @@ type State =
     | { status: 'ready'; data: AdminDashboard; updatedAt: Date }
     | { status: 'error'; message: string };
 
-type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas' | 'apoio' | 'apoiadores' | 'emails' | 'novidades';
+type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas' | 'apoio' | 'apoiadores' | 'emails' | 'novidades' | 'cargos';
 
-const TABS: { id: TabId; title: string; icon: IconName }[] = [
-    { id: 'visao-geral', title: 'Visão geral', icon: 'stats' },
-    { id: 'alunos', title: 'Alunos', icon: 'users' },
-    { id: 'nova-conta', title: 'Nova conta', icon: 'user-plus' },
-    { id: 'excluidas', title: 'Contas excluídas', icon: 'trash' },
-    { id: 'apoio', title: 'Apoio (Pix)', icon: 'heart' },
-    { id: 'apoiadores', title: 'Apoiadores', icon: 'mail' },
-    { id: 'emails', title: 'Emails', icon: 'send' },
-    { id: 'novidades', title: 'Novidades', icon: 'sparkle' },
+/** `area`: o que o cargo precisa ter; `owner`: só para owners. */
+const TABS: { id: TabId; title: string; icon: IconName; area?: AdminArea; owner?: true }[] = [
+    { id: 'visao-geral', title: 'Visão geral', icon: 'stats', area: 'visao_geral' },
+    { id: 'alunos', title: 'Alunos', icon: 'users', area: 'alunos' },
+    { id: 'nova-conta', title: 'Nova conta', icon: 'user-plus', area: 'nova_conta' },
+    { id: 'excluidas', title: 'Contas excluídas', icon: 'trash', area: 'excluidas' },
+    { id: 'apoio', title: 'Apoio (Pix)', icon: 'heart', area: 'apoio' },
+    { id: 'apoiadores', title: 'Apoiadores', icon: 'mail', area: 'apoiadores' },
+    { id: 'emails', title: 'Emails', icon: 'send', area: 'emails' },
+    { id: 'novidades', title: 'Novidades', icon: 'sparkle', area: 'novidades' },
+    { id: 'cargos', title: 'Cargos', icon: 'lock', owner: true },
 ];
-
-/** Abas que carregam os próprios dados (não dependem do resumo do painel). */
-const OWN_DATA: TabId[] = ['apoio', 'apoiadores', 'emails', 'novidades'];
 
 const TIME = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
 function Overview({ data }: { data: AdminDashboard }) {
     const { summary } = data;
+    if (!summary) return null;
     const stats: [string, number, boolean][] = [
         ['Total online', summary.online_total, true],
         ['Alunos logados online', summary.online_students, false],
@@ -69,7 +71,7 @@ function Overview({ data }: { data: AdminDashboard }) {
                     Online = atividade nos últimos {Math.round(summary.online_window_seconds / 60)} minutos. Contagens atualizadas automaticamente.
                 </p>
             </section>
-            <OnlineUsers users={data.online_users} />
+            <OnlineUsers users={data.online_users ?? []} />
         </>
     );
 }
@@ -80,8 +82,14 @@ export default function Admin() {
     const [state, setState] = useState<State>({ status: 'loading' });
     const [pendingSupporters, setPendingSupporters] = useState<number | null>(null);
     const [params, setParams] = useSearchParams();
+    const [roles, setRoles] = useState<AdminRoles | 'error' | null>(null);
     const mounted = useRef(true);
-    const tab: TabId = TABS.some(item => item.id === params.get('aba')) ? (params.get('aba') as TabId) : 'visao-geral';
+    const access = state.status === 'ready' ? state.data.access ?? FULL_ACCESS : null;
+    // Só as abas que o cargo libera; enquanto carrega, nenhuma.
+    const tabs = access ? TABS.filter(item => (item.owner ? access.owner : can(access, item.area!))) : [];
+    const requested = params.get('aba') ?? 'visao-geral';
+    const tab: TabId | null = tabs.find(item => item.id === requested)?.id ?? tabs[0]?.id ?? null;
+    const isOwner = access?.owner === true;
 
     const load = useCallback(async (silent: boolean) => {
         try {
@@ -112,29 +120,47 @@ export default function Admin() {
         };
     }, [load]);
 
+    const loadRoles = useCallback(() => {
+        getRoles().then(data => mounted.current && setRoles(data), () => mounted.current && setRoles('error'));
+    }, []);
+
+    // Os cargos servem à aba Cargos e à escolha de cargo no detalhe do aluno.
+    useEffect(() => {
+        if (isOwner && access !== FULL_ACCESS) loadRoles();
+    }, [isOwner, access, loadRoles]);
+
     const reload = useCallback(() => {
         load(false);
-    }, [load]);
+        if (isOwner) loadRoles();
+    }, [load, isOwner, loadRoles]);
+
+    const context = useMemo<AdminAccessValue>(() => ({
+        ...(access ?? { owner: false, areas: [] }),
+        roles: roles && roles !== 'error' ? roles.cargos : [],
+    }), [access, roles]);
 
     const selectTab = (id: TabId) => {
         setParams(id === 'visao-geral' ? {} : { aba: id }, { replace: true });
     };
 
     const counts: Partial<Record<TabId, number>> = state.status === 'ready'
-        ? { alunos: state.data.students.length, excluidas: state.data.deleted_students?.length ?? 0 }
+        ? { alunos: state.data.students?.length, excluidas: state.data.deleted_students?.length }
         : {};
     if (pendingSupporters) counts.apoiadores = pendingSupporters;
 
     // Número de agradecimentos pendentes na aba, mesmo sem abri-la.
+    const seesSupporters = access ? can(access, 'apoiadores') : false;
     useEffect(() => {
+        if (!seesSupporters) return;
         let alive = true;
         getSupporters().then(data => alive && setPendingSupporters(data.pendentes), () => undefined);
         return () => {
             alive = false;
         };
-    }, []);
+    }, [seesSupporters]);
 
     return (
+        <AdminAccessContext.Provider value={context}>
         <div className={styles.page}>
             <header className={styles.header}>
                 <span className={styles.heroIcon} aria-hidden="true"><Icon name="admin" size={26} /></span>
@@ -153,7 +179,7 @@ export default function Admin() {
             </header>
 
             <div className={styles.tabs} role="tablist" aria-label="Seções do painel">
-                {TABS.map(item => (
+                {tabs.map(item => (
                     <button
                         key={item.id}
                         type="button"
@@ -172,8 +198,11 @@ export default function Admin() {
             </div>
 
             <div id="admin-panel" role="tabpanel" aria-labelledby={`admin-tab-${tab}`} className={styles.panel}>
-                {state.status === 'loading' && !OWN_DATA.includes(tab) && <p className={styles.muted} role="status">Carregando dados administrativos...</p>}
-                {state.status === 'error' && !OWN_DATA.includes(tab) && (
+                {state.status === 'ready' && !tab && (
+                    <p className={styles.muted}>Seu cargo ainda não libera nenhuma área do painel. Fale com um owner.</p>
+                )}
+                {state.status === 'loading' && <p className={styles.muted} role="status">Carregando dados administrativos...</p>}
+                {state.status === 'error' && (
                     <div className={styles.error}>
                         <h2 className={styles.sectionTitle}>Painel administrativo indisponível</h2>
                         <p role="alert">{state.message}</p>
@@ -181,7 +210,7 @@ export default function Admin() {
                     </div>
                 )}
                 {state.status === 'ready' && tab === 'visao-geral' && <Overview data={state.data} />}
-                {state.status === 'ready' && tab === 'alunos' && <UserTable students={state.data.students} onChanged={reload} />}
+                {state.status === 'ready' && tab === 'alunos' && <UserTable students={state.data.students ?? []} onChanged={reload} />}
                 {state.status === 'ready' && tab === 'nova-conta' && (
                     <div className={styles.settings}>
                         <SettingsGroup
@@ -203,10 +232,12 @@ export default function Admin() {
                 )}
                 {tab === 'apoio' && <DonationSettings />}
                 {tab === 'apoiadores' && <Supporters onPendingChange={setPendingSupporters} />}
+                {tab === 'emails' && <EmailsTab students={state.status === 'ready' ? state.data.students ?? [] : null} />}
                 {tab === 'novidades' && <NewsTab />}
-                {tab === 'emails' && <EmailsTab students={state.status === 'ready' ? state.data.students : null} />}
+                {tab === 'cargos' && <RolesTab data={roles} onChanged={reload} />}
                 {state.status === 'ready' && tab === 'excluidas' && <DeletedAccounts accounts={state.data.deleted_students ?? []} />}
             </div>
         </div>
+        </AdminAccessContext.Provider>
     );
 }

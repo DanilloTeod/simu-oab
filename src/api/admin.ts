@@ -1,5 +1,5 @@
 import { request } from './client';
-import type { AdminDashboard, AdminUserInput } from './types';
+import type { AdminArea, AdminDashboard, AdminRoleInfo, AdminUserInput } from './types';
 
 export async function getAdminDashboard(): Promise<AdminDashboard> {
     return request('/api/admin/dashboard', { auth: true });
@@ -15,6 +15,61 @@ export async function setAdmin(id: number, isAdmin: boolean): Promise<{ mensagem
         auth: true,
         json: { is_admin: isAdmin },
     });
+}
+
+/** Só owners: "aluno", "admin" ou o id de um cargo. */
+export type RoleChoice = 'aluno' | 'admin' | number;
+
+export async function setRole(id: number, cargo: RoleChoice): Promise<{ mensagem?: string; is_admin: boolean; role: AdminRoleInfo }> {
+    return request(`/api/admin/users/${encodeURIComponent(id)}/role`, {
+        method: 'PATCH',
+        auth: true,
+        json: { cargo },
+    });
+}
+
+// ---------- Cargos (só owners) ----------
+
+export interface AdminAreaInfo {
+    id: AdminArea;
+    nome: string;
+    descricao: string;
+}
+
+export interface AdminPerson {
+    id: number;
+    name: string;
+    email: string;
+}
+
+export interface AdminRole {
+    id: number;
+    nome: string;
+    permissoes: AdminArea[];
+    membros: AdminPerson[];
+}
+
+export interface AdminRoles {
+    areas: AdminAreaInfo[];
+    cargos: AdminRole[];
+    owners: AdminPerson[];
+    administradores: AdminPerson[];
+}
+
+export async function getRoles(): Promise<AdminRoles> {
+    return request('/api/admin/cargos', { auth: true });
+}
+
+export async function createRole(nome: string, permissoes: AdminArea[]): Promise<{ cargo: AdminRole }> {
+    return request('/api/admin/cargos', { method: 'POST', auth: true, json: { nome, permissoes } });
+}
+
+export async function updateRole(id: number, changes: { nome?: string; permissoes?: AdminArea[] }): Promise<{ cargo: AdminRole }> {
+    return request(`/api/admin/cargos/${encodeURIComponent(id)}`, { method: 'PATCH', auth: true, json: changes });
+}
+
+export async function deleteRole(id: number): Promise<{ mensagem?: string; membros_afetados: number }> {
+    return request(`/api/admin/cargos/${encodeURIComponent(id)}`, { method: 'DELETE', auth: true });
 }
 
 export async function editUser(id: number, user: Partial<AdminUserInput>): Promise<{ mensagem?: string }> {

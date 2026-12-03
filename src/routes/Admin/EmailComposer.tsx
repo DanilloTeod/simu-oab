@@ -13,7 +13,7 @@ import {
     type EmailQuota,
 } from '@/api/admin';
 import { ApiError } from '@/api/client';
-import type { AdminDashboard } from '@/api/types';
+import type { AdminStudent } from '@/api/types';
 import { Badge } from '@/components/Badge/Badge';
 import { Button } from '@/components/Button/Button';
 import { useConfirm } from '@/components/ConfirmDialog/ConfirmProvider';
@@ -23,7 +23,7 @@ import { TextField } from '@/components/TextField/TextField';
 import { useToast } from '@/components/Toast/ToastProvider';
 import styles from './Admin.module.css';
 
-type Students = AdminDashboard['students'];
+type Students = AdminStudent[];
 
 const DRAFT_KEY = 'admin_email_draft';
 const EMPTY: CustomEmailContent = { assunto: '', titulo: '', corpo: '', botao_texto: '', botao_url: '' };
