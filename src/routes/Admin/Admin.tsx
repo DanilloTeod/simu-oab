@@ -12,6 +12,7 @@ import { SettingsGroup } from '@/routes/Account/SettingsGroup';
 import styles from './Admin.module.css';
 import { DonationSettings } from './DonationSettings';
 import { EmailsTab } from './EmailsTab';
+import { NewsTab } from './NewsTab';
 import { OnlineUsers } from './OnlineUsers';
 import { Supporters } from './Supporters';
 import { UserForm } from './UserForm';
@@ -25,7 +26,7 @@ type State =
     | { status: 'ready'; data: AdminDashboard; updatedAt: Date }
     | { status: 'error'; message: string };
 
-type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas' | 'apoio' | 'apoiadores' | 'emails';
+type TabId = 'visao-geral' | 'alunos' | 'nova-conta' | 'excluidas' | 'apoio' | 'apoiadores' | 'emails' | 'novidades';
 
 const TABS: { id: TabId; title: string; icon: IconName }[] = [
     { id: 'visao-geral', title: 'Visão geral', icon: 'stats' },
@@ -35,10 +36,11 @@ const TABS: { id: TabId; title: string; icon: IconName }[] = [
     { id: 'apoio', title: 'Apoio (Pix)', icon: 'heart' },
     { id: 'apoiadores', title: 'Apoiadores', icon: 'mail' },
     { id: 'emails', title: 'Emails', icon: 'send' },
+    { id: 'novidades', title: 'Novidades', icon: 'sparkle' },
 ];
 
 /** Abas que carregam os próprios dados (não dependem do resumo do painel). */
-const OWN_DATA: TabId[] = ['apoio', 'apoiadores', 'emails'];
+const OWN_DATA: TabId[] = ['apoio', 'apoiadores', 'emails', 'novidades'];
 
 const TIME = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
@@ -201,6 +203,7 @@ export default function Admin() {
                 )}
                 {tab === 'apoio' && <DonationSettings />}
                 {tab === 'apoiadores' && <Supporters onPendingChange={setPendingSupporters} />}
+                {tab === 'novidades' && <NewsTab />}
                 {tab === 'emails' && <EmailsTab students={state.status === 'ready' ? state.data.students : null} />}
                 {state.status === 'ready' && tab === 'excluidas' && <DeletedAccounts accounts={state.data.deleted_students ?? []} />}
             </div>
