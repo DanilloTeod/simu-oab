@@ -66,9 +66,20 @@ it('cada simulado do histórico abre com as questões corrigidas', async () => {
 
     await user.click(await screen.findByText('45º Exame de Ordem'));
 
-    expect(screen.getByRole('heading', { name: 'Questão 1' })).toBeInTheDocument();
-    expect(screen.getByText('Acertou')).toBeInTheDocument();
-    expect(screen.getByText('Errou')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Questão 1 de 2' })).toBeInTheDocument();
+    expect(screen.getByText('Acertou', { selector: 'span' })).toBeInTheDocument();
+
+    // Mapa da prova: cada número mostra acerto ou erro e abre a questão.
+    const map = screen.getByRole('navigation', { name: 'Questões da prova' });
+    expect(within(map).getAllByRole('button').map(button => button.getAttribute('aria-label')))
+        .toEqual(['Questão 1, acertou', 'Questão 2, errou']);
+    expect(screen.getByText('1 de 2 acertos')).toBeInTheDocument();
+    await user.click(within(map).getByRole('button', { name: 'Questão 2, errou' }));
+    expect(screen.getByRole('heading', { name: 'Questão 2 de 2' })).toBeInTheDocument();
+    expect(screen.getByText('Errou', { selector: 'span' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('checkbox', { name: 'Só erros' }));
+    expect(within(map).getAllByRole('button')).toHaveLength(1);
     expect(loadEditionQuestions).toHaveBeenCalledWith('45');
 });
 

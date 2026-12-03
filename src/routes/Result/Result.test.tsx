@@ -38,7 +38,7 @@ it('52 de 80 na prova completa mostra 65% e acima da linha de aprovação', () =
     renderWithProviders(<Finished correct={52} wrong={20} />);
 
     expect(screen.getByText('65%')).toBeInTheDocument();
-    expect(screen.getByText(/52 de 80/)).toBeInTheDocument();
+    expect(screen.getByText('52 de 80')).toBeInTheDocument();
     expect(screen.getByText('Acima da linha de aprovação (50%)')).toBeInTheDocument();
 });
 
@@ -78,7 +78,7 @@ it('anterior e próxima percorrem as questões com a resposta comentada', async 
     expect(screen.getByText('Comentário 1')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Próxima' }));
     expect(screen.getByRole('heading', { name: /Questão 2/ })).toBeInTheDocument();
-    expect(screen.getByText('Errou')).toBeInTheDocument();
+    expect(screen.getByText('Errou', { selector: 'span' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Anterior' }));
     expect(screen.getByRole('heading', { name: /Questão 1/ })).toBeInTheDocument();
 });

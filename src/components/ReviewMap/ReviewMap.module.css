@@ -1,0 +1,142 @@
+.card {
+  container: review-map / inline-size;
+  padding: var(--space-4);
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-lg);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--theme-muted);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--theme-accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--theme-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--theme-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.cell:hover {
+  border-color: var(--theme-accent);
+}
+
+.cell_correct {
+  background: color-mix(in srgb, var(--theme-success-text) 16%, var(--theme-surface));
+  border-color: var(--theme-success-text);
+  color: var(--theme-success-text);
+}
+
+.cell_wrong {
+  background: color-mix(in srgb, var(--theme-danger-text) 16%, var(--theme-surface));
+  border-color: var(--theme-danger-text);
+  color: var(--theme-danger-text);
+}
+
+.cell_blank,
+.cell_unknown {
+  border-style: dashed;
+}
+
+.cell_annulled {
+  background: color-mix(in srgb, var(--theme-warning-text) 16%, var(--theme-surface));
+  border-color: var(--theme-warning-text);
+  color: var(--theme-warning-text);
+}
+
+.cellCurrent {
+  outline: 2px solid var(--theme-text);
+  outline-offset: 1px;
+  font-weight: 700;
+}
+
+.empty {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  color: var(--theme-muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--theme-muted);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--theme-border);
+  border-radius: 3px;
+}
+
+/* Quando o mapa fica em cima da questão (tela estreita), ele ganha a largura toda:
+   números de no mínimo 32px, para as 80 caberem em poucas linhas. */
+@container review-map (min-width: 260px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+  }
+}
+
+@container review-map (min-width: 520px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  }
+}
