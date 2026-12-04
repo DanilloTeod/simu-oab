@@ -114,7 +114,7 @@ export function summarize(state: ExamState): ExamSummary {
 
     state.questions.forEach((question, index) => {
         const option = state.answers[index];
-        if (isAnswerCorrect(question, option)) correct++;
+        if ((option || state.mode === 'full') && isAnswerCorrect(question, option)) correct++;
         if (!option) return;
         payloadAnswers.push(isMultiEdition(state.edition)
             ? { edition: question.edicao, question_id: question.id, selected_option: option }

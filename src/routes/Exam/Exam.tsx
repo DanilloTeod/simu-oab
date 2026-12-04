@@ -29,10 +29,11 @@ async function questionsFor(stored: StoredExam) {
     return getQuestionsForSimulation(await loadEditionQuestions(stored.edition), stored.mode, stored.subject);
 }
 
-function blankMessage(blank: number) {
+function blankMessage(blank: number, fullExam: boolean) {
     if (blank === 0) return 'Você respondeu todas as questões.';
     const quantidade = blank === 1 ? '1 questão' : `${blank} questões`;
-    return `Você deixou ${quantidade} em branco. Questões anuladas valem ponto mesmo em branco. Finalizar mesmo assim?`;
+    const regra = fullExam ? ' Questões anuladas valem ponto mesmo em branco.' : '';
+    return `Você deixou ${quantidade} em branco.${regra} Finalizar mesmo assim?`;
 }
 
 /** Recupera a prova salva no sessionStorage quando /simulado abre sem prova na memória. */
@@ -109,7 +110,7 @@ export default function Exam() {
         const { blank } = summarize(state);
         const ok = await confirm({
             title: 'Finalizar a prova?',
-            message: blankMessage(blank),
+            message: blankMessage(blank, state.mode === 'full'),
             confirmLabel: 'Finalizar',
         });
         if (ok) dispatch({ type: 'finish', by: 'user' });
