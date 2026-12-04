@@ -626,23 +626,19 @@
         "c": "José poderá apresentar uma exceção de pré-executividade, demonstrando documentalmente, por meio da guia DARF, que o imposto havia sido pago tempestivamente.",
         "d": "Caberá a José recorrer da decisão que determinou a penhora de sua conta bancária por meio de agravo de instrumento, sob fundamento de quitação da dívida tributária."
       },
-      "correta": "d",
+      "correta": "c",
       "gabarito": {
-        "resumo": "Recorrer da decisão que determinou a penhora",
-        "explicacao": "Para a FGV, o caminho é recorrer da decisão interlocutória que determinou a penhora, por agravo de instrumento, apontando que o débito já foi pago.",
+        "resumo": "Apresentar exceção de pré-executividade",
+        "explicacao": "O pagamento extingue o crédito tributário. No enunciado, a guia DARF comprova de plano a quitação integral e tempestiva. Como a prova já está pronta e dispensa produção de outras provas, José pode apresentar exceção de pré-executividade na própria execução fiscal.",
         "lei": {
-          "fonte": "CPC, art. 1.015, parágrafo único",
-          "texto": "Também caberá agravo de instrumento contra decisões interlocutórias proferidas [...] no processo de execução."
+          "fonte": "CTN, art. 156, I",
+          "texto": "Art. 156. Extinguem o crédito tributário: I - o pagamento."
         },
         "alternativas": {
-          "a": "O prazo dos embargos já passou.",
-          "b": "O caso é de pagamento, não de prescrição.",
-          "c": "Para a FGV, não é a medida a ser indicada.",
-          "d": "É a resposta da FGV."
-        },
-        "divergencia": {
-          "curso": "c",
-          "motivo": "O curso marcou C, defendendo a exceção de pré-executividade, pois o pagamento pode ser provado de plano pela guia. A FGV manteve D: recorrer da decisão interlocutória que determinou a penhora."
+          "a": "Já passaram três meses desde a intimação da penhora, além do prazo de 30 dias para os embargos.",
+          "b": "A guia comprova que o tributo foi pago. O fundamento indicado no caso é a extinção do crédito por pagamento.",
+          "c": "A prova documental já disponível permite alegar a quitação na própria execução fiscal, sem dilação probatória.",
+          "d": "A medida indicada no gabarito definitivo é a exceção de pré-executividade. O enunciado informa que a intimação da penhora ocorreu há três meses."
         }
       }
     },
