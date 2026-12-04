@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import * as authApi from '@/api/auth';
-import { ApiError } from '@/api/client';
+import { ApiError, STORAGE_KEYS } from '@/api/client';
 import { updatePresence } from '@/api/presence';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { useTheme } from '@/features/themes/ThemeContext';
@@ -23,7 +23,7 @@ const IDLE_MESSAGE = 'Sua sessão foi encerrada após uma hora de inatividade.';
 
 function initialUser(): SessionUser | null {
     if (readStoredUser() && isSessionIdle()) {
-        authApi.logout();
+        void authApi.logout().catch(() => undefined);
         return null;
     }
     return readStoredUser();
@@ -31,7 +31,8 @@ function initialUser(): SessionUser | null {
 
 function sameUser(a: SessionUser | null, b: SessionUser | null): boolean {
     if (a === null || b === null) return a === b;
-    return a.name === b.name && a.isAdmin === b.isAdmin && a.canUsePersonalTheme === b.canUsePersonalTheme;
+    return a.identity === b.identity && a.sessionId === b.sessionId && a.name === b.name
+        && a.isAdmin === b.isAdmin && a.canUsePersonalTheme === b.canUsePersonalTheme;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -63,11 +64,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, [syncFromStorage]);
 
     const logout = useCallback((message?: string) => {
-        authApi.logout();
+        void authApi.logout().catch(() => {
+            if (!message) notify('Você saiu neste navegador. O servidor não confirmou o encerramento da sessão.', 'error');
+        });
         syncFromStorage();
         updatePresence().catch(() => undefined);
         if (message) notify(message, 'info');
     }, [notify, syncFromStorage]);
+
+    useEffect(() => {
+        const onStorage = (event: StorageEvent) => {
+            if (event.key === STORAGE_KEYS.token || event.key === null) syncFromStorage();
+        };
+        window.addEventListener('storage', onStorage);
+        return () => window.removeEventListener('storage', onStorage);
+    }, [syncFromStorage]);
 
     const expire = useCallback(() => logout(IDLE_MESSAGE), [logout]);
     useInactivityLogout(user !== null, expire);

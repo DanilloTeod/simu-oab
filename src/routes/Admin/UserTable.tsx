@@ -249,7 +249,7 @@ function StudentRow({ student, onChanged }: { student: Student; onChanged(): voi
                             {canDelete && <div className={styles.dangerItem}>
                                 <span>
                                     <strong>Excluir conta</strong>
-                                    <span className={styles.muted}>Você escolhe se os simulados ficam anônimos ou são apagados.</span>
+                                    <span className={styles.muted}>Você escolhe se os simulados ficam com um identificador interno ou são apagados.</span>
                                 </span>
                                 <Button variant="danger" loading={busy === 'delete'} loadingLabel="Excluindo..." onClick={() => setAskingDelete(true)}>Excluir conta</Button>
                             </div>}
@@ -355,12 +355,9 @@ type DeletedStudent = NonNullable<AdminDashboard['deleted_students']>[number];
 
 function DeletedRow({ account }: { account: DeletedStudent }) {
     const [open, setOpen] = useState(false);
-    // Nome e email antigos só existem nas contas excluídas pelo admin com os
-    // simulados mantidos; nas outras fica só o apelido userdeleted<id>.
-    const original = [account.original_name, account.original_email].filter(Boolean).join(' · ');
     return (
         <li className={`${styles.student} ${open ? styles.studentOpen : ''}`}>
-            <StudentSummary name={account.name} email={original || undefined} open={open} onToggle={() => setOpen(value => !value)} count={account.simulations.length}>
+            <StudentSummary name={account.name} open={open} onToggle={() => setOpen(value => !value)} count={account.simulations.length}>
                 <span className={styles.badges}><span className={styles.badge}>Conta excluída</span></span>
             </StudentSummary>
             {open && (

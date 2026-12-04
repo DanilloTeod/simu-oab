@@ -1,4 +1,4 @@
-import { ApiError, clearSession, request, STORAGE_KEYS } from './client';
+import { ApiError, clearSession, getToken, request, requireSameSession, sessionKey, STORAGE_KEYS } from './client';
 import { updatePresence } from './presence';
 import type { LoginResponse, Profile, ProfileUpdate, ProfileUpdateResponse, RegisterResponse } from './types';
 
@@ -46,18 +46,32 @@ export async function resendRegistrationCode(email: string): Promise<{ mensagem?
     return request('/api/cadastro/reenviar', { method: 'POST', json: { email } });
 }
 
-export function logout(): void {
+export async function logout(): Promise<void> {
+    const token = getToken();
     clearSession();
+    if (!token) return;
+    try {
+        await request('/api/sessao/sair', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token}` },
+            retry: [1000, 2000],
+            keepalive: true,
+        });
+    } catch (error) {
+        if (!(error instanceof ApiError) || (error.status !== 401 && error.status !== 422)) throw error;
+    }
 }
 
 /** Renova a atividade da sessão. Devolve false se o servidor recusou o token. */
 export async function touchSession(): Promise<boolean> {
+    const session = sessionKey();
     try {
         const data = await request<{ token?: string }>('/api/sessao/atividade', { method: 'POST', auth: true });
+        if (session !== sessionKey()) return true;
         if (data?.token) localStorage.setItem(STORAGE_KEYS.token, data.token);
         return true;
     } catch (erro) {
-        if (erro instanceof ApiError && erro.status === 401) return false;
+        if (erro instanceof ApiError && erro.status === 401) return Boolean(getToken());
         throw erro;
     }
 }
@@ -71,7 +85,9 @@ export async function resetPassword(token: string, senha: string): Promise<{ men
 }
 
 export async function getProfile(): Promise<Profile> {
+    const session = sessionKey();
     const data = await request<Profile>('/api/perfil', { auth: true });
+    requireSameSession(session);
     localStorage.setItem(STORAGE_KEYS.canUsePersonalTheme, String(data.can_use_personal_theme === true));
     storeExtraThemes(data.extra_themes);
     localStorage.setItem(STORAGE_KEYS.isAdmin, String(data.is_admin === true));
@@ -80,17 +96,36 @@ export async function getProfile(): Promise<Profile> {
 }
 
 export async function updateProfile(changes: ProfileUpdate): Promise<ProfileUpdateResponse> {
+    const session = sessionKey();
     const data = await request<ProfileUpdateResponse>('/api/perfil', {
         method: 'PATCH',
         auth: true,
         json: changes,
         keepSessionOn401: true,
     });
+    requireSameSession(session);
     if (data.estudante?.nome) localStorage.setItem(STORAGE_KEYS.userName, data.estudante.nome);
     if (data.token) {
         localStorage.setItem(STORAGE_KEYS.token, data.token);
         localStorage.setItem(STORAGE_KEYS.lastActivity, String(Date.now()));
     }
+    return data;
+}
+
+export function startEmailChange(email: string, senhaAtual: string): Promise<{ email: string }> {
+    return request('/api/perfil/email', {
+        method: 'POST', auth: true, json: { email, senha_atual: senhaAtual }, keepSessionOn401: true,
+    });
+}
+
+export async function confirmEmailChange(codigo: string): Promise<{ email: string }> {
+    const session = sessionKey();
+    const data = await request<{ email: string; token: string }>('/api/perfil/email/confirmar', {
+        method: 'POST', auth: true, json: { codigo },
+    });
+    requireSameSession(session);
+    localStorage.setItem(STORAGE_KEYS.token, data.token);
+    localStorage.setItem(STORAGE_KEYS.lastActivity, String(Date.now()));
     return data;
 }
 
@@ -109,12 +144,14 @@ export async function downloadMyData(): Promise<unknown> {
 
 /** O próprio aluno exclui a conta; o servidor apaga simulados e respostas. */
 export async function deleteMyAccount(senhaAtual: string): Promise<{ mensagem?: string }> {
+    const session = sessionKey();
     const data = await request<{ mensagem?: string }>('/api/perfil', {
         method: 'DELETE',
         auth: true,
         json: { senha_atual: senhaAtual },
         keepSessionOn401: true,
     });
+    requireSameSession(session);
     clearSession();
     return data;
 }

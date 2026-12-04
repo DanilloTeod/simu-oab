@@ -129,3 +129,26 @@ it('erro 400 não é repetido', async () => {
     await expect(request('/api/qualquer', { retry: [1, 1] })).rejects.toThrow('Inválido');
     expect(fetchMock).toHaveBeenCalledTimes(1);
 });
+
+it('um envio em repetição não usa o token de outra sessão', async () => {
+    localStorage.setItem('token_oab', 'sessao-a');
+    fetchMock.mockImplementationOnce(async () => {
+        localStorage.setItem('token_oab', 'sessao-b');
+        throw new TypeError('Falha temporária');
+    });
+    await expect(request('/api/simulados/salvar', {
+        method: 'POST', auth: true, idempotencyKey: 'envio-a', retry: [1],
+    })).rejects.toMatchObject({ status: 401 });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem('token_oab')).toBe('sessao-b');
+});
+
+it('a resposta atrasada da sessão anterior não limpa a sessão atual', async () => {
+    localStorage.setItem('token_oab', 'sessao-a');
+    fetchMock.mockImplementationOnce(async () => {
+        localStorage.setItem('token_oab', 'sessao-b');
+        return jsonResponse({}, 401);
+    });
+    await expect(request('/api/perfil', { auth: true })).rejects.toMatchObject({ status: 401 });
+    expect(localStorage.getItem('token_oab')).toBe('sessao-b');
+});

@@ -3,7 +3,7 @@
 // As questões não são salvas; ao restaurar, elas são recarregadas pelos ids.
 // Cada conta (e o visitante sem login) tem a sua chave: ao sair da conta o
 // simulado some da tela e volta quando a mesma conta entra de novo.
-import { getToken } from '@/api/client';
+import { getToken, tokenClaims } from '@/api/client';
 import { isValidReviewQueue, type ReviewItem } from '@/features/review/review';
 import { isOption, type Option, type SimulationMode } from '@/types/question';
 import type { ExamState } from './examReducer';
@@ -19,13 +19,8 @@ export const GUEST_OWNER = 'visitante';
 export function currentExamOwner(): string {
     const token = getToken();
     if (!token) return GUEST_OWNER;
-    try {
-        const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-        const sub: unknown = JSON.parse(atob(payload)).sub;
-        if ((typeof sub === 'string' && sub) || typeof sub === 'number') return `aluno-${sub}`;
-    } catch {
-        // token em formato inesperado: cai no fallback abaixo
-    }
+    const { sub } = tokenClaims(token);
+    if ((typeof sub === 'string' && sub) || typeof sub === 'number') return `aluno-${sub}`;
     return 'aluno-desconhecido';
 }
 

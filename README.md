@@ -83,7 +83,9 @@ O cliente HTTP fica em [`src/api/`](src/api/) (o núcleo é [`src/api/client.ts`
 
 **Endereço da API.** Por padrão o `npm run dev` usa `http://127.0.0.1:5000` e o build de produção usa o PythonAnywhere. A variável `VITE_API_URL` troca esse endereço sem mexer no código (por exemplo, uma prévia apontando para outro backend). Se for outro domínio, ele também precisa entrar no `connect-src` do [`vercel.json`](vercel.json). As variáveis do front estão em [`.env.example`](.env.example): copie para `.env.local` e preencha o que usar.
 
-**Sessão.** O login guarda o JWT no `localStorage` (chave `token_oab`). A sessão termina após uma hora sem atividade; enquanto o aluno usa o site, o front avisa a API e renova o token. Alterações na conta revogam as sessões anteriores e devolvem um token novo para a sessão atual. Como o token fica no `localStorage`, o [`vercel.json`](vercel.json) aplica uma CSP restritiva e headers de segurança, o que reduz o impacto de uma injeção de script, mas não substitui práticas seguras de renderização.
+**Sessão.** O login guarda o JWT no `localStorage` (chave `token_oab`). A API encerra a sessão após uma hora sem atividade e revoga a sessão atual ao receber o logout. O frontend descarta respostas e reenvios de sessões que mudaram. A troca de senha ou de email invalida tokens anteriores. O [`vercel.json`](vercel.json) aplica CSP e headers de segurança.
+
+**Troca de email.** Minha conta pede a senha atual e um código enviado ao endereço novo. O endereço anterior continua ativo até a confirmação.
 
 **Cadastro.** Acontece em duas etapas: o aluno envia nome, email e senha, recebe um código de 6 dígitos por email e confirma na mesma tela. A confirmação já entra na conta.
 

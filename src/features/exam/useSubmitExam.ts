@@ -7,6 +7,7 @@ import type { ExamSubmission } from '@/api/types';
 import type { ExamState } from './examReducer';
 import { summarize } from './examReducer';
 import { isMultiEdition, MULTI_EDITION_API } from './exam';
+import { currentExamOwner } from './examStorage';
 import { clearPendingResult, savePendingResult } from './pendingResult';
 
 const SESSION_EXPIRED = 'Sua sessão expirou. Entre de novo: este resultado ficou guardado e será salvo quando você entrar.';
@@ -45,6 +46,10 @@ export function useSubmitExam(): (state: ExamState) => Promise<void> {
             // este simulado vai para o histórico se a pessoa entrar logo depois.
             const submission = examSubmission(state);
             if (submission.answers.length > 0) savePendingResult(submission);
+            return;
+        }
+        if (!user.identity || currentExamOwner() !== `aluno-${user.identity}`) {
+            notify('A conta mudou antes de salvar este resultado.', 'error');
             return;
         }
         clearPendingResult();

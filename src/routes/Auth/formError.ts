@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useToast } from '@/components/Toast/ToastProvider';
 
-export type FormErrorTarget = 'form' | 'senhaAtual' | 'email' | 'senha' | 'nome';
+export type FormErrorTarget = 'form' | 'senhaAtual' | 'email' | 'senha' | 'nome' | 'codigo';
 export type FieldErrors = Partial<Record<FormErrorTarget | 'confirmacao', string>>;
 
 const DEFAULT_MESSAGE = 'Confira os dados informados e tente novamente.';
@@ -14,6 +14,7 @@ const DEFAULT_MESSAGE = 'Confira os dados informados e tente novamente.';
 export function formErrorTarget(message: string): FormErrorTarget | null {
     if (/email ou senha|credenciais/i.test(message)) return 'form';
     if (/senha atual/i.test(message)) return 'senhaAtual';
+    if (/^código/i.test(message)) return 'codigo';
     if (/email/i.test(message)) return 'email';
     if (/senha/i.test(message)) return 'senha';
     if (/nome/i.test(message)) return 'nome';
