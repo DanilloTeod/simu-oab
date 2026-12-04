@@ -36,7 +36,7 @@ function finished(mode: 'full' | 'review' = 'full') {
 }
 
 function login() {
-    localStorage.setItem('token_oab', 't');
+    localStorage.setItem('token_oab', `test.${btoa(JSON.stringify({ sub: '1', sid: 'sessao-1', auth_version: 1 }))}.test`);
     localStorage.setItem('user_name', 'Aluno');
     localStorage.setItem('account_last_activity_at', String(Date.now()));
 }
@@ -59,7 +59,7 @@ it('envia a prova com o total de questões, os acertos e só as respostas dadas'
         answers: [{ question_id: 1, selected_option: 'a' }],
     }, { idempotencyKey: expect.any(String), retry: true });
     expect(document.body).toHaveTextContent('Resultado salvo no seu histórico.');
-    expect(localStorage.getItem('simu-oab-outbox:aluno-desconhecido')).toBeNull();
+    expect(localStorage.getItem('simu-oab-outbox:aluno-1')).toBeNull();
 });
 
 it('revisão vai para /api/revisao/salvar com a edição de cada questão', async () => {
@@ -141,7 +141,7 @@ it('dados recusados pelo servidor (400) mostram a mensagem e saem da fila', asyn
     await act(() => result.current(finished()));
 
     expect(document.body).toHaveTextContent('Edição inválida.');
-    expect(localStorage.getItem('simu-oab-outbox:aluno-desconhecido')).toBeNull();
+    expect(localStorage.getItem('simu-oab-outbox:aluno-1')).toBeNull();
 });
 
 it('servidor fora: o resultado fica na fila e é reenviado com a mesma chave quando ele volta', async () => {
@@ -152,7 +152,7 @@ it('servidor fora: o resultado fica na fila e é reenviado com a mesma chave qua
     await act(() => result.current(finished()));
 
     expect(document.body).toHaveTextContent('Seu resultado ficou guardado neste navegador');
-    const fila = JSON.parse(localStorage.getItem('simu-oab-outbox:aluno-desconhecido') ?? '[]');
+    const fila = JSON.parse(localStorage.getItem('simu-oab-outbox:aluno-1') ?? '[]');
     expect(fila).toHaveLength(1);
     expect(await screen.findByText(/será salvo sozinho quando o servidor voltar/)).toBeInTheDocument();
 
@@ -163,7 +163,7 @@ it('servidor fora: o resultado fica na fila e é reenviado com a mesma chave qua
     const [primeira, segunda] = vi.mocked(submitExam).mock.calls;
     expect(segunda[1]?.idempotencyKey).toBe(primeira[1]?.idempotencyKey);
     expect(segunda[1]?.retry).toBe(false);
-    await waitFor(() => expect(localStorage.getItem('simu-oab-outbox:aluno-desconhecido')).toBeNull());
+    await waitFor(() => expect(localStorage.getItem('simu-oab-outbox:aluno-1')).toBeNull());
     expect(await screen.findByText('O envio que estava guardado neste navegador foi salvo na sua conta.')).toBeInTheDocument();
 });
 
@@ -175,5 +175,5 @@ it('erro 500 também fica na fila (o reenvio não duplica)', async () => {
     await act(() => result.current(finished()));
 
     expect(document.body).toHaveTextContent('Seu resultado ficou guardado neste navegador');
-    expect(JSON.parse(localStorage.getItem('simu-oab-outbox:aluno-desconhecido') ?? '[]')).toHaveLength(1);
+    expect(JSON.parse(localStorage.getItem('simu-oab-outbox:aluno-1') ?? '[]')).toHaveLength(1);
 });

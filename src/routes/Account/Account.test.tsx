@@ -22,6 +22,8 @@ vi.mock('@/api/auth', async importOriginal => ({
     ...(await importOriginal<typeof import('@/api/auth')>()),
     getProfile: vi.fn(),
     updateProfile: vi.fn(),
+    startEmailChange: vi.fn(),
+    confirmEmailChange: vi.fn(),
 }));
 
 const EMPTY_STATS: StatsResponse = {
@@ -206,7 +208,7 @@ it('trocar só o nome não pede senha e atualiza o nome do menu', async () => {
 
 it('trocar o e-mail pede a senha atual; senha errada aparece no campo e não desloga', async () => {
     vi.mocked(authApi.getProfile).mockResolvedValue(PROFILE);
-    vi.mocked(authApi.updateProfile).mockRejectedValue(new ApiError('Senha atual incorreta.', 401));
+    vi.mocked(authApi.startEmailChange).mockRejectedValue(new ApiError('Senha atual incorreta.', 401));
     const user = userEvent.setup();
     renderWithProviders(<Profile />);
 
@@ -215,9 +217,9 @@ it('trocar o e-mail pede a senha atual; senha errada aparece no campo e não des
     await user.clear(email);
     await user.type(email, 'novo@b.c');
     await user.type(screen.getByLabelText('Senha atual'), 'errada');
-    await user.click(screen.getByRole('button', { name: 'Salvar e-mail' }));
+    await user.click(screen.getByRole('button', { name: 'Enviar código' }));
 
-    expect(authApi.updateProfile).toHaveBeenCalledWith({ email: 'novo@b.c', senha_atual: 'errada' });
+    expect(authApi.startEmailChange).toHaveBeenCalledWith('novo@b.c', 'errada');
     expect(await screen.findByText('Senha atual incorreta.')).toBeInTheDocument();
     expect(screen.getByLabelText('Senha atual')).toHaveAccessibleDescription(expect.stringContaining('Senha atual incorreta.'));
     expect(localStorage.getItem('token_oab')).toBe('t');
@@ -225,6 +227,27 @@ it('trocar o e-mail pede a senha atual; senha errada aparece no campo e não des
     await user.click(screen.getByRole('button', { name: 'Cancelar' }));
     expect(screen.getByRole('textbox', { name: 'E-mail' })).toHaveValue('a@b.c');
     expect(screen.queryByLabelText('Senha atual')).not.toBeInTheDocument();
+});
+
+it('só conclui a troca de e-mail após confirmar o código', async () => {
+    vi.mocked(authApi.getProfile).mockResolvedValue(PROFILE);
+    vi.mocked(authApi.startEmailChange).mockResolvedValue({ email: 'novo@b.c' });
+    vi.mocked(authApi.confirmEmailChange).mockResolvedValue({ email: 'novo@b.c' });
+    const user = userEvent.setup();
+    renderWithProviders(<Profile />);
+
+    const email = await screen.findByRole('textbox', { name: 'E-mail' });
+    await user.clear(email);
+    await user.type(email, 'novo@b.c');
+    await user.type(screen.getByLabelText('Senha atual'), 'senha-atual');
+    await user.click(screen.getByRole('button', { name: 'Enviar código' }));
+    expect(authApi.confirmEmailChange).not.toHaveBeenCalled();
+
+    await user.type(await screen.findByLabelText('Código de confirmação'), '654321');
+    await user.click(screen.getByRole('button', { name: 'Confirmar e-mail' }));
+    expect(authApi.confirmEmailChange).toHaveBeenCalledWith('654321');
+    expect(await screen.findByText('E-mail atualizado.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Enviar código' })).toBeDisabled();
 });
 
 it('preferências mostram a escolha de tema', async () => {

@@ -12,6 +12,10 @@ vi.mock('@/api/auth', async importOriginal => ({
         return { id: 1, nome: 'Aluno', email: 'a@b.c', is_admin: false, can_use_personal_theme: false };
     }),
     touchSession: vi.fn(async () => true),
+    logout: vi.fn(async () => {
+        localStorage.removeItem('token_oab');
+        localStorage.removeItem('user_name');
+    }),
 }));
 vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
 

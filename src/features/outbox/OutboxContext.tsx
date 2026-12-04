@@ -1,7 +1,7 @@
 // Envia simulados e revisões pela fila do navegador (ver outbox.ts) e mostra
 // o aviso "Atualizando, tentando de novo…" enquanto o servidor está fora.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
-import { ApiError, isTransientError } from '@/api/client';
+import { ApiError, isTransientError, requireSameSession, sessionKey } from '@/api/client';
 import { submitExam } from '@/api/exams';
 import { submitReview } from '@/api/review';
 import { serverStatus } from '@/api/serverStatus';
@@ -29,6 +29,7 @@ interface OutboxValue {
 }
 
 const OutboxContext = createContext<OutboxValue | null>(null);
+const NOT_STORED = 'O servidor não salvou o resultado e o navegador não conseguiu guardá-lo na fila.';
 
 /** Espera entre as tentativas da fila: 15 s, 30 s, 1 min, 2 min, depois a cada 5 min. */
 export function nextFlushDelay(failures: number): number {
@@ -72,7 +73,8 @@ export function OutboxProvider({ children }: { children: ReactNode }) {
     const flush = useCallback(async () => {
         if (flushing.current) return;
         const owner = currentExamOwner();
-        if (!owner.startsWith('aluno-')) return refresh();
+        const session = sessionKey();
+        if (!session || !owner.startsWith('aluno-') || owner === 'aluno-desconhecido') return refresh();
         const items = readOutbox(owner);
         if (!items.length) return refresh();
 
@@ -82,6 +84,7 @@ export function OutboxProvider({ children }: { children: ReactNode }) {
         try {
             for (const item of items) {
                 try {
+                    requireSameSession(session);
                     await sendItem(item, false);
                     removeFromOutbox(owner, item.key);
                     saved += 1;
@@ -104,24 +107,30 @@ export function OutboxProvider({ children }: { children: ReactNode }) {
         }
         if (saved) {
             setSavedVersion(version => version + 1);
-            notify(savedMessage(saved), 'success');
+            if (session === sessionKey()) notify(savedMessage(saved), 'success');
         }
         failures.current = keepTrying ? failures.current + 1 : 0;
-        if (keepTrying) schedule();
+        if (keepTrying || (sessionKey() !== session && readOutbox(currentExamOwner()).length)) schedule();
         refresh();
     }, [notify, refresh, schedule, syncFromStorage]);
     flushRef.current = flush;
 
     const send = useCallback(async (entry: NewOutboxItem): Promise<SendResult> => {
         const owner = currentExamOwner();
-        const item = enqueue(owner, entry);
+        if (!sessionKey() || owner === 'aluno-desconhecido') {
+            throw new Error('Entre novamente para salvar este resultado na sua conta.');
+        }
+        const { item, persisted } = enqueue(owner, entry);
         refresh();
         try {
             await sendItem(item, true);
-            removeFromOutbox(owner, item.key);
+            if (persisted) removeFromOutbox(owner, item.key);
             refresh();
             return 'saved';
         } catch (erro) {
+            if (!persisted && (shouldKeep(erro) || (erro instanceof ApiError && erro.status === 401))) {
+                throw new Error(NOT_STORED);
+            }
             if (erro instanceof ApiError && erro.status === 401) {
                 refresh();
                 return 'session';
@@ -133,7 +142,7 @@ export function OutboxProvider({ children }: { children: ReactNode }) {
                 refresh();
                 return 'queued';
             }
-            removeFromOutbox(owner, item.key);
+            if (persisted) removeFromOutbox(owner, item.key);
             refresh();
             throw erro;
         }

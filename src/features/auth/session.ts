@@ -1,3 +1,5 @@
+import { getToken, tokenClaims } from '@/api/client';
+
 // Regras de sessão do aluno (mesmos valores do app antigo).
 export const ACCOUNT_IDLE_LIMIT_MS = 60 * 60 * 1000;
 export const ACTIVITY_SYNC_INTERVAL_MS = 2 * 60 * 1000;
@@ -10,14 +12,20 @@ export const PRESENCE_IDLE_MS = 15 * 60 * 1000;
 export const LAST_ACTIVITY_KEY = 'account_last_activity_at';
 
 export interface SessionUser {
+    identity: string | null;
+    sessionId: string | null;
     name: string;
     isAdmin: boolean;
     canUsePersonalTheme: boolean;
 }
 
 export function readStoredUser(): SessionUser | null {
-    if (!localStorage.getItem('token_oab')) return null;
+    const token = getToken();
+    if (!token) return null;
+    const { sub, sid } = tokenClaims(token);
     return {
+        identity: sub == null ? null : String(sub),
+        sessionId: sid ?? null,
         name: localStorage.getItem('user_name') || 'Estudante',
         isAdmin: localStorage.getItem('is_admin') === 'true',
         canUsePersonalTheme: localStorage.getItem('can_use_personal_theme') === 'true',

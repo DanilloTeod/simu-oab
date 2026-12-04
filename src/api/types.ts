@@ -31,7 +31,6 @@ export interface Profile {
 
 export interface ProfileUpdate {
     nome?: string;
-    email?: string;
     senha_atual?: string;
     nova_senha?: string;
     aceita_avisos?: boolean;
@@ -157,16 +156,10 @@ export interface AdminDashboard {
         accepts_notices?: boolean;
         simulations: HistoryItem[];
     })[];
-    /**
-     * Contas excluídas (nome = userdeleted<id>) e os simulados mantidos.
-     * original_name/original_email: nome e email antigos, só nas excluídas
-     * pelo admin com os simulados mantidos (null nas demais).
-     */
+    /** Contas excluídas (nome = userdeleted<id>) e os simulados mantidos. */
     deleted_students?: {
         id: number;
         name: string;
-        original_name?: string | null;
-        original_email?: string | null;
         simulations: HistoryItem[];
     }[];
 }

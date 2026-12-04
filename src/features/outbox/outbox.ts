@@ -55,21 +55,21 @@ export function readOutbox(owner: string, now = Date.now()): OutboxItem[] {
     }
 }
 
-function writeOutbox(owner: string, items: OutboxItem[]): void {
+function writeOutbox(owner: string, items: OutboxItem[]): boolean {
     try {
         if (items.length) localStorage.setItem(outboxKeyFor(owner), JSON.stringify(items));
         else localStorage.removeItem(outboxKeyFor(owner));
+        return true;
     } catch {
-        // Armazenamento cheio ou bloqueado: o envio fica só na memória desta aba.
+        return false;
     }
 }
 
 /** Põe um envio na fila e devolve o item (com a chave). */
-export function enqueue(owner: string, entry: NewOutboxItem, now = Date.now()): OutboxItem {
+export function enqueue(owner: string, entry: NewOutboxItem, now = Date.now()): { item: OutboxItem; persisted: boolean } {
     const item = { ...entry, key: newIdempotencyKey(), createdAt: now, attempts: 0 } as OutboxItem;
-    const items = [...readOutbox(owner, now), item].slice(-OUTBOX_MAX_ITEMS);
-    writeOutbox(owner, items);
-    return item;
+    const items = readOutbox(owner, now);
+    return { item, persisted: items.length < OUTBOX_MAX_ITEMS && writeOutbox(owner, [...items, item]) };
 }
 
 /** Tira da fila (salvo com sucesso ou recusado de vez). */

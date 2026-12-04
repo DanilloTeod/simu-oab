@@ -143,12 +143,12 @@ it('mostra as contas excluídas, mesmo sem simulados', async () => {
     expect(within(section).getByText('Nenhum simulado mantido.')).toBeInTheDocument();
 });
 
-it('mostra nome e email antigos ao lado de userdeleted quando foram guardados', async () => {
+it('mostra só o identificador interno das contas excluídas', async () => {
     vi.mocked(getAdminDashboard).mockResolvedValue({
         ...DASHBOARD,
         deleted_students: [
-            { id: 9, name: 'userdeleted9', original_name: null, original_email: null, simulations: [] },
-            { id: 12, name: 'userdeleted12', original_name: 'Bia Souza', original_email: 'bia@example.com', simulations: [] },
+            { id: 9, name: 'userdeleted9', simulations: [] },
+            { id: 12, name: 'userdeleted12', simulations: [] },
         ],
     });
     const user = userEvent.setup();
@@ -156,7 +156,7 @@ it('mostra nome e email antigos ao lado de userdeleted quando foram guardados', 
 
     await user.click(await screen.findByRole('tab', { name: /Contas excluídas/ }));
     const section = screen.getByRole('region', { name: 'Contas excluídas' });
-    expect(within(section).getByRole('button', { name: /userdeleted12.*Bia Souza · bia@example\.com/ })).toBeInTheDocument();
+    expect(within(section).getByRole('button', { name: /userdeleted12/ })).toBeInTheDocument();
     expect(within(section).getByRole('button', { name: /userdeleted9/ })).not.toHaveTextContent('·');
 });
 

@@ -116,7 +116,7 @@ export default function Privacy() {
                 <li>o simulado em andamento, para não perder as respostas se a página recarregar;</li>
                 <li>o identificador aleatório de presença online.</li>
             </ul>
-            <p>Você pode apagar tudo isso a qualquer momento saindo da conta ou limpando os dados do site no navegador.</p>
+            <p>Ao sair, o token é removido. Para apagar também preferências e resultados pendentes, limpe os dados do site no navegador.</p>
 
             <h2>5. Com quem os dados são compartilhados</h2>
             <p>Não vendemos nem alugamos dados. Eles passam apenas pelos serviços que fazem o site funcionar:</p>
@@ -143,8 +143,8 @@ export default function Privacy() {
                 <li>
                     <strong>Ao excluir a conta</strong> (por você ou a seu pedido): nome, email e senha saem do sistema na hora e
                     o histórico é apagado. Em exclusões feitas pela administração por outro motivo (por exemplo, uso indevido),
-                    os simulados podem ser mantidos e, nesse caso, o nome e o email ficam guardados de forma restrita, visíveis
-                    só para a administração, para controle interno e defesa de direitos. Você pode pedir a eliminação deles pelo suporte.
+                    os simulados podem ser mantidos sob um identificador interno. Em novas exclusões o nome e o email são removidos.
+                    Se a conta foi excluída anteriormente, você pode pedir a eliminação de identificadores antigos pelo suporte.
                 </li>
                 <li><strong>Cadastro não confirmado</strong>: o código expira em 15 minutos.</li>
                 <li><strong>Presença online</strong>: até um dia.</li>
@@ -155,7 +155,8 @@ export default function Privacy() {
                 <li><strong>Mensagens ao suporte</strong>: pelo tempo necessário para atender, e você pode pedir a exclusão.</li>
                 <li>
                     <strong>Avisos de apoio via Pix</strong>: até você pedir a exclusão pelo suporte. Se o aviso estiver ligado à
-                    sua conta ou ao email dela, ele sai junto quando você exclui a conta e aparece em &quot;Baixar meus dados&quot;.
+                    sua conta porque você enviou o aviso com sessão iniciada, ele sai junto quando você exclui a conta e aparece em
+                    &quot;Baixar meus dados&quot;. Para avisos enviados como visitante, escreva ao suporte.
                 </li>
             </ul>
 

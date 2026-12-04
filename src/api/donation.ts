@@ -91,7 +91,7 @@ export async function sendDonationNotice(notice: DonationNotice): Promise<{ mens
     return request('/api/apoio/confirmacao', {
         method: 'POST',
         json: notice,
-        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        auth: Boolean(token),
     });
 }
 

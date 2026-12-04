@@ -41,6 +41,26 @@ export function getToken(): string | null {
     return localStorage.getItem(STORAGE_KEYS.token);
 }
 
+export function tokenClaims(token: string | null): { sub?: string | number; sid?: string; auth_version?: number } {
+    try {
+        const payload = token?.split('.')[1]?.replace(/-/g, '+').replace(/_/g, '/');
+        return payload ? JSON.parse(atob(payload)) ?? {} : {};
+    } catch {
+        return {};
+    }
+}
+
+/** Identifica a sessão em andamento mesmo quando o JWT é renovado. */
+export function sessionKey(token: string | null = getToken()): string | null {
+    if (!token) return null;
+    const { sub, sid, auth_version } = tokenClaims(token);
+    return sid && sub != null ? JSON.stringify([sub, sid, auth_version]) : token;
+}
+
+export function requireSameSession(expected: string | null): void {
+    if (expected !== sessionKey()) throw new ApiError('A sessão mudou. Entre novamente para continuar.', 401);
+}
+
 /** Remove os dados da sessão do navegador (mantém tema e id de presença). */
 export function clearSession(): void {
     localStorage.removeItem(STORAGE_KEYS.token);
@@ -99,12 +119,14 @@ export async function requestWithHeaders<T>(path: string, options: RequestOption
     const method = (options.method ?? 'GET').toUpperCase();
     const safeToRepeat = method === 'GET' || method === 'HEAD' || Boolean(options.idempotencyKey);
     const delays = Array.isArray(retry) ? retry : (retry ?? safeToRepeat) ? RETRY_DELAYS_MS : [];
+    const session = options.auth ? sessionKey() : null;
 
     let stopWaiting: (() => void) | null = null;
     try {
         for (let attempt = 0; ; attempt++) {
             try {
-                return await requestOnce<T>(path, rest);
+                if (options.auth) requireSameSession(session);
+                return await requestOnce<T>(path, rest, session);
             } catch (erro) {
                 if (attempt >= delays.length || !isTransientError(erro)) throw erro;
                 stopWaiting ??= serverStatus.startWaiting();
@@ -116,7 +138,7 @@ export async function requestWithHeaders<T>(path: string, options: RequestOption
     }
 }
 
-async function requestOnce<T>(path: string, options: Omit<RequestOptions, 'retry'>): Promise<ApiResponse<T>> {
+async function requestOnce<T>(path: string, options: Omit<RequestOptions, 'retry'>, session: string | null): Promise<ApiResponse<T>> {
     const { auth = false, json, keepSessionOn401 = false, idempotencyKey, headers: extraHeaders, ...init } = options;
     const headers = new Headers(extraHeaders);
     const token = getToken();
@@ -140,10 +162,11 @@ async function requestOnce<T>(path: string, options: Omit<RequestOptions, 'retry
     }
 
     const data = await response.json().catch(() => null);
+    if (auth) requireSameSession(session);
 
     // 401/422 do flask-jwt-extended = token ausente, expirado ou inválido.
     if (auth && !keepSessionOn401 && (response.status === 401 || response.status === 422)) {
-        clearSession();
+        if (token === getToken()) clearSession();
         throw new ApiError(errorMessage(data) ?? 'Sua sessão expirou. Entre novamente.', 401);
     }
     if (!response.ok) {
