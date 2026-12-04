@@ -31,8 +31,8 @@ async function questionsFor(stored: StoredExam) {
 
 function blankMessage(blank: number) {
     if (blank === 0) return 'Você respondeu todas as questões.';
-    if (blank === 1) return 'Você deixou 1 questão em branco. Ela conta como erro. Finalizar mesmo assim?';
-    return `Você deixou ${blank} questões em branco. Elas contam como erro. Finalizar mesmo assim?`;
+    const quantidade = blank === 1 ? '1 questão' : `${blank} questões`;
+    return `Você deixou ${quantidade} em branco. Questões anuladas valem ponto mesmo em branco. Finalizar mesmo assim?`;
 }
 
 /** Recupera a prova salva no sessionStorage quando /simulado abre sem prova na memória. */

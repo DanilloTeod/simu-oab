@@ -44,7 +44,7 @@ function ResultView({ state }: { state: ExamState }) {
                         {state.mode === 'review' ? 'Revisão concluída' : state.mode === 'quick' ? 'Simulado rápido concluído' : 'Simulado concluído'}
                     </h1>
                     {state.finishedBy === 'timeout' && (
-                        <p className={styles.timeout} role="note">O tempo acabou. As questões sem resposta contam como erro.</p>
+                        <p className={styles.timeout} role="note">O tempo acabou. Questões anuladas valem ponto mesmo em branco.</p>
                     )}
                     <p className={styles.score}>
                         Você acertou <strong>{correct} de {total}</strong> questões

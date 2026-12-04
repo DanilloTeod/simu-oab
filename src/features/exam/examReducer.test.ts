@@ -104,8 +104,9 @@ describe('summarize', () => {
         expect(summarize(state).correct).toBe(1);
     });
 
-    it('questão anulada em branco não conta', () => {
-        expect(summarize(started([makeQuestion(1, null)])).correct).toBe(0);
+    it('questão anulada em branco vale ponto sem criar uma resposta', () => {
+        const state = started([makeQuestion(1, null), makeQuestion(2, 'b')]);
+        expect(summarize(state)).toMatchObject({ total: 2, blank: 2, correct: 1, payloadAnswers: [] });
     });
 
     it('na revisão cada resposta leva a edição da questão', () => {

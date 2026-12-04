@@ -1176,21 +1176,26 @@
         "c": "É defeso à operadora do plano de saúde interromper o atendimento ao consumidor, mas está autorizada a veicular mensagens informativas desde que tratem dos direitos e deveres dos consumidores.",
         "d": "Os fatos narrados pela consulente revelam que a operadora do plano de saúde não cometeu infração administrativa, pois não é obrigatório disponibilizar outros canais de acesso ao SAC além do atendimento telefônico, sendo possível veicular mensagens antes do atendimento."
       },
-      "correta": "c",
+      "correta": null,
       "gabarito": {
-        "resumo": "Não pode interromper o SAC; mensagens informativas são permitidas",
-        "explicacao": "O SAC deve ficar acessível 24 horas, todos os dias, por pelo menos um canal. Na espera, publicidade é vedada sem consentimento, mas mensagens sobre direitos e outros canais são permitidas.",
+        "resumo": "Questão anulada",
+        "explicacao": "Para revisar o tema, o Decreto 11.034/2022 prevê, em regra, acesso ininterrupto ao SAC por pelo menos um canal. Durante a espera, mensagens informativas sobre direitos, deveres ou outros canais são permitidas. A publicidade exige consentimento prévio do consumidor.",
         "lei": {
           "fonte": "Decreto 11.034/2022, art. 4º",
           "texto": "Art. 4º O acesso ao SAC estará disponível, ininterruptamente, durante vinte e quatro horas por dia, sete dias por semana."
         },
         "alternativas": {
-          "a": "Há infração: nos fins de semana não havia canal algum.",
-          "b": "O SAC não pode ser interrompido, e a publicidade é vedada.",
-          "c": "Art. 4º, caput e § 6º, do Decreto 11.034/2022.",
-          "d": "A operadora cometeu infração."
+          "a": "A regra geral é manter ao menos um canal aberto. Publicidade durante a espera depende de consentimento prévio.",
+          "b": "A obrigação de acesso contínuo recai sobre o SAC por pelo menos um canal. Mensagem publicitária exige consentimento prévio.",
+          "c": "Era a letra indicada no gabarito anterior à anulação. O acesso contínuo é a regra geral, com a ressalva do art. 4º, § 3º.",
+          "d": "O decreto distingue a obrigatoriedade de oferecer atendimento telefônico da regra geral de acesso contínuo por pelo menos um canal."
+        },
+        "divergencia": {
+          "curso": null,
+          "motivo": "O gabarito anterior indicava C. Em 6 de maio de 2024, a OAB anulou a questão após discussão doutrinária e judicial e atribuiu o ponto a todos os examinandos, inclusive a quem a deixou em branco."
         }
-      }
+      },
+      "anulada": true
     },
     {
       "id": 47,

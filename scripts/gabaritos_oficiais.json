@@ -8,7 +8,15 @@
   "40": {
     "versao": "definitivo",
     "fonte": "https://s.oab.org.br/arquivos/2024/04/b64dd2cd-94fb-47fa-90b6-459e2d375a69.pdf",
-    "respostas": "bcac*cdabcbdbbbdabdadbacacddbcdbddacbccbcadcdcbaacbdbadcabdadaccababcabacdddccba"
+    "respostas": "bcac*cdabcbdbbbdabdadbacacddbcdbddacbccbcadcd*baacbdbadcabdadaccababcabacdddccba",
+    "retificacoes": [
+      {
+        "questoes": [
+          46
+        ],
+        "fonte": "https://s.oab.org.br/arquivos/2024/05/38173b88-0b35-424f-ae5a-c3ee3d42ace2.pdf"
+      }
+    ]
   },
   "41": {
     "versao": "preliminar",
