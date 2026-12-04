@@ -1,9 +1,8 @@
 {
-  "_sobre": "Gabaritos oficiais da prova Tipo 1 (FGV/OAB), questão -> letra; \"*\" = anulada. Conferir com: python scripts/conferir_gabaritos.py",
   "39": {
-    "versao": "preliminar",
-    "fonte": "https://oab.estrategia.com/portal/wp-content/uploads/2023/11/20064124/d87daf01-124f-4643-9783-43271f3c1bee-1.pdf",
-    "respostas": "addcadbaddcbacabbcacbacacdadcdadcabccdbdcdbbcbabdabdcdddabbbdaccdaaccbdbbabcbaac"
+    "versao": "definitivo",
+    "fonte": "https://s.oab.org.br/arquivos/2023/12/a664be30-2748-463b-b7a8-f4911a0ca0b8.pdf",
+    "respostas": "addcadbaddcbacabb*acbacacdadcdadcabccdbdcdbbcbab*abdcdddabbbda*cdaaccbdbbabcbaac"
   },
   "40": {
     "versao": "definitivo",
@@ -19,8 +18,8 @@
     ]
   },
   "41": {
-    "versao": "preliminar",
-    "fonte": "https://oab.fgv.br/arq/644/255635_OAB41%20Gabaritos%20para%20publica%C3%A7%C3%A3o%20-%20v20240728.pdf",
+    "versao": "definitivo",
+    "fonte": "https://s.oab.org.br/arquivos/2024/08/84fbe13b-0efb-4b50-b729-aaba9edd95e5.pdf",
     "respostas": "babdabccbbbcbbbaabcbabacdcdcbcdadccddbdaddabaacdabddbbcadcdadcaacaccdaacdcbcdbaa"
   },
   "42": {
@@ -29,8 +28,8 @@
     "respostas": "dbdadbcadabadaddabbdbdcbccaacbcaadcadbcbdc*ccbcaadbcdbcbcaccacbabadcabccdbcadadb"
   },
   "43": {
-    "versao": "preliminar",
-    "fonte": "https://oab.fgv.br/arq/646/410294_OAB43%20Gabaritos%20para%20publica%c3%a7%c3%a3o%20-%20V20250430.pdf",
+    "versao": "definitivo",
+    "fonte": "https://oab.fgv.br/arq/646/194143_oab251_gabarito_definitivo_ms.pdf",
     "respostas": "*caacbdcbddbbabccaddccdbcbabadcaacdbbabacbbdadabdacdcabbcdcadcdbadabbdcba*dccada"
   },
   "44": {
@@ -39,18 +38,19 @@
     "respostas": "cbbacbccadcdcddbdadcdabcccdbadaadcbadccadbaabacbbacdaabdddbcdcbdcbabaadcbacadbba"
   },
   "45": {
-    "versao": "preliminar",
-    "fonte": "https://s.oab.org.br/arquivos/2025/12/7832bbd5-93be-4385-bd0a-0b370028f37b.pdf",
+    "versao": "definitivo",
+    "fonte": "https://s.oab.org.br/arquivos/2026/01/183549bb-ee34-4ac4-aefb-5962d96acca0.pdf",
     "respostas": "aaccbadbbccdbadabacadcadbcbbdbdaaddccdaabddcbdbcacbcdabddcdcabcabcbdadaddbdcbbaa"
   },
   "46": {
-    "versao": "preliminar",
-    "fonte": "https://oab.fgv.br/arq/649/402132_OAB46%20Gabaritos%20para%20publica%c3%a7%c3%a3o%20v20260504%20(1).pdf",
+    "versao": "definitivo",
+    "fonte": "https://oab.fgv.br/arq/649/103500_oab261_gabarito_definitivo.pdf",
     "respostas": "cdcadacdbccbbdcdbdaadcacbdbcddabbacaadbbabdcbdabccbcccabbdaabcdbdbabbaddaaccdadb"
   },
   "47": {
-    "versao": "preliminar",
-    "fonte": "https://oab.fgv.br/arq/650/338483_OAB46%20Gabaritos%20para%20publicacao%20v20260907.pdf",
-    "respostas": "abdccdbbdccadccadacbacacbbabdcbccdcdcadadadbadccadbbcdbdbbdaacbddcbbbdadbadabdca"
-  }
+    "versao": "definitivo",
+    "fonte": "https://oab.fgv.br/arq/650/480420_gabarito%20definitivo%20%281%29.pdf",
+    "respostas": "abdccdbbdccadccadacbacacbbabdcbccdcdcadadadbad*cadbbcdbdbbdaacbddcbbbdadbadabdca"
+  },
+  "_sobre": "Gabaritos definitivos do caderno Tipo 1, com retificações oficiais quando aplicáveis. O asterisco indica questão anulada."
 }
