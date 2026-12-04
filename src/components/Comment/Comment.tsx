@@ -1,72 +1,81 @@
-import type { ReactNode } from 'react';
 import { getCorrectOption, isQuestionAnnulled } from '@/features/exam/exam';
-import { itemStatus, lettersLabel, parseComment, type CommentItem, type CommentText } from '@/features/exam/comment';
+import { alternativeText, LETTERS, letterStatus } from '@/features/exam/comment';
 import type { Question } from '@/types/question';
 import styles from './Comment.module.css';
 
-function TextBlock({ block }: { block: CommentText }) {
-    return block.type === 'quote'
-        ? <blockquote className={styles.quote}>{block.text}</blockquote>
-        : <p className={styles.paragraph}>{block.text}</p>;
-}
+type CommentQuestion = Pick<Question, 'gabarito' | 'correta' | 'anulada'>;
 
-const STATUS_LABEL = { correct: 'Correta', wrong: 'Incorreta' } as const;
-
-function Item({ item, correct }: { item: CommentItem; correct: string }) {
-    const status = itemStatus(item, correct);
-    const plural = item.letters.length > 1;
-    let label: string;
-    if (status === 'correct' || status === 'wrong') label = `${STATUS_LABEL[status]}${plural ? 's' : ''}`;
-    else if (status === 'unofficial') label = `Para o curso: ${item.verdict}${plural ? 's' : ''}`;
-    else label = item.letters.includes(correct as CommentItem['letters'][number])
-        ? `Correta pela FGV (o curso diz ${item.verdict})`
-        : `Incorreta pela FGV (o curso diz ${item.verdict})`;
+/** Caixa laranja no topo quando o curso preparatório diverge da FGV ou a questão foi anulada. */
+function Divergence({ curso, motivo, correct, annulled }: { curso: string | null; motivo: string; correct: string; annulled: boolean }) {
     return (
-        <li className={`${styles.item} ${styles[status]}`}>
-            <div className={styles.itemHead}>
-                <span className={styles.letters}>{plural ? `Alternativas ${lettersLabel(item.letters)}` : `Alternativa ${lettersLabel(item.letters)}`}</span>
-                <span className={styles.verdict}>{label}</span>
+        <div className={styles.alert} role="note">
+            <p className={styles.alertTitle}>
+                {annulled ? 'Atenção: questão anulada pela FGV' : 'Atenção: a FGV e o curso preparatório divergem'}
+            </p>
+            <div className={styles.cards}>
+                <div className={styles.card}>
+                    <span className={styles.cardLabel}>Gabarito oficial FGV</span>
+                    <strong className={styles.cardValue}>{annulled ? 'Anulada' : `Letra ${correct.toUpperCase()}`}</strong>
+                </div>
+                <div className={styles.card}>
+                    <span className={styles.cardLabel}>Curso preparatório</span>
+                    <strong className={styles.cardValue}>{curso ? `Letra ${curso.toUpperCase()}` : annulled ? 'Sem letra' : 'Nenhuma'}</strong>
+                </div>
             </div>
-            {item.text && <p className={styles.paragraph}>{item.text}</p>}
-            {item.children.map((child, index) => <TextBlock key={index} block={child} />)}
-        </li>
+            {motivo && <p className={styles.alertText}><strong>Por quê:</strong> {motivo}</p>}
+            {!annulled && <p className={styles.alertNote}>A explicação abaixo segue o gabarito oficial da FGV.</p>}
+        </div>
     );
 }
 
 /**
- * Gabarito comentado: aviso destacado quando o comentário (de um curso preparatório)
- * diverge da FGV ou a questão foi anulada, depois o comentário em parágrafos,
- * citações separadas e as alternativas analisadas em lista.
+ * Gabarito comentado: resposta com resumo, explicação, citação legal e uma linha por
+ * alternativa (✓/✗). Quando o curso preparatório diverge da FGV ou a questão foi
+ * anulada, uma caixa no topo mostra os dois gabaritos e o motivo.
  */
-export function Comment({ question }: { question: Pick<Question, 'comentario' | 'aviso' | 'correta' | 'anulada'> }) {
+export function Comment({ question }: { question: CommentQuestion }) {
+    const gabarito = question.gabarito;
+    if (!gabarito) return <div className={styles.comment}><p className={styles.paragraph}>Gabarito comentado não disponível.</p></div>;
     const annulled = isQuestionAnnulled(question as Question);
     const correct = getCorrectOption(question as Question);
-    const blocks = parseComment(question.comentario);
-    const items: CommentItem[] = [];
-    const out: ReactNode[] = [];
-    const flush = (key: number) => {
-        if (items.length === 0) return;
-        out.push(<ul key={`list-${key}`} className={styles.list}>{items.splice(0).map((item, index) => <Item key={index} item={item} correct={correct} />)}</ul>);
-    };
-    blocks.forEach((block, index) => {
-        if (block.type === 'item') { items.push(block); return; }
-        flush(index);
-        out.push(<TextBlock key={index} block={block} />);
-    });
-    flush(blocks.length);
+    const curso = gabarito.divergencia?.curso ?? null;
 
     return (
         <div className={styles.comment}>
-            {question.aviso && (
-                <div className={styles.alert} role="note">
-                    <p className={styles.alertTitle}>
-                        {annulled ? 'Questão anulada pela banca' : `Gabarito oficial da FGV: letra ${correct.toUpperCase()}`}
-                    </p>
-                    <p className={styles.alertText}>{question.aviso}</p>
-                </div>
+            {gabarito.divergencia && (
+                <Divergence curso={curso} motivo={gabarito.divergencia.motivo} correct={correct} annulled={annulled} />
             )}
-            {question.aviso && blocks.length > 0 && <p className={styles.source}>Comentário de um curso preparatório:</p>}
-            {blocks.length === 0 ? <p className={styles.paragraph}>Gabarito comentado não disponível.</p> : out}
+            <p className={styles.summary}>
+                <span className={`${styles.badge} ${annulled ? styles.badgeAnnulled : ''}`}>
+                    {annulled ? 'Anulada' : `Resposta: ${correct.toUpperCase()}`}
+                </span>
+                <span className={styles.summaryText}>{gabarito.resumo}</span>
+            </p>
+            {gabarito.explicacao && <p className={styles.paragraph}>{gabarito.explicacao}</p>}
+            {gabarito.lei && (
+                <blockquote className={styles.law}>
+                    <span className={styles.lawSource}>{gabarito.lei.fonte}:</span> “{gabarito.lei.texto}”
+                </blockquote>
+            )}
+            <ul className={styles.list} aria-label="Alternativas">
+                {LETTERS.filter(letter => gabarito.alternativas[letter]).map(letter => {
+                    const status = letterStatus(letter, correct);
+                    const text = alternativeText(gabarito.alternativas[letter]);
+                    return (
+                        <li key={letter} className={`${styles.item} ${styles[status]}`}>
+                            <span className={styles.mark} aria-hidden="true">{status === 'correct' ? '✓' : status === 'wrong' ? '✗' : '–'}</span>
+                            <span className={styles.itemBody}>
+                                <strong className={styles.letter}>
+                                    {letter.toUpperCase()}
+                                    <span className="visually-hidden">{status === 'correct' ? ' (correta)' : status === 'wrong' ? ' (incorreta)' : ''}</span>
+                                </strong>
+                                {text && <span> {text}</span>}
+                                {curso === letter && <span className={styles.tag}>o curso marcou esta</span>}
+                            </span>
+                        </li>
+                    );
+                })}
+            </ul>
         </div>
     );
 }

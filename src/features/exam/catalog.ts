@@ -2,6 +2,7 @@
 // e expostos em `virtual:edicoes`. Assim a tela inicial mostra as matérias e a
 // questão de exemplo sem baixar os arquivos de questões.
 // Sem imports com "@/": o vite.config.ts carrega este arquivo antes do alias existir.
+import type { Gabarito } from './comment';
 import { getSubjectLabel, normalizeSubject } from './subjects';
 
 const OPTION_KEYS = ['a', 'b', 'c', 'd'] as const;
@@ -13,8 +14,7 @@ export interface CatalogQuestion {
     alternativas: Partial<Record<(typeof OPTION_KEYS)[number], string>>;
     correta: string | null;
     anulada?: boolean;
-    comentario?: string;
-    aviso?: string;
+    gabarito?: Gabarito;
 }
 
 export interface SubjectCount {
@@ -30,7 +30,7 @@ export interface SampleQuestion {
     enunciado: string;
     alternativas: Record<(typeof OPTION_KEYS)[number], string>;
     correta: (typeof OPTION_KEYS)[number];
-    comentario: string;
+    gabarito: Gabarito;
 }
 
 /** Mesma regra de exam.ts: anulada pela banca ou sem gabarito de a a d. */
@@ -55,7 +55,7 @@ export function countSubjects(editions: { questions: CatalogQuestion[] }[]): Sub
         .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
 }
 
-const MIN_COMMENT = 120;
+const MIN_COMMENT = 80;
 const MAX_TEXT = 900;
 
 /**
@@ -67,8 +67,8 @@ export function pickSampleQuestion(edition: string, questions: CatalogQuestion[]
         + OPTION_KEYS.reduce((total, key) => total + (question.alternativas[key]?.length ?? 0), 0);
     const candidates = questions.filter(question => validAnswer(question)
         // Sem divergência com a FGV: o exemplo da tela inicial deve ser simples.
-        && !question.aviso
-        && (question.comentario?.trim().length ?? 0) >= MIN_COMMENT
+        && question.gabarito && !question.gabarito.divergencia
+        && (question.gabarito.explicacao?.trim().length ?? 0) >= MIN_COMMENT
         && OPTION_KEYS.every(key => question.alternativas[key]?.trim())
         && size(question) <= MAX_TEXT);
     if (candidates.length === 0) return null;
@@ -81,7 +81,7 @@ export function pickSampleQuestion(edition: string, questions: CatalogQuestion[]
         enunciado: chosen.enunciado,
         alternativas: chosen.alternativas as SampleQuestion['alternativas'],
         correta: validAnswer(chosen)!,
-        comentario: chosen.comentario!,
+        gabarito: chosen.gabarito!,
     };
 }
 

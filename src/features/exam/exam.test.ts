@@ -144,13 +144,15 @@ test('questão anulada (correta: null) não quebra e conta como acerto', async (
     assert.equal(isAnswerCorrect(undefined, 'a'), false);
 });
 
-test('todas as questões da edição 47 têm comentário', async () => {
-    const questions = await loadExam(47);
-    const semComentario = questions
-        .filter(question => !String(question.comentario ?? '').trim())
-        .map(question => question.id);
-
-    assert.deepEqual(semComentario, []);
+test('todas as questões de todas as edições têm gabarito comentado completo', async () => {
+    for (const edition of EDITIONS) {
+        const questions = await loadExam(edition);
+        const incompletas = questions
+            .filter(question => !question.gabarito?.resumo?.trim() || !question.gabarito.explicacao?.trim()
+                || !['a', 'b', 'c', 'd'].every(letter => question.gabarito?.alternativas[letter as 'a']?.trim()))
+            .map(question => question.id);
+        assert.deepEqual(incompletas, [], `edição ${edition}`);
+    }
 });
 
 test('treino com várias edições junta a matéria de todas as edições, sem as anuladas', async () => {

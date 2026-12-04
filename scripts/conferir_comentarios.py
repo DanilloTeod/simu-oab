@@ -1,11 +1,16 @@
-"""Confere os gabaritos comentados de public/data.
+"""Confere os gabaritos comentados de public/data (campo `gabarito`).
 
 Aponta:
-  - comentário que parece ser de outra questão (fala mais de outra questão da
-    mesma edição do que da própria);
-  - comentário que discorda do gabarito (`correta`) ou de questão anulada sem o
-    campo `aviso`, que mostra o alerta destacado no site;
-  - blocos fora do formato (ver src/features/exam/comment.ts).
+  - questão sem `gabarito` ou com campo obrigatório vazio (resumo, explicacao,
+    uma frase para cada alternativa a-d);
+  - sobra do formato antigo (`comentario` ou `aviso`);
+  - `lei` sem fonte ou texto, ou com texto longo demais (mais de 700 caracteres);
+  - questão anulada sem `divergencia`, ou `divergencia` sem motivo;
+  - `divergencia.curso` que não é letra a-d nem null, ou igual ao gabarito da FGV;
+  - frase que diz "Correta" numa alternativa que não é a do gabarito da FGV;
+  - gabarito comentado que parece ser de outra questão da mesma edição.
+
+O formato está descrito em src/features/exam/comment.ts.
 
 Uso: python scripts/conferir_comentarios.py
 """
@@ -18,7 +23,8 @@ from collections import Counter
 from pathlib import Path
 
 PASTA_DADOS = Path(__file__).resolve().parent.parent / "public" / "data"
-ITEM = re.compile(r"^- ([A-D](?:(?:, | e )[A-D])*): (corretas?|incorretas?)\b")
+LETRAS = ("a", "b", "c", "d")
+MAX_LEI = 700
 
 
 def palavras(texto):
@@ -38,6 +44,57 @@ def cosseno(a, b):
     return sum(x * b.get(p, 0) for p, x in a.items())
 
 
+def texto_do_gabarito(g):
+    partes = [g.get("resumo", ""), g.get("explicacao", ""), *g.get("alternativas", {}).values()]
+    if g.get("lei"):
+        partes.append(g["lei"].get("texto", ""))
+    return " ".join(partes)
+
+
+def conferir_campos(nome, q):
+    problemas = []
+    if "comentario" in q or "aviso" in q:
+        problemas.append(f"{nome}: ainda tem campo do formato antigo (comentario/aviso)")
+    g = q.get("gabarito")
+    if not isinstance(g, dict):
+        return problemas + [f"{nome}: sem gabarito comentado"]
+
+    for campo in ("resumo", "explicacao"):
+        if not str(g.get(campo) or "").strip():
+            problemas.append(f"{nome}: gabarito sem {campo}")
+    alternativas = g.get("alternativas") or {}
+    faltando = [l for l in LETRAS if not str(alternativas.get(l) or "").strip()]
+    if faltando:
+        problemas.append(f"{nome}: alternativas sem frase: {', '.join(faltando)}")
+
+    lei = g.get("lei")
+    if lei is not None:
+        if not str(lei.get("fonte") or "").strip() or not str(lei.get("texto") or "").strip():
+            problemas.append(f"{nome}: lei sem fonte ou texto")
+        elif len(lei["texto"]) > MAX_LEI:
+            problemas.append(f"{nome}: texto da lei com {len(lei['texto'])} caracteres (máx. {MAX_LEI})")
+
+    correta = str(q.get("correta") or "").lower()
+    anulada = q.get("anulada") is True or correta not in LETRAS
+    div = g.get("divergencia")
+    if anulada and not div:
+        problemas.append(f"{nome}: questão anulada sem divergencia")
+    if div is not None:
+        curso = div.get("curso")
+        if curso is not None and curso not in LETRAS:
+            problemas.append(f"{nome}: divergencia.curso inválido: {curso!r}")
+        if not anulada and curso == correta:
+            problemas.append(f"{nome}: divergencia.curso igual ao gabarito da FGV")
+        if not str(div.get("motivo") or "").strip():
+            problemas.append(f"{nome}: divergencia sem motivo")
+
+    if not anulada:
+        for letra in LETRAS:
+            if letra != correta and re.match(r"Correta\b", str(alternativas.get(letra) or "")):
+                problemas.append(f"{nome}: alternativa {letra.upper()} diz Correta, mas a FGV deu {correta.upper()}")
+    return problemas
+
+
 def main():
     questoes = []
     for arquivo in sorted(PASTA_DADOS.glob("questoes_oab_*_tipo1.json")):
@@ -52,30 +109,15 @@ def main():
 
     for i, (edicao, q) in enumerate(questoes):
         nome = f"{edicao}º Q{q['id']}"
-        texto = q.get("comentario") or ""
-        if not texto.strip():
-            problemas.append(f"{nome}: sem comentário")
+        problemas += conferir_campos(nome, q)
+        g = q.get("gabarito")
+        if not isinstance(g, dict):
             continue
-
-        cv = vetor(palavras(texto), df, len(docs))
+        cv = vetor(palavras(texto_do_gabarito(g)), df, len(docs))
         mesma = [j for j, (e, _) in enumerate(questoes) if e == edicao]
         melhor = max(mesma, key=lambda j: cosseno(cv, vetores[j]))
         if melhor != i and cosseno(cv, vetores[melhor]) > 2 * cosseno(cv, vetores[i]):
-            problemas.append(f"{nome}: comentário parece ser da Q{questoes[melhor][1]['id']}")
-
-        correta = str(q.get("correta") or "").lower()
-        anulada = q.get("anulada") is True or correta not in ("a", "b", "c", "d")
-        diverge = False
-        for bloco in texto.split("\n\n"):
-            m = ITEM.match(bloco)
-            if bloco.startswith("- ") and not m:
-                problemas.append(f"{nome}: item fora do formato: {bloco[:60]!r}")
-            if m and not anulada:
-                letras = [l.lower() for l in re.findall("[A-D]", m.group(1))]
-                if (correta in letras) != m.group(2).startswith("corret"):
-                    diverge = True
-        if (diverge or (anulada and ITEM.search(texto))) and not q.get("aviso"):
-            problemas.append(f"{nome}: comentário diverge do gabarito ({correta or 'anulada'}) e não tem aviso")
+            problemas.append(f"{nome}: gabarito comentado parece ser da Q{questoes[melhor][1]['id']}")
 
     for p in problemas:
         print(p)
