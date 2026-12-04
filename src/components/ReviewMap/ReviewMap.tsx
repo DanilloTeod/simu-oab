@@ -13,6 +13,7 @@ interface Props {
     onOnlyErrorsChange(value: boolean): void;
     /** Faixa larga e baixa (janela do histórico): números menores, cabeçalho numa linha só. */
     dense?: boolean;
+    score?: number;
 }
 
 const LEGEND: { outcome: ReviewOutcome; label: string }[] = [
@@ -23,8 +24,7 @@ const LEGEND: { outcome: ReviewOutcome; label: string }[] = [
 ];
 
 /** Mapa da prova já corrigida: mesma grade do simulado em andamento, colorida por acerto e erro. */
-export function ReviewMap({ outcomes, visible, current, onGo, onlyErrors, onOnlyErrorsChange, dense = false }: Props) {
-    const correct = outcomes.filter(outcome => outcome === 'correct' || outcome === 'annulled').length;
+export function ReviewMap({ outcomes, visible, current, onGo, onlyErrors, onOnlyErrorsChange, dense = false, score }: Props) {
     const present = new Set(outcomes);
     const filter = (
         <label className={styles.filter}>
@@ -36,7 +36,7 @@ export function ReviewMap({ outcomes, visible, current, onGo, onlyErrors, onOnly
         <div className={`${styles.card} ${dense ? styles.dense : ''}`}>
             <div className={styles.header}>
                 <h2 className={styles.title}>Mapa da prova</h2>
-                {!dense && <span className={styles.count}>{correct} de {outcomes.length} acertos</span>}
+                {!dense && score !== undefined && <span className={styles.count}>{score} de {outcomes.length} acertos</span>}
                 {dense && filter}
             </div>
             {!dense && filter}
