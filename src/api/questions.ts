@@ -15,7 +15,8 @@ export function loadEditionQuestions(edition: string): Promise<Question[]> {
 }
 
 async function fetchEdition(edition: string): Promise<Question[]> {
-    const response = await fetch(`/data/questoes_oab_${edition}_tipo1.json`);
+    // A versão 2 usa gabarito estruturado. Revalida o arquivo a cada nova sessão da página.
+    const response = await fetch(`/data/questoes_oab_${edition}_tipo1.json?v=2`, { cache: 'no-cache' });
     if (!response.ok) {
         throw new Error(`Não foi possível carregar as questões do Exame ${edition}. Status ${response.status}.`);
     }
