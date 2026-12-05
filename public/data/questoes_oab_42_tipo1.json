@@ -1156,7 +1156,7 @@
         "explicacao": "O fornecedor que descobre a periculosidade de um produto já no mercado deve comunicar o fato imediatamente às autoridades e aos consumidores, por anúncios (CDC, art. 10, § 1º).",
         "lei": {
           "fonte": "CDC, art. 10",
-          "texto": "Art. 10. O fornecedor não poderá colocar no mercado de consumo produto ou serviço que sabe ou de veria saber apresentar alto grau de nocividade ou periculosidade à saúde ou segurança. § 1° O fornecedor de produtos e serviços que, posteriormente à sua introdução no mercado de consumo, tiver conhecimento da periculosidade que apresentem, deverá comunicar o fato imediatamente às autoridades competentes e aos consumidores, mediante anúncios publicitários"
+          "texto": "Art. 10. O fornecedor não poderá colocar no mercado de consumo produto ou serviço que sabe ou deveria saber apresentar alto grau de nocividade ou periculosidade à saúde ou segurança. § 1° O fornecedor de produtos e serviços que, posteriormente à sua introdução no mercado de consumo, tiver conhecimento da periculosidade que apresentem, deverá comunicar o fato imediatamente às autoridades competentes e aos consumidores, mediante anúncios publicitários"
         },
         "alternativas": {
           "a": "O dever imediato é comunicar o risco (recall).",

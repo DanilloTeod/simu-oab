@@ -780,7 +780,7 @@
     {
       "id": 31,
       "materia": "administrativo",
-      "enunciado": "A Secretaria de Fazenda do Estado Alfa acabou de adquirir novos computadores, que substituíram os antigos equipamentos que serviam aos agentes públicos lotados no órgão. Sendo assim, os antigos equipamentos, que ainda funcionam, estão sem qualquer utilidade na pasta, razão pela qual o Secretário de Fazenda instaurou processo administrativo, visando à sua alienação. No bojo do citado processo, ficou consignada a existência de interesse público devidamente justificado para a alienação dos equipamentos, assim como já foi realizada sua avaliação. A sociedade empresária Sigma possui interesse em adquirir os computadores e, em consulta a seu advogado, foi informada de que, consoante dispõe a Lei nº 14.133/23, a alienação desses bens da Secretaria de Fazenda do Estado Alfa, em regra,",
+      "enunciado": "A Secretaria de Fazenda do Estado Alfa acabou de adquirir novos computadores, que substituíram os antigos equipamentos que serviam aos agentes públicos lotados no órgão. Sendo assim, os antigos equipamentos, que ainda funcionam, estão sem qualquer utilidade na pasta, razão pela qual o Secretário de Fazenda instaurou processo administrativo, visando à sua alienação. No bojo do citado processo, ficou consignada a existência de interesse público devidamente justificado para a alienação dos equipamentos, assim como já foi realizada sua avaliação. A sociedade empresária Sigma possui interesse em adquirir os computadores e, em consulta a seu advogado, foi informada de que, consoante dispõe a Lei nº 14.133/21, a alienação desses bens da Secretaria de Fazenda do Estado Alfa, em regra,",
       "alternativas": {
         "a": "dependerá de licitação na modalidade leilão.",
         "b": "exigirá autorização legislativa e dependerá de licitação na modalidade concorrência.",
@@ -1179,17 +1179,17 @@
       },
       "correta": "b",
       "gabarito": {
-        "resumo": "Em voos internacionais, prevalecem as convenções",
-        "explicacao": "Pelo art. 178 da CF, os tratados sobre transporte internacional prevalecem sobre o CDC. O STF fixou que as Convenções de Varsóvia e Montreal limitam a indenização por danos materiais nesses voos.",
+        "resumo": "As convenções internacionais limitam os danos materiais",
+        "explicacao": "A questão trata do prejuízo material pelo extravio de bagagem em voo internacional. No Tema 210, o STF reconheceu a prevalência das convenções internacionais quanto a esse limite. A tese exclui os danos extrapatrimoniais. No voo doméstico, essas limitações convencionais não se aplicam.",
         "lei": {
-          "fonte": "STF, RE 636.331 (Tema 210)",
-          "texto": "Nos termos do art. 178 da Constituição da República, as normas e os tratados internacionais limitadores da responsabilidade das transportadoras aéreas de passageiros, especialmente as Convenções de Varsóvia e Montreal, têm prevalência em relação ao Código de Defesa do Consumidor."
+          "fonte": "STF, Tema 210 (RE 636.331)",
+          "texto": "O presente entendimento não se aplica às hipóteses de danos extrapatrimoniais."
         },
         "alternativas": {
-          "a": "O CDC não se aplica aos danos materiais em voo internacional.",
-          "b": "Prevalecem as convenções nos voos internacionais.",
-          "c": "As convenções só se aplicam ao transporte internacional.",
-          "d": "As limitações valem para voos internacionais, não para nacionais."
+          "a": "O STF admite o limite convencional para danos materiais no transporte aéreo internacional.",
+          "b": "Para o dano material do enunciado, a distinção entre voo internacional e doméstico está correta.",
+          "c": "Os limites das convenções não se estendem aos voos domésticos.",
+          "d": "A incidência das convenções decorre do regime jurídico aplicável ao transporte internacional."
         }
       }
     },
@@ -1670,7 +1670,7 @@
     {
       "id": 65,
       "materia": "processualpenal",
-      "enunciado": "Osvaldo foi denunciado pela prática do crime de estelionato em coautoria com Flávio. Durante a instrução processual, o Juízo ouviu três testemunhas da acusação, e, uma delas, Fabiana, apresentou versão conflitante com as apresentadas pelas defesas. Por isso, o Ministério Público requereu a realização de acareação prevista no Art. 229 do CPP, entre Osvaldo, Flávio e Fabiana. A defesa de Osvaldo informou que o acusado não iria participar da acareação, mas o Ministério Público calculated insistiu com o Juízo que determinasse que Osvaldo se submetesse ao ato, sob pena de incidir nas penas do crime de desobediência. Sobre o caso narrado, assinale a afirmativa que indica o princípio que você, como advogado(a) de Osvaldo, deve alegar em defesa do seu cliente.",
+      "enunciado": "Osvaldo foi denunciado pela prática do crime de estelionato em coautoria com Flávio. Durante a instrução processual, o Juízo ouviu três testemunhas da acusação, e, uma delas, Fabiana, apresentou versão conflitante com as apresentadas pelas defesas. Por isso, o Ministério Público requereu a realização de acareação prevista no Art. 229 do CPP, entre Osvaldo, Flávio e Fabiana. A defesa de Osvaldo informou que o acusado não iria participar da acareação, mas o Ministério Público insistiu com o Juízo que determinasse que Osvaldo se submetesse ao ato, sob pena de incidir nas penas do crime de desobediência. Sobre o caso narrado, assinale a afirmativa que indica o princípio que você, como advogado(a) de Osvaldo, deve alegar em defesa do seu cliente.",
       "alternativas": {
         "a": "O da ampla defesa veda a realização de acareação entre testemunhas de defesa e de acusação, pois cada parte tem o ônus de provar os fatos que alega.",
         "b": "O de fundamentação das decisões exige que, ao determinar a realização de uma prova, o Juízo indique concretamente as razões que a justifiquem, sob pena de nulidade.",

@@ -402,7 +402,7 @@
         "explicacao": "Desde a EC 131/2023, adquirir outra nacionalidade não faz perder a brasileira. A perda só ocorre por cancelamento da naturalização ou por pedido expresso (CF, art. 12, § 4º).",
         "lei": {
           "fonte": "CF, art. 12, § 4º",
-          "texto": "Art. 12. [...] § 4º Será declarada a perda da nacionalidade do brasileiro que: I - tiver cancelada sua naturalização, por sentença judicial, e m virtude de atividade nociva ao interesse nacional; II - fizer pedido expresso de perda da nacionalidade brasileira perante autoridade brasileira competente, ressalvadas situações que acarretem apatridia."
+          "texto": "Art. 12. [...] § 4º Será declarada a perda da nacionalidade do brasileiro que: I - tiver cancelada sua naturalização, por sentença judicial, em virtude de atividade nociva ao interesse nacional; II - fizer pedido expresso de perda da nacionalidade brasileira perante autoridade brasileira competente, ressalvadas situações que acarretem apatridia."
         },
         "alternativas": {
           "a": "Só o pedido expresso faz perder.",
@@ -480,7 +480,7 @@
         "explicacao": "A Lei das Eleições proíbe ceder bens públicos a candidatos, mas ressalva a realização de convenção partidária (Lei 9.504/97, art. 73, I).",
         "lei": {
           "fonte": "Lei 9.504/97, art. 73, I",
-          "texto": "Art. 73. Sã o proibidas aos agentes públicos, servidores ou não, as seguintes condutas tendentes a afetar a igualdade de oportunidades entre candidatos nos pleitos eleitorais: I - ceder ou usar, em benefício de candidato, partido político ou coligação, bens móveis ou imóveis pertencentes à administração direta ou indireta da União, dos Estados, do Distrito Federal, dos Territórios e dos Municípios, ressalvada a realização de convenção partidária;"
+          "texto": "Art. 73. São proibidas aos agentes públicos, servidores ou não, as seguintes condutas tendentes a afetar a igualdade de oportunidades entre candidatos nos pleitos eleitorais: I - ceder ou usar, em benefício de candidato, partido político ou coligação, bens móveis ou imóveis pertencentes à administração direta ou indireta da União, dos Estados, do Distrito Federal, dos Territórios e dos Municípios, ressalvada a realização de convenção partidária;"
         },
         "alternativas": {
           "a": "A cessão é permitida para convenção.",
@@ -532,7 +532,7 @@
         "explicacao": "Repatriação é a devolução, na fronteira, de quem está impedido de entrar ao país de procedência ou nacionalidade (Lei de Migração, art. 49). Hector ainda está no prazo de impedimento.",
         "lei": {
           "fonte": "Lei 13.445/2017, art. 49",
-          "texto": "Art. 49. A repatriação consiste em medida administrativa de devolução de pessoa em situação de impedimento ao país de procedência ou de nacionalidade. [...] XV - é livre a locomoção no território nacional em tempo de paz, podendo qualquer pessoa, nos termos da lei, nele entrar, permanecer ou dele sair com seus bens;"
+          "texto": "Art. 49. A repatriação consiste em medida administrativa de devolução de pessoa em situação de impedimento ao país de procedência ou de nacionalidade."
         },
         "alternativas": {
           "a": "Extradição é cooperação penal.",
@@ -1356,17 +1356,17 @@
       },
       "correta": "d",
       "gabarito": {
-        "resumo": "Lucas pode pedir o desconto em folha",
-        "explicacao": "Se o devedor de alimentos é servidor ou empregado, o credor pode pedir desconto em folha das prestações (CPC, art. 529).",
+        "resumo": "Desconto em folha, até 50% dos ganhos líquidos",
+        "explicacao": "O desconto em folha pode abranger os alimentos vencidos e as prestações vincendas. O valor descontado para quitar o débito, somado à prestação do mês, deve respeitar o limite de 50% dos ganhos líquidos do executado.",
         "lei": {
-          "fonte": "CPC, art. 529",
-          "texto": "Art. 529. Quando o executado for funcionário público, militar, diretor ou gerente de empresa ou empregado sujeito à legislação do trabalho, o exequente poderá requerer o desconto em folha de pagamento da importância da prestação alimentícia. [...] art. 883, §3º, CPC - § 2º O disposto nos incisos IV e X do caput não se aplica à hipótese de penhora para pagamento de prestação alimentícia, independentemente de sua origem, bem como às importâncias excedentes a 50 (cinquenta) salários-mínimos mensais, devendo a constrição observar o disposto no art. 528, § 8º, e no art. 529, § 3º."
+          "fonte": "CPC, art. 529, § 3º",
+          "texto": "[...] contanto que, somado à parcela devida, não ultrapasse cinquenta por cento de seus ganhos líquidos."
         },
         "alternativas": {
           "a": "Redução exige ação revisional.",
           "b": "A prisão é de 1 a 3 meses.",
           "c": "A prisão alcança até 3 prestações anteriores.",
-          "d": "Desconto em folha."
+          "d": "A soma da parcela destinada aos atrasados e da prestação vincenda deve respeitar o limite de 50%."
         }
       }
     },
@@ -1382,17 +1382,17 @@
       },
       "correta": "a",
       "gabarito": {
-        "resumo": "Com herdeiro incapaz, o inventário é judicial, com advogado",
-        "explicacao": "Havendo testamento ou interessado incapaz, o inventário é judicial (CPC, art. 610). A escritura só é possível se todos forem capazes, concordes e assistidos por advogado.",
+        "resumo": "Cabe inventário extrajudicial por escritura pública",
+        "explicacao": "No caso, todos os herdeiros são capazes e concordam com a partilha. O CPC permite o inventário e a partilha por escritura pública e exige a assistência de advogado ou defensor público.",
         "lei": {
-          "fonte": "CPC, art. 610",
-          "texto": "Art. 610. Havendo testamento ou interessado incapaz, proceder-se-á ao inventário judicial. § 2 o O tabelião somente lavrará a escritura pública se todas as partes interessadas estiverem assistidas por advogado ou por defensor público, cuja qualificação e assinatura constarão do ato notarial."
+          "fonte": "CPC, art. 610, §§ 1º e 2º",
+          "texto": "Se todos forem capazes e concordes, o inventário e a partilha poderão ser feitos por escritura pública [...]."
         },
         "alternativas": {
-          "a": "Inventário judicial.",
-          "b": "Não cabe a via extrajudicial.",
-          "c": "A via extrajudicial é faculdade, não regra.",
-          "d": "Com incapaz não há escritura."
+          "a": "A via extrajudicial é cabível diante da capacidade e do consenso. A assistência jurídica é obrigatória.",
+          "b": "O art. 610 não exige a intervenção do Ministério Público para a hipótese narrada.",
+          "c": "O consenso e a capacidade permitem optar pela escritura pública.",
+          "d": "O consenso sobre a partilha não dispensa a assistência de advogado ou defensor público."
         }
       }
     },
@@ -1538,8 +1538,8 @@
       },
       "correta": "c",
       "gabarito": {
-        "resumo": "A lei mais grave se aplica ao crime continuado",
-        "explicacao": "A lei penal mais grave vale para o crime continuado ou permanente se entrou em vigor antes de cessar a continuidade ou a permanência (Súmula 711 do STF).",
+        "resumo": "A lei mais grave se aplica ao crime permanente",
+        "explicacao": "A extorsão mediante sequestro permaneceu em execução até a libertação da vítima. A nova lei entrou em vigor no terceiro dia, enquanto a vítima ainda estava privada de liberdade. Por isso ela se aplica, conforme a Súmula 711 do STF.",
         "lei": {
           "fonte": "STF, Súmula 711",
           "texto": "A lei penal mais grave aplica-se ao crime continuado ou ao crime permanente, se a sua vigência é anterior à cessação da continuidade ou da permanência."
@@ -1547,7 +1547,7 @@
         "alternativas": {
           "a": "Não é retroatividade.",
           "b": "Não é alternatividade.",
-          "c": "Súmula 711 do STF.",
+          "c": "A nova lei já estava em vigor antes de cessar a permanência do crime.",
           "d": "Não é ubiquidade."
         }
       }
@@ -1616,17 +1616,17 @@
       },
       "correta": "c",
       "gabarito": {
-        "resumo": "Cabe habeas corpus por nulidade absoluta",
-        "explicacao": "Crimes contra criança e adolescente do ECA são da competência absoluta do juízo da infância (ECA, art. 209). Processo manifestamente nulo autoriza habeas corpus (CPP, art. 648, VI).",
+        "resumo": "Cabe habeas corpus por incompetência da Justiça Estadual",
+        "explicacao": "O acesso transnacional ao material atrai a competência da Justiça Federal, conforme o Tema 393 do STF. A busca foi regularmente autorizada para investigar outro delito. O encontro fortuito de provas preserva a diligência original. Cabe habeas corpus contra a sentença e os atos decisórios posteriores praticados pelo juízo estadual incompetente.",
         "lei": {
-          "fonte": "ECA, art. 209",
-          "texto": "Art. 209. As ações previstas neste Capítulo serão propostas no foro do local onde ocorreu ou deva ocorrer a ação ou omissão, cujo juízo terá competência absoluta para processar a causa, ressalvadas a competência da Justiça Federal e a competência originária dos tribunais superiores."
+          "fonte": "CPP, art. 567",
+          "texto": "A incompetência do juízo anula somente os atos decisórios, devendo o processo, quando for declarada a nulidade, ser remetido ao juiz competente."
         },
         "alternativas": {
-          "a": "Nulidade absoluta pode ser alegada após o trânsito.",
-          "b": "A nulidade atinge o processo todo.",
-          "c": "Habeas corpus por nulidade.",
-          "d": "Provas fortuitas podem ser usadas."
+          "a": "O trânsito em julgado não impede o habeas corpus por nulidade manifesta que afete a liberdade.",
+          "b": "A mudança de competência para julgar o delito descoberto não invalida a busca regularmente autorizada para a investigação original.",
+          "c": "A Justiça Federal é competente para julgar o delito descoberto. A sentença e os atos decisórios estaduais posteriores podem ser impugnados por habeas corpus.",
+          "d": "O encontro fortuito de provas em diligência regular permite seu aproveitamento pelo juízo competente."
         }
       }
     },
@@ -1754,7 +1754,7 @@
         "explicacao": "Havendo risco à segurança pessoal do acusado, o tribunal pode desaforar o julgamento para outra comarca (CPP, art. 427).",
         "lei": {
           "fonte": "CPP, art. 427",
-          "texto": "Art. 427. Se o interesse da ordem pública o reclamar ou houver dúvida sobre a imparcialidade do júri ou a segurança pessoal do a cusado, o Tribunal, a requerimento do Ministério Público, do assistente, do querelante ou do acusado ou mediante representação do juiz competente, poderá determinar o desaforamento do julgamento para outra comarca da mesma região, onde não existam aqueles motivos, preferindo-se as mais próximas."
+          "texto": "Art. 427. Se o interesse da ordem pública o reclamar ou houver dúvida sobre a imparcialidade do júri ou a segurança pessoal do acusado, o Tribunal, a requerimento do Ministério Público, do assistente, do querelante ou do acusado ou mediante representação do juiz competente, poderá determinar o desaforamento do julgamento para outra comarca da mesma região, onde não existam aqueles motivos, preferindo-se as mais próximas."
         },
         "alternativas": {
           "a": "Não é caso de grave violação de direitos humanos.",
@@ -1858,7 +1858,7 @@
         "explicacao": "O empregador tem 10 dias para entregar documentos e pagar as verbas rescisórias (CLT, art. 477, § 6º). O atraso gera multa a favor do empregado no valor do seu salário (§ 8º).",
         "lei": {
           "fonte": "CLT, art. 477, § 6º",
-          "texto": "§ 6º A entrega ao empregado de documentos q ue comprovem a comunicação da extinção contratual aos órgãos competentes bem como o pagamento dos valores constantes do instrumento de rescisão ou recibo de quitação deverão ser efetuados até dez dias contados a partir do término do contrato."
+          "texto": "§ 6º A entrega ao empregado de documentos que comprovem a comunicação da extinção contratual aos órgãos competentes bem como o pagamento dos valores constantes do instrumento de rescisão ou recibo de quitação deverão ser efetuados até dez dias contados a partir do término do contrato."
         },
         "alternativas": {
           "a": "Há multa.",

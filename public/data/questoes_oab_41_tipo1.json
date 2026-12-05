@@ -1145,9 +1145,9 @@
       "correta": "a",
       "gabarito": {
         "resumo": "90 dias, obstado pela reclamação ao fabricante",
-        "explicacao": "Para produto durável, o prazo para reclamar de vício aparente é de 90 dias. A reclamação feita ao fornecedor obsta a decadência até a resposta negativa.",
+        "explicacao": "O fogão é um produto durável, por isso o prazo decadencial é de 90 dias. A reclamação comprovada ao fabricante obsta a decadência até a resposta negativa inequívoca. No caso, houve protocolo em 22 de setembro e resposta negativa em 30 de setembro.",
         "lei": {
-          "fonte": "CDC, art. 26, II",
+          "fonte": "CDC, art. 26, II e § 2º, I",
           "texto": "Art. 26. O direito de reclamar pelos vícios aparentes ou de fácil constatação caduca em: II - noventa dias, tratando-se de fornecimento de serviço e de produtos duráveis. § 2° Obstam a decadência: I - a reclamação comprovadamente formulada pelo consumidor perante o fornecedor de produtos e serviços até a resposta negativa correspondente, que deve ser transmitida de forma inequívoca;"
         },
         "alternativas": {
