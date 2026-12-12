@@ -1,0 +1,22 @@
+/* Larguras compartilhadas pelo painel e pelas telas de estudo. */
+.container {
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: var(--content-width, 80rem);
+    margin-inline: auto;
+}
+
+.dashboard {
+    composes: container;
+    --content-width: 88rem;
+}
+
+.form {
+    composes: container;
+    --content-width: 70rem;
+}
+
+.reading {
+    composes: container;
+    --content-width: 47.5rem;
+}

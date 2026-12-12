@@ -7,9 +7,10 @@ import { Icon } from '@/components/Icon/Icon';
 import { Select } from '@/components/Select/Select';
 import { QuestionReview } from '@/components/QuestionReview/QuestionReview';
 import { useToast } from '@/components/Toast/ToastProvider';
+import { authorialRunTitle } from '@/features/authorial/authorial';
 import { initials } from '@/features/auth/session';
 import { editionLabel, getSubjectLabel } from '@/features/exam/exam';
-import { answerEdition, findAnswerQuestion, formatDate, runEditions } from '@/routes/Account/format';
+import { answerEdition, findAnswerQuestion, formatDate, isAuthorialAnswer, runEditions } from '@/routes/Account/format';
 import type { Question } from '@/types/question';
 import { can, useAdminAccess } from './access';
 import styles from './Admin.module.css';
@@ -28,6 +29,7 @@ function subjectsOf(run: HistoryItem): string {
 export function Simulation({ run }: { run: HistoryItem }) {
     const [open, setOpen] = useState(false);
     const [questions, setQuestions] = useState<Map<string, Question[]> | null>(null);
+    const title = run.authorial_session_id ? authorialRunTitle(run.authorial_mode, run.authorial_source) : editionLabel(run.edition);
 
     useEffect(() => {
         if (!open || questions) return;
@@ -37,7 +39,7 @@ export function Simulation({ run }: { run: HistoryItem }) {
     return (
         <li className={styles.simulation}>
             <button type="button" className={styles.simulationSummary} aria-expanded={open} onClick={() => setOpen(value => !value)}>
-                <span>{editionLabel(run.edition)} · {formatDate(run.submitted_at)}</span>
+                <span>{title} · {formatDate(run.submitted_at)}</span>
                 <strong>{run.score} / {run.total_questions}</strong>
             </button>
             {open && (
@@ -45,7 +47,13 @@ export function Simulation({ run }: { run: HistoryItem }) {
                     <p className={styles.muted}>{subjectsOf(run)}</p>
                     {!questions && <p className={styles.muted} role="status">Carregando questões...</p>}
                     {questions && run.answers.length === 0 && <p className={styles.muted}>Sem respostas registradas.</p>}
-                    {questions && run.answers.map((answer, index) => (
+                    {questions && run.answers.map((answer, index) => isAuthorialAnswer(answer) ? (
+                        <p key={answer.question_id} className={styles.muted}>
+                            <strong>Questão autoral {answer.question_id}</strong> · {getSubjectLabel(answer.subject)}
+                            {' · Alternativa '}{answer.selected_option.toUpperCase()}
+                            {' · '}{answer.is_correct ? 'Acertou' : 'Errou'}
+                        </p>
+                    ) : (
                         <QuestionReview
                             key={`${answer.question_id}-${index}`}
                             heading={`Questão ${index + 1}`}

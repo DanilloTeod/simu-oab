@@ -2,12 +2,14 @@ import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { clearUserHistory, createRole, createUser, deleteUser, getAdminDashboard, getRoles, setExtraThemes, setRole } from '@/api/admin';
+import { loadEditions } from '@/api/questions';
 import type { AdminArea, AdminDashboard } from '@/api/types';
 import { renderWithProviders } from '@/test/renderApp';
 import Admin, { ADMIN_REFRESH_MS } from './Admin';
+import { Simulation } from './UserTable';
 
 vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
-vi.mock('@/api/questions', () => ({ loadEditionQuestions: vi.fn(async () => []) }));
+vi.mock('@/api/questions', () => ({ loadEditionQuestions: vi.fn(async () => []), loadEditions: vi.fn() }));
 vi.mock('@/api/admin', () => ({
     getAdminDashboard: vi.fn(),
     createUser: vi.fn(async () => ({})),
@@ -67,6 +69,28 @@ it('mostra o resumo e as contas online', async () => {
     expect(screen.getByText('Online = atividade nos últimos 5 minutos. Contagens atualizadas automaticamente.')).toBeInTheDocument();
     const online = screen.getByRole('region', { name: 'Contas online' });
     expect(within(online).getByText('Ana')).toBeInTheDocument();
+});
+
+it('mantém a consulta à edição oficial de um simulado misto', async () => {
+    const user = userEvent.setup();
+    vi.mocked(loadEditions).mockResolvedValueOnce(new Map([['43', [{
+        id: 1, materia: 'etica', enunciado: 'Enunciado oficial de teste.',
+        alternativas: { a: 'Opção A', b: 'Opção B', c: 'Opção C', d: 'Opção D' },
+        correta: 'a',
+    }]]]));
+    renderWithProviders(<ul><Simulation run={{
+        id: 1, edition: 0, authorial_session_id: 'sessao', authorial_mode: 'simulation', authorial_source: 'mixed',
+        total_questions: 2, score: 1, submitted_at: '2026-11-30T10:00:00Z',
+        answers: [
+            { question_id: 'AUT-ficticia-1', edition: 0, subject: 'civil', selected_option: 'b', is_correct: false },
+            { question_id: 1, edition: 43, subject: 'etica', selected_option: 'a', is_correct: true },
+        ],
+    }} /></ul>);
+
+    await user.click(screen.getByRole('button', { name: /Simulado misto/ }));
+    expect(await screen.findByText('Enunciado oficial de teste.')).toBeInTheDocument();
+    expect(loadEditions).toHaveBeenCalledWith(['43']);
+    expect(screen.getByText('Questão autoral AUT-ficticia-1').parentElement).toHaveTextContent('Alternativa B · Errou');
 });
 
 it('excluir pergunta o destino dos simulados e mantém por padrão', async () => {

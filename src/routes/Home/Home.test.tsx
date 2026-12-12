@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { EDICOES, MATERIAS, QUESTAO_EXEMPLO } from 'virtual:edicoes';
+import { EDICOES, MATERIAS, QUESTAO_EXEMPLO, TOTAL_QUESTOES_OFICIAIS } from 'virtual:edicoes';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { loadEditionQuestions, loadEditions } from '@/api/questions';
 import { getPendingErrors } from '@/api/review';
@@ -49,11 +49,13 @@ function login() {
 
 const card = (name: string) => within(screen.getByRole('region', { name }));
 
-it('os três tipos de simulado aparecem lado a lado, cada um com o seu botão', () => {
+it('a página inicial oferece provas, treinos, inéditas e revisão de erros', () => {
     renderWithProviders(<Home />);
     expect(card('Prova completa').getByRole('button', { name: 'Fazer a prova' })).toBeEnabled();
     // Por matéria só libera o botão depois de escolher a matéria.
     expect(card('Por matéria').getByRole('button', { name: 'Treinar matéria' })).toBeDisabled();
+    expect(card('Questões inéditas').getByRole('link', { name: 'Explorar questões inéditas' })).toHaveAttribute('href', '/ineditas');
+    expect(card('Revisar erros').getByRole('link', { name: 'Revisar questões autorais' })).toHaveAttribute('href', '/ineditas?modo=revisao');
     expect(card('Revisar erros').getByRole('link', { name: 'Entrar para revisar' })).toHaveAttribute('href', '/entrar?next=%2F%3Fmodo%3Drevisao');
 });
 
@@ -288,7 +290,9 @@ it('simulado rápido: sem conta, sorteia 10 questões válidas de todas as ediç
 it('mostra até qual exame o banco vai e quantas questões já foram resolvidas', async () => {
     renderWithProviders(<Home />);
     const trust = screen.getByRole('list', { name: 'Sobre o banco de questões' });
-    expect(trust).toHaveTextContent(`Atualizado até o ${EDICOES.at(-1)}º Exame`);
+    expect(trust).toHaveTextContent(`${EDICOES.length} provas, do ${EDICOES[0]}º ao ${EDICOES.at(-1)}º Exame`);
+    expect(trust).toHaveTextContent(`${TOTAL_QUESTOES_OFICIAIS.toLocaleString('pt-BR')} questões oficiais`);
+    expect(trust).toHaveTextContent(`${MATERIAS.length.toLocaleString('pt-BR')} matérias para treino`);
     expect(await within(trust).findByText(/12\.345 questões resolvidas no site/)).toBeInTheDocument();
     expect(MIN_SOLVED_TO_SHOW).toBeLessThan(12345);
 });

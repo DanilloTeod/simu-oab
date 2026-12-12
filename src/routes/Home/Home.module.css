@@ -1,8 +1,8 @@
 .page {
+    composes: dashboard from "../../styles/PageLayout.module.css";
     display: flex;
     flex-direction: column;
     gap: 24px;
-    max-width: 1080px;
 }
 
 .top {
@@ -20,7 +20,7 @@
 }
 
 .title {
-    font-size: 30px;
+    font-size: clamp(24px, 4cqi, 30px);
 }
 
 .subtitle,
@@ -34,7 +34,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 16px 32px;
     align-items: center;
-    padding: 24px 28px;
+    padding: clamp(16px, 3cqi, 28px);
     border: 1px solid color-mix(in srgb, var(--theme-accent) 45%, var(--theme-border));
     border-radius: var(--radius-xl);
     background:
@@ -101,10 +101,9 @@
     color: var(--theme-muted);
 }
 
-@media (max-width: 720px) {
+@container main (width < 42rem) {
     .quick {
         grid-template-columns: minmax(0, 1fr);
-        padding: 20px;
     }
 
     .quickButton {
@@ -117,11 +116,24 @@
     }
 }
 
-.modes {
+.modes,
+.panels {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    align-items: stretch;
+}
+
+@container main (width >= 70rem) {
+    .modes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@container main (width < 35rem) {
+    .modes,
+    .panels {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* Cada tipo de simulado é um cartão completo: campos e botão próprios. */
@@ -129,6 +141,8 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-inline-size: 0;
+    padding: clamp(16px, 2cqi, 24px);
     scroll-margin: 24px;
     transition: border-color 160ms, box-shadow 160ms;
 }
@@ -224,13 +238,17 @@
 }
 
 .moreFields {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
     gap: 12px;
     padding-top: 8px;
 }
 
-/* margin-top: auto alinha os botões dos três cartões na mesma linha. */
+.moreFields > :last-child {
+    grid-column: 1 / -1;
+}
+
+/* Alinha as ações dos cartões na mesma linha. */
 .cardButton {
     margin-top: auto;
     border-color: color-mix(in srgb, var(--theme-accent) 55%, var(--theme-border));
@@ -290,7 +308,7 @@
     margin-top: 0;
 }
 
-@media (max-width: 720px) {
+@container main (width < 42rem) {
     .sampleInvite .cardButton {
         width: 100%;
     }
@@ -357,12 +375,6 @@
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
-}
-
-.panels {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
 }
 
 .panelTitle {
@@ -510,21 +522,6 @@
     margin-top: 6px;
     color: var(--theme-text);
     font-size: 16px;
-}
-
-@media (max-width: 899px) {
-    .title {
-        font-size: 24px;
-    }
-
-    .modes,
-    .panels {
-        grid-template-columns: 1fr;
-    }
-
-    .modeCard {
-        padding: 18px;
-    }
 }
 
 .resume {

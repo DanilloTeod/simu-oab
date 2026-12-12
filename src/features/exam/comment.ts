@@ -29,6 +29,7 @@ export interface CommentReference {
     titulo: string;
     localizadores: string[];
     url?: string;
+    trecho?: string;
     bibliografia?: {
         autor: string;
         obra: string;

@@ -46,6 +46,7 @@ function References({ items, label }: { items?: CommentReference[]; label: strin
                             ) : <strong>{reference.titulo}</strong>}
                             {bibliography && <p>{bibliography}</p>}
                             {reference.localizadores.length > 0 && <p>{reference.localizadores.join(' · ')}</p>}
+                            {reference.trecho && <blockquote className={styles.law}>{reference.trecho}</blockquote>}
                         </li>
                     );
                 })}

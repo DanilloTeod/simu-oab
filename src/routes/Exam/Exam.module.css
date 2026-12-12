@@ -59,14 +59,12 @@
 
 /* Corpo: questão + lateral */
 .body {
+  composes: container from "../../styles/PageLayout.module.css";
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-columns: minmax(0, 1fr) clamp(15rem, 24vw, 18.75rem);
   gap: var(--space-5);
   align-items: start;
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
   padding: var(--space-5);
   box-sizing: border-box;
 }

@@ -90,6 +90,21 @@ it('cada simulado do histórico abre com as questões corrigidas', async () => {
     expect(loadEditionQuestions).toHaveBeenCalledWith('45');
 });
 
+it('abre a correção de um treino inédito pelo próprio identificador de sessão', async () => {
+    const item: HistoryItem = {
+        ...run(8),
+        edition: 0,
+        authorial_session_id: 'privada-8',
+        authorial_mode: 'training',
+        authorial_source: 'authorial',
+    };
+    vi.mocked(getHistory).mockResolvedValue({ items: [item], total: 1, page: 1, perPage: 20, totalPages: 1 });
+    renderWithProviders(<History />);
+
+    expect(await screen.findByRole('link', { name: /Treino com questões inéditas/ })).toHaveAttribute('href', '/ineditas/sessao/privada-8');
+    expect(loadEditionQuestions).not.toHaveBeenCalled();
+});
+
 it('histórico vazio mostra o aviso', async () => {
     vi.mocked(getHistory).mockResolvedValue({ items: [], total: 0, page: 1, perPage: 20, totalPages: 1 });
     renderWithProviders(<History />);

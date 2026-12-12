@@ -1,8 +1,13 @@
 .page {
+  composes: container from "../../styles/PageLayout.module.css";
+  container: account / inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  max-width: 1080px;
+}
+
+.settingsPage {
+  --content-width: 67.5rem;
 }
 
 .header {
@@ -218,7 +223,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  padding: var(--space-6);
+  padding: clamp(16px, 3cqi, 32px);
   border: 1px solid var(--theme-border);
   border-radius: var(--radius-xl);
   background: var(--theme-surface);
@@ -271,7 +276,7 @@
 /* Estatísticas */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: var(--space-3);
 }
 
@@ -423,6 +428,11 @@
   cursor: pointer;
 }
 
+.runLink {
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
 .runSummary:disabled {
   cursor: default;
 }
@@ -551,14 +561,6 @@
   }
 
   .fieldPair {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .panel {
-    padding: var(--space-4);
-  }
-
-  .tiles {
     grid-template-columns: minmax(0, 1fr);
   }
 

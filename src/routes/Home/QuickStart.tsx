@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { EDICOES } from 'virtual:edicoes';
+import { EDICOES, MATERIAS, TOTAL_QUESTOES_OFICIAIS } from 'virtual:edicoes';
 import { getPublicStats } from '@/api/publicStats';
 import { Button } from '@/components/Button/Button';
 import { Icon } from '@/components/Icon/Icon';
@@ -31,8 +31,11 @@ function useSolvedCount(): number | null {
 export function TrustLine() {
     const solved = useSolvedCount();
     const items = [
-        LATEST_EDITION && `Atualizado até o ${LATEST_EDITION}º Exame`,
-        EDICOES.length > 1 && `${EDICOES.length} provas, do ${FIRST_EDITION}º ao ${LATEST_EDITION}º`,
+        EDICOES.length > 1
+            ? `${EDICOES.length} provas, do ${FIRST_EDITION}º ao ${LATEST_EDITION}º Exame`
+            : LATEST_EDITION && `${LATEST_EDITION}º Exame`,
+        TOTAL_QUESTOES_OFICIAIS > 0 && `${TOTAL_QUESTOES_OFICIAIS.toLocaleString('pt-BR')} questões oficiais`,
+        MATERIAS.length > 0 && `${MATERIAS.length.toLocaleString('pt-BR')} matérias para treino`,
         solved !== null && solved >= MIN_SOLVED_TO_SHOW && `${solved.toLocaleString('pt-BR')} questões resolvidas no site`,
     ].filter(Boolean) as string[];
     if (items.length === 0) return null;

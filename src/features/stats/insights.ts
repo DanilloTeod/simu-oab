@@ -2,6 +2,7 @@
 // completo de simulados (GET /api/simulados/historico): visões do gráfico,
 // filtro de período, matérias e mapa de constância.
 import type { HistoryItem, StatsResponse } from '@/api/types';
+import { authorialRunTitle } from '@/features/authorial/authorial';
 import { editionLabel, isMultiEdition } from '@/features/exam/exam';
 import { getSubjectLabel, normalizeSubject } from '@/features/exam/subjects';
 import { mergeSubjects, type ChartPointInput, type SubjectStats } from './stats';
@@ -34,6 +35,7 @@ export interface Run {
     number: number;
     date: Date;
     edition: string;
+    label?: string;
     score: number;
     total: number;
     /** Respostas por questão; vazio quando o histórico não pôde ser carregado. */
@@ -63,13 +65,15 @@ export function runsFromHistory(items: HistoryItem[]): Run[] {
         runs.push({
             date,
             edition,
+            label: item.authorial_session_id ? authorialRunTitle(item.authorial_mode, item.authorial_source) : undefined,
             score: Number(item.score) || 0,
             total: Number(item.total_questions) || 0,
             answers: (Array.isArray(item.answers) ? item.answers : [])
                 .filter(answer => answer && typeof answer === 'object')
                 .map(answer => ({
                     subject: normalizeSubject(answer.subject) || 'indefinida',
-                    edition: isMultiEdition(edition) && answer.edition !== undefined ? String(answer.edition) : edition,
+                    edition: item.authorial_session_id && typeof answer.question_id === 'string' ? 'ineditas'
+                        : isMultiEdition(edition) && answer.edition !== undefined ? String(answer.edition) : edition,
                     correct: answer.is_correct === true,
                 })),
         });
@@ -86,6 +90,7 @@ export function runsFromEvolution(evolution: StatsResponse['evolution']): Run[] 
         runs.push({
             date,
             edition: String(item.edition),
+            label: item.authorial_session_id ? authorialRunTitle(item.authorial_mode, item.authorial_source) : undefined,
             score: Number(item.score) || 0,
             total: Number(item.total_questions) || 0,
             answers: [],
@@ -146,7 +151,7 @@ export function chartSeries(runs: Run[], view: ChartView, subject = ''): ChartPo
         for (const run of runs) {
             if (run.edition === 'revisao') continue;
             for (const answer of run.answers) {
-                if (isMultiEdition(answer.edition) || answer.edition === 'revisao') continue;
+                if (isMultiEdition(answer.edition) || answer.edition === 'revisao' || answer.edition === 'ineditas') continue;
                 const item = editions.get(answer.edition) ?? { answered: 0, correct: 0, runs: new Set<number>() };
                 item.answered += 1;
                 item.correct += Number(answer.correct);
@@ -175,7 +180,7 @@ export function chartSeries(runs: Run[], view: ChartView, subject = ''): ChartPo
                 percentage: percent(correct, answers.length),
                 title: `Simulado ${run.number}`,
                 axisLabel: String(run.number),
-                detail: `${correct}/${answers.length} em ${getSubjectLabel(subject)} · ${editionLabel(run.edition)}`,
+                detail: `${correct}/${answers.length} em ${getSubjectLabel(subject)} · ${run.label ?? editionLabel(run.edition)}`,
                 date: dateTime(run.date),
                 label: `Simulado ${run.number}, ${getSubjectLabel(subject)}: ${correct} de ${answers.length} acertos`,
             });
@@ -187,9 +192,9 @@ export function chartSeries(runs: Run[], view: ChartView, subject = ''): ChartPo
         percentage: percent(run.score, run.total),
         title: `Simulado ${run.number}`,
         axisLabel: String(run.number),
-        detail: editionLabel(run.edition),
+        detail: run.label ?? editionLabel(run.edition),
         date: dateTime(run.date),
-        label: `Simulado ${run.number} · ${editionLabel(run.edition)} · ${dateTime(run.date)}`,
+        label: `Simulado ${run.number} · ${run.label ?? editionLabel(run.edition)} · ${dateTime(run.date)}`,
     }));
 }
 

@@ -16,9 +16,13 @@ export function answerEdition(run: HistoryItem, answer: SavedAnswer): string {
     return isMultiEdition(run.edition) && answer.edition !== undefined ? String(answer.edition) : String(run.edition);
 }
 
+export function isAuthorialAnswer(answer: SavedAnswer): boolean {
+    return typeof answer.question_id === 'string' && answer.question_id.startsWith('AUT-');
+}
+
 /** Edições cujas questões são necessárias para mostrar um simulado do histórico. */
 export function runEditions(run: HistoryItem): string[] {
-    return [...new Set(run.answers.map(answer => answerEdition(run, answer)))];
+    return [...new Set(run.answers.filter(answer => !isAuthorialAnswer(answer)).map(answer => answerEdition(run, answer)))];
 }
 
 /** Acha o enunciado de uma resposta do histórico. `banks`: Map(edição → questões). */

@@ -8,6 +8,8 @@ describe('pageTitle', () => {
 
     it('as demais telas usam "<tela> · Simu OAB"', () => {
         expect(pageTitle('/simulado')).toBe('Simulado · Simu OAB');
+        expect(pageTitle('/ineditas')).toBe('Questões inéditas · Simu OAB');
+        expect(pageTitle('/ineditas/sessao/exemplo')).toBe('Sessão de questões inéditas · Simu OAB');
         expect(pageTitle('/conta/historico')).toBe('Histórico · Simu OAB');
         expect(pageTitle('/admin')).toBe('Painel administrativo · Simu OAB');
     });

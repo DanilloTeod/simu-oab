@@ -4,6 +4,7 @@ import { getHistory, getStats } from '@/api/exams';
 import type { HistoryItem, StatsResponse } from '@/api/types';
 import { Card } from '@/components/Card/Card';
 import { editionLabel } from '@/features/exam/exam';
+import { authorialRunTitle } from '@/features/authorial/authorial';
 import { accuracyLevel, formatPercentage, mergeSubjects } from '@/features/stats/stats';
 import styles from './Home.module.css';
 import { useOutbox } from '@/features/outbox/OutboxContext';
@@ -11,6 +12,7 @@ import { useOutbox } from '@/features/outbox/OutboxContext';
 type Load<T> = { status: 'loading' } | { status: 'ready'; data: T } | { status: 'error' };
 
 function examTitle(item: HistoryItem) {
+    if (item.authorial_session_id) return authorialRunTitle(item.authorial_mode, item.authorial_source);
     return editionLabel(item.edition);
 }
 

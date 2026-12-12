@@ -7,6 +7,7 @@ const SITE_NAME = 'Simu OAB';
 const TITLES: Record<string, string> = {
     '/simulado': 'Simulado',
     '/resultado': 'Resultado',
+    '/ineditas': 'Questões inéditas',
     '/entrar': 'Entrar',
     '/cadastro': 'Criar conta',
     '/recuperar-senha': 'Recuperar senha',
@@ -28,6 +29,7 @@ const TITLES: Record<string, string> = {
 export function pageTitle(pathname: string): string {
     const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
     if (path === '/') return HOME_TITLE;
-    const title = TITLES[path] ?? 'Página não encontrada';
+    const session = /^\/ineditas\/sessao\/[^/]+$/.test(path);
+    const title = session ? 'Sessão de questões inéditas' : TITLES[path] ?? 'Página não encontrada';
     return `${title} · ${SITE_NAME}`;
 }
