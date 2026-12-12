@@ -55,6 +55,26 @@ test('chartSeries monta as visões por simulado, edição e matéria', () => {
     assert.equal(chartSeries(runs, 'dia').length, 3);
 });
 
+test('simulados mistos contam autorais por matéria sem criar edição histórica', () => {
+    const mixed: HistoryItem = {
+        ...item(4, 0, '0', [['civil', true, '43']]),
+        authorial_session_id: 'sessao-mista',
+        authorial_mode: 'simulation',
+        authorial_source: 'mixed',
+        score: 1,
+        total_questions: 2,
+        answers: [
+            { question_id: 1, edition: 43, selected_option: 'a', subject: 'civil', is_correct: true },
+            { question_id: 'AUT-ficticia-1', selected_option: 'b', subject: 'civil', is_correct: false },
+        ],
+    };
+    const runs = runsFromHistory([mixed]);
+
+    assert.equal(chartSeries(runs, 'simulado')[0].detail, 'Simulado misto');
+    assert.deepEqual(chartSeries(runs, 'edicao').map(point => point.axisLabel), ['43']);
+    assert.equal(chartSeries(runs, 'materia', 'civil')[0].percentage, 50);
+});
+
 test('subjectsFromRuns e subjectOptions usam as respostas', () => {
     const runs = runsFromHistory(HISTORY);
     const subjects = subjectsFromRuns(runs);

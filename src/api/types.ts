@@ -1,5 +1,6 @@
 // Formatos das respostas da API (conferidos em simu-oab-backend/app/routes).
 import type { Option } from '@/types/question';
+import type { AuthorialMode, AuthorialSource } from './authorial';
 
 export interface LoginResponse {
     token: string;
@@ -56,12 +57,19 @@ export interface ExamSubmission {
     answers: AnswerPayload[];
 }
 
-export interface SavedAnswer extends AnswerPayload {
+export interface SavedAnswer extends Omit<AnswerPayload, 'question_id'> {
+    question_id: number | string;
     subject: string;
     is_correct: boolean;
 }
 
-export interface HistoryItem {
+interface AuthorialRun {
+    authorial_session_id?: string;
+    authorial_mode?: Exclude<AuthorialMode, 'review'>;
+    authorial_source?: AuthorialSource;
+}
+
+export interface HistoryItem extends AuthorialRun {
     id: number;
     /** 0 quando o simulado mistura edições (cada resposta traz a sua). */
     edition: string | number;
@@ -85,15 +93,15 @@ export interface StatsResponse {
     correct_answers: number;
     overall_accuracy: number;
     subjects: { subject: string; answered: number; correct: number; accuracy: number }[];
-    evolution: {
+    evolution: (AuthorialRun & {
         id: number;
-        edition: string;
+        edition: string | number;
         answered: number;
         total_questions: number;
         score: number;
         percentage: number;
         submitted_at: string;
-    }[];
+    })[];
 }
 
 export interface PendingErrorsResponse {

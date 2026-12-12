@@ -1,7 +1,6 @@
 /* Página de novidades: linha do tempo por data, largura de leitura confortável. */
 .page {
-  max-width: 760px;
-  margin: 0 auto;
+  composes: reading from "../../styles/PageLayout.module.css";
   padding: var(--space-6) 0 48px;
   line-height: 1.6;
 }

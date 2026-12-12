@@ -36,6 +36,7 @@ function edicoesPlugin(): Plugin {
             const latest = data.at(-1)!;
             return [
                 `export const EDICOES = ${JSON.stringify(edicoes)};`,
+                `export const TOTAL_QUESTOES_OFICIAIS = ${data.reduce((total, { questions }) => total + questions.length, 0)};`,
                 `export const MATERIAS = ${JSON.stringify(countSubjects(data))};`,
                 `export const QUESTAO_EXEMPLO = ${JSON.stringify(pickSampleQuestion(latest.edition, latest.questions))};`,
             ].join('\n');

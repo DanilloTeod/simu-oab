@@ -1,4 +1,5 @@
 .statement {
+  max-inline-size: 76ch;
   font-family: var(--font-reading);
   font-size: 17px;
   line-height: 1.65;

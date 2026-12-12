@@ -14,6 +14,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
     { to: '/', label: 'Início', icon: 'home' },
+    { to: '/ineditas', label: 'Questões inéditas', icon: 'pencil', hideOnMobileBar: true },
     { to: '/?modo=revisao', label: 'Revisar erros', icon: 'review', short: 'Revisar' },
     { to: '/conta/estatisticas', label: 'Estatísticas', icon: 'stats', requires: 'user' },
     { to: '/conta/historico', label: 'Histórico', icon: 'history', requires: 'user' },

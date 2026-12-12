@@ -354,9 +354,12 @@
 }
 
 .main {
-    min-width: 0;
-    margin-left: var(--sidebar-width);
-    padding: 36px 40px 48px;
+    --page-gutter: clamp(16px, 2.4vw, 40px);
+    container: main / inline-size;
+    min-inline-size: 0;
+    margin-inline-start: var(--sidebar-width);
+    padding-block: clamp(24px, 2.6vw, 36px) 48px;
+    padding-inline: var(--page-gutter);
 }
 
 .mobileHeader,
@@ -376,8 +379,9 @@
     }
 
     .main {
-        margin-left: 0;
-        padding: 20px calc(16px + var(--safe-right)) calc(88px + var(--safe-bottom) + var(--browser-bottom)) calc(16px + var(--safe-left));
+        margin-inline-start: 0;
+        padding-block: 20px calc(88px + var(--safe-bottom) + var(--browser-bottom));
+        padding-inline: calc(var(--page-gutter) + var(--safe-left)) calc(var(--page-gutter) + var(--safe-right));
     }
 
     .mobileHeader {

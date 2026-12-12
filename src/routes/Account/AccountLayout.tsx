@@ -32,7 +32,7 @@ export default function AccountLayout() {
     }, [pathname]);
 
     return (
-        <div className={styles.page}>
+        <div className={current?.settings ? `${styles.page} ${styles.settingsPage}` : styles.page}>
             <header className={styles.header}>
                 <span className={styles.heroAvatar} aria-hidden="true">{initials(name)}</span>
                 <div className={styles.heroText}>

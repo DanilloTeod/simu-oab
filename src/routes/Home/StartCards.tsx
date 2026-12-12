@@ -29,7 +29,7 @@ import styles from './Home.module.css';
 const LATEST_EDITION = EDICOES.at(-1) ?? '';
 const EDITION_OPTIONS = [...EDICOES].reverse().map(ed => ({
     value: ed,
-    label: ed === LATEST_EDITION ? `${ed}º Exame (mais recente)` : `${ed}º Exame`,
+    label: ed === LATEST_EDITION ? `${ed}º Exame (recente)` : `${ed}º Exame`,
 }));
 const ALL_EDITIONS_LABEL = EDICOES.length > 1
     ? `Todas as edições (${EDICOES[0]}º ao ${LATEST_EDITION}º)`
@@ -290,7 +290,20 @@ type ReviewState =
     | { status: 'ready'; data: PendingErrorsResponse }
     | { status: 'error'; message: string };
 
-const REVIEW_TEXT = 'Refaça as questões que você errou, começando pelas matérias com menor acerto. Acertou? Ela sai da lista.';
+function AuthorialCard() {
+    return (
+        <ModeCard id="modo-ineditas" icon="pencil" title="Questões inéditas"
+            text="Questões autorais para treinar por matéria ou montar um simulado com matérias variadas."
+            facts={[]} highlighted={false}
+        >
+            <Link className={`${styles.secondaryLink} ${styles.cardLink}`} to="/ineditas">
+                Explorar questões inéditas
+            </Link>
+        </ModeCard>
+    );
+}
+
+const REVIEW_TEXT = 'Refaça as questões oficiais que você errou, começando pelas matérias com menor acerto. Ao acertar, a questão sai da lista.';
 
 function ReviewCard({ highlighted }: { highlighted: boolean }) {
     const { user } = useAuth();
@@ -303,6 +316,7 @@ function ReviewCard({ highlighted }: { highlighted: boolean }) {
                 <Link className={`${styles.secondaryLink} ${styles.cardLink}`} to="/entrar?next=%2F%3Fmodo%3Drevisao">
                     Entrar para revisar
                 </Link>
+                <Link className={styles.panelLink} to="/ineditas?modo=revisao">Revisar questões autorais</Link>
             </ModeCard>
         );
     }
@@ -391,16 +405,18 @@ function ReviewCardLogged({ highlighted }: { highlighted: boolean }) {
             >
                 Iniciar revisão
             </Button>
+            <Link className={styles.panelLink} to="/ineditas?modo=revisao">Revisar questões autorais</Link>
         </ModeCard>
     );
 }
 
-/** Os três jeitos de montar um simulado, cada um com os próprios campos e botão. */
+/** Modos disponíveis na página inicial. */
 export function StartCards({ highlight }: { highlight: SimulationMode | null }) {
     return (
         <div className={styles.modes}>
             <FullCard highlighted={highlight === 'full'} />
             <SubjectCard highlighted={highlight === 'subject'} />
+            <AuthorialCard />
             <ReviewCard highlighted={highlight === 'review'} />
         </div>
     );

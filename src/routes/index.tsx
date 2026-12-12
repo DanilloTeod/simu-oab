@@ -17,6 +17,8 @@ import EmailNotices from './EmailNotices';
 import Exam from './Exam/Exam';
 import { LegacyResetRedirect, RequireAdmin, RequireAuth } from './guards';
 import Home from './Home/Home';
+import AuthorialSetup from './Authorial/AuthorialSetup';
+import AuthorialSessionPage from './Authorial/AuthorialSessionPage';
 import Privacy from './Legal/Privacy';
 import Terms from './Legal/Terms';
 import NotFound from './NotFound';
@@ -53,6 +55,8 @@ export function AppRoutes() {
             <Route element={<AppLayout />}>
                 <Route index element={<LegacyResetRedirect><Home /></LegacyResetRedirect>} />
                 <Route path="resultado" element={<Result />} />
+                <Route path="ineditas" element={<AuthorialSetup />} />
+                <Route path="ineditas/sessao/:id" element={<RequireAuth><AuthorialSessionPage /></RequireAuth>} />
                 <Route path="entrar" element={<Login />} />
                 <Route path="cadastro" element={<Register />} />
                 <Route path="recuperar-senha" element={<ForgotPassword />} />

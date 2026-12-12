@@ -1,8 +1,10 @@
 import { useCallback, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { getHistory } from '@/api/exams';
 import { loadEditionQuestions } from '@/api/questions';
 import type { HistoryItem } from '@/api/types';
 import { Button } from '@/components/Button/Button';
+import { authorialRunTitle, authorialSessionUrl } from '@/features/authorial/authorial';
 import { getSubjectLabel, isMultiEdition } from '@/features/exam/exam';
 import type { Question } from '@/types/question';
 import styles from './Account.module.css';
@@ -13,7 +15,7 @@ import { useSection } from './useSection';
 import { useOutbox } from '@/features/outbox/OutboxContext';
 
 async function loadQuestionBanks(items: HistoryItem[]): Promise<Map<string, Question[]>> {
-    const editions = [...new Set(items.flatMap(runEditions))];
+    const editions = [...new Set(items.filter(item => !item.authorial_session_id).flatMap(runEditions))];
     // Uma edição que falha não impede o resto do histórico: só fica sem enunciado.
     const banks = await Promise.all(editions.map(async edition => {
         const questions = await loadEditionQuestions(edition).catch(() => [] as Question[]);
@@ -28,28 +30,40 @@ function subjectsOf(item: HistoryItem): string {
 }
 
 function runTitle(item: HistoryItem): string {
+    if (item.authorial_session_id) return authorialRunTitle(item.authorial_mode, item.authorial_source);
     return isMultiEdition(item.edition) ? 'Treino com várias edições' : `${item.edition}º Exame de Ordem`;
 }
 
 function HistoryRun({ item, banks }: { item: HistoryItem; banks: Map<string, Question[]> }) {
     const [open, setOpen] = useState(false);
     const empty = item.answers.length === 0;
+    const title = runTitle(item);
+    const session = item.authorial_session_id;
+    const summary = (
+        <>
+            <span className={styles.runMain}>
+                <span className={styles.runLabel}>{item.authorial_mode === 'training' ? 'Treino ' : 'Simulado '}{item.id}</span>
+                <span className={styles.runTitle}>{title}</span>
+                <span className={styles.runMeta}>{subjectsOf(item)}</span>
+                <span className={styles.runMeta}>{formatDate(item.submitted_at)}</span>
+            </span>
+            <span className={styles.runScore}>
+                <strong>{item.score} / {item.total_questions}</strong>
+                <span>acertos</span>
+                <span className={styles.runToggle}>{empty && !session ? 'Sem respostas registradas' : 'Ver questões'}</span>
+            </span>
+        </>
+    );
     return (
         <li className={styles.run}>
-            <button type="button" className={styles.runSummary} aria-haspopup="dialog" disabled={empty} onClick={() => setOpen(true)}>
-                <span className={styles.runMain}>
-                    <span className={styles.runLabel}>Simulado {item.id}</span>
-                    <span className={styles.runTitle}>{runTitle(item)}</span>
-                    <span className={styles.runMeta}>{subjectsOf(item)}</span>
-                    <span className={styles.runMeta}>{formatDate(item.submitted_at)}</span>
-                </span>
-                <span className={styles.runScore}>
-                    <strong>{item.score} / {item.total_questions}</strong>
-                    <span>acertos</span>
-                    <span className={styles.runToggle}>{empty ? 'Sem respostas registradas' : 'Ver questões'}</span>
-                </span>
-            </button>
-            {open && <RunReviewDialog item={item} title={runTitle(item)} banks={banks} onClose={() => setOpen(false)} />}
+            {session ? (
+                <Link className={`${styles.runSummary} ${styles.runLink}`} to={authorialSessionUrl(session)}>{summary}</Link>
+            ) : (
+                <button type="button" className={styles.runSummary} aria-haspopup="dialog" disabled={empty} onClick={() => setOpen(true)}>
+                    {summary}
+                </button>
+            )}
+            {open && <RunReviewDialog item={item} title={title} banks={banks} onClose={() => setOpen(false)} />}
         </li>
     );
 }
