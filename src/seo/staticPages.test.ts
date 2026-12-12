@@ -88,4 +88,26 @@ describe('páginas estáticas para o Google', () => {
         expect(html).toContain('<li>✓ <strong>B</strong> Certa.</li>');
         expect(html).toContain('<li>✗ <strong>A</strong> Errada. (o curso marcou esta)</li>');
     });
+
+    it('renderiza referências e atualização em blocos distintos, com texto e URLs escapados', () => {
+        const question = q(9, 'civil');
+        const html = renderComment({
+            ...question,
+            gabarito: {
+                ...question.gabarito,
+                referencias: [{ titulo: 'Fonte <original>', localizadores: ['Art. 1º'], url: 'https://example.org/?a=1&b=2' }],
+                atualizacao: {
+                    texto: 'Atualização <posterior>.',
+                    referencias: [{ titulo: 'Outro documento', localizadores: [], url: 'javascript:alert(1)' }],
+                },
+            },
+        });
+        const [comment, update] = html.split('<aside');
+        expect(comment).toContain('href="https://example.org/?a=1&amp;b=2"');
+        expect(comment).toContain('Fonte &lt;original&gt;');
+        expect(update).toContain('Atualização &lt;posterior&gt;.');
+        expect(update).toContain('Referências da atualização');
+        expect(update).toContain('<strong>Outro documento</strong>');
+        expect(update).not.toContain('javascript:');
+    });
 });

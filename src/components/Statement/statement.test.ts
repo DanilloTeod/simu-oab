@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { splitStatement } from './statement';
+import { splitStatement } from './parseStatement';
 
 describe('splitStatement', () => {
     it('separa os parágrafos pelas quebras de linha e ignora linhas vazias', () => {

@@ -6,7 +6,7 @@
 //   - o índice /materias e o sitemap.xml.
 // Sem imports com "@/": o vite.config.ts carrega este arquivo antes do alias existir.
 import { getSubjectLabel, normalizeSubject } from '../features/exam/subjects';
-import { alternativeText, LETTERS, type Gabarito } from '../features/exam/comment';
+import { alternativeText, LETTERS, referenceBibliography, referenceUrl, type CommentReference, type Gabarito } from '../features/exam/comment';
 
 import { SITE_NAME, SITE_URL } from '../config/site';
 
@@ -251,6 +251,19 @@ ${items}
     });
 }
 
+function renderReferences(label: string, references?: CommentReference[]): string {
+    if (!references?.length) return '';
+    const items = references.map(reference => {
+        const title = escapeHtml(reference.titulo);
+        const url = referenceUrl(reference.url);
+        const name = url ? `<a href="${escapeHtml(url)}">${title}</a>` : `<strong>${title}</strong>`;
+        const details = [referenceBibliography(reference), reference.localizadores.join(' · ')]
+            .filter(Boolean).map(text => `<p>${escapeHtml(text)}</p>`).join('');
+        return `<li>${name}${details}</li>`;
+    });
+    return `<details><summary>${label} (${items.length})</summary><ul>${items.join('')}</ul></details>`;
+}
+
 /**
  * Gabarito comentado em HTML: divergência FGV x curso (quando houver), resumo,
  * explicação, citação legal e uma linha por alternativa.
@@ -276,7 +289,12 @@ export function renderComment(question: SeoQuestion): string {
         const tag = curso === letter ? ' (o curso marcou esta)' : '';
         return `<li>${mark}<strong>${letter.toUpperCase()}</strong>${text ? ` ${escapeHtml(text)}` : ''}${tag}</li>`;
     });
-    return html + `<ul>${items.join('')}</ul>`;
+    html += `<p><strong>Fundamentação das alternativas</strong></p><ul>${items.join('')}</ul>`;
+    html += renderReferences('Referências jurídicas e bibliográficas', gabarito.referencias);
+    if (gabarito.atualizacao) {
+        html += `<aside aria-label="Atualização posterior à prova"><blockquote><p><strong>Atualização posterior à prova</strong></p><p>${escapeHtml(gabarito.atualizacao.texto)}</p>${renderReferences('Referências da atualização', gabarito.atualizacao.referencias)}</blockquote></aside>`;
+    }
+    return html;
 }
 
 function renderQuestion(question: SeoQuestion, edition: string): string {

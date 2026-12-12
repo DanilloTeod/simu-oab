@@ -11,6 +11,7 @@ import { saveExam, storageKeyFor, GUEST_OWNER } from '@/features/exam/examStorag
 const KEY = storageKeyFor(GUEST_OWNER);
 import { makeQuestion } from '@/features/exam/testQuestions';
 import { LocationDisplay, renderWithProviders } from '@/test/renderApp';
+import type { SimulationMode } from '@/types/question';
 import Exam from './Exam';
 
 vi.mock('@/api/presence', () => ({ updatePresence: vi.fn(async () => 3) }));
@@ -20,15 +21,18 @@ vi.mock('@/api/questions', () => ({ loadEditionQuestions: vi.fn(), loadReviewQue
 vi.mock('@/api/support', () => ({ sendSupportMessage: vi.fn(async () => undefined) }));
 
 const QUESTIONS = Array.from({ length: 6 }, (_, index) => makeQuestion(index + 1, 'a'));
+QUESTIONS[0].gabarito!.referencias = [{ titulo: 'Fonte do comentário', localizadores: ['Art. 1º'] }];
 
-function Started({ minutes = null as number | null }) {
+function Started({ minutes = null as number | null, mode = 'full' }: { minutes?: number | null; mode?: SimulationMode }) {
     const { state, dispatch } = useExam();
     useEffect(() => {
         dispatch({
-            type: 'start', questions: QUESTIONS, mode: 'full', edition: '47', subject: null,
-            reviewQueue: [], timerDurationMinutes: minutes, now: Date.now(),
+            type: 'start', questions: QUESTIONS, mode, edition: '47',
+            subject: mode === 'subject' ? QUESTIONS[0].materia : null,
+            reviewQueue: mode === 'review' ? [{ edition: '47', question_id: 1 }] : [],
+            timerDurationMinutes: minutes, now: Date.now(),
         });
-    }, [dispatch, minutes]);
+    }, [dispatch, minutes, mode]);
     return state ? <Exam /> : null;
 }
 
@@ -59,9 +63,9 @@ it('responder marca a alternativa e permite trocar', async () => {
     expect(screen.getByRole('radio', { name: /^B/ })).not.toBeChecked();
 });
 
-it('depois de "Ver resposta" a alternativa não muda e o comentário aparece', async () => {
+it.each<SimulationMode>(['full', 'subject', 'quick', 'review'])('revela comentário e referências e trava a resposta no modo %s', async mode => {
     const user = userEvent.setup();
-    renderWithProviders(<Started />);
+    renderWithProviders(<Started mode={mode} />);
 
     await user.click(screen.getByRole('radio', { name: /^B/ }));
     await user.click(screen.getByRole('button', { name: 'Ver resposta' }));
@@ -70,6 +74,8 @@ it('depois de "Ver resposta" a alternativa não muda e o comentário aparece', a
     expect(screen.getByRole('radio', { name: /^B/ })).toBeChecked();
     expect(screen.getByText('Comentário 1')).toBeInTheDocument();
     expect(screen.getByText(/Resposta correta: A/)).toBeInTheDocument();
+    await user.click(screen.getByText('Referências jurídicas e bibliográficas (1)'));
+    expect(screen.getByText('Fonte do comentário')).toBeVisible();
 });
 
 it('finalizar com questões em branco avisa quantas são', async () => {
@@ -81,7 +87,7 @@ it('finalizar com questões em branco avisa quantas são', async () => {
     await user.click(screen.getByRole('radio', { name: /^A/ }));
     await user.click(within(screen.getAllByRole('banner')[0]).getByRole('button', { name: 'Finalizar prova' }));
 
-    expect(screen.getByRole('dialog')).toHaveTextContent('Você deixou 4 questões em branco. Elas contam como erro. Finalizar mesmo assim?');
+    expect(screen.getByRole('dialog')).toHaveTextContent('Você deixou 4 questões em branco. Questões anuladas valem ponto mesmo em branco. Finalizar mesmo assim?');
 });
 
 it('finalizar sem questões em branco só pede confirmação e vai para o resultado', async () => {
@@ -175,7 +181,7 @@ it('o cabeçalho mostra o tempo restante (no celular o painel lateral fica fecha
 
 it('o resultado abre na hora, sem esperar o servidor salvar', async () => {
     vi.mocked(submitExam).mockImplementation(() => new Promise(() => undefined));
-    localStorage.setItem('token_oab', 't');
+    localStorage.setItem('token_oab', `test.${btoa(JSON.stringify({ sub: '1', sid: 'sessao-1', auth_version: 1 }))}.test`);
     localStorage.setItem('user_name', 'Aluno');
     localStorage.setItem('account_last_activity_at', String(Date.now()));
     const user = userEvent.setup();

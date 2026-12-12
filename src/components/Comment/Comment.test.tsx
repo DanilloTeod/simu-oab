@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import type { Gabarito } from '@/features/exam/comment';
 import { Comment } from './Comment';
@@ -46,5 +47,40 @@ describe('Comment', () => {
     it('sem gabarito comentado avisa que não está disponível', () => {
         render(<Comment question={{ correta: 'a' }} />);
         expect(screen.getByText('Gabarito comentado não disponível.')).toBeInTheDocument();
+    });
+
+    it('permite focar e abrir referências e separa as fontes posteriores à prova', async () => {
+        const user = userEvent.setup();
+        const gabarito: Gabarito = {
+            ...base,
+            referencias: [{
+                titulo: 'Edição consultada',
+                url: 'https://example.org/obra',
+                localizadores: ['Livro II, capítulo 1'],
+                bibliografia: {
+                    autor: 'Autora', obra: 'Obra', editora: 'Editora',
+                    ano: '2020', natureza: 'secundaria',
+                },
+            }],
+            atualizacao: {
+                texto: 'Nota posterior à prova.',
+                referencias: [{ titulo: 'Ato posterior', localizadores: ['Art. 1º'] }],
+            },
+        };
+        render(<Comment question={{ correta: 'c', gabarito }} />);
+
+        const summary = screen.getByText('Referências jurídicas e bibliográficas (1)');
+        await user.tab();
+        expect(summary).toHaveFocus();
+        await user.click(summary);
+        expect(summary.closest('details')).toHaveAttribute('open');
+        expect(screen.getByRole('link', { name: /Edição consultada/ })).toHaveAttribute('href', 'https://example.org/obra');
+        expect(screen.getByText('Livro II, capítulo 1')).toBeInTheDocument();
+        expect(screen.getByText(/Autora · Obra.*Fonte secundária/)).toBeInTheDocument();
+
+        const update = screen.getByRole('complementary', { name: 'Atualização posterior à prova' });
+        expect(within(update).getByText('Nota posterior à prova.')).toBeVisible();
+        await user.click(within(update).getByText('Referências da atualização (1)'));
+        expect(within(update).getByText('Ato posterior')).toBeVisible();
     });
 });

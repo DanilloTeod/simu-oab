@@ -3,10 +3,24 @@
   flex-direction: column;
   gap: var(--space-3);
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .paragraph {
   margin: 0;
+  white-space: pre-line;
+}
+
+.paragraph,
+.summaryText,
+.law,
+.itemBody {
+  max-inline-size: 76ch;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-weight: 700;
 }
 
 /* "Resposta: X" em verde seguido do resumo curto. */
@@ -139,6 +153,7 @@
 
 .correct {
   background: color-mix(in srgb, var(--theme-success-text) 8%, var(--theme-surface));
+  box-shadow: inset 3px 0 var(--theme-success-text);
 }
 
 .itemBody {
@@ -159,5 +174,43 @@
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.references {
+  border: 1px solid color-mix(in srgb, var(--theme-muted) 40%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.references summary {
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.references ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-3) var(--space-6);
+}
+
+.references a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.references li p {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 0.95em;
+}
+
+.update {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-inline-start: 3px solid var(--theme-warning-text);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--theme-warning-text) 8%, var(--theme-surface));
 }
 

@@ -1,5 +1,5 @@
 import { getCorrectOption, isQuestionAnnulled } from '@/features/exam/exam';
-import { alternativeText, LETTERS, letterStatus } from '@/features/exam/comment';
+import { alternativeText, LETTERS, letterStatus, referenceBibliography, referenceUrl, type CommentReference } from '@/features/exam/comment';
 import type { Question } from '@/types/question';
 import styles from './Comment.module.css';
 
@@ -28,11 +28,32 @@ function Divergence({ curso, motivo, correct, annulled }: { curso: string | null
     );
 }
 
-/**
- * Gabarito comentado: resposta com resumo, explicação, citação legal e uma linha por
- * alternativa (✓/✗). Quando o curso preparatório diverge da FGV ou a questão foi
- * anulada, uma caixa no topo mostra os dois gabaritos e o motivo.
- */
+function References({ items, label }: { items?: CommentReference[]; label: string }) {
+    if (!items?.length) return null;
+    return (
+        <details className={styles.references}>
+            <summary>{label} ({items.length})</summary>
+            <ul aria-label={label}>
+                {items.map((reference, index) => {
+                    const url = referenceUrl(reference.url);
+                    const bibliography = referenceBibliography(reference);
+                    return (
+                        <li key={index}>
+                            {url ? (
+                                <a href={url} target="_blank" rel="noopener noreferrer">
+                                    {reference.titulo}<span className="visually-hidden"> (abre em nova aba)</span>
+                                </a>
+                            ) : <strong>{reference.titulo}</strong>}
+                            {bibliography && <p>{bibliography}</p>}
+                            {reference.localizadores.length > 0 && <p>{reference.localizadores.join(' · ')}</p>}
+                        </li>
+                    );
+                })}
+            </ul>
+        </details>
+    );
+}
+
 export function Comment({ question }: { question: CommentQuestion }) {
     const gabarito = question.gabarito;
     if (!gabarito) return <div className={styles.comment}><p className={styles.paragraph}>Gabarito comentado não disponível.</p></div>;
@@ -57,6 +78,7 @@ export function Comment({ question }: { question: CommentQuestion }) {
                     <span className={styles.lawSource}>{gabarito.lei.fonte}:</span> “{gabarito.lei.texto}”
                 </blockquote>
             )}
+            <p className={styles.sectionTitle}>Fundamentação das alternativas</p>
             <ul className={styles.list} aria-label="Alternativas">
                 {LETTERS.filter(letter => gabarito.alternativas[letter]).map(letter => {
                     const status = letterStatus(letter, correct);
@@ -76,6 +98,14 @@ export function Comment({ question }: { question: CommentQuestion }) {
                     );
                 })}
             </ul>
+            <References items={gabarito.referencias} label="Referências jurídicas e bibliográficas" />
+            {gabarito.atualizacao && (
+                <aside className={styles.update} aria-label="Atualização posterior à prova">
+                    <p className={styles.sectionTitle}>Atualização posterior à prova</p>
+                    <p className={styles.paragraph}>{gabarito.atualizacao.texto}</p>
+                    <References items={gabarito.atualizacao.referencias} label="Referências da atualização" />
+                </aside>
+            )}
         </div>
     );
 }
